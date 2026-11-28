@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 51945)
-Total output lines: 925
-
 # 패치 기록
 
 파일을 고친 쪽이 직접 한 칸 적는다. 규칙은 `AGENTS.md` 의 "5. 고쳤으면 적는다" 에 있다.
@@ -11,6 +8,11 @@ Total output lines: 925
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+
+## 2026-11-29 · gpt · 차풀테펙 성 판타지 그림 등록
+- data/img.json — 대표컷 2번과 일상컷 10장의 자동 등록 완료를 확인했다.
+- data/casual-index.json — 생성 도구의 일상컷 설명 10줄을 기존 색인에 병합했다.
+- docs/PATCH.md — 맨 위에 섞인 도구 출력 안내 세 줄을 정리해 패치 검사 형식을 복구했다.
 
 ## 2026-11-28 · gpt · 타이베이 스팀펑크 대표컷 2와 일상컷 완료
 - data/casual-index.json — 이번 일상컷 11장의 갈래·의상·장소·구도 설명을 생성기로 추출해 기존 다른 인물 색인을 보존하며 더했다.
