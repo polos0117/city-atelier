@@ -64,7 +64,7 @@
 ### 8. 화풍 · 얼굴 · 사람 (사용자 2026-11-19 확정)
 - 화풍은 `kr_drawn_rim_dewy`(`data/style.json` 기본 — 2026-11-20 삼국지 공방 기본 화풍을 그대로 옮김, 사용자 「기본화풍도 아까 테스트했던 화풍으로 바꿔줘. 마지막 기준」, 모델 `gpt-image-2.6-sunburst`). 판 몫 칸 `worldFace` · `worldStyleAfter` · `worldLight` · `avoid` · `casualStyleAfter` 는 조립기가 싣고, 실사 문구는 넣지 않는다. 그 전 기본 `painterly_concept`(2026-11-19)와 옛 임시 화풍은 지우지 않고 고르개에 남긴다. 시험 그림 · 시안은 보여 주고 고른 뒤에만 쓴다.
 - 미형이되 세계마다 다른 얼굴 — 「웬만하면 미형으로 가고 · 같은 얼굴은 피하고」. 조립기가 한 줄(`WORLD_SHORT.beauty` · `CASUAL.short.beauty`)을 싣고, 설계표는 얼굴 칸(face_shape · eyes · brows · nose · lips) 가운데 셋 이상이 세 세계 모두 다르게 짠다(검사기 `FACE_DIFF_MIN`).
-- 우리 2안(2026-11-29 사용자 「A5 1안도 남기는식으로」) — 설계표 `worlds.<세계>.look.alt`(1안과 다른 값만) · `sil_alt` · `card_ko.look_alt` 가 같은 인물의 다른 설계, `look.pick = {<세계>: 2}` 가 고른 안. 1안은 덮지 않는다. 짓는 것은 `python -I -X utf8 tools/city-design.py alt`(그림 없는 사람 · 해시 · 도시 규칙 그대로), 고른 안은 `… pick <카드> <세계> 2`. 「그 세계의 그 사람」 을 읽는 곳은 모두 `lib/prompt-city.js` `variantBody` 한 곳을 거친다(지시문 · GPT 주문 · 칸 채우기 검사 · 기록 · 묶음 · 계획기 · 생성기 · 도시 무대).
+- 우리 2안(2026-11-29 사용자 「A5 1안도 남기는식으로」) — 설계표 `worlds.<세계>.look.alt`(1안과 다른 값만) · `sil_alt` · `card_ko.look_alt` 가 같은 인물의 다른 설계, `look.pick = {<세계>: 2}` 가 고른 안. 1안은 덮지 않는다. 짓는 것은 `python -I -X utf8 tools/city-design.py alt`(그림 없는 사람 · 해시 · 도시 규칙 그대로), 고른 안은 그림 등록 워크플로가 기록(`generation.design` ours1 · ours2 · gpt1 · gpt2)을 읽어 적는다(`… picks` — GPT 세션은 설계표를 손대지 않는다, 손으로는 `… pick <카드> <세계> 2`). 「그 세계의 그 사람」 을 읽는 곳은 모두 `lib/prompt-city.js` `variantBody` 한 곳을 거친다(지시문 · GPT 주문 · 칸 채우기 검사 · 기록 · 묶음 · 계획기 · 생성기 · 도시 무대).
 - 사람은 그 나라 사람 — 「도시공방이니까 인종을 각 나라의 사람으로」. 도시 줄 `people: { ko, en }` 을 반드시 채우고(조립기 머리 줄 「an adult <en> woman」), 피부색 · 얼굴은 `look` 이 정한다(인종 낱말이 정하지 않는다).
 
 ### 9. 올리기
@@ -101,7 +101,8 @@ node tests/prompt-pack-screen.cjs    # 서울 세계 그림 셋 + 일상 열 장
 # 파이썬 (python -I -X utf8)
 python -I -X utf8 tools/city-design.py check     # 설계표 검사기(우리 2안 — 1안과 다름 · 어느 짝이든 다른 사람 · 고른 안 꼴도)
 python -I -X utf8 tools/city-design.py alt       # 우리 2안 짓기(그림 없는 사람 중 2안 없는 사람만 · 1안은 안 건드린다) — alt <카드> [<세계>] 는 그 사람에게(그린 사람은 부탁할 때만)
-python -I -X utf8 tools/city-design.py pick <카드> <세계> 2   # 2안을 골라 올렸을 때 고른 안 적기
+python -I -X utf8 tools/city-design.py picks [--check] [--repos img-repo,img-repo-2]   # 그림 저장소 기록(generation.design)에서 고른 안 맞추기 — 그림 등록 워크플로 「고른 안」 단계가 돈다(GPT 세션은 설계표를 손대지 않는다)
+python -I -X utf8 tools/city-design.py pick <카드> <세계> <1|2>   # 손으로 고른 안 적기(사람이 지켜보는 세션)
 python -I -X utf8 tests/city-design.py           # 검사기 자체의 검사
 python -I -X utf8 tests/style-compare.py         # 화풍 비교 묶음
 python -I -X utf8 tests/register-images.py       # 그림 등록기

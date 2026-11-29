@@ -137,6 +137,10 @@ _h = hw(doc, "fantasy")
 _m = cd.merged(_h, 2)
 assert _m["silhouette"]["hair"] == _h["look"]["alt"]["silhouette"]["hair"] and _m["face"]["age"] == _h["look"]["face"]["age"] and _m["sil"] == _h["sil_alt"], "2안 합치기"
 assert cd.merged(_h, 1)["silhouette"] == _h["look"]["silhouette"] and cd.pick_of(_h, "fantasy") == 1, "1안 그대로 · 고른 안 없으면 1"
+# 고른 안 읽기(그림 등록 워크플로 「고른 안」 — 2026-11-29): ours2 → 2, ours1 · gpt1 · gpt2 → 1, 옛 ours · gpt_free 만 있는 기록은 세지 않는다, 묶음 기록의 variant
+assert [cd.rec_variant(r) for r in ({"generation": {"design": "ours2"}}, {"generation": {"design": "gpt2"}}, {"generation": {"design": "ours1"}}, {"generation": {"design": "gpt_free"}},
+        {"generation": {"design": "ours"}}, {"variant": 2}, {"variant": 2, "generation": {"design": "gpt1"}}, {})] == [2, 1, 1, None, None, 2, 1, None], "기록 → 고른 안"
+assert cd.REC_WORLD.match("fantasy.kr_drawn_rim_dewy-ui.json") and not cd.REC_WORLD.match("fantasy-casual3.kr_drawn_rim_dewy-ui.json") and not cd.REC_WORLD.match("fantasy-vista.kr_drawn_rim_dewy-api.json"), "세계 그림 기록 이름만"
 _n = sum(1 for _, _, b, _ in cd.people_of(doc) if b["look"].get("alt"))
 assert _n >= 72, "2안 %d명 — 그림 없는 사람 72명" % _n
 print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림" % len(cases))

@@ -10,6 +10,12 @@
 
 
 
+## 2026-11-29 · claude · 등록 워크플로가 고른 안(look.pick)을 적는다
+- tools/city-design.py — picks [--check] [--repos <폴더>,…]: 그림 저장소 세계 그림 기록(records/<카드>/<세계>.<화풍>-ui.json)의 generation.design(ours2 → 2안, ours1 · gpt1 · gpt2 → 1안, 옛 ours · gpt_free 만 있는 기록은 안 셈 · 묶음 기록 variant)을 세계마다 가장 늦게 올린 것으로 look.pick 에. 2안 없는 사람에게 2안 기록이 오면 건너뛰고 알린다(사용자 「워크플로에서 자동으로 고치게해줘. gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」)
+- .github/workflows/register-images.yml — 「고른 안」 단계(picks --repos img-repo,img-repo-2 · 설계표 검사가 깨지면 설계표만 git checkout · continue-on-error), 되커밋에 data/city-design.json
+- IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md · AGENTS.md · tools/prompt-pack.cjs(INDEX 글) — 「GPT 세션 길은 워크플로가 적는다 · GPT 세션은 설계표를 손대지 않는다」, 2안을 골랐으면 고른 안 커밋을 pull 한 뒤 일상컷 계획
+- tests/city-design.py — 기록 → 고른 안 · 세계 그림 기록 이름
+
 ## 2026-11-29 · claude · 우리 2안 · 세계컷 6장
 - tools/city-design.py — 우리 2안(사용자 「A1 추천대로 · A2 삼국지랑 도시는 지금 설계처럼 손설계 식 자유 · A3 · A4 추천대로 · A5 1안도 남기는식으로」): alt 명령(그림 없는 사람 중 2안 없는 사람 · alt <카드> [<세계>] 는 그 사람 — 그린 사람은 부탁할 때만)이 카드 · 세계 열쇠 해시로 같은 인물의 다른 설계를 짓는다 — 얼굴 칸 전부 · 헤어스타일 · 앞머리 · 머리색(어휘 전체) · 체형 · 의상 꼴이 1안과 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. pick <카드> <세계> <1|2> 는 고른 안(look.pick). 검사기가 2안 꼴 · 1안과 다름 · 같은 카드 세 세계 어느 짝이든 다른 사람(DIFFER · FACE_DIFF_MIN) · 랜드마크 얼굴 어느 짝이든 · 다섯 얼굴 칸 조합이 남과 같지 않음 · 주근깨 · 눈 부딪침 · 광대 · sil_alt · look_alt · pick 을 본다(merged · variants 는 prompt-city variantBody 와 같은 합치기)
 - data/city-design.json — 그림 없는 72명(뉴올리언스 · 밴쿠버 · 쿠스코 · 호놀룰루 세 세계 + 그림 없는 랜드마크 스무 곳 세 세계)에 worlds.<세계>.look.alt(1안과 다른 값만, 빈 글은 칸 지움) · sil_alt · card_ko.look_alt. 1안 값은 글자 하나 안 바뀌었다(2안 칸을 빼면 옛 표와 같다)

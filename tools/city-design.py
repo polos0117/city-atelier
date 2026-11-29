@@ -6,6 +6,7 @@
     python -I -X utf8 tools/city-design.py reface   외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 사람(도시 · 랜드마크 × 세계)만 한 번: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]]   우리 2안(2026-11-29) — 인자 없으면 그림 없는 사람 가운데 2안이 없는 사람 모두, 카드(· 세계)를 주면 그 사람에게(그린 사람도 — 다시 그릴 때, 사용자가 부탁할 때만)
     python -I -X utf8 tools/city-design.py pick <카드> <세계> <1|2>   고른 안 적기(등록 때 — 2안을 골라 올렸으면 2). worlds.<세계>.look.pick = {<세계>: 2}, 1 이면 지운다
+    python -I -X utf8 tools/city-design.py picks [--check] [--repos <그림 저장소 폴더>,…]   그림 저장소 기록(generation.design ours1 · ours2 · gpt1 · gpt2)에서 세계마다 고른 안을 look.pick 에 — 그림 등록 워크플로가 돌린다(GPT 세션은 설계표를 손대지 않는다)
 
 우리 2안(2026-11-29 사용자 「A1 추천대로 · A2 삼국지랑 도시는 지금 설계처럼 손설계 식 자유 … A5 1안도 남기는식으로」 · 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장」):
 - 같은 인물의 다른 설계 하나. 1안은 그대로 두고 worlds.<세계>.look.alt = { face, silhouette, why, made } 에 1안과 다른 값만(빈 글 '' 은 「그 칸을 비운다」 — 광대 · 눈 간격 · 눈매 디테일),
@@ -695,6 +696,75 @@ def pick_set(key, world, n):
     print("%s %s — %d안" % (key, world, n))
 
 
+IMG_REPOS = ["city-atelier-img", "city-atelier-img-2"]   # tools/register-images.py SHARDS 와 같은 차례 — 기록(records/)은 첫 저장소에
+REC_WORLD = re.compile(r"^(fantasy|steampunk|cyberpunk)\.([a-z0-9_]+)-ui\.json$")
+
+
+def rec_variant(r):
+    """세계 그림 기록 → 고른 안(1 · 2) 또는 None(옛 기록 — 세지 않는다). generation.design 이 ours2 면 2, ours1 · gpt1 · gpt2 면 1,
+    그 밖엔 묶음 기록의 variant(2안 자리 <세계>-ui2.json 을 올린 것) — 옛 ours · gpt_free 만 있는 기록은 None"""
+    gen = r.get("generation") or {}
+    d = gen.get("design")
+    if d == "ours2":
+        return 2
+    if d in ("ours1", "gpt1", "gpt2"):
+        return 1
+    if d in (None, "", "ours") and r.get("variant") in (1, 2):
+        return r["variant"]
+    return None
+
+
+def picks(check=False, repos=None):
+    """그림 저장소 기록에서 고른 안 맞추기(2026-11-29 사용자 「워크플로에서 자동으로 고치게해줘. gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」) —
+    세계 그림 기록(records/<카드>/<세계>.<화풍>-ui.json)의 고른 안(rec_variant)을 세계마다 가장 늦게 올린 것으로 look.pick 에. 옛 기록은 안 센다.
+    GPT 세션은 설계표를 손대지 않는다 — 그림 등록 워크플로의 「고른 안」 단계가 --repos img-repo 로 돌린다. 2안이 없는 사람에게 2안 기록이 오면 건너뛰고 알린다"""
+    doc = load()
+    dirs = [os.path.abspath(r) for r in repos if os.path.isdir(r)] if repos else [os.path.join(os.path.dirname(ROOT), r) for r in IMG_REPOS if os.path.isdir(os.path.join(os.path.dirname(ROOT), r))]
+    if not dirs:
+        raise SystemExit("그림 저장소(%s)를 코드 저장소 옆에 받아 두거나 --repos 로 준다" % " · ".join(IMG_REPOS))
+    out = []
+    for key, w, body, _ in people_of(doc):
+        seen = []
+        for base in dirs:
+            rd = os.path.join(base, "records", key)
+            if not os.path.isdir(rd):
+                continue
+            for f in sorted(os.listdir(rd)):
+                m = REC_WORLD.match(f)
+                if not m or m.group(1) != w:
+                    continue
+                try:
+                    with open(os.path.join(rd, f), encoding="utf-8") as fo:
+                        r = json.load(fo)
+                except ValueError:
+                    continue
+                v = rec_variant(r if isinstance(r, dict) else {})
+                if v:
+                    seen.append((str(r.get("imported") or (r.get("generation") or {}).get("date") or r.get("date") or ""), v))
+        if not seen:
+            continue
+        v = max(seen)[1]
+        lk = body["look"]
+        if v == 2 and not isinstance(lk.get("alt"), dict):
+            out.append("%s %s — 2안 그림인데 설계표에 2안이 없다(건너뜀)" % (key, w))
+            continue
+        if pick_of(body, w) != v:
+            out.append("%s %s — %d안" % (key, w, v))
+            if v == 2:
+                lk["pick"] = {w: 2}
+            else:
+                lk.pop("pick", None)
+    if not check and any(not o.endswith("(건너뜀)") for o in out):
+        errs = check_fn(doc)[0]
+        assert not errs, "고른 안을 적은 뒤 검사기가 걸린다:\n" + "\n".join(errs)
+        with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    print("고른 안 맞추기%s — %s" % (" (대조만)" if check else "", " · ".join(out) or "바뀐 것 없음"))
+
+
+check_fn = check
+
+
 def load():
     with open(os.path.join(ROOT, "data", "city-design.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -706,6 +776,9 @@ def main(argv):
         return 0
     if len(argv) >= 2 and argv[1] == "alt":
         alt_make(argv[2] if len(argv) > 2 else None, argv[3] if len(argv) > 3 else None)
+        return 0
+    if len(argv) >= 2 and argv[1] == "picks":
+        picks("--check" in argv[2:], argv[argv.index("--repos") + 1].split(",") if "--repos" in argv else None)
         return 0
     if len(argv) == 5 and argv[1] == "pick" and argv[4] in ("1", "2"):
         pick_set(argv[2], argv[3], int(argv[4]))

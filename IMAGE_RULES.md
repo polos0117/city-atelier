@@ -87,7 +87,7 @@
 
 ## 4. 등록 — 올리면 자동이다
 
-1. 결과를 사람에게 보여 주고 "올릴까?" 를 묻는다(세계 그림은 여섯 장 가운데 고른 장만 — 1절). 세계 그림 기록에 고른 장의 설계 `generation.design` — `ours1`(시트 1 · 2) · `ours2`(3 · 4) · `gpt1`(5) · `gpt2`(6) — 를 적고, **2안을 골랐으면** `python3 -I -X utf8 tools/city-design.py pick <카드> <세계> 2` 로 설계표 `look.pick` 에 적어 코드 저장소에 올린다(그 뒤 지시문 조립 · 일상컷 계획기 · 생성기 · 도시 무대가 그 세계는 2안을 읽는다). 옛 기록의 `ours` · `gpt_free` 는 그대로 둔다.
+1. 결과를 사람에게 보여 주고 "올릴까?" 를 묻는다(세계 그림은 여섯 장 가운데 고른 장만 — 1절). 세계 그림 기록에 고른 장의 설계 `generation.design` — `ours1`(시트 1 · 2) · `ours2`(3 · 4) · `gpt1`(5) · `gpt2`(6) — 를 적는다. 고른 안은 **그림 등록 워크플로가 적는다** — 「고른 안」 단계(`python3 tools/city-design.py picks --repos img-repo,img-repo-2`)가 기록의 `generation.design` 을 읽어 설계표 `look.pick` 을 맞추고 되커밋한다(2안이면 `{<세계>: 2}`, 1안 · GPT 면 지움 — 사용자 2026-11-29 「워크플로에서 자동으로 고치게해줘. gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」). **GPT 세션은 설계표를 손대지 않는다.** 사람이 지켜보는 세션은 워크플로를 기다리거나 `python3 -I -X utf8 tools/city-design.py picks`(옆 그림 저장소) · `pick <카드> <세계> <1|2>` 로 맞춘다. 그 뒤 지시문 조립 · 일상컷 계획기 · 생성기 · 도시 무대가 그 세계는 고른 안을 읽는다 — 2안을 골랐으면 일상컷 계획은 등록(고른 안) 뒤에 짠다. 옛 기록의 `ours` · `gpt_free` 는 그대로 둔다.
 2. webp 로 바꿔 **`city-atelier-img-2` 의 `img/`** 에(옛 그림 교체면 그 파일이 있는 저장소에), 기록은 **첫 저장소** `city-atelier-img` 의 `records/` 에 일반 push 한다 — 그림 저장소 먼저. 썸네일은 만들지 않는다.
 3. 그림 저장소의 `썸네일` 워크플로(`.github/workflows/thumbs.yml`)가 코드 저장소의 `tools/make-thumbs.py` 로 `img/thumb/` 를 만들어 되커밋하고, Actions 비밀 `CODE_REPO_TOKEN` 으로 코드 저장소에 `repository_dispatch`(`images-updated`)를 보내 `그림 등록` 을 깨운다.
    뒤받침으로 `그림 등록` 은 한 시간마다(매시 41분 — GitHub 시간표는 자주 밀리고 빠진다) 스스로도 돈다. 기다리기 싫으면 코드 저장소 Actions 의 Run workflow.
