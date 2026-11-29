@@ -9,6 +9,12 @@
 
 
 
+## 2026-11-29 · claude · 배 위에선 물속 자세 없음 · 일상컷 몸 줄 · 전경 지평선
+- data/casual-tree-v2.json — 사용자 「고쳐줘」(새 도시 설계 에이전트가 남긴 공용 틀 문제 셋): 장소 특징 aboard(배 · 탈것 위)를 카약 · 래프트 · 바나나보트 · 오리배 · 운하 곤돌라에, 물에 몸 담그기 · 물에 뜨기 · 헤엄 · 물속에 떠 있기 · 의자 거꾸로 앉기 자세에 not_has ['aboard'](암스테르담 운하 배에서 「물에 몸 담그기」 가 뽑혔다). 물 특징(water)은 배 옆 물에 손 담그기 때문에 둔다
+- lib/prompt-spec.js — 일상컷 몸 줄 「following her curvy figure — a slim waist and rounded hips」 → 「following her own figure exactly as in the attached image — her build and proportions unchanged」: 체형이 슬림 글래머 · 늘씬 · 탄탄인 사람에게도 「curvy」 가 붙었다. prompt-spec ?v= 올림
+- lib/prompt-spec.js · lib/prompt-city.js · tests/prompt-vista.cjs — 전경 구도 「mountains and sky far behind」 가 평지 도시에도 붙었다 — 평지 도시 열넷(암스테르담 · 베네치아 · 런던 · 파리 · 베를린 · 모스크바 · 뉴욕 · 부에노스아이레스 · 아바나 · 뉴올리언스 · 두바이 · 카이로 · 방콕 · 하노이 — VISTA.flatCities)만 「a wide, flat horizon and open sky far behind — no mountains or hills」. 산이 있는 도시는 글 그대로(그린 서울 전경 기록과 같다). prompt-city ?v=58
+- lib/casual-tree-v2.js · tools/casual-tree-v2.py — placeOk · place_ok 에 not_has, 자세의 not_has 를 특징 열쇠로 확인. casual-tree-v2 ?v=aboard1
+
 ## 2026-11-29 · gpt · 오페라 가르니에 스팀펑크 대표 4번과 일상컷 등록 완료
 - 그림 저장소 — 사용자 선택 4번(GPT 설계 2)과 이를 참고한 일상컷 10장, 생성 지시문·참고 이미지 해시·검수 기록을 main에 반영했다. 재생성 없이 구도·소품·재질·명소 배경 등 계획과의 차이를 qa에 남겼다.
 - data/img.json · data/casual-index.json — 자동 등록 커밋 2161823에서 대표컷 1장·일상컷 10장·상세 색인 10행을 확인했다. 자동 썸네일 11장과 원격 이미지 해시 일치, 일상컷 묶음·등록기·색인 검사를 확인했다.

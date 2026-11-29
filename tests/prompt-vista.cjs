@@ -30,7 +30,7 @@ for (const c of DESIGNED) for (const w of D.vocab.worlds.filter(k => c.worlds[k]
   /* (a) 줄 */
   assert.equal(B[0], T.VISTA.head.replace('{city_en}', c.en).replace('{genre}', T.VISTA.genre[w]), id + ' 머리 줄');
   assert.equal(B[1], 'The place: ' + c.worlds[w].en.trim().replace(/[.;:]+$/, '') + '.', id + ' 장소 줄 = 설계표 세계 글');
-  assert(B.includes(T.VISTA.composition) && /lower quarter of the picture calm/.test(t) && /interface cards can sit over it/.test(t), id + ' 아래 1/4 카드 자리');
+  assert(B.includes((T.VISTA.flatCities || []).includes(c.key) ? T.VISTA.composition.replace('mountains and sky far behind', T.VISTA.flatBehind) : T.VISTA.composition) &&   /* 평지 도시는 산 말 대신 평평한 지평선(2026-11-29) */ /lower quarter of the picture calm/.test(t) && /interface cards can sit over it/.test(t), id + ' 아래 1/4 카드 자리');
   assert(B.includes(T.VISTA.none) && /^No people, no characters/.test(T.VISTA.none) && /no text, letters, numbers/.test(T.VISTA.none), id + ' 사람 · 글자 없음');
   assert.equal(B[B.length - 1], 'Output: one horizontal 3:2 image, 1536×1024.', id + ' 3:2 Output 줄이 맨 끝');
   assert(B.some(b => /^Style: \S/.test(b)), id + ' 화풍 줄');
