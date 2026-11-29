@@ -340,6 +340,34 @@ for (const w of T.WORLDS.map(x => x.key)) { const t = PC.build({ design: D, styl
   }
 }
 
+/* 가르마 · 머리 길이(2026-11-29 core v10) — 머리 토막 「<헤어스타일>[, <길이>] with <앞머리>[ and <가르마>]」, 1안 · 2안 같은 길, 직접 고른 칸이 이긴다,
+   GPT 칸 채우기는 길이 · 가르마까지 한 칸([HAIRSTYLE: …])으로 감싸고 주문에 길이 · 가르마를 그 글에 쓰라고 한다. 빈 칸은 아무것도 안 더한다(그린 사람 지시문은 그대로) */
+{
+  const FD = T.FACE_DESIGN, keyOf = (c, card) => card === c ? c.key : c.key + '-' + card.key;
+  let nH = 0;
+  for (const c of D.cities) for (const card of [c].concat(c.landmarks || [])) for (const [w, body] of Object.entries(card.worlds || {})) for (const v of [1, 2]) {
+    if (v === 2 && !P.hasAlt(body)) continue;
+    const s = P.lookOf(P.card(D, keyOf(c, card)), w, v).silhouette;
+    if (!s.parting && !s.hair_length) continue;
+    const k = keyOf(c, card), id = k + ' ' + w + ' ' + v + '안 머리 토막', t = P.build(D, S, k, w, { variant: v });
+    const phrase = T.VOCAB_EN.hair[s.hair] + (s.hair_length ? ', ' + FD.hair_length[s.hair_length] : '') + ' with ' + FD.bangs[s.bangs] + (s.parting ? ' and ' + FD.parting[s.parting] : '');
+    assert(t.includes(phrase) && P.hairPhrase(s, {}) === phrase, id + ' — ' + phrase);
+    if (s.parting) {
+      assert(!P.build(D, S, k, w, { variant: v, look: { params: { parting: 'deep side part' } } }).includes(' and ' + FD.parting[s.parting]), id + ' 가르마를 고르면 설계 가르마가 빠진다');
+      assert(!P.build(D, S, k, w, { variant: v, look: { params: { bangs: 'straight bangs' } } }).includes(' and ' + FD.parting[s.parting]), id + ' 앞머리를 고르면 설계 가르마도 빠진다');
+    }
+    if (s.hair_length) assert(!P.build(D, S, k, w, { variant: v, look: { params: { 'hair length': 'long' } } }).includes(T.VOCAB_EN.hair[s.hair] + ', ' + FD.hair_length[s.hair_length]), id + ' 길이를 고르면 설계 길이가 빠진다');
+    if (v === 1 && nH < 12) {
+      const tpl = P.worldFillTemplate(D, S, k, w, {});
+      assert(tpl.includes('[HAIRSTYLE: …]') && !tpl.includes(phrase) && !(s.parting && tpl.includes(' and ' + FD.parting[s.parting])), id + ' 칸 채우기 — 길이 · 가르마까지 한 칸');
+    }
+    nH++;
+  }
+  assert(nH >= 80, '가르마 · 머리 길이가 실린 안 ' + nH);
+  assert(P.hairPhrase({ hair: 'bob', bangs: 'straight' }, {}) === 'a bob with blunt straight bangs' && P.hairPhrase({ hair: 'chignon' }, {}) === 'an elegant low chignon', '빈 칸은 아무것도 안 더한다');
+  assert(/state its length, and its parting when the bangs leave the parting visible/.test(T.WORLD_FREE.fill.hair) && P.buildWorldFree(D, S, 'seoul', 'fantasy', {}).includes('state its length'), 'GPT 주문 — 길이 · 가르마를 헤어스타일 글에');
+}
+
 /* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 지시문에 드러내는 노출 글이 없고, 배경 아이들 · 덮인 옷 줄이 실린다. 상황 노출도 안 실린다 */
 for (const style of LIVE) for (const w of D.vocab.worlds) {
   const o = cas(w, { place: 'playground', ofam: 'everyday', situ: 'wet', axes: { skin_exposure: 'bold' }, posture: 'swing_sit', frame: 'full_body' }, style), txt = typeof o === 'string' ? o : o.text;

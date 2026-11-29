@@ -35,7 +35,7 @@ let nLook = 0, nWorld = 0, nAlt = 0;
 const checkBox = (where, grp, box, full) => {
   const keys = grp === 'face' ? Object.keys(S.FACE_PARAM) : Object.keys(S.SIL_PARAM);
   /* 얼굴 설계 칸(2026-11-01)은 lib/prompt-spec.js FACE_DESIGN 어휘 — 표정은 EXPRESSION_DETAIL */
-  const FD = S.FACE_DESIGN || null, own = grp === 'face' ? ['age', 'impression', 'skin_tone', 'eye_size', 'eye_tilt', 'mark', 'expr', 'cheeks', 'eye_spacing', 'eye_detail'] : ['bangs'];   /* 광대 · 눈 간격 · 눈매 디테일(2026-11-29 core v9) — 눈 크기 보통은 빈 글(core v8)이라 열쇠가 있는지만 본다 */
+  const FD = S.FACE_DESIGN || null, own = grp === 'face' ? ['age', 'impression', 'skin_tone', 'eye_size', 'eye_tilt', 'mark', 'expr', 'cheeks', 'eye_spacing', 'eye_detail'] : ['bangs', 'parting', 'hair_length'];   /* 광대 · 눈 간격 · 눈매 디테일(2026-11-29 core v9) — 눈 크기 보통은 빈 글(core v8)이라 열쇠가 있는지만 본다 */
   for (const k of Object.keys(box)) {
     if (own.includes(k)) { assert(FD && (k === 'expr' ? S.EXPRESSION_DETAIL[box[k]] : FD[k] && box[k] in FD[k]), where + ' look.' + grp + '.' + k + ' = ' + box[k] + ' 는 얼굴 설계 어휘에 없다'); nLook++; continue; }
     assert(keys.includes(k), where + ' look.' + grp + '.' + k + ' 는 모르는 칸'); assert(S.VOCAB_EN[k] && S.VOCAB_EN[k][box[k]], where + ' look.' + grp + '.' + k + ' = ' + box[k] + ' 는 어휘에 없다'); nLook++; }
@@ -53,13 +53,17 @@ for (const c of D.cities) for (const card of [c].concat(c.landmarks || [])) for 
   nWorld++;
   /* 우리 2안(2026-11-29) — look.alt 의 값도 같은 어휘(빈 글은 그 칸을 지운다 — 광대 · 눈 간격 · 눈매 디테일만), 합친 2안도 다 차 있고 눈이 안 부딪친다 */
   if (lk.alt) {
-    const m = g => { const r = Object.assign({}, lk[g]); for (const [k, v] of Object.entries(lk.alt[g] || {})) { if (v === '') { assert(['cheeks', 'eye_spacing', 'eye_detail'].includes(k), where + ' 2안 ' + k + ' 는 비울 수 없다'); delete r[k]; } else r[k] = v; } return r; };
+    const m = g => { const r = Object.assign({}, lk[g]); for (const [k, v] of Object.entries(lk.alt[g] || {})) { if (v === '') { assert(['cheeks', 'eye_spacing', 'eye_detail', 'parting', 'hair_length'].includes(k), where + ' 2안 ' + k + ' 는 비울 수 없다'); delete r[k]; } else r[k] = v; } return r; };
     const f2 = m('face'), s2 = m('silhouette');
     checkBox(where + ' 2안', 'face', f2, true); checkBox(where + ' 2안', 'silhouette', s2, true);
     for (const [a, v, shapes] of CLASH) assert(!(f2[a] === v && shapes.includes(f2.eyes)), where + ' 2안 ' + a + ' ' + v + ' 가 눈 모양 ' + f2.eyes + ' 와 부딪친다');
     nAlt++;
   }
 }
+/* 가르마 · 머리 길이(2026-11-29 core v10) — 설계 어휘 = core 글, 생성기 외형 칸(직접 고르면 설계 값이 빠진다) 열쇠가 PARAM_DEFS 에 있다 */
+assert(same(S.FACE_DESIGN.parting, { center: 'a centre parting', off_center: 'a slightly off-centre parting', deep_side: 'a deep side parting', none: 'no visible parting' }) &&
+  same(S.FACE_DESIGN.hair_length, { chin: 'chin-length', shoulder: 'shoulder-length', mid_back: 'falling to mid-back', waist: 'falling to the waist' }), '가르마 · 머리 길이 어휘(core v10)');
+for (const g of ['parting', 'hair_length']) assert(S.PARAM_DEFS.some(d => d.key === S.FACE_DESIGN.param[g]), g + ' → 생성기 외형 칸 ' + S.FACE_DESIGN.param[g]);
 assert(nAlt >= 72, '2안 ' + nAlt + '명 — 그림 없는 사람 72명(2026-11-29)');
 assert(nWorld >= 3, '설계한 도시 × 세계 ' + nWorld + ' — 서울 셋은 있어야 한다');
 /* 화면 이름(LOOK_KO)은 설계 칸과 같은 열쇠 */

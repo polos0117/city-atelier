@@ -10,6 +10,16 @@
 
 
 
+## 2026-11-29 · claude · 가르마 · 머리 길이 설계
+- lib/prompt-spec.js — 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고 다른 공방도 같이 작업해줘.」: FACE_DESIGN.parting · hair_length · param(가르마 · hair length) — core v10 과 같은 글(sync --check 같음). GPT 칸 채우기 주문(WORLD_FREE.fill.hair)에 「그 글에 길이 · 앞머리가 드러내면 가르마도」 한 마디(새 칸 없음)
+- lib/look-spec.js — core v10 블록(VOCAB_EN 은 그대로)
+- lib/prompt-city.js — 머리 토막 hairBits · hairPhrase 「<헤어스타일>[, <길이>] with <앞머리>[ and <가르마>]」 한 곳(1안 · 2안 같은 길, 빈 칸은 안 더해 그린 222명 1안 지시문 글자 그대로). 직접 고른 가르마 · hair length · 앞머리가 설계 값을 뺀다. 칸 채우기는 토막 전체를 [HAIRSTYLE: …] 한 칸으로, GPT 주문의 우리 머리 목록에도 길이 · 가르마
+- tools/city-design.py — 가르마는 드러난 앞머리(none · side_swept · one_eye)에만(PARTING_BANGS · 옆 머리 · 올백 PARTING_HAIR), 길이는 어휘 글에 길이 낱말이 없는 헤어스타일(length_free — 20개)에 맞는 것만(LENGTH_FIT — 올림머리 · 번은 없음). check 가 1안 · 2안 모두 본다(어휘 · 길이 · 가르마), hair [<카드> [<세계>]] 한 번 채우기(해시 + 값 수 고르게, 2안은 그 안 머리로 — 안 맞으면 빈 글로 1안 값 지움), alt 도 2안에 같이 짓는다(그린 사람은 부탁할 때만)
+- data/city-design.json — 그림 없는 72명 중 60명: 1안 가르마 33 · 길이 20, 2안 가르마 27 · 길이 16(빈 글 가르마 23 · 길이 15). why 에 한 줄. 그린 사람은 그대로
+- lib/words.js — 설계 줄 이름 가르마 · 머리 길이
+- tests/look-spec.cjs · tests/city-design.py · tests/prompt-city.cjs — 새 칸 어휘 · 망가뜨린 12가지 · 머리 토막 · 직접 고른 칸 · 칸 채우기 한 칸 · GPT 주문
+- prompt.html · index.html · styles.html — ?v=hair10. AGENTS.md · docs/IMAGE_AUTOMATION.md — 새 칸 설명
+
 ## 2026-11-29 · claude · 일상컷 도시 고유 사건 비율 올림
 - tools/casual-plan.cjs — 도시 사건(types)은 그 도시 생활 장면 장소에만 걸려 세계 묶음 72개 중 14개에만 붙었다. 세계 묶음에 아직 그 장소가 없으면 생활 장면 · 보통 칸이 0.8 확률로 그 장소에서 고르고(cityEventPlaces · CITY_EVENT_PLACE), eventize 가 그 장소 컷을 먼저 본다 — 6도시 × 씨앗 4 기준 45/72 묶음
 

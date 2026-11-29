@@ -4922,9 +4922,11 @@
                   "body": "strong_curvy",
                   "hair": "spiky_wild",
                   "hair_color": "silver_white",
-                  "bangs": "none"
+                  "bangs": "none",
+                  "hair_length": "chin",
+                  "parting": "center"
                 },
-                "why": "배가 오면 언제든 두 날개를 들어 길을 내주고 안개 속에 징을 울리는 강의 성문 여기사 — 단단하고 듬직한 사람. 어깨가 넓고 탄탄하면서 굴곡 있는 몸(strong_curvy) · 한쪽 어깨로 굵게 땋아 내린 은백 머리(side_braid · silver_white — 안개의 은빛) · 앞머리 없이 · 가슴판과 견갑 아래 바닥까지 퍼지는 드레스 치마(gown_armor)로 위는 단단하고 아래는 넓게 선다. 부드러운 턱선의 얼굴 · 눈꼬리가 살짝 올라간 눈 · 곧은 눈썹 · 끝이 둥근 코 · 도톰한 입술, 하늘빛 푸른 눈, 청동빛 피부에 맨 얼굴, 20대 중반의 묵직한 인상에 굳은 얼굴. 런던 판타지 시간 여군주 · 빅벤 등불 마법사와 얼굴 칸 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 side_braid → spiky_wild · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, brows straight_thick→straight_short, cheeks high, eye_detail long_lashes",
+                "why": "배가 오면 언제든 두 날개를 들어 길을 내주고 안개 속에 징을 울리는 강의 성문 여기사 — 단단하고 듬직한 사람. 어깨가 넓고 탄탄하면서 굴곡 있는 몸(strong_curvy) · 한쪽 어깨로 굵게 땋아 내린 은백 머리(side_braid · silver_white — 안개의 은빛) · 앞머리 없이 · 가슴판과 견갑 아래 바닥까지 퍼지는 드레스 치마(gown_armor)로 위는 단단하고 아래는 넓게 선다. 부드러운 턱선의 얼굴 · 눈꼬리가 살짝 올라간 눈 · 곧은 눈썹 · 끝이 둥근 코 · 도톰한 입술, 하늘빛 푸른 눈, 청동빛 피부에 맨 얼굴, 20대 중반의 묵직한 인상에 굳은 얼굴. 런던 판타지 시간 여군주 · 빅벤 등불 마법사와 얼굴 칸 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 side_braid → spiky_wild · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, brows straight_thick→straight_short, cheeks high, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length chin, parting center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -4946,9 +4948,11 @@
                     "body": "broad_strong",
                     "hair": "braided_crown",
                     "hair_color": "indigo",
-                    "bangs": "one_eye"
+                    "bangs": "one_eye",
+                    "hair_length": "",
+                    "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→broad_strong, hair spiky_wild→braided_crown, hair_color silver_white→indigo, bangs none→one_eye, face_shape square_soft→long, eyes fox→narrow_upturned, brows straight_short→faint, nose small_button→broad_soft, lips full_wide→downturned, eye_color azure→sodium_yellow, impression stoic→regal, skin_tone bronze→deep_brown, eye_size medium→small, eye_tilt up→level, mark bare→winged_liner, cheeks high→lean, eye_detail long_lashes→aegyo_sal, sil gown_armor→wild_warrior",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→broad_strong, hair spiky_wild→braided_crown, hair_color silver_white→indigo, bangs none→one_eye, face_shape square_soft→long, eyes fox→narrow_upturned, brows straight_short→faint, nose small_button→broad_soft, lips full_wide→downturned, eye_color azure→sodium_yellow, impression stoic→regal, skin_tone bronze→deep_brown, eye_size medium→small, eye_tilt up→level, mark bare→winged_liner, cheeks high→lean, eye_detail long_lashes→aegyo_sal, sil gown_armor→wild_warrior · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움, parting deep_side",
                   "made": "2026-11-29"
                 }
               },
@@ -5007,9 +5011,10 @@
                   "body": "curvy",
                   "hair": "tilted_bun",
                   "hair_color": "ink_blue",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "off_center"
                 },
-                "why": "쌍탑 도개교의 들린 날개와 높은 통로 사이로 수상 비행기를 몰고 빠져나가는 비행사 — 작고 날렵하고 겁 없는 사람. 굴곡 있는 몸(curvy) · 짧게 헝클어진 불꽃빛 주황 픽시 컷(pixie_cut · flame_orange) · 옆으로 넘긴 앞머리 · 짧은 비행 재킷 · 엇갈린 멜빵 · 바람에 날리는 긴 목도리(aeronaut)로 실루엣이 가볍게 앞으로 쏠린다. 동그란 얼굴 · 동그란 눈 · 곧은 눈썹 · 끝이 둥근 코 · 도톰한 하트 입술, 호박빛 눈, 흰 피부에 주근깨, 20대 초반의 새침하고 애교 있는 인상에 입을 다문 옅은 미소. 런던 스팀펑크 다리 신호수 · 빅벤 시계 조율사와 얼굴 칸 다섯이 다 다르다. 2026-11-23 인상 cute → coquettish(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 flame_orange → ink_blue, 헤어스타일 pixie_cut → tilted_bun · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, brows straight_thick→straight_short, nose small_button→snub",
+                "why": "쌍탑 도개교의 들린 날개와 높은 통로 사이로 수상 비행기를 몰고 빠져나가는 비행사 — 작고 날렵하고 겁 없는 사람. 굴곡 있는 몸(curvy) · 짧게 헝클어진 불꽃빛 주황 픽시 컷(pixie_cut · flame_orange) · 옆으로 넘긴 앞머리 · 짧은 비행 재킷 · 엇갈린 멜빵 · 바람에 날리는 긴 목도리(aeronaut)로 실루엣이 가볍게 앞으로 쏠린다. 동그란 얼굴 · 동그란 눈 · 곧은 눈썹 · 끝이 둥근 코 · 도톰한 하트 입술, 호박빛 눈, 흰 피부에 주근깨, 20대 초반의 새침하고 애교 있는 인상에 입을 다문 옅은 미소. 런던 스팀펑크 다리 신호수 · 빅벤 시계 조율사와 얼굴 칸 다섯이 다 다르다. 2026-11-23 인상 cute → coquettish(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 flame_orange → ink_blue, 헤어스타일 pixie_cut → tilted_bun · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, brows straight_thick→straight_short, nose small_button→snub · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -5029,9 +5034,10 @@
                     "body": "hourglass",
                     "hair": "braids",
                     "hair_color": "quicksilver",
-                    "bangs": "parted"
+                    "bangs": "parted",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→hourglass, hair tilted_bun→braids, hair_color ink_blue→quicksilver, bangs side_swept→parted, face_shape round→baby_face, eyes doe→double_lid, brows straight_short→soft_round, nose snub→pointed_tip, lips heart_full→thin_long, eye_color amber→ice_blue, impression coquettish→androgynous, skin_tone fair→golden_tan, eye_size large→medium, eye_tilt level→up, mark freckles→dark_lip, sil aeronaut→ironclad",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→hourglass, hair tilted_bun→braids, hair_color ink_blue→quicksilver, bangs side_swept→parted, face_shape round→baby_face, eyes doe→double_lid, brows straight_short→soft_round, nose snub→pointed_tip, lips heart_full→thin_long, eye_color amber→ice_blue, impression coquettish→androgynous, skin_tone fair→golden_tan, eye_size large→medium, eye_tilt level→up, mark freckles→dark_lip, sil aeronaut→ironclad · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -5091,9 +5097,10 @@
                   "body": "busty_slender",
                   "hair": "topknot_tails",
                   "hair_color": "teal",
-                  "bangs": "none"
+                  "bangs": "none",
+                  "parting": "center"
                 },
-                "why": "바닥이 유리인 높은 통로를 악기처럼 연주해 소리를 빛으로 오가게 하는 다리의 음향 조각가 — 가늘고 아련한 사람. 가는 팔다리에 풍만한 가슴 · 둥근 엉덩이(busty_slender) · 한쪽 옆을 짧게 밀고 긴 머리를 반대쪽으로 넘긴 청록 머리(undercut_sweep · teal — 강물빛) · 앞머리 없이 · 몸에 붙는 바탕 위로 빛의 자락이 드레스처럼 떠 흐르는 옷(holo_gown)으로 실루엣이 빛 속에 퍼진다. 하트형 얼굴 · 자연스러운 아몬드 눈에 살짝 올라간 눈꼬리 · 각이 선 눈썹 · 살짝 매부리 코 · 큐피드 활 입술, 연보라 눈, 따뜻한 베이지 피부에 스모키 눈화장, 20대 초반의 아련한 인상에 아련한 옅은 미소. 런던 사이버펑크 열쇠지기 · 빅벤 복원가와 얼굴 칸 다섯이 다 다르다. 2026-11-23 인상 cool → wistful(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 undercut_sweep → topknot_tails · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eye_spacing wide",
+                "why": "바닥이 유리인 높은 통로를 악기처럼 연주해 소리를 빛으로 오가게 하는 다리의 음향 조각가 — 가늘고 아련한 사람. 가는 팔다리에 풍만한 가슴 · 둥근 엉덩이(busty_slender) · 한쪽 옆을 짧게 밀고 긴 머리를 반대쪽으로 넘긴 청록 머리(undercut_sweep · teal — 강물빛) · 앞머리 없이 · 몸에 붙는 바탕 위로 빛의 자락이 드레스처럼 떠 흐르는 옷(holo_gown)으로 실루엣이 빛 속에 퍼진다. 하트형 얼굴 · 자연스러운 아몬드 눈에 살짝 올라간 눈꼬리 · 각이 선 눈썹 · 살짝 매부리 코 · 큐피드 활 입술, 연보라 눈, 따뜻한 베이지 피부에 스모키 눈화장, 20대 초반의 아련한 인상에 아련한 옅은 미소. 런던 사이버펑크 열쇠지기 · 빅벤 복원가와 얼굴 칸 다섯이 다 다르다. 2026-11-23 인상 cool → wistful(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 undercut_sweep → topknot_tails · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eye_spacing wide · 2026-11-29 가르마 · 머리 길이(core v10) — parting center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -5116,9 +5123,10 @@
                     "body": "slender",
                     "hair": "undercut_sweep",
                     "hair_color": "fuchsia",
-                    "bangs": "choppy"
+                    "bangs": "choppy",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→slender, hair topknot_tails→undercut_sweep, hair_color teal→fuchsia, bangs none→choppy, face_shape heart→oval, eyes almond_wide→droopy_soft, brows angled_sharp→arched_thin, nose aquiline→upturned, lips small_bow→cat_mouth, eye_color violet→iridescent, impression wistful→mysterious, skin_tone warm_beige→bronze, eye_size medium→small, eye_tilt up→level, mark smoky→scar, cheeks -→full, eye_spacing wide→close, eye_detail -→heavy_lids, sil holo_gown→stealth_suit",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→slender, hair topknot_tails→undercut_sweep, hair_color teal→fuchsia, bangs none→choppy, face_shape heart→oval, eyes almond_wide→droopy_soft, brows angled_sharp→arched_thin, nose aquiline→upturned, lips small_bow→cat_mouth, eye_color violet→iridescent, impression wistful→mysterious, skin_tone warm_beige→bronze, eye_size medium→small, eye_tilt up→level, mark smoky→scar, cheeks -→full, eye_spacing wide→close, eye_detail -→heavy_lids, sil holo_gown→stealth_suit · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -5215,9 +5223,11 @@
                     "body": "petite_curvy",
                     "hair": "lion_mane",
                     "hair_color": "coral_pink",
-                    "bangs": "side_swept"
+                    "bangs": "side_swept",
+                    "hair_length": "shoulder",
+                    "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→petite_curvy, hair long_curly→lion_mane, hair_color golden_blonde→coral_pink, bangs curtain→side_swept, face_shape heart→baby_face, eyes round_large→double_lid, brows soft_round→straight_thick, nose upturned→broad_soft, lips m_lip→heart_full, eye_color honey→rust_amber, impression seductive→confident, skin_tone fair→warm_beige, eye_size large→medium, eye_tilt level→down, mark blush→freckles, eye_spacing wide→close, eye_detail long_lashes→aegyo_sal, sil crown_regalia→paladin_cape",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→petite_curvy, hair long_curly→lion_mane, hair_color golden_blonde→coral_pink, bangs curtain→side_swept, face_shape heart→baby_face, eyes round_large→double_lid, brows soft_round→straight_thick, nose upturned→broad_soft, lips m_lip→heart_full, eye_color honey→rust_amber, impression seductive→confident, skin_tone fair→warm_beige, eye_size large→medium, eye_tilt level→down, mark blush→freckles, eye_spacing wide→close, eye_detail long_lashes→aegyo_sal, sil crown_regalia→paladin_cape · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length shoulder, parting deep_side",
                   "made": "2026-11-29"
                 }
               },
@@ -5303,9 +5313,10 @@
                     "body": "strong_curvy",
                     "hair": "topknot_tails",
                     "hair_color": "bright_red",
-                    "bangs": "none"
+                    "bangs": "none",
+                    "parting": "none"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→strong_curvy, hair cloud_updo→topknot_tails, hair_color caramel→bright_red, bangs parted→none, face_shape long→diamond, eyes sleepy→narrow_upturned, brows angled_sharp→straight_short, nose aquiline→small_button, lips thin_long→full_wide, eye_color forest_green→emerald, impression mature→languid, skin_tone deep_brown→porcelain, eye_size medium→small, eye_tilt down→up, mark dark_lip→smoky, cheeks high→-, eye_spacing -→wide, eye_detail long_lashes→heavy_lids, sil officer_greatcoat→ballroom_gown",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→strong_curvy, hair cloud_updo→topknot_tails, hair_color caramel→bright_red, bangs parted→none, face_shape long→diamond, eyes sleepy→narrow_upturned, brows angled_sharp→straight_short, nose aquiline→small_button, lips thin_long→full_wide, eye_color forest_green→emerald, impression mature→languid, skin_tone deep_brown→porcelain, eye_size medium→small, eye_tilt down→up, mark dark_lip→smoky, cheeks high→-, eye_spacing -→wide, eye_detail long_lashes→heavy_lids, sil officer_greatcoat→ballroom_gown · 2026-11-29 가르마 · 머리 길이(core v10) — parting none",
                   "made": "2026-11-29"
                 }
               },
@@ -5401,9 +5412,10 @@
                     "body": "petite_voluptuous",
                     "hair": "side_braid",
                     "hair_color": "xenon_flash",
-                    "bangs": "straight"
+                    "bangs": "straight",
+                    "hair_length": "mid_back"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body pear_curvy→petite_voluptuous, hair lob→side_braid, hair_color sunset_pink→xenon_flash, bangs parted→straight, face_shape square_soft→oval, eyes deep_set→monolid_long, brows faint→low_heavy, nose snub→pointed_tip, lips m_lip→cat_mouth, eye_color leaf_green→ion_blue, impression innocent→haughty, skin_tone porcelain→bronze, eye_size large→medium, eye_tilt level→up, mark mole_lip→scar, cheeks high→lean, eye_spacing -→close, eye_detail aegyo_sal→long_lashes, sil biolume_dress→street_samurai",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body pear_curvy→petite_voluptuous, hair lob→side_braid, hair_color sunset_pink→xenon_flash, bangs parted→straight, face_shape square_soft→oval, eyes deep_set→monolid_long, brows faint→low_heavy, nose snub→pointed_tip, lips m_lip→cat_mouth, eye_color leaf_green→ion_blue, impression innocent→haughty, skin_tone porcelain→bronze, eye_size large→medium, eye_tilt level→up, mark mole_lip→scar, cheeks high→lean, eye_spacing -→close, eye_detail aegyo_sal→long_lashes, sil biolume_dress→street_samurai · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length mid_back",
                   "made": "2026-11-29"
                 }
               },
@@ -5999,9 +6011,11 @@
                   "body": "petite_curvy",
                   "hair": "lion_mane",
                   "hair_color": "ink_blue",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "hair_length": "waist",
+                  "parting": "off_center"
                 },
-                "why": "계단 발치 가스등 꽃시장의 꽃 장수 — 로마 스팀펑크의 와인빛 땋은머리 서양배 몸 기관사와 달리 작고 다정한 사람. 작고 다부지면서 굴곡 있는 몸(petite_curvy) · 반묶음으로 내린 삼나무빛 갈색 머리(half_up · cedar) · 옆으로 쓸어 넘긴 앞머리, 눈은 헤이즐(hazel). 갸름한 달걀형 얼굴 · 눈꼬리가 처진 부드러운 눈 · 곧고 짙은 눈썹 · 부드러운 매부리 곡선의 로마 코 · 도톰한 하트 입술, 올리브 피부에 눈 밑 점, 20대 중반의 따뜻한 인상(soft)에 입을 다문 옅은 미소(half_smile). 판타지(하트형 · 금발 나선 곱슬 · 큰 키 곡선 · 흰 피부) · 사이버펑크(긴 얼굴 · 분홍 비대칭 단발 · 날씬한 몸)와 얼굴형 · 머리 · 체형 · 피부가 다 다르다. 얼굴 칸은 로마 스팀펑크 사람과 콜로세움 · 나보나 광장 스팀펑크 사람과 셋 이상 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 cedar → ink_blue, 헤어스타일 half_up → lion_mane · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips heart_full→m_lip, cheeks lean, eye_spacing wide",
+                "why": "계단 발치 가스등 꽃시장의 꽃 장수 — 로마 스팀펑크의 와인빛 땋은머리 서양배 몸 기관사와 달리 작고 다정한 사람. 작고 다부지면서 굴곡 있는 몸(petite_curvy) · 반묶음으로 내린 삼나무빛 갈색 머리(half_up · cedar) · 옆으로 쓸어 넘긴 앞머리, 눈은 헤이즐(hazel). 갸름한 달걀형 얼굴 · 눈꼬리가 처진 부드러운 눈 · 곧고 짙은 눈썹 · 부드러운 매부리 곡선의 로마 코 · 도톰한 하트 입술, 올리브 피부에 눈 밑 점, 20대 중반의 따뜻한 인상(soft)에 입을 다문 옅은 미소(half_smile). 판타지(하트형 · 금발 나선 곱슬 · 큰 키 곡선 · 흰 피부) · 사이버펑크(긴 얼굴 · 분홍 비대칭 단발 · 날씬한 몸)와 얼굴형 · 머리 · 체형 · 피부가 다 다르다. 얼굴 칸은 로마 스팀펑크 사람과 콜로세움 · 나보나 광장 스팀펑크 사람과 셋 이상 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 cedar → ink_blue, 헤어스타일 half_up → lion_mane · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips heart_full→m_lip, cheeks lean, eye_spacing wide · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length waist, parting off_center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -6024,9 +6038,11 @@
                     "body": "curvy",
                     "hair": "low_ponytail",
                     "hair_color": "permanganate",
-                    "bangs": "parted"
+                    "bangs": "parted",
+                    "hair_length": "mid_back",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→curvy, hair lion_mane→low_ponytail, hair_color ink_blue→permanganate, bangs side_swept→parted, face_shape oval→round, eyes droopy_soft→narrow_upturned, brows straight_thick→angled_sharp, nose aquiline→pointed_tip, lips m_lip→downturned, eye_color hazel→coral, impression soft→innocent, skin_tone olive→fair, eye_size medium→small, eye_tilt down→level, mark mole_eye→freckles, cheeks lean→-, eye_spacing wide→-, eye_detail -→aegyo_sal, sil botanist→ironclad",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→curvy, hair lion_mane→low_ponytail, hair_color ink_blue→permanganate, bangs side_swept→parted, face_shape oval→round, eyes droopy_soft→narrow_upturned, brows straight_thick→angled_sharp, nose aquiline→pointed_tip, lips m_lip→downturned, eye_color hazel→coral, impression soft→innocent, skin_tone olive→fair, eye_size medium→small, eye_tilt down→level, mark mole_eye→freckles, cheeks lean→-, eye_spacing wide→-, eye_detail -→aegyo_sal, sil botanist→ironclad · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length mid_back, parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -6086,9 +6102,10 @@
                   "body": "lean_toned",
                   "hair": "jellyfish_cut",
                   "hair_color": "sunset_pink",
-                  "bangs": "none"
+                  "bangs": "none",
+                  "parting": "none"
                 },
-                "why": "계단을 야외 극장으로 여는 밤 시사회의 진행자 — 로마 사이버펑크의 물빛 단발 모래시계 길잡이와 달리 날렵하고 세련된 무대의 사람. 허리가 가늘고 단단하며 가슴은 풍만한 몸(lean_toned — 이 로마 아홉 사람 가운데 하나뿐인 마른 쪽 체형) · 한쪽이 긴 아잘레아빛 분홍 비대칭 단발(asymmetric_bob · sunset_pink), 앞머리 없음, 눈은 하늘빛 파랑(azure). 긴 얼굴 · 동그스름한 큰 눈 · 눈 위로 낮게 드리운 짙은 눈썹 · 끝이 둥근 코 · 가늘고 긴 입술에 윤기 나는 누드 입술, 햇볕에 그을린 금빛 피부, 20대 후반의 당당한 인상(confident)에 자신 있는 표정(confident). 판타지(하트형 · 금발 나선 곱슬 · 큰 키 곡선) · 스팀펑크(달걀형 · 삼나무빛 반묶음 · 작은 굴곡 몸)와 얼굴형 · 머리 · 체형이 다 다르다. 얼굴 칸은 로마 사이버펑크 사람과 콜로세움 · 나보나 광장 사이버펑크 사람과 셋 이상 다르다. 2026-11-23 인상 cool → confident(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 asymmetric_bob → jellyfish_cut · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, nose small_button→snub, cheeks high",
+                "why": "계단을 야외 극장으로 여는 밤 시사회의 진행자 — 로마 사이버펑크의 물빛 단발 모래시계 길잡이와 달리 날렵하고 세련된 무대의 사람. 허리가 가늘고 단단하며 가슴은 풍만한 몸(lean_toned — 이 로마 아홉 사람 가운데 하나뿐인 마른 쪽 체형) · 한쪽이 긴 아잘레아빛 분홍 비대칭 단발(asymmetric_bob · sunset_pink), 앞머리 없음, 눈은 하늘빛 파랑(azure). 긴 얼굴 · 동그스름한 큰 눈 · 눈 위로 낮게 드리운 짙은 눈썹 · 끝이 둥근 코 · 가늘고 긴 입술에 윤기 나는 누드 입술, 햇볕에 그을린 금빛 피부, 20대 후반의 당당한 인상(confident)에 자신 있는 표정(confident). 판타지(하트형 · 금발 나선 곱슬 · 큰 키 곡선) · 스팀펑크(달걀형 · 삼나무빛 반묶음 · 작은 굴곡 몸)와 얼굴형 · 머리 · 체형이 다 다르다. 얼굴 칸은 로마 사이버펑크 사람과 콜로세움 · 나보나 광장 사이버펑크 사람과 셋 이상 다르다. 2026-11-23 인상 cool → confident(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 asymmetric_bob → jellyfish_cut · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, nose small_button→snub, cheeks high · 2026-11-29 가르마 · 머리 길이(core v10) — parting none",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -6110,9 +6127,10 @@
                     "body": "busty_slender",
                     "hair": "braided_crown",
                     "hair_color": "white_gold",
-                    "bangs": "choppy"
+                    "bangs": "choppy",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→busty_slender, hair jellyfish_cut→braided_crown, hair_color sunset_pink→white_gold, bangs none→choppy, face_shape long→diamond, eyes doe→sleepy, brows low_heavy→straight_short, nose snub→upturned, lips thin_long→wide_smile, eye_color azure→sodium_yellow, impression confident→androgynous, skin_tone golden_tan→porcelain, eye_size large→small, eye_tilt level→up, mark gloss→mole_lip, cheeks high→-, eye_detail -→long_lashes, sil runway_avantgarde→cropped_jacket",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→busty_slender, hair jellyfish_cut→braided_crown, hair_color sunset_pink→white_gold, bangs none→choppy, face_shape long→diamond, eyes doe→sleepy, brows low_heavy→straight_short, nose snub→upturned, lips thin_long→wide_smile, eye_color azure→sodium_yellow, impression confident→androgynous, skin_tone golden_tan→porcelain, eye_size large→small, eye_tilt level→up, mark gloss→mole_lip, cheeks high→-, eye_detail -→long_lashes, sil runway_avantgarde→cropped_jacket · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -6184,9 +6202,10 @@
                   "body": "curvy",
                   "hair": "voluminous",
                   "hair_color": "rose_gold",
-                  "bangs": "parted"
+                  "bangs": "parted",
+                  "hair_length": "shoulder"
                 },
-                "why": "바로크 광장 축제 가면극의 주연 여배우 — 로마 판타지의 청동빛 물결머리 분수 무녀와 달리 연극적이고 장난기 있는 사람. 굴곡 있는 몸(curvy) · 바로크풍으로 풍성하게 부풀린 로즈골드 머리(voluminous · rose_gold) · 가운데 가르마, 눈은 에메랄드(emerald). 광대가 또렷한 다이아몬드형 얼굴 · 눈꼬리가 살짝 올라간 아몬드 눈 · 각이 진 눈썹 · 살짝 들린 코 · 가늘고 긴 입술, 도자기 피부에 스모키 눈화장, 20대 후반의 여우 같은 장난기 인상(mischievous)에 장난스러운 작은 미소(mischievous — 입은 다문다). 스팀펑크(긴 얼굴 · 남빛 낮은 포니테일 · 모래시계 몸 · 올리브 피부) · 사이버펑크(달걀형 · 보랏빛 울프컷 · 탄탄한 곡선 · 베이지 피부)와 얼굴형 · 머리 · 체형 · 피부가 다 다르다. 얼굴 칸은 로마 판타지 사람과 콜로세움 · 스페인 계단 판타지 사람과 셋 이상 다르다. 2026-11-23 인상 elegant → mischievous(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, eye_detail long_lashes",
+                "why": "바로크 광장 축제 가면극의 주연 여배우 — 로마 판타지의 청동빛 물결머리 분수 무녀와 달리 연극적이고 장난기 있는 사람. 굴곡 있는 몸(curvy) · 바로크풍으로 풍성하게 부풀린 로즈골드 머리(voluminous · rose_gold) · 가운데 가르마, 눈은 에메랄드(emerald). 광대가 또렷한 다이아몬드형 얼굴 · 눈꼬리가 살짝 올라간 아몬드 눈 · 각이 진 눈썹 · 살짝 들린 코 · 가늘고 긴 입술, 도자기 피부에 스모키 눈화장, 20대 후반의 여우 같은 장난기 인상(mischievous)에 장난스러운 작은 미소(mischievous — 입은 다문다). 스팀펑크(긴 얼굴 · 남빛 낮은 포니테일 · 모래시계 몸 · 올리브 피부) · 사이버펑크(달걀형 · 보랏빛 울프컷 · 탄탄한 곡선 · 베이지 피부)와 얼굴형 · 머리 · 체형 · 피부가 다 다르다. 얼굴 칸은 로마 판타지 사람과 콜로세움 · 스페인 계단 판타지 사람과 셋 이상 다르다. 2026-11-23 인상 elegant → mischievous(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length shoulder",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -6207,9 +6226,11 @@
                     "body": "slender",
                     "hair": "low_ponytail",
                     "hair_color": "iodine_violet",
-                    "bangs": "none"
+                    "bangs": "none",
+                    "hair_length": "shoulder",
+                    "parting": "center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→slender, hair voluminous→low_ponytail, hair_color rose_gold→iodine_violet, bangs parted→none, face_shape diamond→baby_face, eyes fox→narrow_upturned, brows angled_sharp→arched_thin, nose upturned→snub, lips thin_long→cat_mouth, eye_color emerald→peach, impression mischievous→provocative, skin_tone porcelain→warm_beige, eye_size medium→small, eye_tilt up→level, mark smoky→red_lip, eye_detail long_lashes→heavy_lids, sil silk_sorceress→full_plate",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→slender, hair voluminous→low_ponytail, hair_color rose_gold→iodine_violet, bangs parted→none, face_shape diamond→baby_face, eyes fox→narrow_upturned, brows angled_sharp→arched_thin, nose upturned→snub, lips thin_long→cat_mouth, eye_color emerald→peach, impression mischievous→provocative, skin_tone porcelain→warm_beige, eye_size medium→small, eye_tilt up→level, mark smoky→red_lip, eye_detail long_lashes→heavy_lids, sil silk_sorceress→full_plate · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length shoulder, parting center",
                   "made": "2026-11-29"
                 }
               },
@@ -6294,9 +6315,10 @@
                     "body": "athletic",
                     "hair": "half_up",
                     "hair_color": "rain_blue",
-                    "bangs": "none"
+                    "bangs": "none",
+                    "parting": "center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→athletic, hair tilted_bun→half_up, hair_color ink_green→rain_blue, bangs straight→none, face_shape long→heart, eyes doe→round_large, brows thick_arched→straight_thick, nose small_button→straight_narrow, lips full_wide→downturned, eye_color steel_blue→sodium_yellow, impression haughty→wistful, skin_tone olive→fair, eye_size large→medium, eye_tilt level→up, mark sun_kissed→smoky, cheeks high→-, eye_detail long_lashes→aegyo_sal, sil naval_officer→ringmaster",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→athletic, hair tilted_bun→half_up, hair_color ink_green→rain_blue, bangs straight→none, face_shape long→heart, eyes doe→round_large, brows thick_arched→straight_thick, nose small_button→straight_narrow, lips full_wide→downturned, eye_color steel_blue→sodium_yellow, impression haughty→wistful, skin_tone olive→fair, eye_size large→medium, eye_tilt level→up, mark sun_kissed→smoky, cheeks high→-, eye_detail long_lashes→aegyo_sal, sil naval_officer→ringmaster · 2026-11-29 가르마 · 머리 길이(core v10) — parting center",
                   "made": "2026-11-29"
                 }
               },
@@ -6357,9 +6379,10 @@
                   "body": "curvy_athletic",
                   "hair": "wolf_cut",
                   "hair_color": "violet",
-                  "bangs": "choppy"
+                  "bangs": "choppy",
+                  "hair_length": "chin"
                 },
-                "why": "옛 경기장 타원을 되살린 빛 트랙의 경주 선수 — 로마 사이버펑크의 물빛 단발 모래시계 길잡이와 달리 빠르고 날 선 사람. 탄탄하면서 가슴과 엉덩이가 둥근 몸(curvy_athletic) · 층을 낸 보랏빛 울프컷(wolf_cut · violet) · 들쭉날쭉한 앞머리, 눈은 은회색(silver_grey). 갸름한 달걀형 얼굴 · 자연스러운 아몬드 눈 · 각이 진 눈썹 · 부드러운 매부리 곡선의 로마 코 · 도톰한 하트 입술, 따뜻한 베이지 피부에 맨 얼굴, 20대 초반의 날 선 인상(sharp)에 집중한 표정(focused). 판타지(다이아몬드형 · 로즈골드 풍성한 머리 · 굴곡 몸) · 스팀펑크(긴 얼굴 · 남빛 낮은 포니테일 · 모래시계 몸)와 얼굴형 · 머리 · 체형이 다 다르다. 얼굴 칸은 로마 사이버펑크 사람과 콜로세움 · 스페인 계단 사이버펑크 사람과 셋 이상 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips heart_full→m_lip, eye_spacing close, eye_detail long_lashes",
+                "why": "옛 경기장 타원을 되살린 빛 트랙의 경주 선수 — 로마 사이버펑크의 물빛 단발 모래시계 길잡이와 달리 빠르고 날 선 사람. 탄탄하면서 가슴과 엉덩이가 둥근 몸(curvy_athletic) · 층을 낸 보랏빛 울프컷(wolf_cut · violet) · 들쭉날쭉한 앞머리, 눈은 은회색(silver_grey). 갸름한 달걀형 얼굴 · 자연스러운 아몬드 눈 · 각이 진 눈썹 · 부드러운 매부리 곡선의 로마 코 · 도톰한 하트 입술, 따뜻한 베이지 피부에 맨 얼굴, 20대 초반의 날 선 인상(sharp)에 집중한 표정(focused). 판타지(다이아몬드형 · 로즈골드 풍성한 머리 · 굴곡 몸) · 스팀펑크(긴 얼굴 · 남빛 낮은 포니테일 · 모래시계 몸)와 얼굴형 · 머리 · 체형이 다 다르다. 얼굴 칸은 로마 사이버펑크 사람과 콜로세움 · 스페인 계단 사이버펑크 사람과 셋 이상 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips heart_full→m_lip, eye_spacing close, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length chin",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -6381,9 +6404,10 @@
                     "body": "pear_curvy",
                     "hair": "twin_tails",
                     "hair_color": "bright_red",
-                    "bangs": "curtain"
+                    "bangs": "curtain",
+                    "hair_length": "waist"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→pear_curvy, hair wolf_cut→twin_tails, hair_color violet→bright_red, bangs choppy→curtain, face_shape oval→round, eyes almond_wide→deep_set, brows angled_sharp→faint, nose aquiline→broad_soft, lips m_lip→wide_smile, eye_color silver_grey→navy, impression sharp→cool, skin_tone warm_beige→olive, eye_size medium→large, eye_tilt level→down, mark bare→red_lip, eye_spacing close→-, eye_detail long_lashes→aegyo_sal, sil racer_jumpsuit→oversized_techwear",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→pear_curvy, hair wolf_cut→twin_tails, hair_color violet→bright_red, bangs choppy→curtain, face_shape oval→round, eyes almond_wide→deep_set, brows angled_sharp→faint, nose aquiline→broad_soft, lips m_lip→wide_smile, eye_color silver_grey→navy, impression sharp→cool, skin_tone warm_beige→olive, eye_size medium→large, eye_tilt level→down, mark bare→red_lip, eye_spacing close→-, eye_detail long_lashes→aegyo_sal, sil racer_jumpsuit→oversized_techwear · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length waist",
                   "made": "2026-11-29"
                 }
               },
@@ -7009,9 +7033,10 @@
                   "body": "hourglass",
                   "hair": "ribbon_low_tail",
                   "hair_color": "dark_brown",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "deep_side"
                 },
-                "why": "얼어붙은 호수의 스케이트 선생 — 겨울 저녁에 가장 눈에 띄는 화사한 사람. 모래시계 체형(hourglass) · 끝이 바깥으로 말린 어깨 길이 로즈골드 머리(flipped_shoulder · rose_gold) · 옆으로 쓸어 넘긴 앞머리, 눈은 사파이어. 다이아몬드형 얼굴 · 아몬드 눈 · 가는 아치 눈썹 · 부드러운 매부리코 · 도톰한 입술, 따뜻한 베이지 피부에 장밋빛 입술, 20대 중반의 새침하고 애교 있는 인상에 살짝 다문 미소. 뉴욕 스팀펑크 가스등 아가씨(하트형 · 테라코타 올림머리 · 곡선 몸 · 흰 피부) · 구리 장인(달걀형 · 구릿빛 땋은 머리 · 서양배 몸)과 얼굴 칸 다섯 · 머리 · 체형이 다 다르다. 2026-11-23 인상 glamorous → coquettish(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 rose_gold → dark_brown, 헤어스타일 flipped_shoulder → ribbon_low_tail · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows arched_thin→faint, eye_spacing wide",
+                "why": "얼어붙은 호수의 스케이트 선생 — 겨울 저녁에 가장 눈에 띄는 화사한 사람. 모래시계 체형(hourglass) · 끝이 바깥으로 말린 어깨 길이 로즈골드 머리(flipped_shoulder · rose_gold) · 옆으로 쓸어 넘긴 앞머리, 눈은 사파이어. 다이아몬드형 얼굴 · 아몬드 눈 · 가는 아치 눈썹 · 부드러운 매부리코 · 도톰한 입술, 따뜻한 베이지 피부에 장밋빛 입술, 20대 중반의 새침하고 애교 있는 인상에 살짝 다문 미소. 뉴욕 스팀펑크 가스등 아가씨(하트형 · 테라코타 올림머리 · 곡선 몸 · 흰 피부) · 구리 장인(달걀형 · 구릿빛 땋은 머리 · 서양배 몸)과 얼굴 칸 다섯 · 머리 · 체형이 다 다르다. 2026-11-23 인상 glamorous → coquettish(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 rose_gold → dark_brown, 헤어스타일 flipped_shoulder → ribbon_low_tail · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows arched_thin→faint, eye_spacing wide · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -7033,9 +7058,10 @@
                     "body": "slender",
                     "hair": "giant_twin_tails",
                     "hair_color": "rain_blue",
-                    "bangs": "straight"
+                    "bangs": "straight",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→slender, hair ribbon_low_tail→giant_twin_tails, hair_color dark_brown→rain_blue, bangs side_swept→straight, face_shape diamond→heart, eyes almond_wide→narrow_upturned, brows faint→straight_short, nose aquiline→small_button, lips full_wide→wide_smile, eye_color sapphire→ice_blue, impression coquettish→elegant, skin_tone warm_beige→deep_brown, eye_size medium→small, eye_tilt level→up, mark red_lip→dark_lip, cheeks -→high, eye_spacing wide→close, sil top_hat_coat→opera_diva",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→slender, hair ribbon_low_tail→giant_twin_tails, hair_color dark_brown→rain_blue, bangs side_swept→straight, face_shape diamond→heart, eyes almond_wide→narrow_upturned, brows faint→straight_short, nose aquiline→small_button, lips full_wide→wide_smile, eye_color sapphire→ice_blue, impression coquettish→elegant, skin_tone warm_beige→deep_brown, eye_size medium→small, eye_tilt level→up, mark red_lip→dark_lip, cheeks -→high, eye_spacing wide→close, sil top_hat_coat→opera_diva · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -7128,9 +7154,10 @@
                     "body": "tall_statuesque",
                     "hair": "triple_tails",
                     "hair_color": "iodine_violet",
-                    "bangs": "parted"
+                    "bangs": "parted",
+                    "hair_length": "mid_back"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→tall_statuesque, hair twin_loops→triple_tails, hair_color rain_grey→iodine_violet, bangs choppy→parted, face_shape long→square_soft, eyes deep_set→doe, brows straight_thick→thick_arched, nose pointed_tip→snub, lips small_bow→m_lip, eye_color storm_grey→rust_amber, impression cool→androgynous, skin_tone olive→porcelain, eye_size medium→large, eye_tilt level→up, mark bare→scar, eye_detail long_lashes→aegyo_sal, sil long_raincoat→street_samurai",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→tall_statuesque, hair twin_loops→triple_tails, hair_color rain_grey→iodine_violet, bangs choppy→parted, face_shape long→square_soft, eyes deep_set→doe, brows straight_thick→thick_arched, nose pointed_tip→snub, lips small_bow→m_lip, eye_color storm_grey→rust_amber, impression cool→androgynous, skin_tone olive→porcelain, eye_size medium→large, eye_tilt level→up, mark bare→scar, eye_detail long_lashes→aegyo_sal, sil long_raincoat→street_samurai · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length mid_back",
                   "made": "2026-11-29"
                 }
               },
@@ -7236,9 +7263,10 @@
                     "body": "lanky",
                     "hair": "hime_cut",
                     "hair_color": "ombre_crimson",
-                    "bangs": "one_eye"
+                    "bangs": "one_eye",
+                    "parting": "off_center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→lanky, hair segmented_tail→hime_cut, hair_color burgundy→ombre_crimson, bangs straight→one_eye, face_shape heart→oval, eyes fox→almond_wide, brows angled_sharp→arched_thin, nose snub→broad_soft, lips thin_long→small_bow, eye_color gold→coral, impression mysterious→melancholic, skin_tone golden_tan→deep_brown, eye_size medium→large, eye_tilt up→level, mark dark_lip→sun_kissed, cheeks -→high, eye_spacing -→wide, eye_detail heavy_lids→long_lashes, sil mage_robe→wild_warrior",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→lanky, hair segmented_tail→hime_cut, hair_color burgundy→ombre_crimson, bangs straight→one_eye, face_shape heart→oval, eyes fox→almond_wide, brows angled_sharp→arched_thin, nose snub→broad_soft, lips thin_long→small_bow, eye_color gold→coral, impression mysterious→melancholic, skin_tone golden_tan→deep_brown, eye_size medium→large, eye_tilt up→level, mark dark_lip→sun_kissed, cheeks -→high, eye_spacing -→wide, eye_detail heavy_lids→long_lashes, sil mage_robe→wild_warrior · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
                   "made": "2026-11-29"
                 }
               },
@@ -7309,9 +7337,11 @@
                   "body": "petite_voluptuous",
                   "hair": "drill_curls",
                   "hair_color": "chestnut",
-                  "bangs": "none"
+                  "bangs": "none",
+                  "hair_length": "waist",
+                  "parting": "center"
                 },
-                "why": "증기 열차 대합실을 다스리는 역장 — 작지만 당당한 사람. 키는 작아도 굴곡이 풍만한 몸(petite_voluptuous) · 턱선까지 윤기 나게 물결친 와인빛 핑거웨이브(finger_waves · wine_red) · 앞머리 없이, 눈은 담갈색(hazel). 긴 얼굴 · 처진 부드러운 눈 · 조금 낮게 자리한 짙은 눈썹 · 끝이 살짝 들린 코 · 도톰한 입술, 청동빛 갈색 피부에 눈 밑 점, 30대 초반의 도도한 인상에 자랑스러운 표정. 뉴욕 스팀펑크 가스등 아가씨 · 구리 장인 · 스케이트 선생과 얼굴 칸 다섯 · 머리 · 체형이 다 다르다. 2026-11-23 인상 mature → haughty(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 wine_red → chestnut, 헤어스타일 finger_waves → drill_curls · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes droopy_soft→sleepy, cheeks lean, eye_spacing close, eye_detail long_lashes",
+                "why": "증기 열차 대합실을 다스리는 역장 — 작지만 당당한 사람. 키는 작아도 굴곡이 풍만한 몸(petite_voluptuous) · 턱선까지 윤기 나게 물결친 와인빛 핑거웨이브(finger_waves · wine_red) · 앞머리 없이, 눈은 담갈색(hazel). 긴 얼굴 · 처진 부드러운 눈 · 조금 낮게 자리한 짙은 눈썹 · 끝이 살짝 들린 코 · 도톰한 입술, 청동빛 갈색 피부에 눈 밑 점, 30대 초반의 도도한 인상에 자랑스러운 표정. 뉴욕 스팀펑크 가스등 아가씨 · 구리 장인 · 스케이트 선생과 얼굴 칸 다섯 · 머리 · 체형이 다 다르다. 2026-11-23 인상 mature → haughty(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 wine_red → chestnut, 헤어스타일 finger_waves → drill_curls · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes droopy_soft→sleepy, cheeks lean, eye_spacing close, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length waist, parting center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -7334,9 +7364,11 @@
                     "body": "lean_toned",
                     "hair": "half_up",
                     "hair_color": "bright_gold",
-                    "bangs": "curtain"
+                    "bangs": "curtain",
+                    "hair_length": "",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→lean_toned, hair drill_curls→half_up, hair_color chestnut→bright_gold, bangs none→curtain, face_shape long→round, eyes sleepy→double_lid, brows low_heavy→soft_round, nose upturned→pointed_tip, lips full_wide→wide_smile, eye_color hazel→forest_green, impression haughty→boyish, skin_tone bronze→deep_brown, eye_size medium→large, eye_tilt down→up, mark mole_eye→freckles, cheeks lean→-, eye_spacing close→wide, eye_detail long_lashes→aegyo_sal, sil officer_greatcoat→ballroom_gown",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→lean_toned, hair drill_curls→half_up, hair_color chestnut→bright_gold, bangs none→curtain, face_shape long→round, eyes sleepy→double_lid, brows low_heavy→soft_round, nose upturned→pointed_tip, lips full_wide→wide_smile, eye_color hazel→forest_green, impression haughty→boyish, skin_tone bronze→deep_brown, eye_size medium→large, eye_tilt down→up, mark mole_eye→freckles, cheeks lean→-, eye_spacing close→wide, eye_detail long_lashes→aegyo_sal, sil officer_greatcoat→ballroom_gown · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움, parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -7431,9 +7463,10 @@
                     "body": "tall_curvy",
                     "hair": "floor_length",
                     "hair_color": "pastel_sky",
-                    "bangs": "side_swept"
+                    "bangs": "side_swept",
+                    "parting": "off_center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→tall_curvy, hair ribbon_low_tail→floor_length, hair_color white_gold→pastel_sky, bangs straight→side_swept, face_shape baby_face→diamond, eyes round_large→doe, brows faint→straight_thick, nose straight_narrow→small_button, lips heart_full→m_lip, eye_color sky_blue→chartreuse, impression cute→coquettish, skin_tone fair→porcelain, eye_size large→medium, eye_tilt level→up, mark freckles→mole_cheek, eye_spacing wide→-, eye_detail aegyo_sal→long_lashes, sil orbital_pilot→stealth_suit",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→tall_curvy, hair ribbon_low_tail→floor_length, hair_color white_gold→pastel_sky, bangs straight→side_swept, face_shape baby_face→diamond, eyes round_large→doe, brows faint→straight_thick, nose straight_narrow→small_button, lips heart_full→m_lip, eye_color sky_blue→chartreuse, impression cute→coquettish, skin_tone fair→porcelain, eye_size large→medium, eye_tilt level→up, mark freckles→mole_cheek, eye_spacing wide→-, eye_detail aegyo_sal→long_lashes, sil orbital_pilot→stealth_suit · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
                   "made": "2026-11-29"
                 }
               },
@@ -7943,9 +7976,10 @@
                   "body": "hourglass",
                   "hair": "braids",
                   "hair_color": "rose_gold",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "off_center"
                 },
-                "why": "보석 전당의 안주인 — 낮은 나무 의자에 앉아 차를 내며 흥정하는 보석 상인. 이스탄불 판타지의 풍만한 튤립빛 붉은 곱슬 등불 공주 · 청록 인어 웨이브 물의 마법사와 달리 허리가 잘록하고 길게 땋아 내린 사람. 가슴과 엉덩이가 풍성하고 허리가 잘록한 모래시계 몸(hourglass) · 길게 땋아 내린 머리(braids) · 로즈골드(rose_gold) 머리 · 옆으로 넘긴 앞머리, 눈은 금빛(gold). 부드럽게 긴 달걀 얼굴 · 자연스러운 크기의 아몬드 눈에 살짝 올라간 눈꼬리 · 곧은 눈썹 · 콧대에 부드러운 매부리 곡선 · 도톰한 보통 폭 입술, 금빛 도는 밝은 피부(golden_tan)에 장밋빛 입술, 20대 후반의 우아한 인상(elegant)에 입을 다문 채 눈까지 웃는 얼굴(amused). 얼굴 칸 다섯이 이스탄불 판타지 사람 · 물의 마법사와 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows straight_thick→straight_short, cheeks high, eye_detail long_lashes",
+                "why": "보석 전당의 안주인 — 낮은 나무 의자에 앉아 차를 내며 흥정하는 보석 상인. 이스탄불 판타지의 풍만한 튤립빛 붉은 곱슬 등불 공주 · 청록 인어 웨이브 물의 마법사와 달리 허리가 잘록하고 길게 땋아 내린 사람. 가슴과 엉덩이가 풍성하고 허리가 잘록한 모래시계 몸(hourglass) · 길게 땋아 내린 머리(braids) · 로즈골드(rose_gold) 머리 · 옆으로 넘긴 앞머리, 눈은 금빛(gold). 부드럽게 긴 달걀 얼굴 · 자연스러운 크기의 아몬드 눈에 살짝 올라간 눈꼬리 · 곧은 눈썹 · 콧대에 부드러운 매부리 곡선 · 도톰한 보통 폭 입술, 금빛 도는 밝은 피부(golden_tan)에 장밋빛 입술, 20대 후반의 우아한 인상(elegant)에 입을 다문 채 눈까지 웃는 얼굴(amused). 얼굴 칸 다섯이 이스탄불 판타지 사람 · 물의 마법사와 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows straight_thick→straight_short, cheeks high, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -7968,9 +8002,10 @@
                     "body": "strong_curvy",
                     "hair": "pixie_cut",
                     "hair_color": "basalt_sulfur",
-                    "bangs": "parted"
+                    "bangs": "parted",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→strong_curvy, hair braids→pixie_cut, hair_color rose_gold→basalt_sulfur, bangs side_swept→parted, face_shape long→baby_face, eyes almond_wide→fox, brows straight_short→thick_arched, nose aquiline→small_button, lips full_wide→heart_full, eye_color gold→emerald, impression elegant→fierce, skin_tone golden_tan→olive, eye_size medium→small, eye_tilt up→level, mark red_lip→blush, cheeks high→-, eye_spacing -→close, eye_detail long_lashes→aegyo_sal, sil silk_sorceress→frost_witch",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→strong_curvy, hair braids→pixie_cut, hair_color rose_gold→basalt_sulfur, bangs side_swept→parted, face_shape long→baby_face, eyes almond_wide→fox, brows straight_short→thick_arched, nose aquiline→small_button, lips full_wide→heart_full, eye_color gold→emerald, impression elegant→fierce, skin_tone golden_tan→olive, eye_size medium→small, eye_tilt up→level, mark red_lip→blush, cheeks high→-, eye_spacing -→close, eye_detail long_lashes→aegyo_sal, sil silk_sorceress→frost_witch · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -8116,9 +8151,10 @@
                   "body": "curvy",
                   "hair": "windswept_long",
                   "hair_color": "royal_purple",
-                  "bangs": "one_eye"
+                  "bangs": "one_eye",
+                  "parting": "deep_side"
                 },
-                "why": "빛 등불이 뜬 덮인 시장의 보석 감정사 — 이스탄불 사이버펑크의 길고 늘씬한 두 빛깔 생머리 횡단 관제사 · 유리빛 히메컷 큐레이터와 달리 짧고 날렵한 머리에 느긋한 사람. 굴곡 있는 몸(curvy) · 한쪽이 더 긴 비대칭 단발(asymmetric_bob) · 짙은 보랏빛(royal_purple) 머리 · 한쪽 눈을 덮는 긴 앞머리, 눈은 청록(teal — 감정 확대경의 빛 고리와 같은 빛). 부드럽게 둥근 얼굴 · 부드럽게 깊은 눈 · 부드러운 둥근 눈썹 · 콧대가 곧고 가는 코 · 가는 입술, 청동빛 갈색 피부(bronze)에 스모키 눈화장, 20대 중반의 나른하게 퇴폐적인 인상(decadent)에 다 안다는 듯한 옅은 미소(smug). 얼굴 칸 다섯이 이스탄불 사이버펑크 사람 · 큐레이터와 다 다르다. 2026-11-23 인상 languid → decadent(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 asymmetric_bob → windswept_long · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips thin_long→downturned",
+                "why": "빛 등불이 뜬 덮인 시장의 보석 감정사 — 이스탄불 사이버펑크의 길고 늘씬한 두 빛깔 생머리 횡단 관제사 · 유리빛 히메컷 큐레이터와 달리 짧고 날렵한 머리에 느긋한 사람. 굴곡 있는 몸(curvy) · 한쪽이 더 긴 비대칭 단발(asymmetric_bob) · 짙은 보랏빛(royal_purple) 머리 · 한쪽 눈을 덮는 긴 앞머리, 눈은 청록(teal — 감정 확대경의 빛 고리와 같은 빛). 부드럽게 둥근 얼굴 · 부드럽게 깊은 눈 · 부드러운 둥근 눈썹 · 콧대가 곧고 가는 코 · 가는 입술, 청동빛 갈색 피부(bronze)에 스모키 눈화장, 20대 중반의 나른하게 퇴폐적인 인상(decadent)에 다 안다는 듯한 옅은 미소(smug). 얼굴 칸 다섯이 이스탄불 사이버펑크 사람 · 큐레이터와 다 다르다. 2026-11-23 인상 languid → decadent(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 asymmetric_bob → windswept_long · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips thin_long→downturned · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -8139,9 +8175,10 @@
                     "body": "willowy_curvy",
                     "hair": "undercut_sweep",
                     "hair_color": "cedar",
-                    "bangs": "straight"
+                    "bangs": "straight",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→willowy_curvy, hair windswept_long→undercut_sweep, hair_color royal_purple→cedar, bangs one_eye→straight, face_shape round→diamond, eyes deep_set→double_lid, brows soft_round→low_heavy, nose straight_narrow→upturned, lips downturned→wide_smile, eye_color teal→anodized_violet, impression decadent→femme_fatale, skin_tone bronze→golden_tan, eye_size medium→large, eye_tilt level→up, mark smoky→freckles, eye_detail -→heavy_lids, sil layered_street→implant_suit",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→willowy_curvy, hair windswept_long→undercut_sweep, hair_color royal_purple→cedar, bangs one_eye→straight, face_shape round→diamond, eyes deep_set→double_lid, brows soft_round→low_heavy, nose straight_narrow→upturned, lips downturned→wide_smile, eye_color teal→anodized_violet, impression decadent→femme_fatale, skin_tone bronze→golden_tan, eye_size medium→large, eye_tilt level→up, mark smoky→freckles, eye_detail -→heavy_lids, sil layered_street→implant_suit · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -8213,9 +8250,11 @@
                   "body": "tall_curvy",
                   "hair": "triple_tails",
                   "hair_color": "dark_brown",
-                  "bangs": "none"
+                  "bangs": "none",
+                  "hair_length": "shoulder",
+                  "parting": "center"
                 },
-                "why": "수정 궁전 의식의 홀에서 두 대륙의 손님을 맞는 의전장 — 이스탄불 판타지의 풍만한 붉은 곱슬 등불 공주 · 청록 웨이브 물의 마법사 · 로즈골드 땋은 머리 보석 상인과 달리 키가 크고 단정하게 올린 사람. 키 크고 다리가 길며 풍성한 곡선 몸(tall_curvy) · 단정히 틀어 올린 머리(updo_bun) · 금발(golden_blonde) · 앞머리 없이 드러낸 이마, 눈은 사파이어. 갸름한 달걀형 얼굴 · 둥근 아몬드 눈 · 끝이 또렷이 꺾인 눈썹 · 콧대가 곧고 가는 코 · 가는 입술, 흰 피부(fair)에 발그레한 볼, 20대 중반의 도도한 인상(haughty)에 입을 다문 옅은 자부의 미소(proud). 얼굴 칸이 이스탄불 판타지 사람과 넷, 다른 랜드마크 둘과 다섯 다르다. 2026-11-23 인상 regal → haughty(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 golden_blonde → dark_brown, 헤어스타일 updo_bun → triple_tails · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, eye_spacing close",
+                "why": "수정 궁전 의식의 홀에서 두 대륙의 손님을 맞는 의전장 — 이스탄불 판타지의 풍만한 붉은 곱슬 등불 공주 · 청록 웨이브 물의 마법사 · 로즈골드 땋은 머리 보석 상인과 달리 키가 크고 단정하게 올린 사람. 키 크고 다리가 길며 풍성한 곡선 몸(tall_curvy) · 단정히 틀어 올린 머리(updo_bun) · 금발(golden_blonde) · 앞머리 없이 드러낸 이마, 눈은 사파이어. 갸름한 달걀형 얼굴 · 둥근 아몬드 눈 · 끝이 또렷이 꺾인 눈썹 · 콧대가 곧고 가는 코 · 가는 입술, 흰 피부(fair)에 발그레한 볼, 20대 중반의 도도한 인상(haughty)에 입을 다문 옅은 자부의 미소(proud). 얼굴 칸이 이스탄불 판타지 사람과 넷, 다른 랜드마크 둘과 다섯 다르다. 2026-11-23 인상 regal → haughty(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 golden_blonde → dark_brown, 헤어스타일 updo_bun → triple_tails · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, eye_spacing close · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length shoulder, parting center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -8238,9 +8277,11 @@
                     "body": "petite_voluptuous",
                     "hair": "spiky_wild",
                     "hair_color": "plum_black",
-                    "bangs": "choppy"
+                    "bangs": "choppy",
+                    "hair_length": "chin",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→petite_voluptuous, hair triple_tails→spiky_wild, hair_color dark_brown→plum_black, bangs none→choppy, face_shape oval→long, eyes doe→monolid_long, brows angled_sharp→thick_arched, nose straight_narrow→broad_soft, lips thin_long→m_lip, eye_color sapphire→silver_grey, impression haughty→cheerful, skin_tone fair→porcelain, eye_size large→small, eye_tilt level→up, mark blush→bare, cheeks -→lean, eye_spacing close→wide, eye_detail -→aegyo_sal, sil crown_regalia→paladin_cape",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→petite_voluptuous, hair triple_tails→spiky_wild, hair_color dark_brown→plum_black, bangs none→choppy, face_shape oval→long, eyes doe→monolid_long, brows angled_sharp→thick_arched, nose straight_narrow→broad_soft, lips thin_long→m_lip, eye_color sapphire→silver_grey, impression haughty→cheerful, skin_tone fair→porcelain, eye_size large→small, eye_tilt level→up, mark blush→bare, cheeks -→lean, eye_spacing close→wide, eye_detail -→aegyo_sal, sil crown_regalia→paladin_cape · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length chin, parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -8302,9 +8343,10 @@
                   "body": "petite_curvy",
                   "hair": "side_braid",
                   "hair_color": "sunset_pink",
-                  "bangs": "straight"
+                  "bangs": "straight",
+                  "hair_length": "waist"
                 },
-                "why": "궁전의 샹들리에 가스 불을 하나씩 켜고 관을 돌보는 가스등 기사 — 이스탄불 스팀펑크의 납빛 숏컷 비행사 · 구리빛 포니테일 물길 기사 · 청동빛 단발 경매사와 달리 작고 동글동글한 사람. 작고 아담하되 굴곡 있는 몸(petite_curvy) · 한쪽 어깨로 굵게 땋아 내린 머리(side_braid) · 노을빛 분홍(sunset_pink) 머리 · 일자 앞머리, 눈은 에메랄드. 하트형 얼굴 · 부드럽게 깊은 눈 · 부드러운 둥근 눈썹 · 끝이 살짝 들린 코 · 큐피드 활이 또렷한 입술, 따뜻한 베이지 피부(warm_beige)에 주근깨, 20대 초반의 수줍은 인상(shy)에 궁금한 듯한 얼굴(curious). 얼굴 칸 다섯이 이스탄불 스팀펑크 사람 · 다른 랜드마크 둘과 다 다르다. 2026-11-23 인상 soft → shy(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows soft_round→faint, cheeks high, eye_spacing wide, eye_detail aegyo_sal",
+                "why": "궁전의 샹들리에 가스 불을 하나씩 켜고 관을 돌보는 가스등 기사 — 이스탄불 스팀펑크의 납빛 숏컷 비행사 · 구리빛 포니테일 물길 기사 · 청동빛 단발 경매사와 달리 작고 동글동글한 사람. 작고 아담하되 굴곡 있는 몸(petite_curvy) · 한쪽 어깨로 굵게 땋아 내린 머리(side_braid) · 노을빛 분홍(sunset_pink) 머리 · 일자 앞머리, 눈은 에메랄드. 하트형 얼굴 · 부드럽게 깊은 눈 · 부드러운 둥근 눈썹 · 끝이 살짝 들린 코 · 큐피드 활이 또렷한 입술, 따뜻한 베이지 피부(warm_beige)에 주근깨, 20대 초반의 수줍은 인상(shy)에 궁금한 듯한 얼굴(curious). 얼굴 칸 다섯이 이스탄불 스팀펑크 사람 · 다른 랜드마크 둘과 다 다르다. 2026-11-23 인상 soft → shy(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows soft_round→faint, cheeks high, eye_spacing wide, eye_detail aegyo_sal · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length waist",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -8327,9 +8369,11 @@
                     "body": "curvy_athletic",
                     "hair": "bob",
                     "hair_color": "radium_glow",
-                    "bangs": "one_eye"
+                    "bangs": "one_eye",
+                    "hair_length": "",
+                    "parting": "off_center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→curvy_athletic, hair side_braid→bob, hair_color sunset_pink→radium_glow, bangs straight→one_eye, face_shape heart→square_soft, eyes deep_set→round_large, brows faint→low_heavy, nose upturned→aquiline, lips small_bow→downturned, eye_color emerald→sodium_yellow, impression shy→coquettish, skin_tone warm_beige→bronze, eye_size large→medium, eye_tilt level→up, mark freckles→mole_eye, cheeks high→-, eye_spacing wide→-, eye_detail aegyo_sal→long_lashes, sil lady_inventor→ironclad",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→curvy_athletic, hair side_braid→bob, hair_color sunset_pink→radium_glow, bangs straight→one_eye, face_shape heart→square_soft, eyes deep_set→round_large, brows faint→low_heavy, nose upturned→aquiline, lips small_bow→downturned, eye_color emerald→sodium_yellow, impression shy→coquettish, skin_tone warm_beige→bronze, eye_size large→medium, eye_tilt level→up, mark freckles→mole_eye, cheeks high→-, eye_spacing wide→-, eye_detail aegyo_sal→long_lashes, sil lady_inventor→ironclad · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움, parting off_center",
                   "made": "2026-11-29"
                 }
               },
@@ -8388,9 +8432,10 @@
                   "body": "lean_toned",
                   "hair": "slicked_back",
                   "hair_color": "prism_white",
-                  "bangs": "none"
+                  "bangs": "none",
+                  "parting": "none"
                 },
-                "why": "해협 궁전에서 두 대륙의 사절을 맞고 말을 옮기는 외교 의전 통역사 — 이스탄불 사이버펑크의 두 빛깔 생머리 횡단 관제사 · 유리빛 히메컷 큐레이터 · 보랏빛 단발 감정사와 달리 단단하고 매끈하게 넘긴 사람. 가늘고 탄탄한 허리에 선이 고운 팔 · 어깨(lean_toned — 아홉 사람 가운데 하나뿐인 마른 쪽 체형) · 매끈하게 뒤로 넘긴 머리(slicked_back) · 수정처럼 무지개 반짝임이 도는 다이아몬드빛 흰 머리(prism_white) · 앞머리 없이 드러낸 이마, 눈은 얼음빛 푸른 눈(ice_blue). 다이아몬드형 얼굴 · 눈꼬리가 살짝 올라간 아몬드 눈 · 곧은 눈썹 · 끝이 둥근 코 · 도톰한 보통 폭 입술, 올리브빛 피부(olive)에 윤기 나는 누드 입술, 30대 초반의 성숙한 인상(mature)에 차분한 얼굴(calm). 얼굴 칸 다섯이 이스탄불 사이버펑크 사람 · 다른 랜드마크 둘과 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, nose small_button→snub",
+                "why": "해협 궁전에서 두 대륙의 사절을 맞고 말을 옮기는 외교 의전 통역사 — 이스탄불 사이버펑크의 두 빛깔 생머리 횡단 관제사 · 유리빛 히메컷 큐레이터 · 보랏빛 단발 감정사와 달리 단단하고 매끈하게 넘긴 사람. 가늘고 탄탄한 허리에 선이 고운 팔 · 어깨(lean_toned — 아홉 사람 가운데 하나뿐인 마른 쪽 체형) · 매끈하게 뒤로 넘긴 머리(slicked_back) · 수정처럼 무지개 반짝임이 도는 다이아몬드빛 흰 머리(prism_white) · 앞머리 없이 드러낸 이마, 눈은 얼음빛 푸른 눈(ice_blue). 다이아몬드형 얼굴 · 눈꼬리가 살짝 올라간 아몬드 눈 · 곧은 눈썹 · 끝이 둥근 코 · 도톰한 보통 폭 입술, 올리브빛 피부(olive)에 윤기 나는 누드 입술, 30대 초반의 성숙한 인상(mature)에 차분한 얼굴(calm). 얼굴 칸 다섯이 이스탄불 사이버펑크 사람 · 다른 랜드마크 둘과 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, nose small_button→snub · 2026-11-29 가르마 · 머리 길이(core v10) — parting none",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -8411,9 +8456,10 @@
                     "body": "broad_strong",
                     "hair": "side_swept",
                     "hair_color": "rust_brown",
-                    "bangs": "choppy"
+                    "bangs": "choppy",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→broad_strong, hair slicked_back→side_swept, hair_color prism_white→rust_brown, bangs none→choppy, face_shape diamond→round, eyes fox→double_lid, brows straight_thick→arched_thin, nose snub→small_button, lips full_wide→wide_smile, eye_color ice_blue→hazel, impression mature→haughty, skin_tone olive→golden_tan, eye_size medium→large, eye_tilt up→level, mark gloss→red_lip, eye_detail -→long_lashes, sil corporate_sleek→cropped_jacket",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→broad_strong, hair slicked_back→side_swept, hair_color prism_white→rust_brown, bangs none→choppy, face_shape diamond→round, eyes fox→double_lid, brows straight_thick→arched_thin, nose snub→small_button, lips full_wide→wide_smile, eye_color ice_blue→hazel, impression mature→haughty, skin_tone olive→golden_tan, eye_size medium→large, eye_tilt up→level, mark gloss→red_lip, eye_detail -→long_lashes, sil corporate_sleek→cropped_jacket · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -8903,9 +8949,10 @@
                   "body": "voluptuous",
                   "hair": "side_ponytail",
                   "hair_color": "blue_black",
-                  "bangs": "parted"
+                  "bangs": "parted",
+                  "hair_length": "mid_back"
                 },
-                "why": "모래에 어깨까지 묻혔던 큰 상 곁에서 새벽마다 모래바람을 춤으로 돌려보내는 파수 무희 — 느긋하고 끈질긴 사람. 가슴 · 엉덩이 · 허벅지가 넉넉하게 굴곡진 풍만한 몸(voluptuous) · 긴 나선 곱슬머리(long_curly) · 새벽 햇빛 같은 밝은 금빛 머리(bright_gold) · 가운데 가르마 앞머리(parted) · 몸에 붙는 옷에 나부끼는 베일 띠와 깊은 두건(shadow_dancer — 두건은 뒤로 내림)으로 실루엣이 움직인다. 각이 부드러운 얼굴 · 부드럽게 깊은 눈에 살짝 올라간 눈꼬리 · 곧고 자연스러운 숱의 눈썹 · 끝이 둥근 작은 코 · 도톰하고 자연스러운 폭의 입술, 꿀빛 눈, 올리브 피부(olive)에 옅은 장밋빛 입술, 20대 후반, 속을 알 수 없는 신비로운 인상(mysterious)에 입을 다문 옅은 미소. 카이로 판타지의 물때 수호자와 얼굴 칸 다섯이 모두 다르고, 같은 세계 피라미드 수호 기사와도 다섯이 다르며, 이 랜드마크의 다른 두 세계와는 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. 2026-11-23 인상 glamorous → mysterious(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 bright_gold → blue_black, 헤어스타일 long_curly → side_ponytail · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows straight_thick→straight_short, nose small_button→snub, eye_spacing close, eye_detail heavy_lids",
+                "why": "모래에 어깨까지 묻혔던 큰 상 곁에서 새벽마다 모래바람을 춤으로 돌려보내는 파수 무희 — 느긋하고 끈질긴 사람. 가슴 · 엉덩이 · 허벅지가 넉넉하게 굴곡진 풍만한 몸(voluptuous) · 긴 나선 곱슬머리(long_curly) · 새벽 햇빛 같은 밝은 금빛 머리(bright_gold) · 가운데 가르마 앞머리(parted) · 몸에 붙는 옷에 나부끼는 베일 띠와 깊은 두건(shadow_dancer — 두건은 뒤로 내림)으로 실루엣이 움직인다. 각이 부드러운 얼굴 · 부드럽게 깊은 눈에 살짝 올라간 눈꼬리 · 곧고 자연스러운 숱의 눈썹 · 끝이 둥근 작은 코 · 도톰하고 자연스러운 폭의 입술, 꿀빛 눈, 올리브 피부(olive)에 옅은 장밋빛 입술, 20대 후반, 속을 알 수 없는 신비로운 인상(mysterious)에 입을 다문 옅은 미소. 카이로 판타지의 물때 수호자와 얼굴 칸 다섯이 모두 다르고, 같은 세계 피라미드 수호 기사와도 다섯이 다르며, 이 랜드마크의 다른 두 세계와는 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. 2026-11-23 인상 glamorous → mysterious(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 bright_gold → blue_black, 헤어스타일 long_curly → side_ponytail · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows straight_thick→straight_short, nose small_button→snub, eye_spacing close, eye_detail heavy_lids · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length mid_back",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -8927,9 +8974,10 @@
                     "body": "athletic",
                     "hair": "giant_twin_tails",
                     "hair_color": "meteor_nickel",
-                    "bangs": "curtain"
+                    "bangs": "curtain",
+                    "hair_length": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→athletic, hair side_ponytail→giant_twin_tails, hair_color blue_black→meteor_nickel, bangs parted→curtain, face_shape square_soft→oval, eyes deep_set→sleepy, brows straight_short→thick_arched, nose snub→upturned, lips full_wide→cat_mouth, eye_color honey→rose, impression mysterious→cool, skin_tone olive→warm_beige, eye_size medium→large, eye_tilt up→down, mark red_lip→sun_kissed, eye_spacing close→-, eye_detail heavy_lids→long_lashes, sil shadow_dancer→full_plate",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→athletic, hair side_ponytail→giant_twin_tails, hair_color blue_black→meteor_nickel, bangs parted→curtain, face_shape square_soft→oval, eyes deep_set→sleepy, brows straight_short→thick_arched, nose snub→upturned, lips full_wide→cat_mouth, eye_color honey→rose, impression mysterious→cool, skin_tone olive→warm_beige, eye_size medium→large, eye_tilt up→down, mark red_lip→sun_kissed, eye_spacing close→-, eye_detail heavy_lids→long_lashes, sil shadow_dancer→full_plate · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -8989,9 +9037,10 @@
                   "body": "strong_curvy",
                   "hair": "horn_locks",
                   "hair_color": "tempered_steel",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "off_center"
                 },
-                "why": "어깨까지 모래에 묻힌 스핑크스를 파내고 바닥 둘레에 새 석회암 블록을 맞춰 넣는 발굴단의 증기 모래 펌프 기관사 — 끈기 있고 날렵한 사람. 어깨가 넓고 근육이 단단하면서 가슴이 풍만하고 엉덩이가 넓은 몸(strong_curvy) · 한쪽 어깨로 내린 굵은 땋은 머리(side_braid) · 푸른 담금빛이 도는 강철빛 은발(tempered_steel) · 옆으로 넘긴 앞머리(side_swept) · 주머니 많은 탐사 재킷에 넓은 챙 모자와 가방(explorer)으로 실루엣이 먼 길을 나선 사람이다. 부드럽게 긴 달걀형 얼굴 · 눈꼬리가 순하게 처진 눈 · 각이 선 눈썹 · 부드러운 매부리코 · 가늘고 자연스러운 폭의 입술, 강철빛 푸른 눈, 금빛 도는 밝은 피부(golden_tan)에 주근깨, 20대 중반, 또렷한 인상(sharp)에 집중한 표정. 카이로 스팀펑크의 등불 장인 · 같은 세계 바지선 기관장과 얼굴 칸 다섯이 모두 다르고, 이 랜드마크의 다른 두 세계와는 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 side_braid → horn_locks · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips thin_long→downturned, eye_detail long_lashes",
+                "why": "어깨까지 모래에 묻힌 스핑크스를 파내고 바닥 둘레에 새 석회암 블록을 맞춰 넣는 발굴단의 증기 모래 펌프 기관사 — 끈기 있고 날렵한 사람. 어깨가 넓고 근육이 단단하면서 가슴이 풍만하고 엉덩이가 넓은 몸(strong_curvy) · 한쪽 어깨로 내린 굵은 땋은 머리(side_braid) · 푸른 담금빛이 도는 강철빛 은발(tempered_steel) · 옆으로 넘긴 앞머리(side_swept) · 주머니 많은 탐사 재킷에 넓은 챙 모자와 가방(explorer)으로 실루엣이 먼 길을 나선 사람이다. 부드럽게 긴 달걀형 얼굴 · 눈꼬리가 순하게 처진 눈 · 각이 선 눈썹 · 부드러운 매부리코 · 가늘고 자연스러운 폭의 입술, 강철빛 푸른 눈, 금빛 도는 밝은 피부(golden_tan)에 주근깨, 20대 중반, 또렷한 인상(sharp)에 집중한 표정. 카이로 스팀펑크의 등불 장인 · 같은 세계 바지선 기관장과 얼굴 칸 다섯이 모두 다르고, 이 랜드마크의 다른 두 세계와는 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 side_braid → horn_locks · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips thin_long→downturned, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -9013,9 +9062,10 @@
                     "body": "lanky",
                     "hair": "windswept_long",
                     "hair_color": "mint",
-                    "bangs": "one_eye"
+                    "bangs": "one_eye",
+                    "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→lanky, hair horn_locks→windswept_long, hair_color tempered_steel→mint, bangs side_swept→one_eye, face_shape long→heart, eyes droopy_soft→almond_wide, brows angled_sharp→soft_round, nose aquiline→pointed_tip, lips downturned→small_bow, eye_color steel_blue→lilac, impression sharp→wistful, skin_tone golden_tan→deep_brown, eye_size medium→large, eye_tilt down→up, mark freckles→blush, cheeks -→high, eye_detail long_lashes→aegyo_sal, sil explorer→crinoline_cage",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→lanky, hair horn_locks→windswept_long, hair_color tempered_steel→mint, bangs side_swept→one_eye, face_shape long→heart, eyes droopy_soft→almond_wide, brows angled_sharp→soft_round, nose aquiline→pointed_tip, lips downturned→small_bow, eye_color steel_blue→lilac, impression sharp→wistful, skin_tone golden_tan→deep_brown, eye_size medium→large, eye_tilt down→up, mark freckles→blush, cheeks -→high, eye_detail long_lashes→aegyo_sal, sil explorer→crinoline_cage · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
                   "made": "2026-11-29"
                 }
               },
@@ -9098,9 +9148,10 @@
                     "body": "petite_curvy",
                     "hair": "tilted_bun",
                     "hair_color": "chrome_prism",
-                    "bangs": "none"
+                    "bangs": "none",
+                    "parting": "none"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→petite_curvy, hair giant_braid→tilted_bun, hair_color titanium_tint→chrome_prism, bangs straight→none, face_shape round→baby_face, eyes double_lid→doe, brows arched_thin→faint, nose broad_soft→straight_narrow, lips heart_full→thin_long, eye_color cinnabar→ion_blue, impression soft→fierce, skin_tone bronze→golden_tan, eye_size large→medium, eye_tilt level→up, mark gloss→mole_cheek, eye_detail aegyo_sal→long_lashes, sil holo_gown→stealth_suit",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→petite_curvy, hair giant_braid→tilted_bun, hair_color titanium_tint→chrome_prism, bangs straight→none, face_shape round→baby_face, eyes double_lid→doe, brows arched_thin→faint, nose broad_soft→straight_narrow, lips heart_full→thin_long, eye_color cinnabar→ion_blue, impression soft→fierce, skin_tone bronze→golden_tan, eye_size large→medium, eye_tilt level→up, mark gloss→mole_cheek, eye_detail aegyo_sal→long_lashes, sil holo_gown→stealth_suit · 2026-11-29 가르마 · 머리 길이(core v10) — parting none",
                   "made": "2026-11-29"
                 }
               },
@@ -9197,9 +9248,10 @@
                     "body": "pear_curvy",
                     "hair": "low_ponytail",
                     "hair_color": "plum_black",
-                    "bangs": "choppy"
+                    "bangs": "choppy",
+                    "hair_length": "waist"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→pear_curvy, hair mermaid_waves→low_ponytail, hair_color chlorine_green→plum_black, bangs curtain→choppy, face_shape round→square_soft, eyes sleepy→round_large, brows soft_round→angled_sharp, nose pointed_tip→straight_narrow, lips m_lip→small_bow, eye_color leaf_green→azure, impression elegant→confident, skin_tone warm_beige→golden_tan, eye_size large→medium, eye_tilt down→up, mark blush→gloss, cheeks -→high, eye_spacing -→close, eye_detail long_lashes→aegyo_sal, sil bard→dark_spiked",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→pear_curvy, hair mermaid_waves→low_ponytail, hair_color chlorine_green→plum_black, bangs curtain→choppy, face_shape round→square_soft, eyes sleepy→round_large, brows soft_round→angled_sharp, nose pointed_tip→straight_narrow, lips m_lip→small_bow, eye_color leaf_green→azure, impression elegant→confident, skin_tone warm_beige→golden_tan, eye_size large→medium, eye_tilt down→up, mark blush→gloss, cheeks -→high, eye_spacing -→close, eye_detail long_lashes→aegyo_sal, sil bard→dark_spiked · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length waist",
                   "made": "2026-11-29"
                 }
               },
@@ -9260,9 +9312,10 @@
                   "body": "petite_voluptuous",
                   "hair": "floor_length",
                   "hair_color": "dark_brown",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "deep_side"
                 },
-                "why": "탑 꼭대기에서 태엽으로 천천히 도는 유리 연꽃 온실을 가꾸는 식물학자 — 재치 있고 멋을 아는 사람. 작은 키에 가슴이 풍만하고 허리가 가늘며 엉덩이가 넉넉한 몸(petite_voluptuous) · 턱 길이의 윤기 나는 핑거 웨이브(finger_waves) · 가스 방전관처럼 은은히 빛나는 옅은 복숭앗빛 머리(helium_peach) · 옆으로 넘긴 앞머리(side_swept) · 겹 리넨에 넓은 챙 모자, 유리 표본병 허리띠(botanist)로 실루엣이 부드럽다. 마름모꼴 얼굴 · 눈꼬리가 살짝 올라간 아몬드 눈 · 곧고 자연스러운 숱의 눈썹 · 끝이 살짝 들린 코 · 도톰한 하트 입술, 장밋빛 눈, 올리브 피부(olive)에 눈 밑 작은 점, 20대 후반, 여우 같은 장난기 인상(mischievous)에 입을 다문 장난스러운 미소. 카이로 스팀펑크의 등불 장인 · 같은 세계 바지선 기관장 · 발굴단 기관사와 얼굴 칸 넷 이상이 다르고, 이 랜드마크의 다른 두 세계와는 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. 2026-11-23 인상 glamorous → mischievous(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 helium_peach → dark_brown, 헤어스타일 finger_waves → floor_length · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, brows straight_thick→straight_short, lips heart_full→m_lip, eye_spacing wide, eye_detail long_lashes",
+                "why": "탑 꼭대기에서 태엽으로 천천히 도는 유리 연꽃 온실을 가꾸는 식물학자 — 재치 있고 멋을 아는 사람. 작은 키에 가슴이 풍만하고 허리가 가늘며 엉덩이가 넉넉한 몸(petite_voluptuous) · 턱 길이의 윤기 나는 핑거 웨이브(finger_waves) · 가스 방전관처럼 은은히 빛나는 옅은 복숭앗빛 머리(helium_peach) · 옆으로 넘긴 앞머리(side_swept) · 겹 리넨에 넓은 챙 모자, 유리 표본병 허리띠(botanist)로 실루엣이 부드럽다. 마름모꼴 얼굴 · 눈꼬리가 살짝 올라간 아몬드 눈 · 곧고 자연스러운 숱의 눈썹 · 끝이 살짝 들린 코 · 도톰한 하트 입술, 장밋빛 눈, 올리브 피부(olive)에 눈 밑 작은 점, 20대 후반, 여우 같은 장난기 인상(mischievous)에 입을 다문 장난스러운 미소. 카이로 스팀펑크의 등불 장인 · 같은 세계 바지선 기관장 · 발굴단 기관사와 얼굴 칸 넷 이상이 다르고, 이 랜드마크의 다른 두 세계와는 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. 2026-11-23 인상 glamorous → mischievous(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 helium_peach → dark_brown, 헤어스타일 finger_waves → floor_length · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, brows straight_thick→straight_short, lips heart_full→m_lip, eye_spacing wide, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -9285,9 +9338,10 @@
                     "body": "willowy_curvy",
                     "hair": "slicked_back",
                     "hair_color": "bright_red",
-                    "bangs": "choppy"
+                    "bangs": "choppy",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→willowy_curvy, hair floor_length→slicked_back, hair_color dark_brown→bright_red, bangs side_swept→choppy, face_shape diamond→heart, eyes fox→deep_set, brows straight_short→faint, nose upturned→broad_soft, lips m_lip→wide_smile, eye_color rose→violet, impression mischievous→soft, skin_tone olive→deep_brown, eye_size medium→small, eye_tilt up→down, mark mole_eye→mole_lip, cheeks -→high, eye_spacing wide→-, eye_detail long_lashes→aegyo_sal, sil botanist→detective_cape",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→willowy_curvy, hair floor_length→slicked_back, hair_color dark_brown→bright_red, bangs side_swept→choppy, face_shape diamond→heart, eyes fox→deep_set, brows straight_short→faint, nose upturned→broad_soft, lips m_lip→wide_smile, eye_color rose→violet, impression mischievous→soft, skin_tone olive→deep_brown, eye_size medium→small, eye_tilt up→down, mark mole_eye→mole_lip, cheeks -→high, eye_spacing wide→-, eye_detail long_lashes→aegyo_sal, sil botanist→detective_cape · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -9374,9 +9428,10 @@
                     "body": "voluptuous",
                     "hair": "side_braid",
                     "hair_color": "salt_white",
-                    "bangs": "straight"
+                    "bangs": "straight",
+                    "hair_length": "waist"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→voluptuous, hair long_layered→side_braid, hair_color fluorite_violet→salt_white, bangs parted→straight, face_shape long→baby_face, eyes double_lid→narrow_upturned, brows low_heavy→straight_thick, nose aquiline→small_button, lips thin_long→heart_full, eye_color anodized_violet→sapphire, impression provocative→sharp, skin_tone deep_brown→olive, eye_size medium→small, eye_tilt up→level, mark gloss→mole_eye, cheeks high→-, eye_spacing close→-, eye_detail heavy_lids→long_lashes, sil cyber_idol→layered_street",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→voluptuous, hair long_layered→side_braid, hair_color fluorite_violet→salt_white, bangs parted→straight, face_shape long→baby_face, eyes double_lid→narrow_upturned, brows low_heavy→straight_thick, nose aquiline→small_button, lips thin_long→heart_full, eye_color anodized_violet→sapphire, impression provocative→sharp, skin_tone deep_brown→olive, eye_size medium→small, eye_tilt up→level, mark gloss→mole_eye, cheeks high→-, eye_spacing close→-, eye_detail heavy_lids→long_lashes, sil cyber_idol→layered_street · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length waist",
                   "made": "2026-11-29"
                 }
               },
@@ -9874,9 +9929,10 @@
                   "body": "willowy_curvy",
                   "hair": "giant_twin_tails",
                   "hair_color": "dark_auburn",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "deep_side"
                 },
-                "why": "새해 전야 수백만이 모이는 해변에서 바다 위로 불꽃을 띄워 해를 여는 불꽃 축제의 여왕. 리우 판타지의 해넘이 전령(풍만 · 보랏빛 구름 곱슬 · 달걀형 · 짙은 갈색 피부)과 달리 길고 우아한 사람. 팔다리가 길고 부드러운 곡선 체형(willowy_curvy) · 허리까지 물결치는 인어 웨이브(mermaid_waves) · 장밋빛 금 머리(rose_gold — 불꽃 빛) · 옆으로 넘긴 앞머리. 하트형 얼굴 · 자연스러운 아몬드 눈 · 가늘게 휜 눈썹 · 곧고 가는 코 · 작은 활 입술, 금빛 눈, 구릿빛 갈색 피부(bronze)에 붉은 입술, 20대 중반의 우아한 인상에 자신 있는 표정. 얼굴 칸 다섯이 리우 판타지 사람 · 빵 산 판타지 사람과 모두 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 rose_gold → dark_auburn, 헤어스타일 mermaid_waves → giant_twin_tails · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes almond_wide→double_lid, nose straight_narrow→pointed_tip",
+                "why": "새해 전야 수백만이 모이는 해변에서 바다 위로 불꽃을 띄워 해를 여는 불꽃 축제의 여왕. 리우 판타지의 해넘이 전령(풍만 · 보랏빛 구름 곱슬 · 달걀형 · 짙은 갈색 피부)과 달리 길고 우아한 사람. 팔다리가 길고 부드러운 곡선 체형(willowy_curvy) · 허리까지 물결치는 인어 웨이브(mermaid_waves) · 장밋빛 금 머리(rose_gold — 불꽃 빛) · 옆으로 넘긴 앞머리. 하트형 얼굴 · 자연스러운 아몬드 눈 · 가늘게 휜 눈썹 · 곧고 가는 코 · 작은 활 입술, 금빛 눈, 구릿빛 갈색 피부(bronze)에 붉은 입술, 20대 중반의 우아한 인상에 자신 있는 표정. 얼굴 칸 다섯이 리우 판타지 사람 · 빵 산 판타지 사람과 모두 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 rose_gold → dark_auburn, 헤어스타일 mermaid_waves → giant_twin_tails · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes almond_wide→double_lid, nose straight_narrow→pointed_tip · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -9897,9 +9953,10 @@
                     "body": "petite_curvy",
                     "hair": "windswept_long",
                     "hair_color": "soot_black",
-                    "bangs": "one_eye"
+                    "bangs": "one_eye",
+                    "parting": "off_center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body willowy_curvy→petite_curvy, hair giant_twin_tails→windswept_long, hair_color dark_auburn→soot_black, bangs side_swept→one_eye, face_shape heart→diamond, eyes double_lid→doe, brows arched_thin→soft_round, nose pointed_tip→straight_narrow, lips small_bow→thin_long, eye_color gold→blue_flame, impression elegant→femme_fatale, skin_tone bronze→deep_brown, eye_size large→medium, eye_tilt up→level, mark red_lip→blush, eye_detail -→long_lashes, sil crown_regalia→ranger",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body willowy_curvy→petite_curvy, hair giant_twin_tails→windswept_long, hair_color dark_auburn→soot_black, bangs side_swept→one_eye, face_shape heart→diamond, eyes double_lid→doe, brows arched_thin→soft_round, nose pointed_tip→straight_narrow, lips small_bow→thin_long, eye_color gold→blue_flame, impression elegant→femme_fatale, skin_tone bronze→deep_brown, eye_size large→medium, eye_tilt up→level, mark red_lip→blush, eye_detail -→long_lashes, sil crown_regalia→ranger · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
                   "made": "2026-11-29"
                 }
               },
@@ -9959,9 +10016,11 @@
                   "body": "pear_curvy",
                   "hair": "spiky_wild",
                   "hair_color": "honey_brown",
-                  "bangs": "none"
+                  "bangs": "none",
+                  "hair_length": "chin",
+                  "parting": "none"
                 },
-                "why": "해변의 구조대 망루를 지키는 바다 구조대장 — 코파카바나 해변은 구조대 망루(포스투)로 자리를 나눈다. 리우 스팀펑크의 곤돌라 조종사(작은 곡선 · 초록 낮은 포니테일 · 금빛 밝은 피부)와 달리 차분하고 든든한 사람. 어깨가 좁고 엉덩이 · 허벅지가 넉넉한 서양배 굴곡 몸(pear_curvy) · 반들거리는 턱 길이 핑거 웨이브(finger_waves — 해수욕장 옛 시절) · 짙은 와인빛 붉은 머리(wine_red), 앞머리 없음. 갸름한 달걀형 얼굴 · 깊은 눈매 · 곧고 굵은 눈썹 · 매부리코 · 도톰한 하트 입술, 청록 눈, 흰 피부에 입가의 점, 20대 후반의 성숙한 인상에 차분한 표정. 얼굴 칸 다섯이 리우 스팀펑크 사람 · 빵 산 스팀펑크 사람과 모두 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 wine_red → honey_brown, 헤어스타일 finger_waves → spiky_wild · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eye_spacing wide",
+                "why": "해변의 구조대 망루를 지키는 바다 구조대장 — 코파카바나 해변은 구조대 망루(포스투)로 자리를 나눈다. 리우 스팀펑크의 곤돌라 조종사(작은 곡선 · 초록 낮은 포니테일 · 금빛 밝은 피부)와 달리 차분하고 든든한 사람. 어깨가 좁고 엉덩이 · 허벅지가 넉넉한 서양배 굴곡 몸(pear_curvy) · 반들거리는 턱 길이 핑거 웨이브(finger_waves — 해수욕장 옛 시절) · 짙은 와인빛 붉은 머리(wine_red), 앞머리 없음. 갸름한 달걀형 얼굴 · 깊은 눈매 · 곧고 굵은 눈썹 · 매부리코 · 도톰한 하트 입술, 청록 눈, 흰 피부에 입가의 점, 20대 후반의 성숙한 인상에 차분한 표정. 얼굴 칸 다섯이 리우 스팀펑크 사람 · 빵 산 스팀펑크 사람과 모두 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 wine_red → honey_brown, 헤어스타일 finger_waves → spiky_wild · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eye_spacing wide · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length chin, parting none",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -9983,9 +10042,11 @@
                     "body": "strong_curvy",
                     "hair": "flipped_shoulder",
                     "hair_color": "lead_silver",
-                    "bangs": "parted"
+                    "bangs": "parted",
+                    "hair_length": "",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body pear_curvy→strong_curvy, hair spiky_wild→flipped_shoulder, hair_color honey_brown→lead_silver, bangs none→parted, face_shape oval→round, eyes deep_set→fox, brows straight_thick→angled_sharp, nose aquiline→upturned, lips heart_full→cat_mouth, eye_color teal→sky_blue, impression mature→boyish, skin_tone fair→bronze, eye_size medium→small, eye_tilt level→up, mark mole_lip→winged_liner, eye_spacing wide→-, eye_detail -→aegyo_sal, sil naval_officer→ballroom_gown",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body pear_curvy→strong_curvy, hair spiky_wild→flipped_shoulder, hair_color honey_brown→lead_silver, bangs none→parted, face_shape oval→round, eyes deep_set→fox, brows straight_thick→angled_sharp, nose aquiline→upturned, lips heart_full→cat_mouth, eye_color teal→sky_blue, impression mature→boyish, skin_tone fair→bronze, eye_size medium→small, eye_tilt level→up, mark mole_lip→winged_liner, eye_spacing wide→-, eye_detail -→aegyo_sal, sil naval_officer→ballroom_gown · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움, parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -10045,9 +10106,10 @@
                   "body": "curvy",
                   "hair": "lion_mane",
                   "hair_color": "neon_red",
-                  "bangs": "choppy"
+                  "bangs": "choppy",
+                  "hair_length": "shoulder"
                 },
-                "why": "발만 쓰는 해변 배구 풋발리(1965년 리우에서 생겼다)의 두 세기 뒤 챔피언. 리우 사이버펑크의 바테리아 지휘자(큰 키 곡선 · 크롬 무지개 언더컷 · 하트형 · 구릿빛 피부)와 달리 작고 빠른 사람. 굴곡 있는 몸(curvy) · 짧게 헝클어진 픽시 컷(pixie_cut) · 불 켜진 관처럼 빛나는 붉은 주황 머리(neon_red) · 들쭉날쭉한 앞머리. 부드럽게 각진 얼굴 · 크고 둥근 눈 · 가늘게 휜 눈썹 · 끝이 둥근 코 · 도톰하고 넓은 입술, 꿀빛 눈, 짙은 갈색 피부(deep_brown)에 윤기 나는 입술, 20대 초반의 사나운 인상(fierce)에 자랑스러운 표정. 얼굴 칸 다섯이 리우 사이버펑크 사람 · 빵 산 사이버펑크 사람과 모두 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 pixie_cut → lion_mane · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — cheeks high",
+                "why": "발만 쓰는 해변 배구 풋발리(1965년 리우에서 생겼다)의 두 세기 뒤 챔피언. 리우 사이버펑크의 바테리아 지휘자(큰 키 곡선 · 크롬 무지개 언더컷 · 하트형 · 구릿빛 피부)와 달리 작고 빠른 사람. 굴곡 있는 몸(curvy) · 짧게 헝클어진 픽시 컷(pixie_cut) · 불 켜진 관처럼 빛나는 붉은 주황 머리(neon_red) · 들쭉날쭉한 앞머리. 부드럽게 각진 얼굴 · 크고 둥근 눈 · 가늘게 휜 눈썹 · 끝이 둥근 코 · 도톰하고 넓은 입술, 꿀빛 눈, 짙은 갈색 피부(deep_brown)에 윤기 나는 입술, 20대 초반의 사나운 인상(fierce)에 자랑스러운 표정. 얼굴 칸 다섯이 리우 사이버펑크 사람 · 빵 산 사이버펑크 사람과 모두 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 pixie_cut → lion_mane · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — cheeks high · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length shoulder",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -10069,9 +10131,10 @@
                     "body": "petite_voluptuous",
                     "hair": "messy_bun",
                     "hair_color": "jade_green",
-                    "bangs": "curtain"
+                    "bangs": "curtain",
+                    "hair_length": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→petite_voluptuous, hair lion_mane→messy_bun, hair_color neon_red→jade_green, bangs choppy→curtain, face_shape square_soft→baby_face, eyes round_large→monolid_long, brows arched_thin→straight_short, nose broad_soft→snub, lips full_wide→downturned, eye_color honey→ion_blue, impression fierce→glamorous, skin_tone deep_brown→warm_beige, eye_size large→medium, eye_tilt up→down, mark gloss→red_lip, cheeks high→-, eye_detail -→heavy_lids, sil exo_frame→street_samurai",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→petite_voluptuous, hair lion_mane→messy_bun, hair_color neon_red→jade_green, bangs choppy→curtain, face_shape square_soft→baby_face, eyes round_large→monolid_long, brows arched_thin→straight_short, nose broad_soft→snub, lips full_wide→downturned, eye_color honey→ion_blue, impression fierce→glamorous, skin_tone deep_brown→warm_beige, eye_size large→medium, eye_tilt up→down, mark gloss→red_lip, cheeks high→-, eye_detail -→heavy_lids, sil exo_frame→street_samurai · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -10144,9 +10207,10 @@
                   "body": "petite_voluptuous",
                   "hair": "side_ponytail",
                   "hair_color": "chestnut",
-                  "bangs": "parted"
+                  "bangs": "parted",
+                  "hair_length": "mid_back"
                 },
-                "why": "우림 언덕 카리오카 강의 샘물을 아치 위 물길로 도시 분수까지 이끄는 물길의 마법사 — 수도교는 1750년에 열려 카리오카 강의 물을 도시 분수로 날랐다. 리우 판타지의 해넘이 전령(풍만 · 보랏빛 구름 곱슬 · 달걀형)과 달리 작고 부드러운 사람. 작은 키에 가슴 · 엉덩이가 넉넉한 몸(petite_voluptuous) · 반만 묶어 내린 긴 머리(half_up) · 맑은 물빛 엷은 청록 머리(pale_aqua) · 가운데 가르마. 둥근 얼굴 · 크고 둥근 눈 · 조금 낮게 놓인 짙은 눈썹 · 작은 코 · 도톰하고 넓은 입술, 하늘빛 눈, 따뜻한 베이지 피부에 발그레한 볼, 20대 초반의 수줍은 인상에 다정한 표정. 얼굴 칸이 리우 판타지 사람 · 빵 산 · 코파카바나 판타지 사람과 넷 이상 다르다. 2026-11-23 인상 soft → shy(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 pale_aqua → chestnut, 헤어스타일 half_up → side_ponytail · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — face_shape round→baby_face, eyes round_large→doe, nose small_button→snub, eye_spacing wide, eye_detail aegyo_sal",
+                "why": "우림 언덕 카리오카 강의 샘물을 아치 위 물길로 도시 분수까지 이끄는 물길의 마법사 — 수도교는 1750년에 열려 카리오카 강의 물을 도시 분수로 날랐다. 리우 판타지의 해넘이 전령(풍만 · 보랏빛 구름 곱슬 · 달걀형)과 달리 작고 부드러운 사람. 작은 키에 가슴 · 엉덩이가 넉넉한 몸(petite_voluptuous) · 반만 묶어 내린 긴 머리(half_up) · 맑은 물빛 엷은 청록 머리(pale_aqua) · 가운데 가르마. 둥근 얼굴 · 크고 둥근 눈 · 조금 낮게 놓인 짙은 눈썹 · 작은 코 · 도톰하고 넓은 입술, 하늘빛 눈, 따뜻한 베이지 피부에 발그레한 볼, 20대 초반의 수줍은 인상에 다정한 표정. 얼굴 칸이 리우 판타지 사람 · 빵 산 · 코파카바나 판타지 사람과 넷 이상 다르다. 2026-11-23 인상 soft → shy(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 pale_aqua → chestnut, 헤어스타일 half_up → side_ponytail · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — face_shape round→baby_face, eyes round_large→doe, nose small_button→snub, eye_spacing wide, eye_detail aegyo_sal · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length mid_back",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -10169,9 +10233,11 @@
                     "body": "curvy_athletic",
                     "hair": "asymmetric_bob",
                     "hair_color": "iron_grey",
-                    "bangs": "side_swept"
+                    "bangs": "side_swept",
+                    "hair_length": "",
+                    "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→curvy_athletic, hair side_ponytail→asymmetric_bob, hair_color chestnut→iron_grey, bangs parted→side_swept, face_shape baby_face→oval, eyes doe→almond_wide, brows low_heavy→thick_arched, nose snub→upturned, lips full_wide→cat_mouth, eye_color sky_blue→storm_grey, impression shy→rugged, skin_tone warm_beige→golden_tan, eye_size large→medium, eye_tilt down→up, mark blush→freckles, cheeks -→full, eye_spacing wide→close, eye_detail aegyo_sal→long_lashes, sil mage_robe→wild_warrior",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→curvy_athletic, hair side_ponytail→asymmetric_bob, hair_color chestnut→iron_grey, bangs parted→side_swept, face_shape baby_face→oval, eyes doe→almond_wide, brows low_heavy→thick_arched, nose snub→upturned, lips full_wide→cat_mouth, eye_color sky_blue→storm_grey, impression shy→rugged, skin_tone warm_beige→golden_tan, eye_size large→medium, eye_tilt down→up, mark blush→freckles, cheeks -→full, eye_spacing wide→close, eye_detail aegyo_sal→long_lashes, sil mage_robe→wild_warrior · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움, parting deep_side",
                   "made": "2026-11-29"
                 }
               },
@@ -10231,9 +10297,10 @@
                   "body": "busty_slender",
                   "hair": "segmented_tail",
                   "hair_color": "burgundy",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "deep_side"
                 },
-                "why": "1896년 물길을 다한 수도교를 다리로 삼아 언덕 동네로 오르는 전차의 차장 — 그해 전차가 전기로 바뀌며 아치 위를 건너기 시작했고, 차는 옆이 트이고 나무 의자를 가로로 놓았으며 손님이 발판에 서기도 했다. 리우 스팀펑크의 곤돌라 조종사(작은 곡선 · 초록 낮은 포니테일 · 부드럽게 각진 얼굴)와 달리 날렵하고 맵시 있는 사람. 팔다리가 가늘고 가슴이 도드라진 몸(busty_slender) · 단정한 단발(bob) · 따뜻한 청동빛 머리(bronze) · 옆으로 넘긴 앞머리. 하트형 얼굴 · 눈꼬리가 올라간 가는 눈 · 날 선 눈썹 · 곧고 가는 코 · 가늘고 긴 입술, 흑연빛 회색 눈, 금빛 도는 밝은 피부(golden_tan)에 날개 눈매, 20대 후반의 날카로운 인상에 입을 다문 반쯤의 미소. 얼굴 칸 다섯이 리우 스팀펑크 사람 · 빵 산 · 코파카바나 스팀펑크 사람과 모두 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 bronze → burgundy, 헤어스타일 bob → segmented_tail · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — nose straight_narrow→pointed_tip, eye_detail long_lashes",
+                "why": "1896년 물길을 다한 수도교를 다리로 삼아 언덕 동네로 오르는 전차의 차장 — 그해 전차가 전기로 바뀌며 아치 위를 건너기 시작했고, 차는 옆이 트이고 나무 의자를 가로로 놓았으며 손님이 발판에 서기도 했다. 리우 스팀펑크의 곤돌라 조종사(작은 곡선 · 초록 낮은 포니테일 · 부드럽게 각진 얼굴)와 달리 날렵하고 맵시 있는 사람. 팔다리가 가늘고 가슴이 도드라진 몸(busty_slender) · 단정한 단발(bob) · 따뜻한 청동빛 머리(bronze) · 옆으로 넘긴 앞머리. 하트형 얼굴 · 눈꼬리가 올라간 가는 눈 · 날 선 눈썹 · 곧고 가는 코 · 가늘고 긴 입술, 흑연빛 회색 눈, 금빛 도는 밝은 피부(golden_tan)에 날개 눈매, 20대 후반의 날카로운 인상에 입을 다문 반쯤의 미소. 얼굴 칸 다섯이 리우 스팀펑크 사람 · 빵 산 · 코파카바나 스팀펑크 사람과 모두 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 bronze → burgundy, 헤어스타일 bob → segmented_tail · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — nose straight_narrow→pointed_tip, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -10255,9 +10322,10 @@
                     "body": "petite",
                     "hair": "double_buns",
                     "hair_color": "salt_white",
-                    "bangs": "straight"
+                    "bangs": "straight",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→petite, hair segmented_tail→double_buns, hair_color burgundy→salt_white, bangs side_swept→straight, face_shape heart→square_soft, eyes narrow_upturned→fox, brows angled_sharp→arched_thin, nose pointed_tip→straight_narrow, lips thin_long→heart_full, eye_color graphite_grey→crimson, impression sharp→coquettish, skin_tone golden_tan→warm_beige, eye_size medium→small, eye_tilt up→level, mark winged_liner→dark_lip, cheeks -→high, eye_detail long_lashes→aegyo_sal, sil top_hat_coat→clockwork_bodice",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→petite, hair segmented_tail→double_buns, hair_color burgundy→salt_white, bangs side_swept→straight, face_shape heart→square_soft, eyes narrow_upturned→fox, brows angled_sharp→arched_thin, nose pointed_tip→straight_narrow, lips thin_long→heart_full, eye_color graphite_grey→crimson, impression sharp→coquettish, skin_tone golden_tan→warm_beige, eye_size medium→small, eye_tilt up→level, mark winged_liner→dark_lip, cheeks -→high, eye_detail long_lashes→aegyo_sal, sil top_hat_coat→clockwork_bodice · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -10318,9 +10386,10 @@
                   "body": "voluptuous",
                   "hair": "braided_crown",
                   "hair_color": "cobalt_blue",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "deep_side"
                 },
-                "why": "1950년대부터 노래와 음악의 밤으로 이름난 라파에서 아치 아래 무대에 서는 두 세기 뒤의 밤 가수 — 라파엔 삼바 · 쇼루 무대가 이어진다. 리우 사이버펑크의 바테리아 지휘자(큰 키 곡선 · 크롬 무지개 언더컷 · 하트형 · 날 선 인상)와 달리 느긋하고 깊은 사람. 가슴 · 엉덩이 · 허벅지가 넉넉한 풍만한 몸(voluptuous) · 길게 내려오는 나선 곱슬(long_curly) · 유리 같은 윤이 도는 짙은 코발트 블루 머리(cobalt_blue) · 옆으로 넘긴 앞머리. 긴 얼굴 · 눈꼬리가 부드럽게 처진 눈 · 부드러운 둥근 눈썹 · 매부리코 · 작은 활 입술, 장밋빛 눈, 구릿빛 갈색 피부(bronze)에 짙은 입술, 30대 초반의 나른하게 퇴폐적인 인상(decadent)에 아련한 표정. 얼굴 칸이 리우 사이버펑크 사람 · 빵 산 · 코파카바나 사이버펑크 사람과 넷 이상 다르다. 2026-11-23 인상 languid → decadent(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 long_curly → braided_crown · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — cheeks lean, eye_detail heavy_lids",
+                "why": "1950년대부터 노래와 음악의 밤으로 이름난 라파에서 아치 아래 무대에 서는 두 세기 뒤의 밤 가수 — 라파엔 삼바 · 쇼루 무대가 이어진다. 리우 사이버펑크의 바테리아 지휘자(큰 키 곡선 · 크롬 무지개 언더컷 · 하트형 · 날 선 인상)와 달리 느긋하고 깊은 사람. 가슴 · 엉덩이 · 허벅지가 넉넉한 풍만한 몸(voluptuous) · 길게 내려오는 나선 곱슬(long_curly) · 유리 같은 윤이 도는 짙은 코발트 블루 머리(cobalt_blue) · 옆으로 넘긴 앞머리. 긴 얼굴 · 눈꼬리가 부드럽게 처진 눈 · 부드러운 둥근 눈썹 · 매부리코 · 작은 활 입술, 장밋빛 눈, 구릿빛 갈색 피부(bronze)에 짙은 입술, 30대 초반의 나른하게 퇴폐적인 인상(decadent)에 아련한 표정. 얼굴 칸이 리우 사이버펑크 사람 · 빵 산 · 코파카바나 사이버펑크 사람과 넷 이상 다르다. 2026-11-23 인상 languid → decadent(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔). · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 long_curly → braided_crown · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — cheeks lean, eye_detail heavy_lids · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -10342,9 +10411,10 @@
                     "body": "tall_statuesque",
                     "hair": "cloud_updo",
                     "hair_color": "white_gold",
-                    "bangs": "one_eye"
+                    "bangs": "one_eye",
+                    "parting": "off_center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→tall_statuesque, hair braided_crown→cloud_updo, hair_color cobalt_blue→white_gold, bangs side_swept→one_eye, face_shape long→round, eyes droopy_soft→sleepy, brows soft_round→straight_thick, nose aquiline→small_button, lips small_bow→wide_smile, eye_color rose→forest_green, impression decadent→provocative, skin_tone bronze→deep_brown, eye_size medium→small, eye_tilt down→level, mark dark_lip→smoky, cheeks lean→-, eye_detail heavy_lids→long_lashes, sil biolume_dress→oversized_techwear",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→tall_statuesque, hair braided_crown→cloud_updo, hair_color cobalt_blue→white_gold, bangs side_swept→one_eye, face_shape long→round, eyes droopy_soft→sleepy, brows soft_round→straight_thick, nose aquiline→small_button, lips small_bow→wide_smile, eye_color rose→forest_green, impression decadent→provocative, skin_tone bronze→deep_brown, eye_size medium→small, eye_tilt down→level, mark dark_lip→smoky, cheeks lean→-, eye_detail heavy_lids→long_lashes, sil biolume_dress→oversized_techwear · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
                   "made": "2026-11-29"
                 }
               },
@@ -11734,9 +11804,10 @@
                     "body": "curvy_athletic",
                     "hair": "lion_mane",
                     "hair_color": "wafer_iridescent",
-                    "bangs": "choppy"
+                    "bangs": "choppy",
+                    "hair_length": "shoulder"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→curvy_athletic, hair long_curly→lion_mane, hair_color terracotta→wafer_iridescent, bangs curtain→choppy, face_shape square_soft→diamond, eyes double_lid→sleepy, brows straight_thick→arched_thin, nose upturned→small_button, lips full_wide→m_lip, eye_color rose→forest_green, impression mischievous→elegant, skin_tone golden_tan→warm_beige, eye_size medium→large, eye_tilt level→down, mark mole_cheek→winged_liner, cheeks high→-, eye_spacing wide→-, sil elven_leaf→frost_witch",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→curvy_athletic, hair long_curly→lion_mane, hair_color terracotta→wafer_iridescent, bangs curtain→choppy, face_shape square_soft→diamond, eyes double_lid→sleepy, brows straight_thick→arched_thin, nose upturned→small_button, lips full_wide→m_lip, eye_color rose→forest_green, impression mischievous→elegant, skin_tone golden_tan→warm_beige, eye_size medium→large, eye_tilt level→down, mark mole_cheek→winged_liner, cheeks high→-, eye_spacing wide→-, sil elven_leaf→frost_witch · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length shoulder",
                   "made": "2026-11-29"
                 }
               },
@@ -11796,9 +11867,10 @@
                   "body": "hourglass",
                   "hair": "half_up",
                   "hair_color": "crimson",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "deep_side"
                 },
-                "why": "놋쇠 시계탑 아래 골동품 노점에서 확대경 하나로 값을 매기는 골동품 감정사 — 방콕 스팀펑크의 증기 툭툭 기관사(둥근 얼굴 · 백랍 은빛 셰그 · 곡선 몸)와 달리 도도하고 화려한 사람. 가슴 · 엉덩이가 풍성하고 허리가 잘록한 모래시계 몸(hourglass) · 반만 올려 묶은 긴 머리(half_up) · 골동 벨벳 같은 진홍 머리(crimson) · 옆으로 넘긴 앞머리(side_swept), 강철빛 파란 눈(steel_blue). 갸름하게 긴 얼굴(long) · 조금 둥근 아몬드 눈 · 둥근 눈썹 · 곧고 좁은 코 · 가늘고 자연스러운 폭의 입술, 따뜻한 베이지 피부(warm_beige)에 장밋빛 입술(red_lip), 20대 중반의 도도한 인상(haughty)에 자부심 어린 옅은 미소(proud). 실루엣은 탐정 케이프(detective_cape). 도시 스팀펑크와 얼굴 칸 다섯이 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, nose straight_narrow→pointed_tip, lips thin_long→downturned, eye_spacing close",
+                "why": "놋쇠 시계탑 아래 골동품 노점에서 확대경 하나로 값을 매기는 골동품 감정사 — 방콕 스팀펑크의 증기 툭툭 기관사(둥근 얼굴 · 백랍 은빛 셰그 · 곡선 몸)와 달리 도도하고 화려한 사람. 가슴 · 엉덩이가 풍성하고 허리가 잘록한 모래시계 몸(hourglass) · 반만 올려 묶은 긴 머리(half_up) · 골동 벨벳 같은 진홍 머리(crimson) · 옆으로 넘긴 앞머리(side_swept), 강철빛 파란 눈(steel_blue). 갸름하게 긴 얼굴(long) · 조금 둥근 아몬드 눈 · 둥근 눈썹 · 곧고 좁은 코 · 가늘고 자연스러운 폭의 입술, 따뜻한 베이지 피부(warm_beige)에 장밋빛 입술(red_lip), 20대 중반의 도도한 인상(haughty)에 자부심 어린 옅은 미소(proud). 실루엣은 탐정 케이프(detective_cape). 도시 스팀펑크와 얼굴 칸 다섯이 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, nose straight_narrow→pointed_tip, lips thin_long→downturned, eye_spacing close · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -11819,9 +11891,10 @@
                     "body": "athletic",
                     "hair": "braids",
                     "hair_color": "tempered_steel",
-                    "bangs": "straight"
+                    "bangs": "straight",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→athletic, hair half_up→braids, hair_color crimson→tempered_steel, bangs side_swept→straight, face_shape long→oval, eyes doe→monolid_long, brows soft_round→angled_sharp, nose pointed_tip→straight_narrow, lips downturned→cat_mouth, eye_color steel_blue→mint, impression haughty→boyish, skin_tone warm_beige→olive, eye_size medium→small, eye_tilt level→down, mark red_lip→bare, eye_spacing close→wide, sil detective_cape→ironclad",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→athletic, hair half_up→braids, hair_color crimson→tempered_steel, bangs side_swept→straight, face_shape long→oval, eyes doe→monolid_long, brows soft_round→angled_sharp, nose pointed_tip→straight_narrow, lips downturned→cat_mouth, eye_color steel_blue→mint, impression haughty→boyish, skin_tone warm_beige→olive, eye_size medium→small, eye_tilt level→down, mark red_lip→bare, eye_spacing close→wide, sil detective_cape→ironclad · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -11980,9 +12053,10 @@
                   "body": "tall_curvy",
                   "hair": "triple_tails",
                   "hair_color": "platinum_white",
-                  "bangs": "straight"
+                  "bangs": "straight",
+                  "hair_length": "mid_back"
                 },
-                "why": "날개탑 위 문서함을 지키며 해 뜰 녘 대로에 소식을 전하는 날개 전령 — 방콕 판타지의 등불 물길지기(다이아몬드형 · 무지갯빛 은발 옆머리 · 버들 곡선)와 달리 곧고 높이 선 신비로운 사람. 키가 크고 가슴 · 엉덩이가 풍성한 곡선 몸(tall_curvy) · 허리까지 곧게 떨어지는 긴 생머리(long_straight) · 서늘한 백금빛 흰머리(platinum_white — 해 뜰 녘 흰 돌 날개의 빛) · 일자로 자른 앞머리(straight), 금빛 눈(gold). 갸름하게 긴 얼굴 · 눈꼬리가 살짝 올라간 아몬드 눈 · 꺾인 눈썹(angled_sharp) · 곧고 좁은 코 · 가늘고 자연스러운 폭의 입술, 구릿빛 갈색 피부(bronze)에 스모키 눈화장(smoky), 20대 중반의 신비로운 인상(mysterious)에 고요한 얼굴(calm). 실루엣은 하늘 기사(winged). 도시 판타지와 얼굴 칸 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 long_straight → triple_tails · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows angled_sharp→thick_arched, lips thin_long→downturned, cheeks high",
+                "why": "날개탑 위 문서함을 지키며 해 뜰 녘 대로에 소식을 전하는 날개 전령 — 방콕 판타지의 등불 물길지기(다이아몬드형 · 무지갯빛 은발 옆머리 · 버들 곡선)와 달리 곧고 높이 선 신비로운 사람. 키가 크고 가슴 · 엉덩이가 풍성한 곡선 몸(tall_curvy) · 허리까지 곧게 떨어지는 긴 생머리(long_straight) · 서늘한 백금빛 흰머리(platinum_white — 해 뜰 녘 흰 돌 날개의 빛) · 일자로 자른 앞머리(straight), 금빛 눈(gold). 갸름하게 긴 얼굴 · 눈꼬리가 살짝 올라간 아몬드 눈 · 꺾인 눈썹(angled_sharp) · 곧고 좁은 코 · 가늘고 자연스러운 폭의 입술, 구릿빛 갈색 피부(bronze)에 스모키 눈화장(smoky), 20대 중반의 신비로운 인상(mysterious)에 고요한 얼굴(calm). 실루엣은 하늘 기사(winged). 도시 판타지와 얼굴 칸 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 long_straight → triple_tails · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows angled_sharp→thick_arched, lips thin_long→downturned, cheeks high · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length mid_back",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -12005,9 +12079,11 @@
                     "body": "athletic",
                     "hair": "voluminous",
                     "hair_color": "pewter",
-                    "bangs": "none"
+                    "bangs": "none",
+                    "hair_length": "waist",
+                    "parting": "none"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→athletic, hair triple_tails→voluminous, hair_color platinum_white→pewter, bangs straight→none, face_shape long→round, eyes narrow_upturned→almond_wide, brows thick_arched→angled_sharp, nose straight_narrow→small_button, lips downturned→cat_mouth, eye_color gold→crimson, impression mysterious→innocent, skin_tone bronze→warm_beige, eye_size medium→large, eye_tilt up→down, mark smoky→scar, cheeks high→-, eye_spacing -→wide, eye_detail -→aegyo_sal, sil winged→dragon_scale",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→athletic, hair triple_tails→voluminous, hair_color platinum_white→pewter, bangs straight→none, face_shape long→round, eyes narrow_upturned→almond_wide, brows thick_arched→angled_sharp, nose straight_narrow→small_button, lips downturned→cat_mouth, eye_color gold→crimson, impression mysterious→innocent, skin_tone bronze→warm_beige, eye_size medium→large, eye_tilt up→down, mark smoky→scar, cheeks high→-, eye_spacing -→wide, eye_detail -→aegyo_sal, sil winged→dragon_scale · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length waist, parting none",
                   "made": "2026-11-29"
                 }
               },
@@ -12067,9 +12143,10 @@
                   "body": "petite_voluptuous",
                   "hair": "long_layered",
                   "hair_color": "jet_black",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "deep_side"
                 },
-                "why": "날개탑 원형 교차로 가장자리 신호대에 서서 놋쇠 신호판으로 증기 삼륜 택시와 마차를 이끄는 교차로 신호 지휘수 — 방콕 스팀펑크의 증기 툭툭 기관사(둥근 얼굴 · 백랍 은빛 셰그 · 곡선 몸)와 달리 작고 당찬 사람. 키는 작아도 가슴 · 엉덩이가 아주 풍성한 몸(petite_voluptuous) · 한쪽 어깨로 넘긴 굵은 땋은 머리(side_braid) · 짙은 코발트 파랑 머리(cobalt_blue) · 옆으로 넘긴 앞머리(side_swept), 호박빛 눈(amber). 턱선이 부드럽게 모이는 얼굴(square_soft) · 살짝 깊은 눈매 · 가늘게 휜 눈썹 · 끝이 둥근 작은 코 · 도톰한 하트 입술, 금빛 도는 밝은 피부(golden_tan)에 날렵한 아이라인(winged_liner), 20대 초반의 당찬 인상(sassy)에 자신 있는 얼굴(confident). 실루엣은 하늘 선장 외투(officer_greatcoat). 도시 스팀펑크와 얼굴 칸 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 cobalt_blue → jet_black, 헤어스타일 side_braid → long_layered · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — nose small_button→snub, cheeks high",
+                "why": "날개탑 원형 교차로 가장자리 신호대에 서서 놋쇠 신호판으로 증기 삼륜 택시와 마차를 이끄는 교차로 신호 지휘수 — 방콕 스팀펑크의 증기 툭툭 기관사(둥근 얼굴 · 백랍 은빛 셰그 · 곡선 몸)와 달리 작고 당찬 사람. 키는 작아도 가슴 · 엉덩이가 아주 풍성한 몸(petite_voluptuous) · 한쪽 어깨로 넘긴 굵은 땋은 머리(side_braid) · 짙은 코발트 파랑 머리(cobalt_blue) · 옆으로 넘긴 앞머리(side_swept), 호박빛 눈(amber). 턱선이 부드럽게 모이는 얼굴(square_soft) · 살짝 깊은 눈매 · 가늘게 휜 눈썹 · 끝이 둥근 작은 코 · 도톰한 하트 입술, 금빛 도는 밝은 피부(golden_tan)에 날렵한 아이라인(winged_liner), 20대 초반의 당찬 인상(sassy)에 자신 있는 얼굴(confident). 실루엣은 하늘 선장 외투(officer_greatcoat). 도시 스팀펑크와 얼굴 칸 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 cobalt_blue → jet_black, 헤어스타일 side_braid → long_layered · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — nose small_button→snub, cheeks high · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -12091,9 +12168,11 @@
                     "body": "curvy_athletic",
                     "hair": "wolf_cut",
                     "hair_color": "platinum_blonde",
-                    "bangs": "choppy"
+                    "bangs": "choppy",
+                    "hair_length": "chin",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→curvy_athletic, hair long_layered→wolf_cut, hair_color jet_black→platinum_blonde, bangs side_swept→choppy, face_shape square_soft→oval, eyes deep_set→monolid_long, brows arched_thin→low_heavy, nose snub→pointed_tip, lips heart_full→wide_smile, eye_color amber→graphite_grey, impression sassy→elegant, skin_tone golden_tan→olive, eye_size medium→small, eye_tilt level→down, mark winged_liner→red_lip, cheeks high→full, eye_detail -→long_lashes, sil officer_greatcoat→opera_diva",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→curvy_athletic, hair long_layered→wolf_cut, hair_color jet_black→platinum_blonde, bangs side_swept→choppy, face_shape square_soft→oval, eyes deep_set→monolid_long, brows arched_thin→low_heavy, nose snub→pointed_tip, lips heart_full→wide_smile, eye_color amber→graphite_grey, impression sassy→elegant, skin_tone golden_tan→olive, eye_size medium→small, eye_tilt level→down, mark winged_liner→red_lip, cheeks high→full, eye_detail -→long_lashes, sil officer_greatcoat→opera_diva · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length chin, parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -12152,9 +12231,10 @@
                   "body": "lean_toned",
                   "hair": "cloud_updo",
                   "hair_color": "nitrogen_frost",
-                  "bangs": "one_eye"
+                  "bangs": "one_eye",
+                  "parting": "off_center"
                 },
-                "why": "밤마다 기념탑 받침의 낡은 돋을새김을 빛으로 되살려 살피는 기념탑 빛 복원가 — 방콕 사이버펑크의 긴 꼬리 배 조종사(달걀형 · 제논 은발 올백 · 단단한 굴곡 몸)와 달리 가늘고 아련한 사람. 허리가 가늘고 탄탄하며 가슴이 풍성한 몸(lean_toned — 아홉 사람 가운데 하나뿐인 날씬한 체형) · 한쪽을 밀고 길게 넘긴 머리(undercut_sweep) · 끝에 옅은 냉기가 서리는 서리 파랑 머리(nitrogen_frost) · 한쪽 눈을 덮는 긴 앞머리(one_eye), 옅은 시트린빛 눈(pale_citrine). 다이아몬드형 얼굴 · 눈꼬리가 부드럽게 처진 눈 · 자연스러운 숱의 곧은 눈썹 · 끝이 둥글고 자연스러운 폭의 코 · 자연스러운 폭의 도톰한 입술, 밝은 피부(fair)에 입가 점(mole_lip), 20대 중반의 아련한 인상(wistful)에 생각에 잠긴 얼굴(pensive). 실루엣은 반사 롱코트(long_raincoat). 도시 사이버펑크와 얼굴 칸 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 undercut_sweep → cloud_updo · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes droopy_soft→sleepy, brows straight_thick→straight_short",
+                "why": "밤마다 기념탑 받침의 낡은 돋을새김을 빛으로 되살려 살피는 기념탑 빛 복원가 — 방콕 사이버펑크의 긴 꼬리 배 조종사(달걀형 · 제논 은발 올백 · 단단한 굴곡 몸)와 달리 가늘고 아련한 사람. 허리가 가늘고 탄탄하며 가슴이 풍성한 몸(lean_toned — 아홉 사람 가운데 하나뿐인 날씬한 체형) · 한쪽을 밀고 길게 넘긴 머리(undercut_sweep) · 끝에 옅은 냉기가 서리는 서리 파랑 머리(nitrogen_frost) · 한쪽 눈을 덮는 긴 앞머리(one_eye), 옅은 시트린빛 눈(pale_citrine). 다이아몬드형 얼굴 · 눈꼬리가 부드럽게 처진 눈 · 자연스러운 숱의 곧은 눈썹 · 끝이 둥글고 자연스러운 폭의 코 · 자연스러운 폭의 도톰한 입술, 밝은 피부(fair)에 입가 점(mole_lip), 20대 중반의 아련한 인상(wistful)에 생각에 잠긴 얼굴(pensive). 실루엣은 반사 롱코트(long_raincoat). 도시 사이버펑크와 얼굴 칸 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 undercut_sweep → cloud_updo · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes droopy_soft→sleepy, brows straight_thick→straight_short · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -12176,9 +12256,10 @@
                     "body": "pear_curvy",
                     "hair": "topknot_tails",
                     "hair_color": "dark_iron",
-                    "bangs": "none"
+                    "bangs": "none",
+                    "parting": "center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→pear_curvy, hair cloud_updo→topknot_tails, hair_color nitrogen_frost→dark_iron, bangs one_eye→none, face_shape diamond→heart, eyes sleepy→fox, brows straight_short→faint, nose broad_soft→aquiline, lips full_wide→thin_long, eye_color pale_citrine→anodized_violet, impression wistful→cheerful, skin_tone fair→olive, eye_size medium→small, eye_tilt down→level, mark mole_lip→red_lip, cheeks -→high, eye_detail -→aegyo_sal, sil long_raincoat→stealth_suit",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→pear_curvy, hair cloud_updo→topknot_tails, hair_color nitrogen_frost→dark_iron, bangs one_eye→none, face_shape diamond→heart, eyes sleepy→fox, brows straight_short→faint, nose broad_soft→aquiline, lips full_wide→thin_long, eye_color pale_citrine→anodized_violet, impression wistful→cheerful, skin_tone fair→olive, eye_size medium→small, eye_tilt down→level, mark mole_lip→red_lip, cheeks -→high, eye_detail -→aegyo_sal, sil long_raincoat→stealth_suit · 2026-11-29 가르마 · 머리 길이(core v10) — parting center",
                   "made": "2026-11-29"
                 }
               },
@@ -12835,9 +12916,10 @@
                   "body": "busty_slender",
                   "hair": "drill_curls",
                   "hair_color": "sunset_pink",
-                  "bangs": "straight"
+                  "bangs": "straight",
+                  "hair_length": "shoulder"
                 },
-                "why": "두 세기 뒤 큰 시장에서 갓 딴 과일 · 생선을 정원 탑 집마다 하늘 길로 나르는 시장 하늘 배달꾼 — 장난기 많고 날랜 사람. 팔다리는 가늘고 가슴이 풍만한 몸(busty_slender) · 양쪽으로 높이 묶은 트윈테일(twin_tails — 날 때 바람에 날림) · 노을빛 분홍 머리(sunset_pink) · 곧은 앞머리, 눈은 장밋빛(rose). 달걀형 얼굴 · 둥근 아몬드 눈 · 부드러운 둥근 눈썹 · 끝이 살짝 들린 코 · 큐피드 활이 또렷한 입술, 흰 피부(fair)에 눈 밑 점(mole_eye), 20대 초반, 장난스러운 인상(mischievous)에 작은 능청 미소(mischievous). 바르셀로나 사이버펑크(하트형 · 은빛 옆 땋은 머리 · 근육 곡선) · 음악당 사이버펑크(긴 얼굴 · 서리빛 비대칭 단발 · 버들)와 얼굴 칸 다섯 · 머리 · 체형이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 twin_tails → drill_curls · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, lips small_bow→cat_mouth, cheeks full, eye_spacing wide",
+                "why": "두 세기 뒤 큰 시장에서 갓 딴 과일 · 생선을 정원 탑 집마다 하늘 길로 나르는 시장 하늘 배달꾼 — 장난기 많고 날랜 사람. 팔다리는 가늘고 가슴이 풍만한 몸(busty_slender) · 양쪽으로 높이 묶은 트윈테일(twin_tails — 날 때 바람에 날림) · 노을빛 분홍 머리(sunset_pink) · 곧은 앞머리, 눈은 장밋빛(rose). 달걀형 얼굴 · 둥근 아몬드 눈 · 부드러운 둥근 눈썹 · 끝이 살짝 들린 코 · 큐피드 활이 또렷한 입술, 흰 피부(fair)에 눈 밑 점(mole_eye), 20대 초반, 장난스러운 인상(mischievous)에 작은 능청 미소(mischievous). 바르셀로나 사이버펑크(하트형 · 은빛 옆 땋은 머리 · 근육 곡선) · 음악당 사이버펑크(긴 얼굴 · 서리빛 비대칭 단발 · 버들)와 얼굴 칸 다섯 · 머리 · 체형이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 twin_tails → drill_curls · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, lips small_bow→cat_mouth, cheeks full, eye_spacing wide · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length shoulder",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -12859,9 +12941,10 @@
                     "body": "lean_toned",
                     "hair": "floor_length",
                     "hair_color": "neon_red",
-                    "bangs": "parted"
+                    "bangs": "parted",
+                    "hair_length": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→lean_toned, hair drill_curls→floor_length, hair_color sunset_pink→neon_red, bangs straight→parted, face_shape oval→diamond, eyes doe→monolid_long, brows soft_round→arched_thin, nose upturned→straight_narrow, lips cat_mouth→thin_long, eye_color rose→rust_amber, impression mischievous→soft, skin_tone fair→golden_tan, eye_size large→medium, eye_tilt level→up, mark mole_eye→red_lip, cheeks full→-, eye_spacing wide→-, sil sky_courier→layered_street",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→lean_toned, hair drill_curls→floor_length, hair_color sunset_pink→neon_red, bangs straight→parted, face_shape oval→diamond, eyes doe→monolid_long, brows soft_round→arched_thin, nose upturned→straight_narrow, lips cat_mouth→thin_long, eye_color rose→rust_amber, impression mischievous→soft, skin_tone fair→golden_tan, eye_size large→medium, eye_tilt level→up, mark mole_eye→red_lip, cheeks full→-, eye_spacing wide→-, sil sky_courier→layered_street · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -12932,9 +13015,10 @@
                   "body": "curvy_athletic",
                   "hair": "messy_bun",
                   "hair_color": "chestnut",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "off_center"
                 },
-                "why": "붉은 벽돌 큰 문에서 온 나라의 사절을 맞아 월계관을 건네는 왕도의 전령 — 당당하고 반듯한 사람. 탄탄하면서 가슴 · 엉덩이가 둥근 몸(curvy_athletic) · 높이 묶은 긴 포니테일(ponytail) · 문의 벽돌을 닮은 유약 테라코타빛 갈색 머리(terracotta) · 옆으로 넘긴 앞머리, 눈은 강철빛 푸른(steel_blue). 광대가 부드럽게 선 다이아몬드형 얼굴 · 부드럽게 깊은 눈 · 또렷하게 각진 눈썹 · 콧대가 곧고 가는 코 · 가늘고 긴 입술, 올리브빛 피부에 맨 얼굴(bare), 20대 중반, 자신 있는 인상(confident)에 다문 입의 자부심 어린 얼굴(proud). 바르셀로나 판타지(긴 달걀형 · 물빛 반묶음 · 버들 곡선) · 음악당 판타지(달걀형 · 와인빛 인어 웨이브 · 풍만) · 보케리아 판타지(둥근 얼굴 · 주황 나선 컬 · 서양배 곡선)와 얼굴 칸 다섯 · 머리 · 체형이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 terracotta → chestnut, 헤어스타일 ponytail → messy_bun · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows angled_sharp→thick_arched, nose straight_narrow→pointed_tip, lips thin_long→downturned",
+                "why": "붉은 벽돌 큰 문에서 온 나라의 사절을 맞아 월계관을 건네는 왕도의 전령 — 당당하고 반듯한 사람. 탄탄하면서 가슴 · 엉덩이가 둥근 몸(curvy_athletic) · 높이 묶은 긴 포니테일(ponytail) · 문의 벽돌을 닮은 유약 테라코타빛 갈색 머리(terracotta) · 옆으로 넘긴 앞머리, 눈은 강철빛 푸른(steel_blue). 광대가 부드럽게 선 다이아몬드형 얼굴 · 부드럽게 깊은 눈 · 또렷하게 각진 눈썹 · 콧대가 곧고 가는 코 · 가늘고 긴 입술, 올리브빛 피부에 맨 얼굴(bare), 20대 중반, 자신 있는 인상(confident)에 다문 입의 자부심 어린 얼굴(proud). 바르셀로나 판타지(긴 달걀형 · 물빛 반묶음 · 버들 곡선) · 음악당 판타지(달걀형 · 와인빛 인어 웨이브 · 풍만) · 보케리아 판타지(둥근 얼굴 · 주황 나선 컬 · 서양배 곡선)와 얼굴 칸 다섯 · 머리 · 체형이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 terracotta → chestnut, 헤어스타일 ponytail → messy_bun · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows angled_sharp→thick_arched, nose straight_narrow→pointed_tip, lips thin_long→downturned · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -12955,9 +13039,10 @@
                     "body": "tall_statuesque",
                     "hair": "asymmetric_bob",
                     "hair_color": "violet_white",
-                    "bangs": "one_eye"
+                    "bangs": "one_eye",
+                    "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→tall_statuesque, hair messy_bun→asymmetric_bob, hair_color chestnut→violet_white, bangs side_swept→one_eye, face_shape diamond→oval, eyes deep_set→droopy_soft, brows thick_arched→arched_thin, nose pointed_tip→straight_narrow, lips downturned→cat_mouth, eye_color steel_blue→pale_citrine, impression confident→fierce, skin_tone olive→porcelain, eye_size medium→small, eye_tilt level→down, mark bare→sun_kissed, cheeks -→high, sil noble_coat→paladin_cape",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→tall_statuesque, hair messy_bun→asymmetric_bob, hair_color chestnut→violet_white, bangs side_swept→one_eye, face_shape diamond→oval, eyes deep_set→droopy_soft, brows thick_arched→arched_thin, nose pointed_tip→straight_narrow, lips downturned→cat_mouth, eye_color steel_blue→pale_citrine, impression confident→fierce, skin_tone olive→porcelain, eye_size medium→small, eye_tilt level→down, mark bare→sun_kissed, cheeks -→high, sil noble_coat→paladin_cape · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
                   "made": "2026-11-29"
                 }
               },
@@ -13019,9 +13104,10 @@
                   "body": "curvy",
                   "hair": "finger_waves",
                   "hair_color": "dark_auburn",
-                  "bangs": "none"
+                  "bangs": "none",
+                  "parting": "center"
                 },
-                "why": "박람회 정문을 지나온 출품자들에게 놋쇠 메달과 월계관을 건네는 시상 진행자 — 무대 위에서 시선을 끄는 관능적인 사람. 굴곡 있는 몸(curvy) · 턱선까지 윤기 나게 물결친 핑거 웨이브(finger_waves) · 금발(golden_blonde) · 앞머리 없음, 눈은 폭풍빛 회색(storm_grey). 갸름하게 긴 얼굴 · 눈꼬리가 살짝 올라간 아몬드 눈 · 눈 위에 조금 낮게 놓인 짙은 눈썹 · 끝이 살짝 들린 코 · 도톰하고 자연스러운 폭의 입술에 짙은 입술 색(dark_lip), 도자기빛 피부, 20대 중반, 관능적인 인상(seductive)에 나른한 눈매(sensual). 바르셀로나 스팀펑크(다이아몬드형 · 무쇠빛 풍성한 머리 · 모래시계) · 음악당(하트형 · 삼나무빛 올림머리) · 보케리아(부드러운 각진 얼굴 · 청동빛 땋은 머리) 스팀펑크와 얼굴 칸 다섯 · 머리 · 체형이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 golden_blonde → dark_auburn · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, cheeks lean, eye_spacing wide, eye_detail heavy_lids",
+                "why": "박람회 정문을 지나온 출품자들에게 놋쇠 메달과 월계관을 건네는 시상 진행자 — 무대 위에서 시선을 끄는 관능적인 사람. 굴곡 있는 몸(curvy) · 턱선까지 윤기 나게 물결친 핑거 웨이브(finger_waves) · 금발(golden_blonde) · 앞머리 없음, 눈은 폭풍빛 회색(storm_grey). 갸름하게 긴 얼굴 · 눈꼬리가 살짝 올라간 아몬드 눈 · 눈 위에 조금 낮게 놓인 짙은 눈썹 · 끝이 살짝 들린 코 · 도톰하고 자연스러운 폭의 입술에 짙은 입술 색(dark_lip), 도자기빛 피부, 20대 중반, 관능적인 인상(seductive)에 나른한 눈매(sensual). 바르셀로나 스팀펑크(다이아몬드형 · 무쇠빛 풍성한 머리 · 모래시계) · 음악당(하트형 · 삼나무빛 올림머리) · 보케리아(부드러운 각진 얼굴 · 청동빛 땋은 머리) 스팀펑크와 얼굴 칸 다섯 · 머리 · 체형이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 golden_blonde → dark_auburn · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, cheeks lean, eye_spacing wide, eye_detail heavy_lids · 2026-11-29 가르마 · 머리 길이(core v10) — parting center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -13044,9 +13130,10 @@
                     "body": "athletic",
                     "hair": "flipped_shoulder",
                     "hair_color": "selenium_ruby",
-                    "bangs": "choppy"
+                    "bangs": "choppy",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→athletic, hair finger_waves→flipped_shoulder, hair_color dark_auburn→selenium_ruby, bangs none→choppy, face_shape long→round, eyes fox→almond_wide, brows low_heavy→soft_round, nose upturned→broad_soft, lips full_wide→small_bow, eye_color storm_grey→chartreuse, impression seductive→elegant, skin_tone porcelain→golden_tan, eye_size medium→large, eye_tilt up→level, mark dark_lip→bare, cheeks lean→-, eye_spacing wide→-, eye_detail heavy_lids→long_lashes, sil top_hat_coat→explorer",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→athletic, hair finger_waves→flipped_shoulder, hair_color dark_auburn→selenium_ruby, bangs none→choppy, face_shape long→round, eyes fox→almond_wide, brows low_heavy→soft_round, nose upturned→broad_soft, lips full_wide→small_bow, eye_color storm_grey→chartreuse, impression seductive→elegant, skin_tone porcelain→golden_tan, eye_size medium→large, eye_tilt up→level, mark dark_lip→bare, cheeks lean→-, eye_spacing wide→-, eye_detail heavy_lids→long_lashes, sil top_hat_coat→explorer · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -13106,9 +13193,10 @@
                   "body": "tall_curvy",
                   "hair": "undercut_sweep",
                   "hair_color": "white_gold",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "off_center"
                 },
-                "why": "두 세기 뒤 개선문에서 바다 건너 · 궤도에서 온 여행자를 맞는 하늘 항구의 맞이 안내자 — 침착하고 시원한 사람. 키가 크고 가슴 · 엉덩이가 풍만한 굴곡(tall_curvy) · 한쪽을 밀어 올린 언더컷 위로 쓸어 넘긴 긴 머리(undercut_sweep) · 끝이 빛나는 흰 금빛 머리(white_gold) · 옆으로 넘긴 앞머리, 눈은 옅은 민트(mint). 턱선이 부드럽게 둥글어지는 얼굴 · 자연스러운 크기의 아몬드 눈 · 가늘게 휜 눈썹 · 부드러운 매부리 코 · 도톰한 하트 입술, 금빛 도는 밝은 피부에 맨 얼굴(bare), 20대 초반, 시원한 인상(cool)에 자신 있는 얼굴(confident). 바르셀로나 사이버펑크(하트형 · 은빛 옆 땋은 머리 · 근육 곡선) · 음악당(긴 얼굴 · 서리빛 비대칭 단발) · 보케리아(달걀형 · 노을분홍 트윈테일) 사이버펑크와 얼굴 칸 다섯 · 머리 · 체형이 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes almond_wide→double_lid, brows arched_thin→faint, mark bare→sun_kissed, eye_detail long_lashes",
+                "why": "두 세기 뒤 개선문에서 바다 건너 · 궤도에서 온 여행자를 맞는 하늘 항구의 맞이 안내자 — 침착하고 시원한 사람. 키가 크고 가슴 · 엉덩이가 풍만한 굴곡(tall_curvy) · 한쪽을 밀어 올린 언더컷 위로 쓸어 넘긴 긴 머리(undercut_sweep) · 끝이 빛나는 흰 금빛 머리(white_gold) · 옆으로 넘긴 앞머리, 눈은 옅은 민트(mint). 턱선이 부드럽게 둥글어지는 얼굴 · 자연스러운 크기의 아몬드 눈 · 가늘게 휜 눈썹 · 부드러운 매부리 코 · 도톰한 하트 입술, 금빛 도는 밝은 피부에 맨 얼굴(bare), 20대 초반, 시원한 인상(cool)에 자신 있는 얼굴(confident). 바르셀로나 사이버펑크(하트형 · 은빛 옆 땋은 머리 · 근육 곡선) · 음악당(긴 얼굴 · 서리빛 비대칭 단발) · 보케리아(달걀형 · 노을분홍 트윈테일) 사이버펑크와 얼굴 칸 다섯 · 머리 · 체형이 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes almond_wide→double_lid, brows arched_thin→faint, mark bare→sun_kissed, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -13129,9 +13217,11 @@
                     "body": "pear_curvy",
                     "hair": "twin_tails",
                     "hair_color": "pole_tipped",
-                    "bangs": "parted"
+                    "bangs": "parted",
+                    "hair_length": "mid_back",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→pear_curvy, hair undercut_sweep→twin_tails, hair_color white_gold→pole_tipped, bangs side_swept→parted, face_shape square_soft→baby_face, eyes double_lid→monolid_long, brows faint→straight_short, nose aquiline→small_button, lips heart_full→wide_smile, eye_color mint→leaf_green, impression cool→elegant, skin_tone golden_tan→warm_beige, eye_size medium→small, eye_tilt level→down, mark sun_kissed→mole_eye, eye_detail long_lashes→heavy_lids, sil orbital_pilot→long_raincoat",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→pear_curvy, hair undercut_sweep→twin_tails, hair_color white_gold→pole_tipped, bangs side_swept→parted, face_shape square_soft→baby_face, eyes double_lid→monolid_long, brows faint→straight_short, nose aquiline→small_button, lips heart_full→wide_smile, eye_color mint→leaf_green, impression cool→elegant, skin_tone golden_tan→warm_beige, eye_size medium→small, eye_tilt level→down, mark sun_kissed→mole_eye, eye_detail long_lashes→heavy_lids, sil orbital_pilot→long_raincoat · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length mid_back, parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -13803,9 +13893,10 @@
                   "body": "voluptuous",
                   "hair": "side_ponytail",
                   "hair_color": "chlorine_green",
-                  "bangs": "straight"
+                  "bangs": "straight",
+                  "hair_length": "mid_back"
                 },
-                "why": "오스트레일리아에서 가장 오래된 과학 기관인 식물원을 두 세기 뒤로 옮긴, 정원 아래 살아 있는 종자 보관소와 생체 빛 숲을 돌보는 생명 정원의 관리자 — 느리고 관능적인 사람. 가슴 · 엉덩이 · 허벅지가 넉넉한 풍만한 몸(voluptuous) · 뺨 길이 옆머리를 일자로 자른 히메 컷(hime_cut) · 안개처럼 비치는 연한 연둣빛 머리(chlorine_green) · 일자 앞머리(straight). 부드럽게 각진 얼굴 · 깊은 눈매 · 가늘게 휜 눈썹 · 끝이 살짝 들린 코 · 가늘고 자연스러운 폭의 입술, 옅은 보랏빛 눈(violet), 짙은 갈색 피부(deep_brown)에 윤기 나는 입술(gloss), 20대 중반, 관능적인 인상(seductive)에 나른하게 유혹하는 표정(sensual). 시드니 사이버펑크 구조대장과 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르고, 이 도시 다른 랜드마크 사이버펑크 사람과도 얼굴 칸 다섯이 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 hime_cut → side_ponytail · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips thin_long→downturned, cheeks high, eye_spacing wide",
+                "why": "오스트레일리아에서 가장 오래된 과학 기관인 식물원을 두 세기 뒤로 옮긴, 정원 아래 살아 있는 종자 보관소와 생체 빛 숲을 돌보는 생명 정원의 관리자 — 느리고 관능적인 사람. 가슴 · 엉덩이 · 허벅지가 넉넉한 풍만한 몸(voluptuous) · 뺨 길이 옆머리를 일자로 자른 히메 컷(hime_cut) · 안개처럼 비치는 연한 연둣빛 머리(chlorine_green) · 일자 앞머리(straight). 부드럽게 각진 얼굴 · 깊은 눈매 · 가늘게 휜 눈썹 · 끝이 살짝 들린 코 · 가늘고 자연스러운 폭의 입술, 옅은 보랏빛 눈(violet), 짙은 갈색 피부(deep_brown)에 윤기 나는 입술(gloss), 20대 중반, 관능적인 인상(seductive)에 나른하게 유혹하는 표정(sensual). 시드니 사이버펑크 구조대장과 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르고, 이 도시 다른 랜드마크 사이버펑크 사람과도 얼굴 칸 다섯이 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 hime_cut → side_ponytail · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips thin_long→downturned, cheeks high, eye_spacing wide · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length mid_back",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -13827,9 +13918,11 @@
                     "body": "hourglass",
                     "hair": "braided_crown",
                     "hair_color": "basalt_sulfur",
-                    "bangs": "side_swept"
+                    "bangs": "side_swept",
+                    "hair_length": "",
+                    "parting": "off_center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→hourglass, hair side_ponytail→braided_crown, hair_color chlorine_green→basalt_sulfur, bangs straight→side_swept, face_shape square_soft→heart, eyes deep_set→round_large, brows arched_thin→faint, nose upturned→straight_narrow, lips downturned→m_lip, eye_color violet→sapphire, impression seductive→dreamy, skin_tone deep_brown→bronze, eye_size medium→large, eye_tilt up→level, mark gloss→scar, cheeks high→-, eye_spacing wide→-, sil biolume_dress→hacker_cloak",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→hourglass, hair side_ponytail→braided_crown, hair_color chlorine_green→basalt_sulfur, bangs straight→side_swept, face_shape square_soft→heart, eyes deep_set→round_large, brows arched_thin→faint, nose upturned→straight_narrow, lips downturned→m_lip, eye_color violet→sapphire, impression seductive→dreamy, skin_tone deep_brown→bronze, eye_size medium→large, eye_tilt up→level, mark gloss→scar, cheeks high→-, eye_spacing wide→-, sil biolume_dress→hacker_cloak · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움, parting off_center",
                   "made": "2026-11-29"
                 }
               },
@@ -13925,9 +14018,10 @@
                     "body": "lanky",
                     "hair": "hime_cut",
                     "hair_color": "ombre_azure",
-                    "bangs": "side_swept"
+                    "bangs": "side_swept",
+                    "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→lanky, hair topknot_tails→hime_cut, hair_color salt_white→ombre_azure, bangs parted→side_swept, face_shape long→heart, eyes narrow_upturned→almond_wide, brows thick_arched→angled_sharp, nose aquiline→straight_narrow, lips thin_long→downturned, eye_color ice_blue→peach, impression icy→languid, skin_tone warm_beige→porcelain, eye_size medium→large, eye_tilt up→level, mark winged_liner→smoky, cheeks -→high, eye_spacing close→-, sil gown_armor→dark_spiked",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→lanky, hair topknot_tails→hime_cut, hair_color salt_white→ombre_azure, bangs parted→side_swept, face_shape long→heart, eyes narrow_upturned→almond_wide, brows thick_arched→angled_sharp, nose aquiline→straight_narrow, lips thin_long→downturned, eye_color ice_blue→peach, impression icy→languid, skin_tone warm_beige→porcelain, eye_size medium→large, eye_tilt up→level, mark winged_liner→smoky, cheeks -→high, eye_spacing close→-, sil gown_armor→dark_spiked · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
                   "made": "2026-11-29"
                 }
               },
@@ -13996,9 +14090,10 @@
                   "body": "curvy",
                   "hair": "braided_crown",
                   "hair_color": "strawberry_blonde",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "off_center"
                 },
-                "why": "1906년부터 배들이 크로노미터를 맞추도록 날마다 오후 1시에 쏘는 시보포(2차 대전 때 멈췄다가 1986년 다시)와 1857년부터 잰 조수 기록을 가스등 동화로 옮긴, 섬 요새의 시보포 포수이자 물때 기록관 — 자부심 높고 콧대 센 사람. 굴곡 있는 몸(curvy) · 어깨 길이에서 끝이 바깥으로 뻗친 머리(flipped_shoulder) · 불꽃빛 주황 머리(flame_orange — 포의 불) · 옆으로 넘긴 앞머리. 둥근 얼굴 · 깊은 눈매 · 부드러운 둥근 눈썹 · 끝이 둥근 작은 코 · 도톰한 하트 입술, 남빛 눈(navy — 항구 물빛), 햇볕에 그을린 금빛 피부(golden_tan)에 스모키 눈화장(smoky), 20대 초반, 도도한 인상(haughty)에 자랑스러운 표정(proud). 시드니 스팀펑크 리벳 장인과 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르고, 이 도시 다른 랜드마크 스팀펑크 사람과도 얼굴 칸 다섯이 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 flame_orange → strawberry_blonde, 헤어스타일 flipped_shoulder → braided_crown · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — nose small_button→snub, eye_spacing close",
+                "why": "1906년부터 배들이 크로노미터를 맞추도록 날마다 오후 1시에 쏘는 시보포(2차 대전 때 멈췄다가 1986년 다시)와 1857년부터 잰 조수 기록을 가스등 동화로 옮긴, 섬 요새의 시보포 포수이자 물때 기록관 — 자부심 높고 콧대 센 사람. 굴곡 있는 몸(curvy) · 어깨 길이에서 끝이 바깥으로 뻗친 머리(flipped_shoulder) · 불꽃빛 주황 머리(flame_orange — 포의 불) · 옆으로 넘긴 앞머리. 둥근 얼굴 · 깊은 눈매 · 부드러운 둥근 눈썹 · 끝이 둥근 작은 코 · 도톰한 하트 입술, 남빛 눈(navy — 항구 물빛), 햇볕에 그을린 금빛 피부(golden_tan)에 스모키 눈화장(smoky), 20대 초반, 도도한 인상(haughty)에 자랑스러운 표정(proud). 시드니 스팀펑크 리벳 장인과 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르고, 이 도시 다른 랜드마크 스팀펑크 사람과도 얼굴 칸 다섯이 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 flame_orange → strawberry_blonde, 헤어스타일 flipped_shoulder → braided_crown · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — nose small_button→snub, eye_spacing close · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -14020,9 +14115,11 @@
                     "body": "petite_curvy",
                     "hair": "low_ponytail",
                     "hair_color": "zinc_spangle",
-                    "bangs": "none"
+                    "bangs": "none",
+                    "hair_length": "waist",
+                    "parting": "center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 2): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→petite_curvy, hair braided_crown→low_ponytail, hair_color strawberry_blonde→zinc_spangle, bangs side_swept→none, face_shape round→diamond, eyes deep_set→doe, brows soft_round→arched_thin, nose snub→upturned, lips heart_full→wide_smile, eye_color navy→tyrian_purple, impression haughty→wistful, skin_tone golden_tan→fair, eye_size medium→large, eye_tilt level→down, mark smoky→dark_lip, eye_spacing close→wide, eye_detail -→aegyo_sal, sil naval_officer→alchemist_coat",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 2): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→petite_curvy, hair braided_crown→low_ponytail, hair_color strawberry_blonde→zinc_spangle, bangs side_swept→none, face_shape round→diamond, eyes deep_set→doe, brows soft_round→arched_thin, nose snub→upturned, lips heart_full→wide_smile, eye_color navy→tyrian_purple, impression haughty→wistful, skin_tone golden_tan→fair, eye_size medium→large, eye_tilt level→down, mark smoky→dark_lip, eye_spacing close→wide, eye_detail -→aegyo_sal, sil naval_officer→alchemist_coat · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length waist, parting center",
                   "made": "2026-11-29"
                 }
               },
@@ -14083,9 +14180,10 @@
                   "body": "lean_toned",
                   "hair": "undercut_sweep",
                   "hair_color": "beryl_aqua",
-                  "bangs": "none"
+                  "bangs": "none",
+                  "parting": "deep_side"
                 },
-                "why": "1857년부터 이 섬에서 잰 조수 높이가 지금도 뉴사우스웨일스 조수표의 기준이 된다는 것을 두 세기 뒤로 옮긴, 항구의 바다 높이를 지켜보고 방조 장벽을 다루는 물때 파수꾼 — 속을 알 수 없이 고요한 사람. 날씬하고 단단한 몸에 가슴이 풍만한 몸(lean_toned — 이 도시 랜드마크 아홉 가운데 마른 쪽 체형은 이 하나) · 한쪽을 밀고 긴 머리를 옆으로 넘긴 언더컷(undercut_sweep) · 수정처럼 빛이 꺾이는 옅은 아쿠아마린 머리(beryl_aqua — 항구 물빛) · 앞머리 없음. 갸름한 달걀형 얼굴 · 자연스러운 아몬드 눈 · 곧고 숱 있는 눈썹 · 끝이 둥근 자연스러운 폭의 코 · 큐피드 활이 또렷한 입술, 청록 눈(teal), 올리브 피부(olive)에 눈 밑 점(mole_eye), 20대 초반, 신비로운 인상(mysterious)에 차분한 표정(calm). 시드니 사이버펑크 구조대장과 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르고, 이 도시 다른 랜드마크 사이버펑크 사람과도 얼굴 칸 다섯이 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes almond_wide→double_lid, brows straight_thick→straight_short, lips small_bow→m_lip, mark mole_eye→mole_cheek, cheeks full, eye_detail heavy_lids",
+                "why": "1857년부터 이 섬에서 잰 조수 높이가 지금도 뉴사우스웨일스 조수표의 기준이 된다는 것을 두 세기 뒤로 옮긴, 항구의 바다 높이를 지켜보고 방조 장벽을 다루는 물때 파수꾼 — 속을 알 수 없이 고요한 사람. 날씬하고 단단한 몸에 가슴이 풍만한 몸(lean_toned — 이 도시 랜드마크 아홉 가운데 마른 쪽 체형은 이 하나) · 한쪽을 밀고 긴 머리를 옆으로 넘긴 언더컷(undercut_sweep) · 수정처럼 빛이 꺾이는 옅은 아쿠아마린 머리(beryl_aqua — 항구 물빛) · 앞머리 없음. 갸름한 달걀형 얼굴 · 자연스러운 아몬드 눈 · 곧고 숱 있는 눈썹 · 끝이 둥근 자연스러운 폭의 코 · 큐피드 활이 또렷한 입술, 청록 눈(teal), 올리브 피부(olive)에 눈 밑 점(mole_eye), 20대 초반, 신비로운 인상(mysterious)에 차분한 표정(calm). 시드니 사이버펑크 구조대장과 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르고, 이 도시 다른 랜드마크 사이버펑크 사람과도 얼굴 칸 다섯이 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes almond_wide→double_lid, brows straight_thick→straight_short, lips small_bow→m_lip, mark mole_eye→mole_cheek, cheeks full, eye_detail heavy_lids · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -14107,9 +14205,10 @@
                     "body": "willowy_curvy",
                     "hair": "windswept_long",
                     "hair_color": "dark_auburn",
-                    "bangs": "side_swept"
+                    "bangs": "side_swept",
+                    "parting": "off_center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→willowy_curvy, hair undercut_sweep→windswept_long, hair_color beryl_aqua→dark_auburn, bangs none→side_swept, face_shape oval→baby_face, eyes double_lid→fox, brows straight_short→straight_thick, nose broad_soft→small_button, lips m_lip→cat_mouth, eye_color teal→anodized_violet, impression mysterious→decadent, skin_tone olive→fair, eye_size large→small, eye_tilt down→level, mark mole_cheek→mole_lip, cheeks full→-, eye_detail heavy_lids→long_lashes, sil exo_frame→street_samurai",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→willowy_curvy, hair undercut_sweep→windswept_long, hair_color beryl_aqua→dark_auburn, bangs none→side_swept, face_shape oval→baby_face, eyes double_lid→fox, brows straight_short→straight_thick, nose broad_soft→small_button, lips m_lip→cat_mouth, eye_color teal→anodized_violet, impression mysterious→decadent, skin_tone olive→fair, eye_size large→small, eye_tilt down→level, mark mole_cheek→mole_lip, cheeks full→-, eye_detail heavy_lids→long_lashes, sil exo_frame→street_samurai · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
                   "made": "2026-11-29"
                 }
               },
@@ -14608,9 +14707,10 @@
                   "body": "petite_curvy",
                   "hair": "side_braid",
                   "hair_color": "crimson",
-                  "bangs": "choppy"
+                  "bangs": "choppy",
+                  "hair_length": "mid_back"
                 },
-                "why": "광장 한가운데의 빈 받침(소칼로 — 「받침」이라는 이름은 세우다 만 독립 기념탑의 받침에서 왔다)에 올라 축제를 여는 음유 전령 — 당차고 말솜씨 좋은 사람. 작은 몸에 가슴과 엉덩이가 둥근 작은 굴곡 몸(petite_curvy) · 한쪽 어깨로 땋아 내린 굵은 땋은 머리(side_braid) · 축제 깃발 같은 진홍 머리(crimson) · 들쭉날쭉한 앞머리(choppy) · 끈 조임 튜닉과 짧은 망토 · 장화 위 겹친 짧은 치마의 음유시인형(bard)으로 실루엣이 가볍게 움직인다. 둥근 얼굴 · 눈꼬리가 살짝 올라간 눈 · 날 선 눈썹 · 끝이 살짝 들린 코 · 도톰한 입술, 꿀빛 눈(honey), 구릿빛 피부(bronze)에 붉은 입술(red_lip), 20대 초반, 당찬 인상(sassy)에 장난스러운 미소(playful — 입은 다문다). 멕시코시티 판타지 꽃배 여왕과 얼굴 칸 다섯이 다 다르고, 차풀테펙 성 · 우체국 궁전 판타지 사람과도 다섯이 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, eye_spacing wide, eye_detail long_lashes",
+                "why": "광장 한가운데의 빈 받침(소칼로 — 「받침」이라는 이름은 세우다 만 독립 기념탑의 받침에서 왔다)에 올라 축제를 여는 음유 전령 — 당차고 말솜씨 좋은 사람. 작은 몸에 가슴과 엉덩이가 둥근 작은 굴곡 몸(petite_curvy) · 한쪽 어깨로 땋아 내린 굵은 땋은 머리(side_braid) · 축제 깃발 같은 진홍 머리(crimson) · 들쭉날쭉한 앞머리(choppy) · 끈 조임 튜닉과 짧은 망토 · 장화 위 겹친 짧은 치마의 음유시인형(bard)으로 실루엣이 가볍게 움직인다. 둥근 얼굴 · 눈꼬리가 살짝 올라간 눈 · 날 선 눈썹 · 끝이 살짝 들린 코 · 도톰한 입술, 꿀빛 눈(honey), 구릿빛 피부(bronze)에 붉은 입술(red_lip), 20대 초반, 당찬 인상(sassy)에 장난스러운 미소(playful — 입은 다문다). 멕시코시티 판타지 꽃배 여왕과 얼굴 칸 다섯이 다 다르고, 차풀테펙 성 · 우체국 궁전 판타지 사람과도 다섯이 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, eye_spacing wide, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length mid_back",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -14632,9 +14732,11 @@
                     "body": "willowy_curvy",
                     "hair": "chignon",
                     "hair_color": "jet_black",
-                    "bangs": "one_eye"
+                    "bangs": "one_eye",
+                    "hair_length": "",
+                    "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→willowy_curvy, hair side_braid→chignon, hair_color crimson→jet_black, bangs choppy→one_eye, face_shape round→baby_face, eyes fox→sleepy, brows angled_sharp→low_heavy, nose upturned→pointed_tip, lips full_wide→cat_mouth, eye_color honey→sapphire, impression sassy→mysterious, skin_tone bronze→fair, eye_size medium→large, eye_tilt up→level, mark red_lip→mole_eye, eye_spacing wide→close, eye_detail long_lashes→aegyo_sal, sil bard→wild_warrior",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→willowy_curvy, hair side_braid→chignon, hair_color crimson→jet_black, bangs choppy→one_eye, face_shape round→baby_face, eyes fox→sleepy, brows angled_sharp→low_heavy, nose upturned→pointed_tip, lips full_wide→cat_mouth, eye_color honey→sapphire, impression sassy→mysterious, skin_tone bronze→fair, eye_size medium→large, eye_tilt up→level, mark red_lip→mole_eye, eye_spacing wide→close, eye_detail long_lashes→aegyo_sal, sil bard→wild_warrior · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움, parting deep_side",
                   "made": "2026-11-29"
                 }
               },
@@ -14695,9 +14797,10 @@
                   "body": "strong_curvy",
                   "hair": "double_buns",
                   "hair_color": "honey_brown",
-                  "bangs": "none"
+                  "bangs": "none",
+                  "parting": "center"
                 },
-                "why": "광장의 겨울 스케이트장(2007년 겨울 처음 3200㎡ 남짓 깔고 그 뒤 여러 해 다시 깔았다)을 가스등 세계로 옮긴, 증기 냉각 빙판의 빙상 곡예사 — 1878년 광장 정원에 들어선 음악당과 전차 정거장도 배경에 둔다. 사람들 앞에서 곁눈질하며 미끄러지는 새침하고 장난스러운 사람. 어깨가 넓고 단단한 근육에 가슴과 엉덩이가 풍만한 몸(strong_curvy) · 짧게 헝클인 픽시 컷(pixie_cut) · 끝이 옅은 파랑인 서리빛 흰 머리(ice_white — 빙판) · 앞머리 없이 이마를 드러냄(none) · 연미복과 조끼 · 짧은 하의와 긴 장화의 연미복 마술사형(top_hat_coat — 무대 곡예사)으로 실루엣이 경쾌하다. 달걀형 얼굴 · 자연스러운 크기의 아몬드 눈 · 부드러운 둥근 눈썹 · 끝이 둥근 자연스러운 폭의 코 · 입꼬리가 잘 올라가는 입, 하늘빛 눈(azure), 따뜻한 베이지 피부(warm_beige)에 주근깨(freckles — 동양 쪽이 아니라 그대로), 20대 중반, 새침 인상(coquettish)에 입을 다문 즐거운 미소(amused). 멕시코시티 스팀펑크 유리 막 기관사와 얼굴 칸 다섯이 다 다르고, 차풀테펙 성 · 우체국 궁전 스팀펑크 사람과도 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 ice_white → honey_brown, 헤어스타일 pixie_cut → double_buns · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes almond_wide→double_lid, cheeks full, eye_detail aegyo_sal",
+                "why": "광장의 겨울 스케이트장(2007년 겨울 처음 3200㎡ 남짓 깔고 그 뒤 여러 해 다시 깔았다)을 가스등 세계로 옮긴, 증기 냉각 빙판의 빙상 곡예사 — 1878년 광장 정원에 들어선 음악당과 전차 정거장도 배경에 둔다. 사람들 앞에서 곁눈질하며 미끄러지는 새침하고 장난스러운 사람. 어깨가 넓고 단단한 근육에 가슴과 엉덩이가 풍만한 몸(strong_curvy) · 짧게 헝클인 픽시 컷(pixie_cut) · 끝이 옅은 파랑인 서리빛 흰 머리(ice_white — 빙판) · 앞머리 없이 이마를 드러냄(none) · 연미복과 조끼 · 짧은 하의와 긴 장화의 연미복 마술사형(top_hat_coat — 무대 곡예사)으로 실루엣이 경쾌하다. 달걀형 얼굴 · 자연스러운 크기의 아몬드 눈 · 부드러운 둥근 눈썹 · 끝이 둥근 자연스러운 폭의 코 · 입꼬리가 잘 올라가는 입, 하늘빛 눈(azure), 따뜻한 베이지 피부(warm_beige)에 주근깨(freckles — 동양 쪽이 아니라 그대로), 20대 중반, 새침 인상(coquettish)에 입을 다문 즐거운 미소(amused). 멕시코시티 스팀펑크 유리 막 기관사와 얼굴 칸 다섯이 다 다르고, 차풀테펙 성 · 우체국 궁전 스팀펑크 사람과도 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 ice_white → honey_brown, 헤어스타일 pixie_cut → double_buns · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes almond_wide→double_lid, cheeks full, eye_detail aegyo_sal · 2026-11-29 가르마 · 머리 길이(core v10) — parting center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -14720,9 +14823,10 @@
                     "body": "broad_strong",
                     "hair": "braids",
                     "hair_color": "ink_green",
-                    "bangs": "straight"
+                    "bangs": "straight",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→broad_strong, hair double_buns→braids, hair_color honey_brown→ink_green, bangs none→straight, face_shape oval→long, eyes double_lid→round_large, brows soft_round→straight_short, nose broad_soft→aquiline, lips wide_smile→heart_full, eye_color azure→ice_blue, impression coquettish→femme_fatale, skin_tone warm_beige→bronze, eye_size medium→large, eye_tilt level→up, mark freckles→gloss, cheeks full→high, eye_spacing -→close, eye_detail aegyo_sal→long_lashes, sil top_hat_coat→ringmaster",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→broad_strong, hair double_buns→braids, hair_color honey_brown→ink_green, bangs none→straight, face_shape oval→long, eyes double_lid→round_large, brows soft_round→straight_short, nose broad_soft→aquiline, lips wide_smile→heart_full, eye_color azure→ice_blue, impression coquettish→femme_fatale, skin_tone warm_beige→bronze, eye_size medium→large, eye_tilt level→up, mark freckles→gloss, cheeks full→high, eye_spacing -→close, eye_detail aegyo_sal→long_lashes, sil top_hat_coat→ringmaster · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -14783,9 +14887,10 @@
                   "body": "busty_slender",
                   "hair": "twin_tails",
                   "hair_color": "permanganate",
-                  "bangs": "straight"
+                  "bangs": "straight",
+                  "hair_length": "waist"
                 },
-                "why": "광장의 큰 무료 공연(문서가 적는 광장 최다 관객은 2026년 40만 명 넘게)을 두 세기 뒤로 옮긴, 광장 위 빛의 무대에서 노래하는 가수 — 군중을 한눈에 홀리는 사람(가수 · 공연 이름은 싣지 않는다). 팔다리가 가늘고 가슴이 풍만한 몸(busty_slender) · 높이 묶은 트윈테일(twin_tails) · 짙은 보라에서 끝으로 갈수록 장밋빛 분홍이 되는 머리(permanganate — 멕시코 분홍) · 일자 앞머리(straight) · 짧은 무대 상의 · 빛나는 층 치마 · 마이크 헤드셋의 사이버 아이돌 무대형(cyber_idol)으로 실루엣이 반짝인다. 하트형 얼굴 · 동그란 큰 눈 · 가늘게 휜 눈썹 · 끝이 둥근 작은 코 · 하트 입술, 장밋빛 눈(rose), 금빛 도는 밝은 피부(golden_tan)에 날개 아이라인(winged_liner), 20대 초반, 섹시 인상(seductive)에 나른히 내리뜬 눈(sensual). 멕시코시티 사이버펑크 하늘 배달부와 얼굴 칸 다섯이 다 다르고, 차풀테펙 성 · 우체국 궁전 사이버펑크 사람과도 다섯이 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, brows arched_thin→faint, nose small_button→snub, lips heart_full→m_lip, cheeks high, eye_spacing wide",
+                "why": "광장의 큰 무료 공연(문서가 적는 광장 최다 관객은 2026년 40만 명 넘게)을 두 세기 뒤로 옮긴, 광장 위 빛의 무대에서 노래하는 가수 — 군중을 한눈에 홀리는 사람(가수 · 공연 이름은 싣지 않는다). 팔다리가 가늘고 가슴이 풍만한 몸(busty_slender) · 높이 묶은 트윈테일(twin_tails) · 짙은 보라에서 끝으로 갈수록 장밋빛 분홍이 되는 머리(permanganate — 멕시코 분홍) · 일자 앞머리(straight) · 짧은 무대 상의 · 빛나는 층 치마 · 마이크 헤드셋의 사이버 아이돌 무대형(cyber_idol)으로 실루엣이 반짝인다. 하트형 얼굴 · 동그란 큰 눈 · 가늘게 휜 눈썹 · 끝이 둥근 작은 코 · 하트 입술, 장밋빛 눈(rose), 금빛 도는 밝은 피부(golden_tan)에 날개 아이라인(winged_liner), 20대 초반, 섹시 인상(seductive)에 나른히 내리뜬 눈(sensual). 멕시코시티 사이버펑크 하늘 배달부와 얼굴 칸 다섯이 다 다르고, 차풀테펙 성 · 우체국 궁전 사이버펑크 사람과도 다섯이 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, brows arched_thin→faint, nose small_button→snub, lips heart_full→m_lip, cheeks high, eye_spacing wide · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length waist",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -14807,9 +14912,11 @@
                     "body": "athletic",
                     "hair": "segmented_tail",
                     "hair_color": "lime",
-                    "bangs": "none"
+                    "bangs": "none",
+                    "hair_length": "",
+                    "parting": "none"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→athletic, hair twin_tails→segmented_tail, hair_color permanganate→lime, bangs straight→none, face_shape heart→diamond, eyes doe→droopy_soft, brows faint→arched_thin, nose snub→small_button, lips m_lip→small_bow, eye_color rose→navy, impression seductive→shy, skin_tone golden_tan→olive, eye_size large→small, eye_tilt level→down, mark winged_liner→smoky, cheeks high→-, eye_spacing wide→-, sil cyber_idol→sky_courier",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→athletic, hair twin_tails→segmented_tail, hair_color permanganate→lime, bangs straight→none, face_shape heart→diamond, eyes doe→droopy_soft, brows faint→arched_thin, nose snub→small_button, lips m_lip→small_bow, eye_color rose→navy, impression seductive→shy, skin_tone golden_tan→olive, eye_size large→small, eye_tilt level→down, mark winged_liner→smoky, cheeks high→-, eye_spacing wide→-, sil cyber_idol→sky_courier · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움, parting none",
                   "made": "2026-11-29"
                 }
               },
@@ -14881,9 +14988,10 @@
                   "body": "voluptuous",
                   "hair": "tilted_bun",
                   "hair_color": "caramel",
-                  "bangs": "side_swept"
+                  "bangs": "side_swept",
+                  "parting": "off_center"
                 },
-                "why": "1907년 연 뒤 한 번도 쉬지 않은 우체국 궁전(「코레오 마요르」 — 큰 우체국)을 신화 세계로 옮긴 전령 길드의 우편 총관 — 왕도의 모든 소식을 쥔 도도한 사람. 가슴 · 엉덩이 · 허벅지가 넉넉하게 굽이치는 풍만한 몸(voluptuous) · 풍성하게 부푼 머리(voluminous) · 반투명에 가까운 밝은 돌(치루카) 겉벽을 닮은 진줏빛 흰 머리(pearl_white) · 옆으로 넘긴 앞머리(side_swept) · 무릎 아래 긴 코트와 견장 · 장화의 귀족 장교 코트형(noble_coat)으로 실루엣이 곧고 권위 있다. 하트형 얼굴 · 동그란 큰 눈 · 자연스러운 숱의 곧은 눈썹 · 곧고 가는 코 · 가늘고 자연스러운 폭의 입술, 호박빛 눈(amber), 흰 피부(fair)에 짙은 베리빛 입술(dark_lip), 20대 중반, 도도한 인상(haughty)에 입을 다문 당당한 얼굴(proud). 멕시코시티 판타지 꽃배 여왕과 얼굴 칸 다섯이 다 다르고, 차풀테펙 성 · 소칼로 판타지 사람과도 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 pearl_white → caramel, 헤어스타일 voluminous → tilted_bun · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, brows straight_thick→straight_short, eye_detail long_lashes",
+                "why": "1907년 연 뒤 한 번도 쉬지 않은 우체국 궁전(「코레오 마요르」 — 큰 우체국)을 신화 세계로 옮긴 전령 길드의 우편 총관 — 왕도의 모든 소식을 쥔 도도한 사람. 가슴 · 엉덩이 · 허벅지가 넉넉하게 굽이치는 풍만한 몸(voluptuous) · 풍성하게 부푼 머리(voluminous) · 반투명에 가까운 밝은 돌(치루카) 겉벽을 닮은 진줏빛 흰 머리(pearl_white) · 옆으로 넘긴 앞머리(side_swept) · 무릎 아래 긴 코트와 견장 · 장화의 귀족 장교 코트형(noble_coat)으로 실루엣이 곧고 권위 있다. 하트형 얼굴 · 동그란 큰 눈 · 자연스러운 숱의 곧은 눈썹 · 곧고 가는 코 · 가늘고 자연스러운 폭의 입술, 호박빛 눈(amber), 흰 피부(fair)에 짙은 베리빛 입술(dark_lip), 20대 중반, 도도한 인상(haughty)에 입을 다문 당당한 얼굴(proud). 멕시코시티 판타지 꽃배 여왕과 얼굴 칸 다섯이 다 다르고, 차풀테펙 성 · 소칼로 판타지 사람과도 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 pearl_white → caramel, 헤어스타일 voluminous → tilted_bun · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes round_large→doe, brows straight_thick→straight_short, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -14905,9 +15013,10 @@
                     "body": "hourglass",
                     "hair": "segmented_tail",
                     "hair_color": "royal_blue",
-                    "bangs": "choppy"
+                    "bangs": "choppy",
+                    "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→hourglass, hair tilted_bun→segmented_tail, hair_color caramel→royal_blue, bangs side_swept→choppy, face_shape heart→diamond, eyes doe→monolid_long, brows straight_short→arched_thin, nose straight_narrow→snub, lips thin_long→cat_mouth, eye_color amber→sodium_yellow, impression haughty→mature, skin_tone fair→olive, eye_size large→medium, eye_tilt level→up, mark dark_lip→mole_eye, eye_spacing -→wide, eye_detail long_lashes→heavy_lids, sil noble_coat→shadow_dancer",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→hourglass, hair tilted_bun→segmented_tail, hair_color caramel→royal_blue, bangs side_swept→choppy, face_shape heart→diamond, eyes doe→monolid_long, brows straight_short→arched_thin, nose straight_narrow→snub, lips thin_long→cat_mouth, eye_color amber→sodium_yellow, impression haughty→mature, skin_tone fair→olive, eye_size large→medium, eye_tilt level→up, mark dark_lip→mole_eye, eye_spacing -→wide, eye_detail long_lashes→heavy_lids, sil noble_coat→shadow_dancer · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
                   "made": "2026-11-29"
                 }
               },
@@ -15055,9 +15164,10 @@
                   "body": "lean_toned",
                   "hair": "slicked_back",
                   "hair_color": "cobalt_blue",
-                  "bangs": "none"
+                  "bangs": "none",
+                  "parting": "none"
                 },
-                "why": "1907년부터 쉬지 않은 우체국 궁전을 두 세기 뒤로 옮긴, 도시 메시지 중추의 관제관 — 빛의 메시지를 모두 가르면서도 종이 편지를 끝까지 지키는 차가운 사람. 허리가 가늘고 단단하며 복근이 은은히 드러나고 가슴이 풍만한 탄탄한 몸(lean_toned — 아홉 사람 가운데 하나뿐인 가는 체형) · 매끈하게 넘긴 올백(slicked_back) · 유리 같은 윤기의 짙은 코발트 파랑 머리(cobalt_blue) · 앞머리 없음(none) · 날 선 어깨에 높은 칼라 · 가는 발광 선의 기업 정장형(corporate_sleek)으로 실루엣이 곧다. 갸름하게 긴 얼굴 · 눈꼬리가 살짝 올라간 눈 · 날 선 눈썹 · 끝이 둥근 자연스러운 폭의 코 · 큐피드 활 입술, 강철빛 파랑 눈(steel_blue), 구릿빛 피부(bronze)에 맨 얼굴(bare), 20대 중반, 냉미녀 인상(icy)에 옅고 차가운 미소(cold_smile). 멕시코시티 사이버펑크 하늘 배달부와 얼굴 칸 다섯이 다 다르고, 차풀테펙 성 · 소칼로 사이버펑크 사람과도 다섯이 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, lips small_bow→m_lip, cheeks lean",
+                "why": "1907년부터 쉬지 않은 우체국 궁전을 두 세기 뒤로 옮긴, 도시 메시지 중추의 관제관 — 빛의 메시지를 모두 가르면서도 종이 편지를 끝까지 지키는 차가운 사람. 허리가 가늘고 단단하며 복근이 은은히 드러나고 가슴이 풍만한 탄탄한 몸(lean_toned — 아홉 사람 가운데 하나뿐인 가는 체형) · 매끈하게 넘긴 올백(slicked_back) · 유리 같은 윤기의 짙은 코발트 파랑 머리(cobalt_blue) · 앞머리 없음(none) · 날 선 어깨에 높은 칼라 · 가는 발광 선의 기업 정장형(corporate_sleek)으로 실루엣이 곧다. 갸름하게 긴 얼굴 · 눈꼬리가 살짝 올라간 눈 · 날 선 눈썹 · 끝이 둥근 자연스러운 폭의 코 · 큐피드 활 입술, 강철빛 파랑 눈(steel_blue), 구릿빛 피부(bronze)에 맨 얼굴(bare), 20대 중반, 냉미녀 인상(icy)에 옅고 차가운 미소(cold_smile). 멕시코시티 사이버펑크 하늘 배달부와 얼굴 칸 다섯이 다 다르고, 차풀테펙 성 · 소칼로 사이버펑크 사람과도 다섯이 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, lips small_bow→m_lip, cheeks lean · 2026-11-29 가르마 · 머리 길이(core v10) — parting none",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -15079,9 +15189,10 @@
                     "body": "broad_strong",
                     "hair": "braided_crown",
                     "hair_color": "lavender",
-                    "bangs": "one_eye"
+                    "bangs": "one_eye",
+                    "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→broad_strong, hair slicked_back→braided_crown, hair_color cobalt_blue→lavender, bangs none→one_eye, face_shape long→baby_face, eyes fox→round_large, brows angled_sharp→faint, nose broad_soft→pointed_tip, lips m_lip→small_bow, eye_color steel_blue→blue_flame, impression icy→soft, skin_tone bronze→warm_beige, eye_size medium→large, eye_tilt up→down, mark bare→sun_kissed, cheeks lean→-, eye_detail -→aegyo_sal, sil corporate_sleek→cropped_jacket",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→broad_strong, hair slicked_back→braided_crown, hair_color cobalt_blue→lavender, bangs none→one_eye, face_shape long→baby_face, eyes fox→round_large, brows angled_sharp→faint, nose broad_soft→pointed_tip, lips m_lip→small_bow, eye_color steel_blue→blue_flame, impression icy→soft, skin_tone bronze→warm_beige, eye_size medium→large, eye_tilt up→down, mark bare→sun_kissed, cheeks lean→-, eye_detail -→aegyo_sal, sil corporate_sleek→cropped_jacket · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
                   "made": "2026-11-29"
                 }
               },
@@ -21740,9 +21851,10 @@
               "body": "petite_voluptuous",
               "hair": "lion_mane",
               "hair_color": "burgundy",
-              "bangs": "choppy"
+              "bangs": "choppy",
+              "hair_length": "shoulder"
             },
-            "why": "옛 구역 회랑의 검은 철 레이스로 제 갑옷을 벼린 대장장이 기사 — 밤마다 철 레이스 회랑을 걷는 사납고 날 선 사람. 키는 작지만 가슴 · 엉덩이가 풍만한 몸(petite_voluptuous — 나눔표 몫, 각진 가시 판금 아래 굴곡) · 크게 부풀어 퍼진 사자 갈기 머리(lion_mane — 가시 갑옷 위로 터지듯) · 짙은 와인빛 버건디 머리(burgundy — 나눔표 몫, 검은 쇠와 대비) · 삐죽한 앞머리(choppy) · 각지고 가시 돋친 어두운 판금과 끝이 찢긴 긴 망토(dark_spiked — 나눔표 몫)로 실루엣은 날카롭게 선다. 긴 얼굴 · 길게 뻗은 홑꺼풀 눈 · 가늘게 휜 눈썹 · 부드럽고 넓은 코 · 입꼬리가 쉽게 올라가는 입, 불씨빛 눈(ember — 대장간 불), 구릿빛 피부(bronze)에 날개 아이라인(winged_liner), 20대 중반, 사나운 인상(fierce)에 다 안다는 비웃는 미소(knowing_smirk — 입은 다문다), 눈꼬리는 위로(up). 스팀펑크(다이아몬드형 · 보라 볼륨 컬 · 모래시계 · 따뜻한 베이지) · 사이버펑크(부드러운 각진 얼굴 · 레몬 언더컷 · 날씬 탄탄 · 짙은 갈색)와 얼굴 칸 셋 이상 · 머리 · 체형 · 피부가 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — cheeks lean, eye_spacing close",
+            "why": "옛 구역 회랑의 검은 철 레이스로 제 갑옷을 벼린 대장장이 기사 — 밤마다 철 레이스 회랑을 걷는 사납고 날 선 사람. 키는 작지만 가슴 · 엉덩이가 풍만한 몸(petite_voluptuous — 나눔표 몫, 각진 가시 판금 아래 굴곡) · 크게 부풀어 퍼진 사자 갈기 머리(lion_mane — 가시 갑옷 위로 터지듯) · 짙은 와인빛 버건디 머리(burgundy — 나눔표 몫, 검은 쇠와 대비) · 삐죽한 앞머리(choppy) · 각지고 가시 돋친 어두운 판금과 끝이 찢긴 긴 망토(dark_spiked — 나눔표 몫)로 실루엣은 날카롭게 선다. 긴 얼굴 · 길게 뻗은 홑꺼풀 눈 · 가늘게 휜 눈썹 · 부드럽고 넓은 코 · 입꼬리가 쉽게 올라가는 입, 불씨빛 눈(ember — 대장간 불), 구릿빛 피부(bronze)에 날개 아이라인(winged_liner), 20대 중반, 사나운 인상(fierce)에 다 안다는 비웃는 미소(knowing_smirk — 입은 다문다), 눈꼬리는 위로(up). 스팀펑크(다이아몬드형 · 보라 볼륨 컬 · 모래시계 · 따뜻한 베이지) · 사이버펑크(부드러운 각진 얼굴 · 레몬 언더컷 · 날씬 탄탄 · 짙은 갈색)와 얼굴 칸 셋 이상 · 머리 · 체형 · 피부가 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — cheeks lean, eye_spacing close · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length shoulder",
             "reface": "2026-11-29",
             "alt": {
               "face": {
@@ -21764,9 +21876,11 @@
                 "body": "tall_statuesque",
                 "hair": "giant_braid",
                 "hair_color": "potash_lilac",
-                "bangs": "one_eye"
+                "bangs": "one_eye",
+                "hair_length": "",
+                "parting": "deep_side"
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→tall_statuesque, hair lion_mane→giant_braid, hair_color burgundy→potash_lilac, bangs choppy→one_eye, face_shape long→heart, eyes monolid_long→fox, brows arched_thin→faint, nose broad_soft→snub, lips wide_smile→m_lip, eye_color ember→iridescent, impression fierce→shy, skin_tone bronze→olive, eye_size medium→small, eye_tilt up→level, mark winged_liner→red_lip, cheeks lean→high, eye_spacing close→wide, sil dark_spiked→frost_witch",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→tall_statuesque, hair lion_mane→giant_braid, hair_color burgundy→potash_lilac, bangs choppy→one_eye, face_shape long→heart, eyes monolid_long→fox, brows arched_thin→faint, nose broad_soft→snub, lips wide_smile→m_lip, eye_color ember→iridescent, impression fierce→shy, skin_tone bronze→olive, eye_size medium→small, eye_tilt up→level, mark winged_liner→red_lip, cheeks lean→high, eye_spacing close→wide, sil dark_spiked→frost_witch · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움, parting deep_side",
               "made": "2026-11-29"
             }
           },
@@ -21837,9 +21951,11 @@
               "body": "hourglass",
               "hair": "voluminous",
               "hair_color": "vivid_purple",
-              "bangs": "side_swept"
+              "bangs": "side_swept",
+              "hair_length": "waist",
+              "parting": "off_center"
             },
-            "why": "옛 오페라 극장 카니발 무도회의 디바 — 노래를 앞두고 큰 계단 꼭대기에서 가면 무도객을 내려다보는 나른하고 퇴폐적인 사람. 가슴 · 엉덩이가 풍만하고 허리가 잘록한 모래시계 몸(hourglass — 나눔표 몫, 어깨 드러난 드레스) · 크게 부풀린 볼륨 컬(voluminous — 깃털 관 아래 화려한 무대 머리) · 짙은 보라 머리(vivid_purple — 나눔표 몫, 아무 도시도 안 쓴 색, 마디그라 보라) · 옆으로 넘긴 앞머리(side_swept) · 어깨가 드러난 긴 드레스 · 팔꿈치 위 긴 장갑 · 높은 깃털 관(opera_diva — 나눔표 몫)으로 실루엣은 길고 반짝이게 선다. 다이아몬드형 얼굴 · 길게 뻗은 홑꺼풀 눈 · 부드럽게 둥근 눈썹 · 콧대가 선 매부리코 · 작은 활 모양 입술, 에메랄드 눈(emerald — 마디그라 초록), 따뜻한 베이지 피부(warm_beige)에 입가 점(mole_lip), 20대 중반, 퇴폐적인 인상(decadent)에 입을 다문 채 나른하게 내리뜬 눈(sensual). 판타지(긴 얼굴 · 버건디 사자 갈기 · 작고 풍만 · 구릿빛) · 사이버펑크(부드러운 각진 얼굴 · 레몬 언더컷 · 날씬 탄탄 · 짙은 갈색)와 얼굴 칸 셋 이상 · 머리 · 체형 · 피부가 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips small_bow→cat_mouth, eye_spacing wide, eye_detail heavy_lids",
+            "why": "옛 오페라 극장 카니발 무도회의 디바 — 노래를 앞두고 큰 계단 꼭대기에서 가면 무도객을 내려다보는 나른하고 퇴폐적인 사람. 가슴 · 엉덩이가 풍만하고 허리가 잘록한 모래시계 몸(hourglass — 나눔표 몫, 어깨 드러난 드레스) · 크게 부풀린 볼륨 컬(voluminous — 깃털 관 아래 화려한 무대 머리) · 짙은 보라 머리(vivid_purple — 나눔표 몫, 아무 도시도 안 쓴 색, 마디그라 보라) · 옆으로 넘긴 앞머리(side_swept) · 어깨가 드러난 긴 드레스 · 팔꿈치 위 긴 장갑 · 높은 깃털 관(opera_diva — 나눔표 몫)으로 실루엣은 길고 반짝이게 선다. 다이아몬드형 얼굴 · 길게 뻗은 홑꺼풀 눈 · 부드럽게 둥근 눈썹 · 콧대가 선 매부리코 · 작은 활 모양 입술, 에메랄드 눈(emerald — 마디그라 초록), 따뜻한 베이지 피부(warm_beige)에 입가 점(mole_lip), 20대 중반, 퇴폐적인 인상(decadent)에 입을 다문 채 나른하게 내리뜬 눈(sensual). 판타지(긴 얼굴 · 버건디 사자 갈기 · 작고 풍만 · 구릿빛) · 사이버펑크(부드러운 각진 얼굴 · 레몬 언더컷 · 날씬 탄탄 · 짙은 갈색)와 얼굴 칸 셋 이상 · 머리 · 체형 · 피부가 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips small_bow→cat_mouth, eye_spacing wide, eye_detail heavy_lids · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length waist, parting off_center",
             "reface": "2026-11-29",
             "alt": {
               "face": {
@@ -21862,9 +21978,11 @@
                 "body": "curvy",
                 "hair": "slicked_back",
                 "hair_color": "rain_grey",
-                "bangs": "none"
+                "bangs": "none",
+                "hair_length": "",
+                "parting": "none"
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→curvy, hair voluminous→slicked_back, hair_color vivid_purple→rain_grey, bangs side_swept→none, face_shape diamond→oval, eyes monolid_long→narrow_upturned, brows soft_round→thick_arched, nose aquiline→small_button, lips cat_mouth→full_wide, eye_color emerald→rose, impression decadent→fierce, skin_tone warm_beige→deep_brown, eye_size medium→small, eye_tilt up→level, mark mole_lip→smoky, cheeks -→high, eye_spacing wide→close, eye_detail heavy_lids→long_lashes, sil opera_diva→alchemist_coat",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→curvy, hair voluminous→slicked_back, hair_color vivid_purple→rain_grey, bangs side_swept→none, face_shape diamond→oval, eyes monolid_long→narrow_upturned, brows soft_round→thick_arched, nose aquiline→small_button, lips cat_mouth→full_wide, eye_color emerald→rose, impression decadent→fierce, skin_tone warm_beige→deep_brown, eye_size medium→small, eye_tilt up→level, mark mole_lip→smoky, cheeks -→high, eye_spacing wide→close, eye_detail heavy_lids→long_lashes, sil opera_diva→alchemist_coat · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움, parting none",
               "made": "2026-11-29"
             }
           },
@@ -21923,9 +22041,10 @@
               "body": "lean_toned",
               "hair": "undercut_sweep",
               "hair_color": "lemon_yellow",
-              "bangs": "none"
+              "bangs": "none",
+              "parting": "off_center"
             },
-            "why": "두 세기 뒤 음악 거리 발코니의 그림자 트럼펫 연주자 — 몸은 어둠에 녹이고 트럼펫 소리로만 아래 밴드에 답하는 나른하고 고요한 사람. 날씬하고 탄탄한 허리에 가슴은 풍만한 몸(lean_toned — 나눔표 몫, 이 도시에서 하나뿐인 마른 체형) · 옆을 밀고 위를 넘긴 언더컷(undercut_sweep — 두건 아래로 걸리지 않는 머리) · 레몬 노랑 머리(lemon_yellow — 나눔표 몫, 트럼펫 놋쇠 빛) · 앞머리 없음(none) · 무광 보디슈트와 두건 · 빛을 휘게 하는 판(stealth_suit — 나눔표 몫)으로 실루엣은 어둠에 녹는다. 부드럽게 각진 얼굴 · 눈꼬리 처진 순한 눈 · 부드럽게 둥근 눈썹 · 살짝 들린 코 · 가늘고 긴 입술, 옅은 황수정빛 눈(pale_citrine), 짙은 갈색 피부(deep_brown)에 윤기 입술(gloss), 20대 초반, 나른한 인상(languid)에 아련한 표정(wistful), 눈은 크게(large) · 눈꼬리는 아래로(down). 판타지(긴 얼굴 · 버건디 사자 갈기 · 작고 풍만 · 구릿빛) · 스팀펑크(다이아몬드형 · 보라 볼륨 컬 · 모래시계 · 따뜻한 베이지)와 얼굴 칸 셋 이상 · 머리 · 체형 · 피부가 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes droopy_soft→sleepy",
+            "why": "두 세기 뒤 음악 거리 발코니의 그림자 트럼펫 연주자 — 몸은 어둠에 녹이고 트럼펫 소리로만 아래 밴드에 답하는 나른하고 고요한 사람. 날씬하고 탄탄한 허리에 가슴은 풍만한 몸(lean_toned — 나눔표 몫, 이 도시에서 하나뿐인 마른 체형) · 옆을 밀고 위를 넘긴 언더컷(undercut_sweep — 두건 아래로 걸리지 않는 머리) · 레몬 노랑 머리(lemon_yellow — 나눔표 몫, 트럼펫 놋쇠 빛) · 앞머리 없음(none) · 무광 보디슈트와 두건 · 빛을 휘게 하는 판(stealth_suit — 나눔표 몫)으로 실루엣은 어둠에 녹는다. 부드럽게 각진 얼굴 · 눈꼬리 처진 순한 눈 · 부드럽게 둥근 눈썹 · 살짝 들린 코 · 가늘고 긴 입술, 옅은 황수정빛 눈(pale_citrine), 짙은 갈색 피부(deep_brown)에 윤기 입술(gloss), 20대 초반, 나른한 인상(languid)에 아련한 표정(wistful), 눈은 크게(large) · 눈꼬리는 아래로(down). 판타지(긴 얼굴 · 버건디 사자 갈기 · 작고 풍만 · 구릿빛) · 스팀펑크(다이아몬드형 · 보라 볼륨 컬 · 모래시계 · 따뜻한 베이지)와 얼굴 칸 셋 이상 · 머리 · 체형 · 피부가 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes droopy_soft→sleepy · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
             "reface": "2026-11-29",
             "alt": {
               "face": {
@@ -21946,9 +22065,11 @@
                 "body": "busty_slender",
                 "hair": "side_ponytail",
                 "hair_color": "fluorite_violet",
-                "bangs": "choppy"
+                "bangs": "choppy",
+                "hair_length": "mid_back",
+                "parting": ""
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→busty_slender, hair undercut_sweep→side_ponytail, hair_color lemon_yellow→fluorite_violet, bangs none→choppy, face_shape square_soft→round, eyes sleepy→double_lid, brows soft_round→low_heavy, nose upturned→pointed_tip, lips thin_long→downturned, eye_color pale_citrine→nickel_green, impression languid→sassy, skin_tone deep_brown→bronze, eye_size large→medium, eye_tilt down→up, mark gloss→mole_eye, eye_spacing -→wide, sil stealth_suit→orbital_pilot",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→busty_slender, hair undercut_sweep→side_ponytail, hair_color lemon_yellow→fluorite_violet, bangs none→choppy, face_shape square_soft→round, eyes sleepy→double_lid, brows soft_round→low_heavy, nose upturned→pointed_tip, lips thin_long→downturned, eye_color pale_citrine→nickel_green, impression languid→sassy, skin_tone deep_brown→bronze, eye_size large→medium, eye_tilt down→up, mark gloss→mole_eye, eye_spacing -→wide, sil stealth_suit→orbital_pilot · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length mid_back, parting 지움",
               "made": "2026-11-29"
             }
           },
@@ -22065,9 +22186,10 @@
               "body": "lean_toned",
               "hair": "wolf_cut",
               "hair_color": "ice_white",
-              "bangs": "choppy"
+              "bangs": "choppy",
+              "hair_length": "chin"
             },
-            "why": "바다 만 바로 위로 솟은 노스쇼어 산줄기와 쌍둥이 봉우리 라이언스(라이언스 게이트 다리의 이름이 여기서 왔다), 그리고 산기슭 온대 비숲(더글러스 전나무 · 서양 측백 · 솔송나무 — 한때 이 해안에서 가장 큰 나무들)의 협곡에 걸린 흔들다리(린 캐니언 — 1912년부터, 누구나 건너는 공원 다리)를 하이판타지로 옮긴 비숲 협곡지기. 비와 눈을 맞으며 산과 숲을 지키는 거칠고 곧은 사람. 길고 단단하게 다져진 몸(lean_toned — 마른 체형 한 자리, 협곡을 오가는 다리) · 층을 많이 낸 덥수룩한 울프컷(wolf_cut — 산바람에 흐트러진 결) · 서리처럼 흰 머리 끝이 옅은 하늘빛(ice_white — 쌍둥이 봉우리의 눈과 빙하) · 들쭉날쭉한 앞머리(choppy) · 털 망토와 가죽 띠, 최소한의 금속 갑편(wild_warrior)으로 실루엣이 거칠고 강하다. 긴 얼굴 · 둥근 큰 눈 · 곧고 짙은 눈썹 · 둥글고 부드러운 코 · 도톰한 하트 입술, 비숲의 짙은 초록 눈(forest_green), 흰 피부(fair)에 한쪽 눈썹을 가로지르는 옅은 흉터(scar — 산의 전사), 20대 중반, 사나운 인상(fierce)에 굳은 얼굴(determined), 눈꼬리는 살짝 위(up). 스팀펑크(부드러운 각진 얼굴 · 왕청색 흐트러진 똥머리 · 강한 곡선 · 청동빛 피부) · 사이버펑크(둥근 얼굴 · 시안 픽시 · 모래시계 · 따뜻한 베이지 피부)와 머리 · 체형 · 피부가 다 다르고, 얼굴 칸은 사이버펑크와 다섯 다 · 스팀펑크와 셋(얼굴형 · 눈 · 눈썹 — 코 · 입술은 같은 꼴)이 다르다. 얼굴 칸은 다른 도시 사람(도시 서른다섯 곳)과 셋 이상 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows straight_thick→straight_short, lips heart_full→m_lip, eye_spacing close, eye_detail long_lashes",
+            "why": "바다 만 바로 위로 솟은 노스쇼어 산줄기와 쌍둥이 봉우리 라이언스(라이언스 게이트 다리의 이름이 여기서 왔다), 그리고 산기슭 온대 비숲(더글러스 전나무 · 서양 측백 · 솔송나무 — 한때 이 해안에서 가장 큰 나무들)의 협곡에 걸린 흔들다리(린 캐니언 — 1912년부터, 누구나 건너는 공원 다리)를 하이판타지로 옮긴 비숲 협곡지기. 비와 눈을 맞으며 산과 숲을 지키는 거칠고 곧은 사람. 길고 단단하게 다져진 몸(lean_toned — 마른 체형 한 자리, 협곡을 오가는 다리) · 층을 많이 낸 덥수룩한 울프컷(wolf_cut — 산바람에 흐트러진 결) · 서리처럼 흰 머리 끝이 옅은 하늘빛(ice_white — 쌍둥이 봉우리의 눈과 빙하) · 들쭉날쭉한 앞머리(choppy) · 털 망토와 가죽 띠, 최소한의 금속 갑편(wild_warrior)으로 실루엣이 거칠고 강하다. 긴 얼굴 · 둥근 큰 눈 · 곧고 짙은 눈썹 · 둥글고 부드러운 코 · 도톰한 하트 입술, 비숲의 짙은 초록 눈(forest_green), 흰 피부(fair)에 한쪽 눈썹을 가로지르는 옅은 흉터(scar — 산의 전사), 20대 중반, 사나운 인상(fierce)에 굳은 얼굴(determined), 눈꼬리는 살짝 위(up). 스팀펑크(부드러운 각진 얼굴 · 왕청색 흐트러진 똥머리 · 강한 곡선 · 청동빛 피부) · 사이버펑크(둥근 얼굴 · 시안 픽시 · 모래시계 · 따뜻한 베이지 피부)와 머리 · 체형 · 피부가 다 다르고, 얼굴 칸은 사이버펑크와 다섯 다 · 스팀펑크와 셋(얼굴형 · 눈 · 눈썹 — 코 · 입술은 같은 꼴)이 다르다. 얼굴 칸은 다른 도시 사람(도시 서른다섯 곳)과 셋 이상 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — brows straight_thick→straight_short, lips heart_full→m_lip, eye_spacing close, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length chin",
             "reface": "2026-11-29",
             "alt": {
               "face": {
@@ -22089,9 +22211,10 @@
                 "body": "willowy_curvy",
                 "hair": "topknot_tails",
                 "hair_color": "indigo",
-                "bangs": "curtain"
+                "bangs": "curtain",
+                "hair_length": ""
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→willowy_curvy, hair wolf_cut→topknot_tails, hair_color ice_white→indigo, bangs choppy→curtain, face_shape long→heart, eyes round_large→double_lid, brows straight_short→straight_thick, nose broad_soft→snub, lips m_lip→cat_mouth, eye_color forest_green→ice_blue, impression fierce→mature, skin_tone fair→bronze, eye_size medium→large, eye_tilt up→down, mark scar→bare, eye_spacing close→-, eye_detail long_lashes→heavy_lids, sil wild_warrior→full_plate",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→willowy_curvy, hair wolf_cut→topknot_tails, hair_color ice_white→indigo, bangs choppy→curtain, face_shape long→heart, eyes round_large→double_lid, brows straight_short→straight_thick, nose broad_soft→snub, lips m_lip→cat_mouth, eye_color forest_green→ice_blue, impression fierce→mature, skin_tone fair→bronze, eye_size medium→large, eye_tilt up→down, mark scar→bare, eye_spacing close→-, eye_detail long_lashes→heavy_lids, sil wild_warrior→full_plate · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움",
               "made": "2026-11-29"
             }
           },
@@ -22175,9 +22298,10 @@
                 "body": "tall_statuesque",
                 "hair": "long_curly",
                 "hair_color": "ash_gray",
-                "bangs": "none"
+                "bangs": "none",
+                "parting": "none"
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→tall_statuesque, hair messy_bun→long_curly, hair_color royal_blue→ash_gray, bangs curtain→none, face_shape square_soft→oval, eyes droopy_soft→almond_wide, brows soft_round→low_heavy, nose broad_soft→upturned, lips heart_full→downturned, eye_color honey→ember, impression confident→haughty, skin_tone bronze→fair, eye_size large→medium, eye_tilt level→up, mark mole_lip→red_lip, cheeks high→full, eye_detail -→long_lashes, sil aeronaut→crinoline_cage",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→tall_statuesque, hair messy_bun→long_curly, hair_color royal_blue→ash_gray, bangs curtain→none, face_shape square_soft→oval, eyes droopy_soft→almond_wide, brows soft_round→low_heavy, nose broad_soft→upturned, lips heart_full→downturned, eye_color honey→ember, impression confident→haughty, skin_tone bronze→fair, eye_size large→medium, eye_tilt level→up, mark mole_lip→red_lip, cheeks high→full, eye_detail -→long_lashes, sil aeronaut→crinoline_cage · 2026-11-29 가르마 · 머리 길이(core v10) — parting none",
               "made": "2026-11-29"
             }
           },
@@ -22237,9 +22361,10 @@
               "body": "hourglass",
               "hair": "pixie",
               "hair_color": "cyan",
-              "bangs": "side_swept"
+              "bangs": "side_swept",
+              "parting": "deep_side"
             },
-            "why": "1938년 버라드 만 어귀를 건넌 라이언스 게이트 현수교(1986년 케이블에 장식 등 170개 — 2009년 LED로)와, 도시 바로 위 그라우스 산의 스키장(슬로프의 절반쯤이 밤에 불을 켠다) — 비가 거의 날마다 오는 겨울의 산과 바다를 두 세기 뒤로 옮긴 산악 · 바다 구조대원. 빗속과 눈 속에서 말없이 사람을 찾아내는, 흔들림 없는 사람. 가슴 · 엉덩이가 풍성하고 허리가 잘록한 모래시계(hourglass — 반사 띠 구조 슈트가 몸에 붙는 선) · 짧은 픽시컷(pixie — 헬멧 아래 짧게) · 밝은 시안 머리(cyan — 빗속 구조 불빛) · 옆으로 넘긴 앞머리(side_swept) · 반사 띠를 두른 구조 슈트와 허리의 의료 드론 홀더, 튼튼한 부츠(rescue_suit)로 실루엣이 단단하게 움직인다. 둥근 얼굴 · 홑꺼풀 긴 눈 · 각진 눈썹 · 곧고 가는 코 · 입꼬리가 잘 올라가는 넓은 입술, 루비빛 붉은 눈(ruby — 구조 불빛의 빨강), 따뜻한 베이지 피부(warm_beige)에 스모키 눈화장(smoky), 20대 중반, 속을 알 수 없는 침착한 인상(stoic)에 입을 다문 집중한 얼굴(focused), 눈꼬리는 살짝 위(up). 판타지(긴 얼굴 · 얼음빛 울프컷 · 다진 몸 · 흰 피부) · 스팀펑크(부드러운 각진 얼굴 · 왕청색 흐트러진 똥머리 · 강한 곡선 · 청동빛 피부)와 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. 얼굴 칸은 다른 도시 사람(도시 서른다섯 곳)과 셋 이상 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — nose straight_narrow→pointed_tip, eye_detail long_lashes",
+            "why": "1938년 버라드 만 어귀를 건넌 라이언스 게이트 현수교(1986년 케이블에 장식 등 170개 — 2009년 LED로)와, 도시 바로 위 그라우스 산의 스키장(슬로프의 절반쯤이 밤에 불을 켠다) — 비가 거의 날마다 오는 겨울의 산과 바다를 두 세기 뒤로 옮긴 산악 · 바다 구조대원. 빗속과 눈 속에서 말없이 사람을 찾아내는, 흔들림 없는 사람. 가슴 · 엉덩이가 풍성하고 허리가 잘록한 모래시계(hourglass — 반사 띠 구조 슈트가 몸에 붙는 선) · 짧은 픽시컷(pixie — 헬멧 아래 짧게) · 밝은 시안 머리(cyan — 빗속 구조 불빛) · 옆으로 넘긴 앞머리(side_swept) · 반사 띠를 두른 구조 슈트와 허리의 의료 드론 홀더, 튼튼한 부츠(rescue_suit)로 실루엣이 단단하게 움직인다. 둥근 얼굴 · 홑꺼풀 긴 눈 · 각진 눈썹 · 곧고 가는 코 · 입꼬리가 잘 올라가는 넓은 입술, 루비빛 붉은 눈(ruby — 구조 불빛의 빨강), 따뜻한 베이지 피부(warm_beige)에 스모키 눈화장(smoky), 20대 중반, 속을 알 수 없는 침착한 인상(stoic)에 입을 다문 집중한 얼굴(focused), 눈꼬리는 살짝 위(up). 판타지(긴 얼굴 · 얼음빛 울프컷 · 다진 몸 · 흰 피부) · 스팀펑크(부드러운 각진 얼굴 · 왕청색 흐트러진 똥머리 · 강한 곡선 · 청동빛 피부)와 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. 얼굴 칸은 다른 도시 사람(도시 서른다섯 곳)과 셋 이상 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — nose straight_narrow→pointed_tip, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — parting deep_side",
             "reface": "2026-11-29",
             "alt": {
               "face": {
@@ -22261,9 +22386,10 @@
                 "body": "lanky",
                 "hair": "side_swept",
                 "hair_color": "iron_grey",
-                "bangs": "curtain"
+                "bangs": "curtain",
+                "parting": ""
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→lanky, hair pixie→side_swept, hair_color cyan→iron_grey, bangs side_swept→curtain, face_shape round→baby_face, eyes monolid_long→narrow_upturned, brows angled_sharp→faint, nose pointed_tip→small_button, lips wide_smile→full_wide, eye_color ruby→radium_blue, impression stoic→mischievous, skin_tone warm_beige→fair, eye_size medium→small, eye_tilt up→level, mark smoky→red_lip, eye_spacing -→close, eye_detail long_lashes→heavy_lids, sil rescue_suit→implant_suit",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→lanky, hair pixie→side_swept, hair_color cyan→iron_grey, bangs side_swept→curtain, face_shape round→baby_face, eyes monolid_long→narrow_upturned, brows angled_sharp→faint, nose pointed_tip→small_button, lips wide_smile→full_wide, eye_color ruby→radium_blue, impression stoic→mischievous, skin_tone warm_beige→fair, eye_size medium→small, eye_tilt up→level, mark smoky→red_lip, eye_spacing -→close, eye_detail long_lashes→heavy_lids, sil rescue_suit→implant_suit · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
               "made": "2026-11-29"
             }
           },
@@ -22466,9 +22592,10 @@
               "body": "curvy_athletic",
               "hair": "segmented_tail",
               "hair_color": "scarlet",
-              "bangs": "side_swept"
+              "bangs": "side_swept",
+              "parting": "off_center"
             },
-            "why": "잉카의 길 카팍 냔(「왕의 길」)은 쿠스코에서 제국의 네 지방으로 뻗은 약 4만 km의 길로, 차스키 주자가 소식을 잇고 깊은 협곡은 식물 밧줄 다리로 건넜다(https://en.wikipedia.org/wiki/Inca_road_system). 지금도 쿠스코 지방 케스와차카에선 마을 사람들이 이추 풀을 꼬아 길이 약 28m 다리를 해마다 다시 엮는다(https://en.wikipedia.org/wiki/Q%27eswachaka) — 이를 가스등 동화로 옮겨, 왕의 길을 따라 무지개 산과 골짜기를 지도에 담고 풀 밧줄로 다리를 엮어 건너는 탐험가(explorer). 고원의 볕에 뺨이 발그레한 밝은 사람. 가슴이 풍만하고 엉덩이가 둥근 탄탄한 곡선(curvy_athletic — 4,000m 고개를 넘는 다리) · 고리로 마디마디 묶은 아주 긴 꼬리머리(segmented_tail — 땋은 끈을 감은 안데스 머리끈처럼) · 선명한 다홍(scarlet — 코치닐로 물들인 실, https://en.wikipedia.org/wiki/Center_for_Traditional_Textiles_of_Cusco) · 옆으로 넘긴 앞머리(side_swept — 넓은 챙 모자 아래). 긴 얼굴 · 눈꼬리가 내린 부드러운 눈 · 둥근 눈썹 · 둥글고 넓은 코 · 가늘고 긴 입술, 꿀빛 눈(honey), 황금빛 도는 밝은 베이지 피부(golden_tan)에 발그레한 뺨(blush), 20대 초반, 밝고 활짝 열린 인상(cheerful)에 한쪽 눈썹을 올린 호기심 어린 얼굴(curious), 눈꼬리는 살짝 아래(down), 큰 눈(large). 판타지(부드러운 각진 얼굴 · 앤티크 금빛 땋은머리 · 곡선형 · 청동빛 피부) · 사이버펑크(하트형 · 풀빛 구름 업두 · 힘센 곡선 · 따뜻한 베이지 피부)와 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. 얼굴 칸은 다른 도시 사람(도시 서른다섯 곳)과 셋 이상 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes droopy_soft→sleepy, eye_detail aegyo_sal",
+            "why": "잉카의 길 카팍 냔(「왕의 길」)은 쿠스코에서 제국의 네 지방으로 뻗은 약 4만 km의 길로, 차스키 주자가 소식을 잇고 깊은 협곡은 식물 밧줄 다리로 건넜다(https://en.wikipedia.org/wiki/Inca_road_system). 지금도 쿠스코 지방 케스와차카에선 마을 사람들이 이추 풀을 꼬아 길이 약 28m 다리를 해마다 다시 엮는다(https://en.wikipedia.org/wiki/Q%27eswachaka) — 이를 가스등 동화로 옮겨, 왕의 길을 따라 무지개 산과 골짜기를 지도에 담고 풀 밧줄로 다리를 엮어 건너는 탐험가(explorer). 고원의 볕에 뺨이 발그레한 밝은 사람. 가슴이 풍만하고 엉덩이가 둥근 탄탄한 곡선(curvy_athletic — 4,000m 고개를 넘는 다리) · 고리로 마디마디 묶은 아주 긴 꼬리머리(segmented_tail — 땋은 끈을 감은 안데스 머리끈처럼) · 선명한 다홍(scarlet — 코치닐로 물들인 실, https://en.wikipedia.org/wiki/Center_for_Traditional_Textiles_of_Cusco) · 옆으로 넘긴 앞머리(side_swept — 넓은 챙 모자 아래). 긴 얼굴 · 눈꼬리가 내린 부드러운 눈 · 둥근 눈썹 · 둥글고 넓은 코 · 가늘고 긴 입술, 꿀빛 눈(honey), 황금빛 도는 밝은 베이지 피부(golden_tan)에 발그레한 뺨(blush), 20대 초반, 밝고 활짝 열린 인상(cheerful)에 한쪽 눈썹을 올린 호기심 어린 얼굴(curious), 눈꼬리는 살짝 아래(down), 큰 눈(large). 판타지(부드러운 각진 얼굴 · 앤티크 금빛 땋은머리 · 곡선형 · 청동빛 피부) · 사이버펑크(하트형 · 풀빛 구름 업두 · 힘센 곡선 · 따뜻한 베이지 피부)와 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. 얼굴 칸은 다른 도시 사람(도시 서른다섯 곳)과 셋 이상 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes droopy_soft→sleepy, eye_detail aegyo_sal · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
             "reface": "2026-11-29",
             "alt": {
               "face": {
@@ -22489,9 +22616,11 @@
                 "body": "lanky",
                 "hair": "drill_curls",
                 "hair_color": "glass_clear",
-                "bangs": "straight"
+                "bangs": "straight",
+                "hair_length": "shoulder",
+                "parting": ""
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→lanky, hair segmented_tail→drill_curls, hair_color scarlet→glass_clear, bangs side_swept→straight, face_shape long→oval, eyes sleepy→almond_wide, brows soft_round→thick_arched, nose broad_soft→snub, lips thin_long→small_bow, eye_color honey→silver_grey, impression cheerful→rugged, skin_tone golden_tan→bronze, eye_size large→medium, eye_tilt down→level, mark blush→freckles, eye_detail aegyo_sal→long_lashes, sil explorer→ballroom_gown",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→lanky, hair segmented_tail→drill_curls, hair_color scarlet→glass_clear, bangs side_swept→straight, face_shape long→oval, eyes sleepy→almond_wide, brows soft_round→thick_arched, nose broad_soft→snub, lips thin_long→small_bow, eye_color honey→silver_grey, impression cheerful→rugged, skin_tone golden_tan→bronze, eye_size large→medium, eye_tilt down→level, mark blush→freckles, eye_detail aegyo_sal→long_lashes, sil explorer→ballroom_gown · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length shoulder, parting 지움",
               "made": "2026-11-29"
             }
           },
@@ -22786,9 +22915,10 @@
               "body": "petite_voluptuous",
               "hair": "lob",
               "hair_color": "caramel",
-              "bangs": "side_swept"
+              "bangs": "side_swept",
+              "parting": "off_center"
             },
-            "why": "항구 증기 얼음 공장의 기술자이자 셰이브 아이스 장인 — 큰 놋쇠 장갑으로 얼음덩이를 깎아 무지개 시럽을 뿌려 내미는, 볼이 발그레한 귀엽고 장난기 있는 사람. 키는 작아도 가슴 · 엉덩이가 풍만하고 허리가 잘록한 작은 풍만(petite_voluptuous — 몫 그대로, 두꺼운 앞치마 위로도 굴곡이 산다) · 어깨에 닿는 단발(lob — 얼음 공장 일에 걸리지 않는 머리) · 캐러멜 갈색 머리(caramel — 시럽 · 코아 나무 빛) · 옆으로 넘긴 앞머리(side_swept) · 두꺼운 가죽 작업 앞치마 · 걷어 올린 소매 · 공구 멜빵 · 한 팔의 큰 장갑(boiler_engineer — 몫 그대로)으로 실루엣은 작고 단단하다. 둥근 얼굴 · 홑꺼풀의 길게 트인 눈 · 낮고 짙은 눈썹 · 부드럽고 넓은 코 · 작은 활 모양 입술, 옅은 시트린빛 눈(pale_citrine — 레몬 시럽 빛), 따뜻한 베이지 피부(warm_beige)에 발그레한 볼(blush), 20대 초반, 귀여운 인상(cute)에 장난스러운 표정(playful) — 홑꺼풀 긴 눈이라 눈 크기는 자연스럽게(medium). 판타지(달걀형 · 달빛 해파리컷 · 윌로우 곡선 · 청동빛 피부) · 사이버펑크(부드러운 각진 얼굴 · 바다색 삐죽 머리 · 탄탄 곡선 · 금빛 밝은 피부)와 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eye_detail aegyo_sal",
+            "why": "항구 증기 얼음 공장의 기술자이자 셰이브 아이스 장인 — 큰 놋쇠 장갑으로 얼음덩이를 깎아 무지개 시럽을 뿌려 내미는, 볼이 발그레한 귀엽고 장난기 있는 사람. 키는 작아도 가슴 · 엉덩이가 풍만하고 허리가 잘록한 작은 풍만(petite_voluptuous — 몫 그대로, 두꺼운 앞치마 위로도 굴곡이 산다) · 어깨에 닿는 단발(lob — 얼음 공장 일에 걸리지 않는 머리) · 캐러멜 갈색 머리(caramel — 시럽 · 코아 나무 빛) · 옆으로 넘긴 앞머리(side_swept) · 두꺼운 가죽 작업 앞치마 · 걷어 올린 소매 · 공구 멜빵 · 한 팔의 큰 장갑(boiler_engineer — 몫 그대로)으로 실루엣은 작고 단단하다. 둥근 얼굴 · 홑꺼풀의 길게 트인 눈 · 낮고 짙은 눈썹 · 부드럽고 넓은 코 · 작은 활 모양 입술, 옅은 시트린빛 눈(pale_citrine — 레몬 시럽 빛), 따뜻한 베이지 피부(warm_beige)에 발그레한 볼(blush), 20대 초반, 귀여운 인상(cute)에 장난스러운 표정(playful) — 홑꺼풀 긴 눈이라 눈 크기는 자연스럽게(medium). 판타지(달걀형 · 달빛 해파리컷 · 윌로우 곡선 · 청동빛 피부) · 사이버펑크(부드러운 각진 얼굴 · 바다색 삐죽 머리 · 탄탄 곡선 · 금빛 밝은 피부)와 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eye_detail aegyo_sal · 2026-11-29 가르마 · 머리 길이(core v10) — parting off_center",
             "reface": "2026-11-29",
             "alt": {
               "face": {
@@ -22810,9 +22940,10 @@
                 "body": "petite",
                 "hair": "half_up",
                 "hair_color": "pale_aqua",
-                "bangs": "curtain"
+                "bangs": "curtain",
+                "parting": ""
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→petite, hair lob→half_up, hair_color caramel→pale_aqua, bangs side_swept→curtain, face_shape round→heart, eyes monolid_long→doe, brows low_heavy→arched_thin, nose broad_soft→pointed_tip, lips small_bow→full_wide, eye_color pale_citrine→iridescent, impression cute→fierce, skin_tone warm_beige→olive, eye_size medium→large, eye_tilt level→up, mark blush→scar, cheeks -→high, eye_detail aegyo_sal→long_lashes, sil boiler_engineer→aeronaut",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→petite, hair lob→half_up, hair_color caramel→pale_aqua, bangs side_swept→curtain, face_shape round→heart, eyes monolid_long→doe, brows low_heavy→arched_thin, nose broad_soft→pointed_tip, lips small_bow→full_wide, eye_color pale_citrine→iridescent, impression cute→fierce, skin_tone warm_beige→olive, eye_size medium→large, eye_tilt level→up, mark blush→scar, cheeks -→high, eye_detail aegyo_sal→long_lashes, sil boiler_engineer→aeronaut · 2026-11-29 가르마 · 머리 길이(core v10) — parting 지움",
               "made": "2026-11-29"
             }
           },
@@ -22872,9 +23003,10 @@
               "body": "curvy_athletic",
               "hair": "spiky_wild",
               "hair_color": "ocean_blue",
-              "bangs": "choppy"
+              "bangs": "choppy",
+              "hair_length": "chin"
             },
-            "why": "두 세기 뒤 와이키키의 서핑 강사 — 옛 비치 보이처럼 손님에게 파도 타는 법을 가르치며, 빛나는 보드를 끼고 도발적으로 웃는 대담한 사람. 탄탄하게 단련됐으면서 가슴이 풍만하고 엉덩이가 둥근 탄탄 곡선(curvy_athletic — 몫 그대로, 파도를 타는 몸) · 크고 거친 삐죽 머리(spiky_wild — 바닷물에 마른 서퍼 머리) · 바다색 머리(ocean_blue — 밤바다 · 산호초 빛) · 삐죽한 앞머리(choppy) · 짧은 크롭 재킷과 끈 · 버클 하네스 · 짧은 하의 · 높은 부츠(cropped_jacket — 몫 그대로)로 실루엣은 짧고 날렵하다. 부드럽게 각진 얼굴 · 깊은 눈 · 곧고 짙은 눈썹 · 콧대가 선 매부리코 · 도톰한 하트 입술, 양극 산화 보랏빛 눈(anodized_violet), 금빛 도는 밝은 피부(golden_tan)에 날카로운 아이라인(winged_liner), 20대 중반, 도발적인 인상(provocative)에 우쭐한 표정(smug), 눈꼬리는 위로(up). 판타지(달걀형 · 달빛 해파리컷 · 윌로우 곡선 · 청동빛 피부) · 스팀펑크(둥근 얼굴 · 캐러멜 단발 · 작은 풍만 · 베이지 피부)와 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips heart_full→m_lip, eye_detail heavy_lids",
+            "why": "두 세기 뒤 와이키키의 서핑 강사 — 옛 비치 보이처럼 손님에게 파도 타는 법을 가르치며, 빛나는 보드를 끼고 도발적으로 웃는 대담한 사람. 탄탄하게 단련됐으면서 가슴이 풍만하고 엉덩이가 둥근 탄탄 곡선(curvy_athletic — 몫 그대로, 파도를 타는 몸) · 크고 거친 삐죽 머리(spiky_wild — 바닷물에 마른 서퍼 머리) · 바다색 머리(ocean_blue — 밤바다 · 산호초 빛) · 삐죽한 앞머리(choppy) · 짧은 크롭 재킷과 끈 · 버클 하네스 · 짧은 하의 · 높은 부츠(cropped_jacket — 몫 그대로)로 실루엣은 짧고 날렵하다. 부드럽게 각진 얼굴 · 깊은 눈 · 곧고 짙은 눈썹 · 콧대가 선 매부리코 · 도톰한 하트 입술, 양극 산화 보랏빛 눈(anodized_violet), 금빛 도는 밝은 피부(golden_tan)에 날카로운 아이라인(winged_liner), 20대 중반, 도발적인 인상(provocative)에 우쭐한 표정(smug), 눈꼬리는 위로(up). 판타지(달걀형 · 달빛 해파리컷 · 윌로우 곡선 · 청동빛 피부) · 스팀펑크(둥근 얼굴 · 캐러멜 단발 · 작은 풍만 · 베이지 피부)와 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — lips heart_full→m_lip, eye_detail heavy_lids · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length chin",
             "reface": "2026-11-29",
             "alt": {
               "face": {
@@ -22896,9 +23028,11 @@
                 "body": "lanky",
                 "hair": "tilted_bun",
                 "hair_color": "cherry_pink",
-                "bangs": "side_swept"
+                "bangs": "side_swept",
+                "hair_length": "",
+                "parting": "deep_side"
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→lanky, hair spiky_wild→tilted_bun, hair_color ocean_blue→cherry_pink, bangs choppy→side_swept, face_shape square_soft→diamond, eyes deep_set→fox, brows straight_thick→soft_round, nose aquiline→upturned, lips m_lip→cat_mouth, eye_color anodized_violet→sodium_yellow, impression provocative→regal, skin_tone golden_tan→deep_brown, eye_size medium→small, eye_tilt up→level, mark winged_liner→mole_cheek, eye_spacing -→close, eye_detail heavy_lids→long_lashes, sil cropped_jacket→rescue_suit",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→lanky, hair spiky_wild→tilted_bun, hair_color ocean_blue→cherry_pink, bangs choppy→side_swept, face_shape square_soft→diamond, eyes deep_set→fox, brows straight_thick→soft_round, nose aquiline→upturned, lips m_lip→cat_mouth, eye_color anodized_violet→sodium_yellow, impression provocative→regal, skin_tone golden_tan→deep_brown, eye_size medium→small, eye_tilt up→level, mark winged_liner→mole_cheek, eye_spacing -→close, eye_detail heavy_lids→long_lashes, sil cropped_jacket→rescue_suit · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length 지움, parting deep_side",
               "made": "2026-11-29"
             }
           },

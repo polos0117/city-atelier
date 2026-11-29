@@ -123,6 +123,28 @@ cases = {
     "고른 안 값 3": lambda d: hw(d, "fantasy")["look"].__setitem__("pick", {"fantasy": 3}),
     "2안 없이 sil_alt": lambda d: sw(d, "fantasy").__setitem__("sil_alt", "priestess"),
 }
+
+
+def who(d, pred, n=1):
+    """조건에 맞는 첫 사람의 세계 몸 — 가르마 · 머리 길이 검사용(2026-11-29)"""
+    return next(b for _, _, b, _ in cd.people_of(d) if (n == 1 or isinstance(b["look"].get("alt"), dict)) and pred(cd.merged(b, n)["silhouette"], b))
+
+
+# 가르마 · 머리 길이(2026-11-29 core v10) — 길이는 길이 없는 헤어스타일에 맞는 것만, 가르마는 드러난 앞머리에 맞는 것만, 값은 어휘
+cases.update({
+    "길이 낱말이 있는 헤어스타일에 머리 길이": lambda d: who(d, lambda s, b: s["hair"] == "long_straight")["look"]["silhouette"].__setitem__("hair_length", "waist"),
+    "올림머리에 머리 길이": lambda d: who(d, lambda s, b: s["hair"] in ("updo_bun", "chignon", "messy_bun", "tilted_bun", "cloud_updo"))["look"]["silhouette"].__setitem__("hair_length", "shoulder"),
+    "울프컷에 허리 길이": lambda d: who(d, lambda s, b: s["hair"] == "wolf_cut")["look"]["silhouette"].__setitem__("hair_length", "waist"),
+    "머리 길이 어휘 밖": lambda d: who(d, lambda s, b: s["hair"] == "twin_tails")["look"]["silhouette"].__setitem__("hair_length", "knee"),
+    "가르마를 덮는 앞머리에 가르마": lambda d: who(d, lambda s, b: s.get("bangs") == "straight")["look"]["silhouette"].__setitem__("parting", "center"),
+    "가운데 가르마 앞머리에 옆 가르마": lambda d: who(d, lambda s, b: s.get("bangs") == "parted")["look"]["silhouette"].__setitem__("parting", "deep_side"),
+    "옆 앞머리에 가운데 가르마": lambda d: who(d, lambda s, b: s.get("bangs") == "side_swept")["look"]["silhouette"].__setitem__("parting", "center"),
+    "옆으로 넘긴 언더컷에 가운데 가르마": lambda d: who(d, lambda s, b: s["hair"] == "undercut_sweep" and s.get("bangs") == "none")["look"]["silhouette"].__setitem__("parting", "center"),
+    "가르마 어휘 밖": lambda d: who(d, lambda s, b: s.get("bangs") == "none")["look"]["silhouette"].__setitem__("parting", "zigzag"),
+    "2안 가르마가 2안 앞머리와 안 맞음": lambda d: who(d, lambda s, b: s.get("bangs") in ("straight", "choppy", "curtain"), 2)["look"]["alt"]["silhouette"].__setitem__("parting", "center"),
+    "2안이 1안 머리 길이를 물려받음": lambda d: who(d, lambda s, b: (b["look"].get("alt") or {}).get("silhouette", {}).get("hair_length") == "" and b["look"]["silhouette"].get("hair_length"))["look"]["alt"]["silhouette"].pop("hair_length"),
+    "2안 머리 길이에 숫자": lambda d: who(d, lambda s, b: s["hair"] == "lion_mane", 2)["look"]["alt"]["silhouette"].__setitem__("hair_length", 3),
+})
 for name, mut in cases.items():
     assert broken(mut), "검사기가 못 걸었다: " + name
 # 좌표는 고를 수 있는 칸 — 없는 랜드마크는 오류가 아니다(한 자리에 없는 상징은 비워 둔다)
@@ -143,4 +165,14 @@ assert [cd.rec_variant(r) for r in ({"generation": {"design": "ours2"}}, {"gener
 assert cd.REC_WORLD.match("fantasy.kr_drawn_rim_dewy-ui.json") and not cd.REC_WORLD.match("fantasy-casual3.kr_drawn_rim_dewy-ui.json") and not cd.REC_WORLD.match("fantasy-vista.kr_drawn_rim_dewy-api.json"), "세계 그림 기록 이름만"
 _n = sum(1 for _, _, b, _ in cd.people_of(doc) if b["look"].get("alt"))
 assert _n >= 72, "2안 %d명 — 그림 없는 사람 72명" % _n
+# 가르마 · 머리 길이 — 길이 없는 헤어스타일은 어휘 글에서 뽑고(LENGTH_FIT 에 다 있다), 그림 없는 사람은 채워져 있다 · 2안의 빈 글은 칸을 지운다
+_lf = cd.length_free()
+assert "twin_tails" in _lf and "wolf_cut" in _lf and "side_braid" in _lf and not {"long_straight", "bob", "lob", "pixie_cut", "finger_waves", "flipped_shoulder", "mermaid_waves"} & _lf and _lf <= set(cd.LENGTH_FIT), "길이 없는 헤어스타일 %s" % sorted(_lf)
+assert cd.hair_opts({"hair": "chignon", "bangs": "straight"}) == ((), ()) and cd.hair_opts({"hair": "twin_tails", "bangs": "side_swept"}) == (("shoulder", "mid_back", "waist"), ("off_center", "deep_side")), "hair_opts"
+assert cd.hair_opts({"hair": "slicked_back", "bangs": "none"}) == ((), ("none",)) and cd.hair_opts({"hair": "slicked_back", "bangs": "side_swept"})[1] == (), "올백은 가르마 없음만"
+_np = sum(1 for _, _, b, _ in cd.people_of(doc) for v in cd.variants(b) if v["silhouette"].get("parting"))
+_nl = sum(1 for _, _, b, _ in cd.people_of(doc) for v in cd.variants(b) if v["silhouette"].get("hair_length"))
+assert _np >= 60 and _nl >= 36, "가르마 %d · 머리 길이 %d(그림 없는 사람 1안 · 2안, 2026-11-29)" % (_np, _nl)
+_c = who(doc, lambda s, b: (b["look"].get("alt") or {}).get("silhouette", {}).get("parting") == "" and b["look"]["silhouette"].get("parting"))
+assert "parting" not in cd.merged(_c, 2)["silhouette"] and cd.merged(_c, 1)["silhouette"]["parting"], "2안의 빈 가르마는 1안 값을 지운다"
 print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림" % len(cases))
