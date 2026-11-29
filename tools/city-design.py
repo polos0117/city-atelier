@@ -3,6 +3,7 @@
 """도시 설계표 검사 — 원소 검사기(나라 › 가문 › 주민)를 도시 한 층으로 줄였다.
 
     python -I -X utf8 tools/city-design.py check
+    python -I -X utf8 tools/city-design.py reface   외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 사람(도시 · 랜드마크 × 세계)만 한 번: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
 
 규칙(docs/superpowers/specs/2026-11-19-city-atelier-design.md 3 · 6절, 계획 Task 2):
 - vocab.worlds 는 정확히 fantasy · steampunk · cyberpunk. world_ko · markers · wear 가 세계마다.
@@ -36,7 +37,7 @@ URL = re.compile(r"^https?://\S+$")
 HANGUL = re.compile(r"[가-힣]")
 LOOK = {"face": ("face_shape", "eyes", "brows", "nose", "lips", "eye_color"), "silhouette": ("body", "hair", "hair_color")}
 AGES = ("early_20s", "mid_20s")   # 나이 — 20대 초 · 중반만(2026-11-23)
-FACE_DESIGN = {"face": ("age", "impression", "skin_tone", "eye_size", "eye_tilt", "mark", "expr"), "silhouette": ("bangs",)}
+FACE_DESIGN = {"face": ("age", "impression", "skin_tone", "eye_size", "eye_tilt", "mark", "expr", "cheeks", "eye_spacing", "eye_detail"), "silhouette": ("bangs",)}   # 광대 · 눈 간격 · 눈매 디테일(2026-11-29 core v9)
 FACE_KEYS = ("face_shape", "eyes", "brows", "nose", "lips")
 FACE_DIFF_MIN = 3
 NO_FRECKLES = ("Korean", "Japanese", "Chinese", "Thai", "Taiwanese", "Vietnamese", "Indian")   # 동양 쪽은 주근깨 없음(사용자 2026-11-22 「설계에 동양쪽은 주근깨 안나오게 해줘」 · 타이베이 2026-11-27 · 하노이 · 자이푸르 2026-11-29)
@@ -287,12 +288,112 @@ def check(doc):
     return errs, warns
 
 
+# ── 외형 문구 늘리기(2026-11-29) ─────────────────────────────────────────────────────
+# 사용자 「얼굴이 다 비슷비슷한 느낌」 → 시험 → 「e넣고 2번만 먼저하자」 → 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」(core v9, 삼국지 공방 dd2ff49 를 옮김).
+# 그림이 하나도 없는 사람(data/img.json 에 그 카드 · 세계 그림이 없는 것)만 — 그린 사람은 기록 · 지시문과 맞아야 해 그대로.
+# 설계 의도(why)를 해치지 않게 비슷한 옛 값만 새 값으로 다듬고(REFINE — 카드 · 세계 열쇠로 정한 몫만), 새 칸 셋은 얼굴형 · 인상에 맞춰 더한다.
+# 다듬은 뒤 검사기(check)가 걸리거나 다섯 얼굴 칸 조합이 다른 사람과 같아지면 그 한 칸은 되돌린다.
+REFINE = {   # 칸: {옛 값: [(새 값, 몫 %)]} — 도시 어휘(game 표)에 있는 옛 값만
+    "eyes": {"narrow_upturned": [("fox", 50)], "round_large": [("doe", 60)], "almond_wide": [("double_lid", 40)], "droopy_soft": [("sleepy", 35)]},
+    "face_shape": {"round": [("baby_face", 50)]},
+    "brows": {"straight_thick": [("straight_short", 35)], "angled_sharp": [("thick_arched", 35)], "arched_thin": [("faint", 30)], "soft_round": [("faint", 20)]},
+    "nose": {"small_button": [("snub", 50)], "straight_narrow": [("pointed_tip", 40)]},
+    "lips": {"heart_full": [("m_lip", 40)], "small_bow": [("m_lip", 25), ("cat_mouth", 20)], "thin_long": [("downturned", 30)], "wide_smile": [("cat_mouth", 35)]},
+    "mark": {"bare": [("sun_kissed", 30)], "blush": [("sun_kissed", 30)], "mole_eye": [("mole_cheek", 30)]},
+}
+# 광대 — 얼굴형 글에 이미 볼 · 광대가 있는 것(round · baby_face · diamond · inverted_triangle · angular)은 더하지 않는다
+CHEEK_OF = {"heart": ["high"], "v_line": ["lean"], "long": ["lean", "high"], "square_soft": ["high"], "oval": ["high", "full", "lean"]}
+SOFT_IMP = {"cute", "innocent", "cheerful", "soft", "shy", "coquettish", "boyish", "dreamy", "wistful"}
+SHARP_IMP = {"sharp", "fierce", "icy", "cool", "stoic", "haughty", "femme_fatale", "rugged", "regal"}
+LIDS_IMP = {"languid", "decadent", "seductive", "mature", "femme_fatale", "mysterious", "provocative", "glamorous"}
+# 눈 크기 · 눈꼬리가 눈 모양과 부딪치면 고친다(tests/look-spec.cjs CLASH 와 같은 짝 + 새 눈)
+EYE_SIZE_FIX = {("small", "round_large"): "large", ("small", "almond_wide"): "medium", ("large", "narrow_upturned"): "medium", ("large", "phoenix"): "medium",
+                ("large", "monolid_long"): "medium", ("small", "doe"): "large", ("large", "fox"): "medium", ("small", "double_lid"): "medium"}
+EYE_TILT_FIX = {("down", "narrow_upturned"): "up", ("down", "phoenix"): "up", ("down", "cat"): "up", ("up", "droopy_soft"): "down", ("down", "fox"): "up"}
+
+
+def hkey(s):
+    import hashlib
+    return int(hashlib.sha1(s.encode("utf-8")).hexdigest()[:8], 16)
+
+
+def refine(axis, v, key):
+    r = hkey(key + "|" + axis) % 100
+    for new, pct in REFINE.get(axis, {}).get(v, []):
+        if r < pct:
+            return new
+        r -= pct
+    return v
+
+
+def drawn_set():
+    """그림이 하나라도 있는 (카드 열쇠, 세계) — data/img.json 의 화풍 아무거나 · 세계 칸 아무 그림(세계 그림 · 일상컷 · 전경)"""
+    with open(os.path.join(ROOT, "data", "img.json"), encoding="utf-8") as f:
+        img = json.load(f).get("img") or {}
+    return {(k, w) for k, v in img.items() for st in (v.get("byStyle") or {}).values() for w, fw in (st.get("byForm") or {}).items() if fw}
+
+
+def reface():
+    doc = load()
+    drawn = drawn_set()
+    people = []   # (카드 열쇠, 세계, 몸, 나라 사람)
+    for c in doc["cities"]:
+        for card in [c] + (c.get("landmarks") or []):
+            key = c["key"] if card is c else c["key"] + "-" + card["key"]
+            for w, body in (card.get("worlds") or {}).items():
+                people.append((key, w, body, (c.get("people") or {}).get("en") or ""))
+    combo = lambda f: tuple(f.get(k) for k in FACE_KEYS)
+    todo = [p for p in people if (p[0], p[1]) not in drawn and not p[2]["look"].get("reface")]
+    assert not check(doc)[0], "검사기가 먼저 통과해야 한다 — python -I -X utf8 tools/city-design.py check"
+    cnt, nwho = {}, 0
+    for key, w, body, ppl in todo:
+        lk = body["look"]; f = lk["face"]; imp = f.get("impression"); notes = []; k = key + "|" + w
+        for axis in ("face_shape", "eyes", "brows", "nose", "lips", "mark"):
+            old = f.get(axis); nv = refine(axis, old, k)
+            if nv == old or (nv == "sun_kissed" and ppl in NO_FRECKLES):   # 해 탄 볼은 주근깨로 읽힐 수 있어 동양 쪽엔 주지 않는다
+                continue
+            f[axis] = nv
+            if axis in FACE_KEYS and any(combo(b["look"]["face"]) == combo(f) for kk, ww, b, _ in people if b is not body) or check(doc)[0]:
+                f[axis] = old; continue
+            notes.append("%s %s→%s" % (axis, old, nv)); cnt[nv] = cnt.get(nv, 0) + 1
+        opts = CHEEK_OF.get(f.get("face_shape"))
+        if opts and hkey(k + "|v9") % 100 < 65:
+            f["cheeks"] = opts[hkey(k + "|ck") % len(opts)]
+        if hkey(k + "|sp") % 100 < 40:
+            f["eye_spacing"] = "wide" if imp in SOFT_IMP else "close" if imp in SHARP_IMP else ["close", "wide"][hkey(k + "|sp2") % 2]
+        if hkey(k + "|dt") % 100 < 55:
+            det = "aegyo_sal" if imp in SOFT_IMP else "heavy_lids" if imp in LIDS_IMP else "long_lashes"
+            if det == "heavy_lids" and f.get("eyes") in ("doe", "round_large", "sleepy"):   # 큰 눈 · 반쯤 감긴 눈에 무거운 눈꺼풀은 겹친다
+                det = "long_lashes"
+            f["eye_detail"] = det
+        for a in ("cheeks", "eye_spacing", "eye_detail"):
+            if f.get(a):
+                notes.append("%s %s" % (a, f[a])); cnt[a + ":" + f[a]] = cnt.get(a + ":" + f[a], 0) + 1
+        for (sz, ey), nv in EYE_SIZE_FIX.items():
+            if f.get("eye_size") == sz and f.get("eyes") == ey:
+                notes.append("eye_size %s→%s" % (sz, nv)); f["eye_size"] = nv
+        for (tl, ey), nv in EYE_TILT_FIX.items():
+            if f.get("eye_tilt") == tl and f.get("eyes") == ey:
+                notes.append("eye_tilt %s→%s" % (tl, nv)); f["eye_tilt"] = nv
+        lk["reface"] = "2026-11-29"   # 다시 돌려도 두 번 다듬지 않는다
+        lk["why"] = (lk.get("why") or "") + " · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — " + (", ".join(notes) or "그대로")
+        nwho += 1
+    errs = check(doc)[0]
+    assert not errs, "다듬은 뒤 검사기가 걸린다:\n" + "\n".join(errs)
+    with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+        fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    print("외형 문구 늘리기 — 그림 없는 사람 %d명 · %s" % (nwho, " ".join("%s %d" % x for x in sorted(cnt.items(), key=lambda x: -x[1]))))
+
+
 def load():
     with open(os.path.join(ROOT, "data", "city-design.json"), encoding="utf-8") as f:
         return json.load(f)
 
 
 def main(argv):
+    if len(argv) >= 2 and argv[1] == "reface":
+        reface()
+        return 0
     if len(argv) < 2 or argv[1] != "check":
         print(__doc__)
         return 2

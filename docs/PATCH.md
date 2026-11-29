@@ -10,6 +10,15 @@
 
 
 
+## 2026-11-29 · claude · 외형 문구 늘리기(core v9) — 새 값 · 광대 · 눈 간격 · 눈매 디테일
+- lib/look-spec.js · lib/prompt-spec.js — 삼국지 공방(dd2ff49)과 같이, 사용자 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」. 어휘 새 열쇠(눈 fox · doe · sleepy · double_lid, 눈썹 straight_short · thick_arched · faint, 코 snub · pointed_tip, 입 m_lip · downturned · cat_mouth, 얼굴형 baby_face, 표식 sun_kissed · mole_cheek)와 FACE_DESIGN 새 칸 cheeks · eye_spacing · eye_detail(param 셋). 글은 core v9 블록
+- lib/prompt-city.js — 얼굴 줄에 광대(얼굴형 뒤) · 눈 간격 · 눈매 디테일(눈 뒤). 긴 판 · 칸 꼴 · 짧은 판이 다 이 줄을 쓴다. 비면 그대로라 그린 사람 222명 지시문은 글자 하나 안 바뀐다
+- tools/city-design.py — 새 칸 셋을 설계 칸으로 받고, reface — 그림 없는 사람 72명(뉴올리언스 · 밴쿠버 · 쿠스코 · 호놀룰루 세 세계 + 그림 없는 랜드마크 스무 곳 세 세계)만 비슷한 옛 값을 새 값으로 다듬고(카드 · 세계 열쇠로 정한 몫) 광대는 얼굴형에 맞춰 · 눈 간격 · 눈매 디테일은 인상에 맞춰 더했다. 검사기가 걸리거나 다섯 얼굴 칸 조합이 남과 같아지면 그 칸은 되돌리고, 동양 쪽 사람엔 해 탄 볼(sun_kissed)을 주지 않는다(look.reface · why 에 적음)
+- data/city-design.json — reface 결과(72명). 그린 222명은 그대로
+- tests/look-spec.cjs — 새 칸 셋 · 눈 크기 보통 빈 글(core v8)도 어휘로 보고, 눈 부딪침 짝에 doe · double_lid · fox
+- lib/words.js — 설계 칸 이름 광대 · 눈 간격 · 눈매 디테일
+- prompt.html · index.html · styles.html — ?v=face9
+
 ## 2026-11-29 · claude · 얼굴 틀 줄 · 미형 줄 순화 · core v8
 - data/style.json — 얼굴 틀 줄(worldFace) 「작고 부드러운 얼굴 · 1.3배」 → 「길거나 무겁지 않되 윤곽은 Face 줄대로」(사용자 2026-11-29 「얼굴이 다 비슷비슷한 느낌」 → 네 공방 시험 A~G(72장) → 「e로 할건데」 → 「e넣고 2번만 먼저하자」)
 - lib/prompt-spec.js — 세계 그림 미형 줄 「harmonious features …」 → 「다른 사람과 헷갈리지 않을 만큼 제 얼굴」, 짧은 판 얼굴 틀 줄도 같이. 일상컷 미형 줄(첨부 그림 따름)은 그대로

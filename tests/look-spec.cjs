@@ -35,15 +35,15 @@ let nLook = 0, nWorld = 0;
 const checkBox = (where, grp, box, full) => {
   const keys = grp === 'face' ? Object.keys(S.FACE_PARAM) : Object.keys(S.SIL_PARAM);
   /* 얼굴 설계 칸(2026-11-01)은 lib/prompt-spec.js FACE_DESIGN 어휘 — 표정은 EXPRESSION_DETAIL */
-  const FD = S.FACE_DESIGN || null, own = grp === 'face' ? ['age', 'impression', 'skin_tone', 'eye_size', 'eye_tilt', 'mark', 'expr'] : ['bangs'];
+  const FD = S.FACE_DESIGN || null, own = grp === 'face' ? ['age', 'impression', 'skin_tone', 'eye_size', 'eye_tilt', 'mark', 'expr', 'cheeks', 'eye_spacing', 'eye_detail'] : ['bangs'];   /* 광대 · 눈 간격 · 눈매 디테일(2026-11-29 core v9) — 눈 크기 보통은 빈 글(core v8)이라 열쇠가 있는지만 본다 */
   for (const k of Object.keys(box)) {
-    if (own.includes(k)) { assert(FD && (k === 'expr' ? S.EXPRESSION_DETAIL[box[k]] : FD[k][box[k]]), where + ' look.' + grp + '.' + k + ' = ' + box[k] + ' 는 얼굴 설계 어휘에 없다'); nLook++; continue; }
+    if (own.includes(k)) { assert(FD && (k === 'expr' ? S.EXPRESSION_DETAIL[box[k]] : FD[k] && box[k] in FD[k]), where + ' look.' + grp + '.' + k + ' = ' + box[k] + ' 는 얼굴 설계 어휘에 없다'); nLook++; continue; }
     assert(keys.includes(k), where + ' look.' + grp + '.' + k + ' 는 모르는 칸'); assert(S.VOCAB_EN[k] && S.VOCAB_EN[k][box[k]], where + ' look.' + grp + '.' + k + ' = ' + box[k] + ' 는 어휘에 없다'); nLook++; }
   if (full) for (const k of keys) assert(box[k], where + ' look.' + grp + '.' + k + ' 가 비었다');
 };
 /* 눈 크기 · 눈꼬리가 그 세계 눈 모양과 부딪치지 않는다 — 삼국지 · 원소 tests/look-spec.cjs 와 같은 짝(감사 E7) */
-const CLASH = [['eye_size', 'small', ['round_large', 'almond_wide']], ['eye_size', 'large', ['narrow_upturned', 'phoenix', 'monolid_long']],
-  ['eye_tilt', 'down', ['narrow_upturned', 'phoenix', 'cat']], ['eye_tilt', 'up', ['droopy_soft']]];
+const CLASH = [['eye_size', 'small', ['round_large', 'almond_wide', 'doe', 'double_lid']], ['eye_size', 'large', ['narrow_upturned', 'phoenix', 'monolid_long', 'fox']],
+  ['eye_tilt', 'down', ['narrow_upturned', 'phoenix', 'cat', 'fox']], ['eye_tilt', 'up', ['droopy_soft']]];   /* 새 눈 doe · double_lid · fox(2026-11-29 core v9) */
 /* 랜드마크 카드도 같은 어휘(2026-11-25 — 서울 랜드마크 앞머리 wispy · swept_back · baby 가 어휘에 없어 지시문에 날 열쇠로 샜는데 도시만 봐서 못 잡았다) */
 for (const c of D.cities) for (const card of [c].concat(c.landmarks || [])) for (const [w, body] of Object.entries(card.worlds || {})) {
   const where = '도시 ' + c.key + (card === c ? '' : '-' + card.key) + ' ' + w, lk = body.look || {};
