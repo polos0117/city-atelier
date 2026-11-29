@@ -43,6 +43,9 @@ const T2 = C2.make(P.lifeTree(tree2, tree, LIFE), tree), STYLE = S['default'];
 const CASUAL_N = 10, RECENT_N = 8;
 /* 생활 장면 먼저 고를 비율 — 필수 · 보통 칸이 생활 장면 쪽을 먼저 볼 확률(나머지는 일반 장소 먼저). 생활 장면 컷(lifeMust)은 늘 생활 장면 */
 const LIFE_FIRST = 0.5;
+/* 도시 사건 장소 먼저(2026-11-29 사용자 「도시쪽 고유사건 비율 높여줘」) — 도시 사건(events[].types)은 그 도시 생활 장면 장소(places)에만 걸려 묶음 넷에 하나꼴로만 붙었다.
+   세계 묶음에 아직 그 장소가 없으면 생활 장면 · 보통 칸이 CITY_EVENT_PLACE 확률로 그 장소에서 고른다(사건 고르기 eventize 는 첫 도시 사건을 조금 먼저) */
+const CITY_EVENT_PLACE = 0.8;
 
 const EXPOSE_TYPES = ['lingerie', 'swimwear', 'roleplay'];   /* 노출 갈래 — 셋 다 필수(2026-11-20, 전엔 세계마다 하나씩 돌려 가며) */
 /* 묶음 칸 차례 — 생활 장면 컷(먼저) · 노출 갈래 셋 · 게임 코스프레 · 보통 셋 · 옷 자유 · 갈래 자유 */
@@ -283,7 +286,11 @@ function pickPlace(r, card, kind, { cut = '', taken = new Set(), others = [], U 
     if (fresh(L).length + fresh(G).length) { L = fresh(L); G = fresh(G); }
   }
   const lifeFirst = kind === 'life' || r() < LIFE_FIRST;
-  const pool = lifeFirst ? (L.length ? L : G) : (G.length ? G : L);
+  let pool = lifeFirst ? (L.length ? L : G) : (G.length ? G : L);
+  if (kind === 'life' || kind === 'plain') {
+    const EP = cityEventPlaces(card), pe = [...L, ...G].filter(p => EP.has(p));
+    if (pe.length && ![...taken].some(p => EP.has(p)) && r() < CITY_EVENT_PLACE) pool = pe;
+  }
   const nZ = pool.filter(p => ZG_PLACES.has(p)).length;
   return lean(r, pool, U.place, x => x, p => ZG_PLACES.has(p) ? ZG_TOTAL / Math.max(1, nZ) : 1);
 }
@@ -675,6 +682,17 @@ function eventFits(card, world, r, place = '') {
   if (r.cweather && !WEATHERS(card.city).some(w => new RegExp(r.cweather).test(w.key) && (pr.indoor || (w.seasons || SEASONS(card.city).map(s => s.key)).some(seasonOk)))) return false;
   return true;
 }
+/* 그 도시 · 그 세계에서 도시 사건(types)이 걸린 장소들(pickPlace 가 먼저 고른다) */
+const EVENT_PLACES = new Map();
+function cityEventPlaces(card) {
+  const world = card.world || '', k = card.key + '|' + world;
+  if (!EVENT_PLACES.has(k)) {
+    const mine = [card.city, COUNTRY[card.city]].filter(Boolean), out = new Set();
+    for (const r of tree2.events || []) if (r.types && r.types.some(t => mine.includes(t)) && r.places && eventFits(card, world, r)) for (const p of C2.expand(T2, r.places)) out.add(p);
+    EVENT_PLACES.set(k, out);
+  }
+  return EVENT_PLACES.get(k);
+}
 /* 그 컷에 되는 사건 후보 — 손으로 쓴 사건 전부 + 틀마다 하나(그 세계 글이 있는 소품 가운데 ra 로). 시간대 · 날씨는 아직 안 맞춘다(eventAmbience) */
 function eventsAt(c, card, world, ra, sub) {
   const at = { ...c, weather: '', time: '' }, ok = r => r && C2.eventOk(T2, at, r, sub) && eventFits(card, world, r, c.place);
@@ -695,7 +713,8 @@ function eventize(cuts, card, old = [], others = [], ra = Math.random, usage = n
   others.forEach(c => { const k = eventKind(c); if (k) otherKind[k] = (otherKind[k] || 0) + 1; });   /* 같은 카드 다른 세계 · 묶음의 종류도 덜 */
   let need = EVENT_MIN + Math.floor(ra() * (EVENT_N - EVENT_MIN + 1)) - old.filter(c => c.event).length;
   let reqEv = old.filter(c => c.event && isReq(c)).length, typeEv = old.filter(c => (evRow(c.event) || {}).types).length;
-  const rank = c => (isReq(c) ? 0 : 10) + (EVENT_FRAMES.includes(c.frame) ? EVENT_FRAMES.indexOf(c.frame) : EVENT_FRAMES.length);
+  const EP = typeEv ? new Set() : cityEventPlaces(card);   /* 도시 사건 장소 컷부터(아직 도시 사건이 없을 때) — 사건 수가 차기 전에 닿게 */
+  const rank = c => (EP.has(c.place) ? -20 : 0) + (isReq(c) ? 0 : 10) + (EVENT_FRAMES.includes(c.frame) ? EVENT_FRAMES.indexOf(c.frame) : EVENT_FRAMES.length);
   const elig = cuts.filter(c => !eventSkip(c)).map(c => ({ c, r: ra() })).sort((a, b) => rank(a.c) - rank(b.c) || a.r - b.r).map(x => x.c);
   const errsOf = list => check(list, card, old, others), base = new Set(errsOf(cuts));
   for (const c of elig) {
