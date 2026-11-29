@@ -87,6 +87,7 @@ node tests/prompt-vista.cjs          # 전경 지시문(설계된 도시 모두 
 node tests/prompt-sections.cjs       # 지시문 칸 꼴
 node tests/prompt-short-look.cjs     # 짧은 판의 도시 칸
 node tests/casual-plan.cjs           # 일상컷 계획기(서울 세 세계 × 씨앗)
+node tests/casual-events.cjs         # 일상컷 사건(표 · 도시 사건 · 세계 낱말 · 계획 4 ~ 6장 · 지시문 · 사건 없는 글 = 옛 조립기)
 node tests/image-claim.cjs           # 그림 잠금
 node tests/img-shards.cjs            # 그림 저장소 목록 세 곳이 같은지
 node tests/globe-math.cjs            # 지구본 순수 함수(좌표 약속 · 앞면 · 조명 안의 도시 · 날짜변경선)

@@ -10,6 +10,12 @@
 
 
 
+## 2026-11-29 · claude · 일상컷 사건 — 「무슨 일이 일어나고 있나」 층(포켓몬공방에서)
+- data/casual-tree-v2.json — 사용자 「다른 공방에도 적용해줘」: 사건 종류 아홉(event_kinds) · 사건 178(events — 포켓몬공방 손으로 쓴 사건 77(포켓몬 타입 사건은 뺐다) + 도시 사건 101) · 틀 12(event_templates) · event_prop_skip · 풀이 두 칸(note_events · note_event_templates). 이 표에 없는 장소 · 묶음은 걷고(오락실 묶음 · 업무 열차), 시간대는 생활 장면표 열쇠로, 비 · 눈 · 폭풍 사건은 그 도시 날씨 열쇠 정규식(cweather), 꽃잎은 계절(cseason). 지금 것이 든 사건(잭팟 · 경품 · 히치하이킹)은 eras now(사이버펑크만), 스프링클러 · 스모그 기계 · 소화전 · 인형 뽑기 · 빛 천장은 worlds(스팀펑크 · 사이버펑크). 도시 사건(types — 그 도시 카드에게만)은 마흔다섯 도시마다 둘 ~ 셋, 그 도시 생활 장면에서(한강 야식 배달 · 반포 분수 · 시부야 교차로 · 바게트와 비둘기 · 삼바 행렬 · 오로라 · 증기 시계 …). 노출을 일으키는 사건 · 상표 · 읽히는 글자는 없다.
+- tools/casual-plan.cjs — 사건 걸음(eventize · eventAmbience · eventKinds): 세계 묶음 열 장이 다 찰 때 장면 컷 2 ~ 4장(씨앗)에 사건 + 자유 설계 두 칸에 사건 종류 = 4 ~ 6장. 필수 노출 갈래 컷 먼저(두 장까지) · 넓은 컷(공용 모듈 EVENT_FRAMES — 좁은 컷은 프레이밍을 넓혀 보고 묶음 규칙에 새 걸림이 생기면 안 쓴다) · 한 묶음 안 종류 · 사건 안 겹침 · 그림 저장소 기록과 같은 카드 다른 세계가 덜 쓴 것부터 · 도시 사건 두 장까지(첫 장만 조금 먼저) · 그 세계 금지 낱말 · 순간 · 상황 노출 · 코스프레 · 놀이터 · 돌봄 컷 빼기 · 표정은 사건 exprs · 시간대 · 계절 · 날씨를 사건에 맞춤 · 움직임 축 mostly active. 묶음 검사(check)가 사건 칸을 본다, 쓴 횟수(sceneUsage)에 event · evkind.
+- lib/prompt-city.js · lib/prompt-spec.js — 사건 컷 지시문: EVENT · ACTION · 사건 GAZE 줄, 자세 · 받침 · 손 · 소품 · 다리 · 시선 · 돌아보기 줄 없음, COMPOSITION 은 프레이밍 · 카메라 · 화면 자리(환경 컷은 삼분의 일), 주변 반응(world)은 인물 줄에, 표정은 분명하게. 틀 사건의 소품은 그 세계 소품 글(eventOf). 자유 설계 칸은 사건 종류 주문. 사건이 없는 컷은 글자 하나까지 그대로. prompt.html ?v=event1(공용 모듈도 — 앞 커밋에서 바뀌었는데 안 올렸다).
+- tests/casual-events.cjs — 표 · 도시 사건 · 세계 낱말 · 계획(4 ~ 6장) · 틀린 칸 잡기 · 쓴 횟수 · 지시문 · 사건 없는 글 = 옛 조립기. IMAGE_RULES.md · AGENTS.md 에 한 줄.
+
 ## 2026-11-29 · claude · 일상컷 사건 — 풀이를 공용 모듈로
 - lib/casual-tree-v2.js(공용 모듈 sync) · tools/casual-detail.cjs(네 공방 같은 글) — 사건 풀이 · 조건 · 후보(eventRowOf · eventOk · eventCands)가 공용 모듈로 갔다(사용자 「다른 공방에도 적용해줘」 — 이 공방 사건은 다음 커밋에서). 지금은 이 공방 표에 사건이 없어 보이는 것은 그대로다.
 
