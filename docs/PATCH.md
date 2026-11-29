@@ -9,6 +9,9 @@
 
 
 
+## 2026-11-29 · claude · 생성기 낱말 — 새 옷 특징 · 카메라 사유
+- lib/words.js — 2026-11-27 에 더한 옷 특징(allure · undies · heels · legwear · 그 앞의 underlayer)과 카메라 프레이밍 사유(why.frame)의 한글 낱말이 빠져 있었다(studio.feature.* · studio.why.frame — 새 도시 설계 에이전트가 screen 검사 「생성기 콘솔」 실패로 찾았다). words.js ?v= 올림
+
 ## 2026-11-29 · claude · 주근깨 막기에 베트남 · 인도
 - tools/city-design.py — NO_FRECKLES 에 Vietnamese · Indian(새 도시 하노이 · 자이푸르 설계 앞 — 사용자 「도시 공방 신규도시 10곳 설계해줘.」). IMAGE_RULES.md 1절 주근깨 줄에도
 
