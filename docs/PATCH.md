@@ -10,6 +10,12 @@
 
 
 
+## 2026-11-29 · claude · 얼굴 틀 줄 · 미형 줄 순화 · core v8
+- data/style.json — 얼굴 틀 줄(worldFace) 「작고 부드러운 얼굴 · 1.3배」 → 「길거나 무겁지 않되 윤곽은 Face 줄대로」(사용자 2026-11-29 「얼굴이 다 비슷비슷한 느낌」 → 네 공방 시험 A~G(72장) → 「e로 할건데」 → 「e넣고 2번만 먼저하자」)
+- lib/prompt-spec.js — 세계 그림 미형 줄 「harmonious features …」 → 「다른 사람과 헷갈리지 않을 만큼 제 얼굴」, 짧은 판 얼굴 틀 줄도 같이. 일상컷 미형 줄(첨부 그림 따름)은 그대로
+- lib/prompt-spec.js · lib/look-spec.js — core v8 블록
+- prompt.html — ?v=face8
+
 ## 2026-11-29 · gpt · 자이푸르 사이버펑크 상세 색인 등록
 - data/casual-index.json — 선택 4번 기반 일상컷 10장과 직업컷 90의 장면·의상 정보를 생성기로 만들고 기존 색인에 추가했다. 기존 도시의 줄은 보존했다.
 
