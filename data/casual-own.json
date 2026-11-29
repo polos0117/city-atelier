@@ -1793,6 +1793,516 @@
      }
     }
    }
+  },
+  "amsterdam": {
+   "root": {
+    "ko": "튤립에 집 한 채 값을 걸고 · 풍차 바람으로 빻고 굽고 · 사람보다 자전거가 많은 물 위의 도시 — 1630년대 튤립 광풍에는 상인들이 선술집에 모여 불꽃 무늬 튤립 알뿌리 하나에 장인의 열 해 벌이를 걸었고(https://en.wikipedia.org/wiki/Tulip_mania), 긴 낮 거리 시장에선 스트룹와플을 그 자리에서 굽고(https://en.wikipedia.org/wiki/Albert_Cuyp_Market · https://en.wikipedia.org/wiki/Stroopwafel), 자전거는 2015년 84만 7천 대였다(https://en.wikipedia.org/wiki/Cycling_in_Amsterdam) → 튤립 선술집의 감정관(판타지) · 시장의 스트룹와플 장수(스팀펑크) · 두 세기 뒤 하늘 자전거 배달부(사이버펑크). 2026-11-29 시안 — 시험 그림 전",
+    "from": "story"
+   },
+   "mode": "per_world",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "튤립 선술집의 감정관",
+     "base": "night_bar",
+     "place": "a candlelit tavern of dark carved wood in her world's canal capital where merchants gather in the evening to bid on tulips — a long table strewn with wax-sealed bids and little paper-wrapped bulbs, tall leaded windows onto the lantern-lit canal and gabled houses outside",
+     "activity": "she is the tulip appraiser whose word sets the price, holding a single flame-striped tulip up to the candlelight to judge the crimson feathering of its petals while the merchants wait",
+     "preset": "light_check",
+     "use": "sig_raise",
+     "prop": "a single flame-striped tulip with white petals feathered in crimson, its bulb still wrapped in a twist of gold leaf",
+     "outfit": {
+      "bold": "a tulip-appraiser look fitted to her body — a cropped cobalt silk officer's jacket with gilded tulip-bud epaulettes and blue-and-white porcelain buttons over a low-cut white lace bodice, a short cobalt skirt whose hem is embroidered in gold with stepped and neck-gable outlines, gloves and tall polished boots",
+      "moderate": "a tulip-appraiser look — a fitted knee-length cobalt silk officer's coat-dress with gilded tulip-bud epaulettes and blue-and-white porcelain buttons, its hem embroidered in gold with stepped and neck-gable outlines, a white lace collar, a belt, gloves and tall polished boots",
+      "low": "a tulip-appraiser look — a long cobalt silk officer's coat falling below the knee over a high-necked white lace blouse and slim trousers, gilded tulip-bud epaulettes, blue-and-white porcelain buttons, its hem embroidered in gold with stepped and neck-gable outlines, gloves and tall polished boots"
+     }
+    },
+    "steampunk": {
+     "job_ko": "시장의 스트룹와플 장수",
+     "base": "street_market",
+     "place": "a stall of polished wood and brass on a long daily street market of her steam city's old quarter — a brass waffle iron hissing clean white steam, a copper pot of warm caramel syrup, stacks of golden waffles and striped gaslit awnings over the busy street",
+     "activity": "she is the stroopwafel baker of the market, pressing a thin waffle in the brass iron and spreading warm caramel syrup between the split halves with both hands, her folded windmill-sail wings at her back",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "a polished brass waffle iron and a thin golden waffle glistening with warm caramel syrup",
+     "outfit": {
+      "bold": "a stroopwafel-baker look fitted to her body — a fitted tulip-red brocade corset vest with brass buttons, high-cut cream linen shorts with a short apron tied at the hip, a harness of four small folded brass lattice wings stretched with white canvas at her back, a tiny brass bicycle-bell brooch and laced boots",
+      "moderate": "a stroopwafel-baker look — a fitted tulip-red brocade vest over a cream blouse with rolled sleeves, a knee-length cream linen skirt with an apron, a harness of four small folded brass lattice wings stretched with white canvas at her back, a tiny brass bicycle-bell brooch and laced boots",
+      "low": "a stroopwafel-baker look — a long-sleeved high-collared cream blouse under a tulip-red brocade vest, a long full cream linen skirt with an apron, a harness of four small folded brass lattice wings stretched with white canvas at her back, a tiny brass bicycle-bell brooch and laced boots"
+     }
+    },
+    "cyberpunk": {
+     "job_ko": "두 세기 뒤 하늘 자전거 배달부",
+     "base": "street_bike_path",
+     "place": "a luminous cycle lane floating above a canal of the old ring of her far-future city at dusk — the tall gabled houses kept exactly as they are glowing warmly below, the clear canal softly lit and other riders gliding past in layers of light",
+     "activity": "she is the sky courier who carries the city's parcels over the canals, striding along the floating lane with her folded featherlight bicycle in one hand, about to snap it open and ride",
+     "preset": "stride_prop",
+     "use": "sig_hold",
+     "prop": "a featherlight folded bicycle of pale glowing alloy, its slim wheels ringed with soft orange light",
+     "outfit": {
+      "bold": "a sky-courier look fitted to her body — a cropped many-pocketed smart-fabric vest traced with bands of festival-orange light, a cargo harness across her body etched with glowing gable outlines, high-cut fitted shorts and thruster boots ringed at the heels with spoked hoops of light",
+      "moderate": "a sky-courier look — a many-pocketed smart-fabric vest traced with bands of festival-orange light over a fitted top, a cargo harness across her body etched with glowing gable outlines, fitted shorts over sheer tights and thruster boots ringed at the heels with spoked hoops of light",
+      "low": "a sky-courier look — a long-sleeved high-necked fitted top under a many-pocketed smart-fabric vest traced with bands of festival-orange light, a cargo harness across her body etched with glowing gable outlines, slim cargo trousers and thruster boots ringed at the heels with spoked hoops of light"
+     }
+    }
+   }
+  },
+  "budapest": {
+   "root": {
+    "ko": "김이 오르는 샘 · 강을 잇는 쇠사슬 · 더운물 속의 체스 — 약 125개 샘이 하루 7천만 리터의 온천수를 내는 「온천의 수도」(https://en.wikipedia.org/wiki/Budapest), 1849년 다뉴브에 처음 놓인 상설 다리인 쇠사슬 현수교가 부다와 페스트를 잇고(https://en.wikipedia.org/wiki/Sz%C3%A9chenyi_Chain_Bridge), 시민 공원 큰 온천의 노천탕에선 사람들이 더운물 속에서 체스를 둔다(https://en.wikipedia.org/wiki/Sz%C3%A9chenyi_thermal_bath) → 성 언덕 아래 온천을 지키는 기사(판타지) · 사슬 다리의 쇠사슬 기술자(스팀펑크) · 두 세기 뒤 노천 온천탕의 체스 고수(사이버펑크). 2026-11-29 시안 — 시험 그림 전",
+    "from": "story"
+   },
+   "mode": "per_world",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "성 언덕 아래 온천을 지키는 기사",
+     "base": "spa_onsen",
+     "place": "a hot spring on the green hillside of the castle hill of her world's river capital at dawn — white steam pouring from a pool of warm green water among the rocks, the domed royal palace above and the great chain bridge glinting on the broad river far below",
+     "activity": "she is the knight who guards the hundred hot springs beneath the castle hill, standing at the edge of the steaming pool and raising her shimmering lance high as the first light touches its blade",
+     "preset": "stand_raise_3q",
+     "use": "sig_raise",
+     "prop": "a tall lance of dark iron whose leaf-shaped blade shimmers green, gold and violet like glazed roof tiles",
+     "outfit": {
+      "bold": "a spring-knight look fitted to her body — a short scaled leather bodice and plated skirt over bare shoulders and legs, every scale a small diamond-shaped glazed tile shimmering metallic green, gold and violet, one large asymmetric pauldron of the same tiles edged in gold, a long coat split from the waist and lined in the deep red of dried paprika, and tall laced boots",
+      "moderate": "a spring-knight look — a fitted scaled leather jerkin and knee-length scaled skirt, every scale a small diamond-shaped glazed tile shimmering metallic green, gold and violet, one large asymmetric pauldron of the same tiles edged in gold, a long coat split from the waist and lined in the deep red of dried paprika, and tall boots",
+      "low": "a spring-knight look — a long-sleeved, high-collared scaled leather armour coat reaching the ankles over soft leather breeches, every scale a small diamond-shaped glazed tile shimmering metallic green, gold and violet, one large asymmetric pauldron of the same tiles edged in gold, the coat split from the waist and lined in the deep red of dried paprika, and tall boots"
+     }
+    },
+    "steampunk": {
+     "job_ko": "사슬 다리의 쇠사슬 기술자",
+     "base": "street_rooftop",
+     "place": "the top of one of the great stone gate-towers of the chain bridge of her steam city at sunrise — enormous riveted iron chains sweeping down past her to the broad river, little paddle steamers puffing clean white steam below and the domed royal palace on its hill beyond",
+     "activity": "she is the engineer who keeps the great bridge chains tight, down on one knee on the tower top with her big brass spanner fitted to a chain bolt, looking along the line of the chain to check it",
+     "preset": "half_kneel_use",
+     "use": "sig_hold",
+     "prop": "a great polished brass spanner sized for the bridge's chain bolts",
+     "outfit": {
+      "bold": "a bridge-engineer look fitted to her body — a short riveted iron breastplate cut low over a sheer cream chemise, crossed from shoulder to hip by a band of linked flat iron chain plates, broad pauldrons edged with tiny brass rivet-heads, a short bustled skirt of deep river-blue silk gathered with small brass chain links showing her legs, and heavy laced boots",
+      "moderate": "a bridge-engineer look — a riveted iron breastplate over a short-sleeved cream blouse, crossed from shoulder to hip by a band of linked flat iron chain plates, broad pauldrons edged with tiny brass rivet-heads, a knee-length bustled skirt of deep river-blue silk gathered with small brass chain links, and heavy laced boots",
+      "low": "a bridge-engineer look — a riveted iron breastplate over a long-sleeved high-collared cream blouse, crossed from shoulder to hip by a band of linked flat iron chain plates, broad pauldrons edged with tiny brass rivet-heads, an ankle-length bustled skirt of deep river-blue silk gathered with small brass chain links, and heavy laced boots"
+     }
+    },
+    "cyberpunk": {
+     "job_ko": "두 세기 뒤 노천 온천탕의 체스 고수",
+     "base": "hotspring_pool",
+     "place": "the steaming outdoor pool of the great neo-baroque bath in the city park of her far-future city at night — warm water glowing under the stars, the old ornate facade kept as it was and other bathers bent over floating chessboards of light",
+     "activity": "she is the chess master of the warm pool, sitting on the warm stone edge of the steaming pool with her legs in the water and both hands on her floating board as she slides a glowing queen forward, sure of her win",
+     "preset": "edge_both",
+     "use": "sig_both",
+     "prop": "a small floating chessboard of glowing glass squares whose pieces are made of light",
+     "outfit": {
+      "bold": "a bath-chess look fitted to her body — a high-cut, low-backed skin-tight swimsuit in a faint chequerboard of matte and glossy squares, its cut-outs showing chrome cybernetic arm and leg sections engraved with curling neo-baroque ornament and beaded with warm steam, and a tiny glass chess queen hung at her throat",
+      "moderate": "a bath-chess look — a skin-tight one-piece swimsuit in a faint chequerboard of matte and glossy squares, its side cut-outs showing chrome cybernetic arm and leg sections engraved with curling neo-baroque ornament and beaded with warm steam, and a tiny glass chess queen hung at her throat",
+      "low": "a bath-chess look — a long-sleeved, high-necked skin-tight swimsuit to the knee in a faint chequerboard of matte and glossy squares, chrome cybernetic hands and lower legs engraved with curling neo-baroque ornament and beaded with warm steam, and a tiny glass chess queen hung at her throat"
+     }
+    }
+   }
+  },
+  "seville": {
+   "root": {
+    "ko": "달밤 궁전 정원에서 춤추고 · 봄 축제의 불빛 문을 켜고 · 나무 양산 위에서 노래하는 쓴 오렌지 강 도시 — 플라멩코는 트리아나가 요람 가운데 하나인 안달루시아의 노래 · 기타 · 춤으로 캐스터네츠를 쓰고(https://en.wikipedia.org/wiki/Flamenco · https://en.wikipedia.org/wiki/Castanets), 알카사르는 긴 반영 연못과 정원의 무데하르 궁전(https://en.wikipedia.org/wiki/Alc%C3%A1zar_of_Seville), 봄 축제는 첫날 한밤 큰 문에 불을 켜는 알룸브라오로 열리고(https://en.wikipedia.org/wiki/Seville_Fair), 메트로폴 파라솔은 꼭대기에 전망 산책로를 둔 나무 양산 여섯이다(https://en.wikipedia.org/wiki/Metropol_Parasol) → 궁전 정원의 그림자 무희(판타지) · 축제 큰 문의 점등수(스팀펑크) · 두 세기 뒤 나무 양산 위의 플라멩코 아이돌(사이버펑크). 2026-11-29 시안 — 시험 그림 전",
+    "from": "story"
+   },
+   "mode": "per_world",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "달밤 궁전 정원의 그림자 무희",
+     "base": "stage_dance",
+     "place": "a moonlit palace courtyard of her world's river capital at night — horseshoe arches and lace-carved plaster all around, a long reflecting pool trembling with the moon, orange trees in white blossom and a fountain murmuring at the far end",
+     "activity": "she is the shadow dancer of the palace gardens, turning mid-dance beside the reflecting pool with both arms raised high above her head, clicking her castanets as the fringed sashes of her shawl fly out around her",
+     "preset": "stand_raise_3q",
+     "use": "sig_raise",
+     "prop": "a pair of dark polished chestnut castanets carved with orange blossoms, their cords looped over her thumbs",
+     "outfit": {
+      "bold": "a shadow-dancer look fitted to her body — a strapless black silk bodice dress, short in front and flaring at the hips into a dark ruffled hem, sashes of a long-fringed black silk shawl embroidered in gold with orange blossoms and interlaced tile stars fluttering from the hips, a black lace hood thrown back, a gold orange-blossom hair comb and black heeled dance shoes",
+      "moderate": "a shadow-dancer look — an off-shoulder close-fitting black silk dress to the knee that flares into a dark ruffled hem, sashes of a long-fringed black silk shawl embroidered in gold with orange blossoms and interlaced tile stars, a black lace hood, a gold orange-blossom hair comb and black heeled dance shoes",
+      "low": "a shadow-dancer look — a long-sleeved high-necked close-fitting black silk gown to the floor flaring into dark ruffled tiers, sashes of a long-fringed black silk shawl embroidered in gold with orange blossoms and interlaced tile stars, a deep black lace hood and a gold orange-blossom hair comb"
+     }
+    },
+    "steampunk": {
+     "job_ko": "봄 축제 큰 불빛 문의 점등수",
+     "base": "stage_festival",
+     "place": "the fairground of her steam city's spring fair at midnight on the opening night — long streets of striped marquees strung with paper lanterns, the great gate of the fair rising behind her, its thousands of gas jets just bursting alight, and a small airship drifting overhead",
+     "activity": "she is the lamplighter of the spring fair, walking down the fair street in her ball gown with the long brass lighting-wand held out beside her, its little flame trailing as the gate blazes up behind her",
+     "preset": "stride_prop",
+     "use": "sig_hold",
+     "prop": "a long slender brass lighting-wand tipped with a small glowing gas flame, its grip wound with red silk and cast with orange blossoms",
+     "outfit": {
+      "bold": "a fair-lamplighter look fitted to her body — a strapless polka-dot corset bodice, a high-cut ruffled skirt in front opening into a long bustled train of ruffled tiers edged with bands of cobalt-and-ochre tile pattern, lace gloves, a fringed embroidered silk shawl knotted at one shoulder, a red carnation in her bun and heeled lace-up boots",
+      "moderate": "a fair-lamplighter look — an off-shoulder polka-dot bodice with ruffled sleeves, a knee-length bustled ruffled skirt whose tiers are edged with bands of cobalt-and-ochre tile pattern, lace gloves, a fringed embroidered silk shawl knotted at one shoulder, a red carnation in her bun and heeled lace-up boots",
+      "low": "a fair-lamplighter look — a long-sleeved high-necked polka-dot bodice and a long bustled ball gown cascading in ruffled tiers edged with bands of cobalt-and-ochre tile pattern, lace gloves, a fringed embroidered silk shawl over her shoulders and a red carnation with a small comb in her bun"
+     }
+    },
+    "cyberpunk": {
+     "job_ko": "두 세기 뒤 나무 양산 위의 플라멩코 아이돌",
+     "base": "night_rooftop",
+     "place": "the curving rooftop walkway of the giant honeycomb timber parasols over the old market square of her far-future city at night — the lattice glowing amber all around, the old rooftops and the palace towers below and flying vehicles drifting past in the warm dark",
+     "activity": "she is the flamenco idol of the parasol rooftop, holding her latticed timber microphone close to her lips as she sings the opening line, her glowing ruffle skirt still swinging from the last stamp of her heels",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a slim hand microphone of pale timber latticed like the city's giant honeycomb parasols, glowing amber from within",
+     "outfit": {
+      "bold": "a flamenco-idol look fitted to her body — a cropped stage top of pale honeycomb timber lattice, a short layered ruffle skirt whose tiers glow with drifting polka dots of light, a slim mic headset, earrings of two tiny glowing bitter oranges and tall glossy boots",
+      "moderate": "a flamenco-idol look — a cropped long-sleeved stage top of pale honeycomb timber lattice over a fitted bodysuit, a knee-length layered ruffle skirt whose tiers glow with drifting polka dots of light, a slim mic headset, earrings of two tiny glowing bitter oranges and tall glossy boots",
+      "low": "a flamenco-idol look — a long-sleeved high-necked stage top of pale honeycomb timber lattice, an ankle-length layered ruffle skirt whose tiers glow with drifting polka dots of light, a slim mic headset, earrings of two tiny glowing bitter oranges and tall glossy boots"
+     }
+    }
+   }
+  },
+  "hanoi": {
+   "root": {
+    "ko": "안개 호수 · 물 위 인형 · 새벽 국물 — 11세기 서호는 늘 안개가 끼어 「안개 호수」였고(https://en.wikipedia.org/wiki/West_Lake_(Hanoi)) 서호 백엽련의 꽃술로 향을 입힌 연꽃차는 「하늘 아래 첫 차」(https://en.wikipedia.org/wiki/Lotus_tea), 물인형극은 11세기 홍강 삼각주에서 난 옻칠 나무 인형극(https://en.wikipedia.org/wiki/Water_puppetry), 쌀국수는 20세기 초 북부에서 나 새벽 길가에서 팔렸다(https://en.wikipedia.org/wiki/Pho) → 안개 호수의 연꽃 파수꾼(판타지) · 물인형극 기계공(스팀펑크) · 새벽 쌀국수 노점 주인(사이버펑크). 2026-11-29 시안 — 시험 그림 전",
+    "from": "story"
+   },
+   "mode": "per_world",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "안개 호수의 연꽃 파수꾼",
+     "base": "travel_lake",
+     "place": "a slender boat among the hundred-petalled pink lotus of a vast fog-veiled lake in her world's lake-capital at dawn — broad lotus leaves beaded with dew, mist drifting low over the water, drifting lotus-shaped spirit lights fading in the first light and the lacquer-roofed guild streets faint on the far shore",
+     "activity": "she is the lotus warden of the foggy lake, kneeling in the prow of her boat and looking down at a freshly opened lotus as she gathers its golden stamens for the finest tea of the city",
+     "preset": "kneel_high_prop",
+     "use": "sig_hold",
+     "prop": "a hundred-petalled pink lotus on its long stem, its golden stamens glowing softly like grains of rice",
+     "outfit": {
+      "bold": "a lotus-warden look fitted to her body — a sleeveless, open-necked bodice of young lotus-leaf green leather tooled with radiating leaf veins, a short layered skirt of petal-pink silk petals with a high slit, a short half-cape of curling petal silk, a lowered dew-silver hood, little silk pouches for lotus stamens at her waist and thigh-high boots with silver seed-pod buttons",
+      "moderate": "a lotus-warden look — fitted leather armour of young lotus-leaf green tooled with radiating leaf veins over a short-sleeved silk tunic, a knee-length layered skirt of petal-pink silk petals, a short half-cape of curling petal silk, a lowered dew-silver hood, little silk pouches for lotus stamens at her waist and thigh-high boots with silver seed-pod buttons",
+      "low": "a lotus-warden look — long-sleeved, high-collared leather armour of young lotus-leaf green tooled with radiating leaf veins over a long layered skirt of petal-pink silk to the ankle, a short half-cape of curling petal silk, a lowered dew-silver hood, little silk pouches for lotus stamens at her waist and tall boots with silver seed-pod buttons"
+     }
+    },
+    "steampunk": {
+     "job_ko": "물인형극 기계공",
+     "base": "studio_art",
+     "place": "the puppet workshop behind a water-puppet theatre in her steam city on a golden afternoon — a long workbench of brass tools, spools of fine cord and pots of vermilion and gold lacquer, freshly painted wooden puppets of farmers and fishermen hanging from bamboo rods along the wall, and the shimmering puppet pool glimpsed through a split-bamboo screen in warm gaslight",
+     "activity": "she is the water-puppet machinist, perched sideways on the edge of the workbench and fitting tiny brass gears into the jointed arm of a lacquered puppet with both hands",
+     "preset": "bench_fix",
+     "use": "sig_both",
+     "prop": "a small vermilion-and-gold lacquered wooden water puppet of a rice farmer on a long bamboo rod, tiny brass gears glinting in its jointed arms",
+     "outfit": {
+      "bold": "a puppet-machinist look fitted to her body — a cropped sleeveless waistcoat of vermilion-and-gold lacquered panels with a low neckline and rows of rivet-like brass buttons, short fitted shorts, fine leather gloves stitched with a silver lattice, a slim tool belt of bamboo rods, brass pulleys and spools of cord, and tall laced boots",
+      "moderate": "a puppet-machinist look — a sleeveless waistcoat of vermilion-and-gold lacquered panels with rows of rivet-like brass buttons over a cream blouse with rolled sleeves, fitted trousers wrapped below the knee in waxed cloth, fine leather gloves stitched with a silver lattice, a slim tool belt of bamboo rods, brass pulleys and spools of cord, and laced boots",
+      "low": "a puppet-machinist look — a high-collared, long-sleeved cream blouse under a sleeveless waistcoat of vermilion-and-gold lacquered panels with rows of rivet-like brass buttons, fitted trousers wrapped below the knee in waxed cloth, fine leather gloves stitched with a silver lattice, a slim tool belt of bamboo rods, brass pulleys and spools of cord, and tall laced boots"
+     }
+    },
+    "cyberpunk": {
+     "job_ko": "새벽 쌀국수 노점 주인",
+     "base": "street_noodle_stall",
+     "place": "a pavement noodle stall of her far-future city before dawn — a great cauldron of clear beef broth steaming under a glowing awning, tiny glowing stools set out on the pavement, a fine winter drizzle sparkling in the light and a quiet river of hover scooters streaming past on the sky lane beyond",
+     "activity": "she runs the dawn noodle stall, lifting a fresh bowl of steaming broth up near her face to breathe in its star-anise scent before she serves it",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a steaming bowl of clear-broth beef noodle soup with long chopsticks resting across it, a warming ring glowing softly beneath it",
+     "outfit": {
+      "bold": "a noodle-stall look fitted to her body — an oversized padded techwear jacket quilted into glowing guild-street panels slipping off both shoulders over a cropped fitted top, its big hood stiffened into a translucent conical hat with light running along its ribs, tiny shorts and slim glowing-striped sheer tights, and chunky boots",
+      "moderate": "a noodle-stall look — an oversized padded techwear jacket quilted into glowing guild-street panels, half-zipped over a fitted top, its big hood stiffened into a translucent conical hat with light running along its ribs, slim leggings streaked with lines of light and chunky boots",
+      "low": "a noodle-stall look — an oversized padded techwear jacket quilted into glowing guild-street panels zipped to the chin, its big hood stiffened into a translucent conical hat with light running along its ribs, a long apron of smart fabric, slim full-length leggings streaked with lines of light and chunky boots"
+     }
+    }
+   }
+  },
+  "osaka": {
+   "root": {
+    "ko": "금박 성 · 날씨 탑 · 먹다 쓰러지는 운하 — 오사카성은 모르타르 없이 맞물린 화강암 거석 돌담 위에 금박을 입히려 한 천수각이 섰고(https://en.wikipedia.org/wiki/Osaka_Castle), 1912년 새 유원 거리 신세카이의 탑은 꼭대기 불빛 색으로 다음 날 날씨를 알리며(https://en.wikipedia.org/wiki/Shinsekai · https://en.wikipedia.org/wiki/Ts%C5%ABtenkaku), 도톤보리는 「먹다 쓰러질 때까지」의 거리이고 오코노미야키는 철판에서 금속 뒤집개로 굽고 자른다(https://en.wikipedia.org/wiki/D%C5%8Dtonbori · https://en.wikipedia.org/wiki/Okonomiyaki) → 금박 성의 돌담 기사(판타지) · 철탑 아래 날씨 외치는 서커스 단장(스팀펑크) · 운하 철판 포장마차의 검객 요리사(사이버펑크). 2026-11-29 시안 — 시험 그림 전",
+    "from": "story"
+   },
+   "mode": "per_world",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "금박 성의 돌담 기사",
+     "base": "travel_lookout",
+     "place": "the top of the castle's colossal walls of giant interlocked granite boulders above the broad moat at sunrise in her world's capital — the gold-leafed keep blazing behind her, banners stirring on the parapet and the canal-laced merchant city waking far below",
+     "activity": "she is the gold-leaf knight who wards the castle walls, standing her watch at the parapet, her stone-faced shield held up before her as the city wakes",
+     "preset": "stand_hold_full",
+     "use": "sig_hold",
+     "prop": "a tall knight's shield faced with pale granite blocks interlocked without mortar like the castle walls, its rim and boss gilded with gold leaf",
+     "outfit": {
+      "bold": "a castle-knight look fitted to her body — a sculpted white-lacquered plate bodice edged in gold leaf that leaves her shoulders and midriff bare, big rounded gilded pauldrons curving up at their tips like a keep's eaves, a short deep canal-blue tabard over a high-cut plated skirt, gold-leaf lines tracing interlocked boulders across the plates, and plated thigh-high boots",
+      "moderate": "a castle-knight look — white-lacquered plate from collar to boots edged in gold leaf, an open-sided breastplate over a fitted canal-blue gambeson, big rounded gilded pauldrons curving up at their tips like a keep's eaves, a short canal-blue tabard embroidered with arched bridges, and gold-leaf lines tracing interlocked boulders across the plates",
+      "low": "a castle-knight look — full plate of white-lacquered steel from neck to feet edged in gold leaf, big rounded gilded pauldrons curving up at their tips like a keep's eaves, a short heraldic tabard of deep canal-blue silk embroidered in gold with arched bridges, and gold-leaf lines tracing interlocked boulders across the breastplate and greaves"
+     }
+    },
+    "steampunk": {
+     "job_ko": "철탑 아래 날씨 외치는 서커스 단장",
+     "base": "stage_festival",
+     "place": "the lamplit pleasure garden of the new amusement quarter of her steam city at dusk — striped pavilions, a little brass bandstand, a crowd in their best clothes and the lattice-iron tower above them crowned with a ring of coloured glass weather lamps just changing colour",
+     "activity": "she is the ringmaster of the pleasure garden who cries tomorrow's weather, sweeping her baton up toward the tower as its crown of lamps changes colour and the crowd cheers",
+     "preset": "stand_raise_3q",
+     "use": "sig_raise",
+     "prop": "a slim brass baton of riveted lattice like a tower's iron frame, tipped with a tiny glass weather lamp glowing in softly shifting colours",
+     "outfit": {
+      "bold": "a ringmaster look fitted to her body — a cropped, cut-away red tailcoat with long tails over a low-cut brocade corset, brass-thread lattice ironwork climbing the lapels, high-cut tap shorts over sheer patterned stockings, a silk top hat crowned with a tiny lattice tower and its ring of glowing coloured glass lamps, and polished thigh-high riding boots",
+      "moderate": "a ringmaster look — a fitted red tailcoat with brass-thread lattice ironwork climbing the lapels and tails over a brocade waistcoat with buttons of little glowing glass lamps, a high-collared blouse, slim riding breeches, a silk top hat crowned with a tiny lattice tower and its ring of glowing coloured glass lamps, and polished riding boots",
+      "low": "a ringmaster look — a long fitted red tailcoat buttoned high with brass-thread lattice ironwork climbing the lapels and tails, a high-collared ruffled blouse and brocade waistcoat with buttons of little glowing glass lamps, full riding breeches, white gloves, a silk top hat crowned with a tiny lattice tower and its ring of glowing coloured glass lamps, and tall polished riding boots"
+     }
+    },
+    "cyberpunk": {
+     "job_ko": "운하 철판 포장마차의 검객 요리사",
+     "base": "street_noodle_stall",
+     "place": "a floating griddle stall drifting down the glowing canal of her far-future city at midnight — a long hot steel plate set into the counter, savoury cabbage pancakes sizzling under dark sauce, a dimpled griddle of golden batter balls beside it and cliffs of glowing signboards with no readable text reflected in the black water",
+     "activity": "she is the griddle ronin of the canal, cutting a sizzling savoury pancake into wedges with two broad steel spatulas in swift crossing strokes",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "a pair of broad steel griddle spatulas with softly glowing heated edges, held crossed like twin blades",
+     "outfit": {
+      "bold": "a street-samurai chef look fitted to her body — a long glossy coat slipping off one bare shoulder over a cropped wrap top, its lining glowing with rows of hemispherical hollows like a takoyaki griddle, a wide sash belt bound with sauce-brown cords over short fitted shorts, a sheath-like heated griddle case on her back, fingerless gloves and high-laced street boots",
+      "moderate": "a street-samurai chef look — a long glossy coat slung off one shoulder over a fitted wrap top, its lining glowing with rows of hemispherical hollows like a takoyaki griddle, a wide sash belt bound with sauce-brown cords over slim cropped trousers, a sheath-like heated griddle case on her back, fingerless gloves and laced street boots",
+      "low": "a street-samurai chef look — a long glossy coat worn off one shoulder over a high-necked long-sleeved wrap top, its lining glowing with rows of hemispherical hollows like a takoyaki griddle, a wide sash belt bound with sauce-brown cords over full-length wide trousers, a sheath-like heated griddle case on her back, gloves and laced street boots"
+     }
+    }
+   }
+  },
+  "jaipur": {
+   "root": {
+    "ko": "바람을 타고 · 해 그림자를 읽고 · 꽃무늬를 찍는 분홍 도시의 손 — 하와 마할은 벌집 같은 격자 창 953개로 바람을 들여 「바람의 궁전」 이 되었고(https://en.wikipedia.org/wiki/Hawa_Mahal) 1월이면 자이푸르 하늘이 연으로 가득 차며(https://en.wikipedia.org/wiki/Makar_Sankranti), 잔타르 만타르의 27m 돌 해시계는 시간을 2초까지 짚고 2.43m 청동 아스트롤라베를 두었으며(https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur), 산가네르는 500년 동안 흰 천에 꽃무늬 목판을 찍었다(https://en.wikipedia.org/wiki/Sanganer) → 바람 궁전의 연 날림꾼(판타지) · 해시계 시간지기(스팀펑크) · 블록 프린트 디자이너(사이버펑크). 2026-11-29 시안 — 시험 그림 전",
+    "from": "use"
+   },
+   "mode": "per_world",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "바람 궁전의 연 날림꾼",
+     "base": "street_rooftop",
+     "place": "a rose-pink rooftop terrace beside the honeycomb palace façade of her myth-world city on a bright, breezy morning — hundreds of paper kites of every colour filling the sky, the tiny latticed windows humming in the wind and the hill forts standing on the ridge",
+     "activity": "she is the kite-flyer of the palace of winds, lifting her rose-pink kite high into the rising wind to launch it, its long ribbon tail streaming and little glowing motes of wind swirling around it",
+     "preset": "stand_raise_3q",
+     "use": "sig_raise",
+     "prop": "a rose-pink and saffron paper kite on a slim bamboo frame, with a fine gold-leaf lattice and a long ribbon tail",
+     "outfit": {
+      "bold": "a kite-flyer look fitted to her body — a cropped bodice of rose-pink silk edged with a row of little latticed arches, a short wrapped skirt of block-printed saffron cotton slit at the sides, a sheer rose scarf streaming from her shoulders and soft embroidered slippers",
+      "moderate": "a kite-flyer look — a fitted short-sleeved tunic of rose-pink silk edged with a row of little latticed arches, a knee-length skirt of block-printed saffron cotton, a sheer rose scarf streaming from her shoulders and soft embroidered slippers",
+      "low": "a kite-flyer look — a long-sleeved ankle-length tunic of rose-pink silk edged with a row of little latticed arches over slim saffron trousers, a sheer rose scarf streaming from her shoulders and soft embroidered slippers"
+     }
+    },
+    "steampunk": {
+     "job_ko": "해시계 시간지기",
+     "base": "street_park",
+     "place": "the open-air court of giant stone and marble instruments at the heart of her steam-age pink city at noon — a sundial taller than the rooftops with gleaming brass hour-scales, hollow marble hemispheres and a clockwork pointer breathing a thin thread of clean white steam",
+     "activity": "she is the time-keeper of the great sundial, holding her brass astrolabe in both hands and turning its sighting rule to read the sun, checking it against the sharp shadow that falls across the brass scale beside her",
+     "preset": "stand_use",
+     "use": "sig_both",
+     "prop": "a polished brass astrolabe as wide as her forearm, with pierced star-pointer lacework and a rotating sighting rule",
+     "outfit": {
+      "bold": "a time-keeper look fitted to her body — a sleeveless saffron leather corset-vest with brass buckles and a tall brass-pointed collar, high-waisted shorts, a bandolier of little glass vials across her body, long gloves and laced ankle boots",
+      "moderate": "a time-keeper look — a fitted saffron leather coat cut to the knee with a tall brass-pointed collar and cuffs engraved with hour-scales, over a fitted blouse and slim trousers, a bandolier of little glass vials and laced boots",
+      "low": "a time-keeper look — a long saffron leather coat to the ankle with a tall brass-pointed collar and cuffs engraved with hour-scales, over a high-collared blouse and full trousers, a bandolier of little glass vials, long gloves and tall laced boots"
+     }
+    },
+    "cyberpunk": {
+     "job_ko": "블록 프린트 디자이너",
+     "base": "studio_art",
+     "place": "a vast light-filled block-printing hall in her far-future city two centuries on — long tables of white cloth stamped row after row with small glowing floral motifs, racks of carved wooden blocks and the rose-pink old city glowing through tall windows",
+     "activity": "she is a block-print designer, pressing her carved wooden block down onto a length of white cloth with both hands to stamp one more small floral motif that blooms with rose-pink light",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "a hand-carved wooden printing block cut with a fine floral butta and inked with glowing rose-pink dye",
+     "outfit": {
+      "bold": "a designer look fitted to her body — a sculptural cropped jacket with raised geometric shoulders faceted like cut emeralds in translucent green, a fitted white mini skirt printed with tiny glowing rose-pink floral motifs and sleek ankle boots",
+      "moderate": "a designer look — a sculptural jacket with raised geometric shoulders faceted like cut emeralds in translucent green, over a fitted white knee-length dress printed with tiny glowing rose-pink floral motifs, and sleek ankle boots",
+      "low": "a designer look — a sculptural long coat with raised geometric shoulders faceted like cut emeralds in translucent green, its long white panels printed with tiny glowing rose-pink floral motifs, over a high-necked top and slim trousers, and sleek ankle boots"
+     }
+    }
+   }
+  },
+  "neworleans": {
+   "root": {
+    "ko": "강이 초승달처럼 굽어 도는 철 레이스 · 카니발 · 재즈의 도시 — 프렌치 쿼터의 집들은 정교한 철 발코니를 두르고(https://en.wikipedia.org/wiki/New_Orleans), 카니발 무도회는 19세기 말~20세기 초 프렌치 오페라 하우스가 으뜸 무대였으며(https://en.wikipedia.org/wiki/Mardi_Gras_in_New_Orleans), 20세기 초 재즈가 이 도시에서 태어났고 프렌치먼 거리는 라이브 음악의 중심이다(https://en.wikipedia.org/wiki/Frenchmen_Street) → 철 레이스 대장장이 기사(판타지) · 카니발 무도회 디바(스팀펑크) · 두 세기 뒤 음악 거리 발코니의 그림자 트럼펫 연주자(사이버펑크). 2026-11-29 시안 — 시험 그림 전",
+    "from": "story"
+   },
+   "mode": "per_world",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "옛 구역의 철 레이스 대장장이 기사",
+     "base": "museum_workshop",
+     "place": "a smithy opening onto a hidden courtyard in the old quarter of her river capital at night — a glowing forge and an anvil beneath high galleries of black iron lace, finished lace panels of fleur-de-lis and curling vines leaning against the pastel walls and ferns hanging from the railings above",
+     "activity": "she is the knight-smith who forges the quarter's iron lace, kneeling at the anvil in her dark spiked armour and shaping a glowing curl of iron with hammer and tongs as sparks drift up toward the galleries",
+     "preset": "kneel_work",
+     "use": "sig_both",
+     "prop": "a smith's hammer and tongs holding a glowing curl of iron lace shaped like a fleur-de-lis",
+     "outfit": {
+      "bold": "a knight-smith look fitted to her body — a short sleeveless breastplate of black iron lace with spiked fleur-de-lis edges over a fitted dark leather bodice, high-cut armoured skirt plates over bare thighs, spiked iron greaves and a short torn cape of grey-green velvet hanging like moss",
+      "moderate": "a knight-smith look — a black iron-lace breastplate with spiked fleur-de-lis edges over a fitted dark leather tunic, a short armoured skirt over dark tights, spiked knee-high greaves and a torn grey-green velvet cape hanging like moss",
+      "low": "a knight-smith look — a full suit of angular black iron-lace plate with spiked fleur-de-lis edges over long dark sleeves, armoured trousers and greaves, a long torn grey-green velvet cape and a leather smith's apron"
+     }
+    },
+    "steampunk": {
+     "job_ko": "옛 오페라 극장 카니발 무도회의 디바",
+     "base": "evening_opera",
+     "place": "the grand staircase of the old opera house of her gaslamp river city on Carnival ball night — crystal gaslight chandeliers and gilded balconies, masked dancers in purple, green and gold swirling on the ballroom floor below and strands of glass beads draped over the brass rails",
+     "activity": "she is the Carnival ball's diva, standing tall at the top of the staircase before her song, one gloved hand resting on the brass rail and the other holding a long strand of glass beads with a little brass doubloon",
+     "preset": "stand_hold_full",
+     "use": "sig_hold",
+     "prop": "a long strand of iridescent purple, green and gold glass carnival beads with a little brass doubloon",
+     "outfit": {
+      "bold": "a Carnival-diva look fitted to her body — an off-shoulder vivid purple silk gown with a plunging neckline and a gold-braided bodice like a steamboat's gingerbread railing, its tiered skirt slit high to the thigh and edged with green and gold glass beads, gold lace opera gloves above the elbow, a tall purple, green and gold plumed headdress on a brass crest and gold heels",
+      "moderate": "a Carnival-diva look — an off-shoulder vivid purple silk gown with a gold-braided bodice like a steamboat's gingerbread railing, a floor-length tiered skirt with a knee-high slit edged with green and gold glass beads, gold lace opera gloves above the elbow and a tall purple, green and gold plumed headdress on a brass crest",
+      "low": "a Carnival-diva look — a vivid purple silk gown with a high lace neckline and long lace sleeves, a gold-braided bodice like a steamboat's gingerbread railing, a floor-length tiered skirt edged with green and gold glass beads, gold lace opera gloves and a tall plumed headdress on a brass crest"
+     }
+    },
+    "cyberpunk": {
+     "job_ko": "두 세기 뒤 음악 거리 발코니의 그림자 트럼펫 연주자",
+     "base": "home_balcony",
+     "place": "a dark cast-iron lace balcony above a narrow street of music clubs in her far-future city at night — the old cottages below spilling warm light and brass music from their open doors, the crowd dancing in the street and soft drifting light caught in the iron lace",
+     "activity": "she is the shadow trumpeter of the street, her suit melted into the dark of the balcony so only her face and the glowing bell of her trumpet show, lifting it to her lips to answer the band below",
+     "preset": "raise_chest",
+     "use": "sig_raise",
+     "prop": "a slim trumpet of smoked dark glass whose bell glows soft gold",
+     "outfit": {
+      "bold": "a shadow-trumpeter look fitted to her body — a matte black hooded bodysuit cut high on the hip and open at the back, light-bending panels shimmering with the openwork pattern of iron-lace balconies, a slim collar of tiny glowing purple, green and gold beads and thigh-high matte boots",
+      "moderate": "a shadow-trumpeter look — a matte black hooded bodysuit with a deep neckline, light-bending panels shimmering with the openwork pattern of iron-lace balconies, a slim collar of tiny glowing purple, green and gold beads and knee-high matte boots",
+      "low": "a shadow-trumpeter look — a long-sleeved high-necked matte black hooded bodysuit with long fitted trousers, light-bending panels shimmering with the openwork pattern of iron-lace balconies, a slim collar of tiny glowing beads and matte boots"
+     }
+    }
+   }
+  },
+  "vancouver": {
+   "root": {
+    "ko": "산과 바다 사이 — 비와 김과 하늘길: 밴쿠버는 바다 만 바로 위로 노스쇼어 산줄기와 쌍둥이 봉우리 라이언스가 솟고(https://en.wikipedia.org/wiki/The_Lions_(peaks)), 산기슭 온대 비숲 협곡엔 1912년부터 누구나 건너는 흔들다리가 걸리며(https://en.wikipedia.org/wiki/Lynn_Canyon_Park), 개스타운 골목의 증기 시계는 1977년부터 시내 난방 증기로 15분마다 휘파람 종소리를 불고(https://en.wikipedia.org/wiki/Steam_clock), 도시 바로 위 그라우스 산은 슬로프 절반쯤에 밤 불을 켠다(https://en.wikipedia.org/wiki/Grouse_Mountain) → 비숲 협곡의 흔들다리지기(판타지) · 개스타운 증기 시계 휘파람 조율사(스팀펑크) · 산 위 야간 슬로프의 빗속 구조대원(사이버펑크). 2026-11-29 시안 — 시험 그림 전",
+    "from": "story"
+   },
+   "mode": "per_world",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "비숲 협곡의 흔들다리지기",
+     "base": "travel_trail",
+     "place": "a swaying rope-and-plank bridge slung high across a deep rainforest canyon in the mountains above her world's capital on a misty, rain-washed morning — moss-hung giant firs and cedars towering on both sides, white water rushing far below and raindrops glittering on the ropes",
+     "activity": "she is the warden of the canyon bridges, striding across the swaying bridge with her jade spear in hand, testing each plank and rope with her steps before the travellers come down from the twin peaks",
+     "preset": "stride_prop",
+     "use": "sig_hold",
+     "prop": "a long spear with a leaf-shaped blade of polished deep-green British Columbia jade on a rain-dark fir-wood shaft bound with leather",
+     "outfit": {
+      "bold": "a canyon-warden look fitted to her body — a cropped leather bodice and a short leather wrap skirt bound with crossing straps hung with little silver raindrop beads, silver pauldrons shaped like twin snow-capped peaks, a short rain-beaded fur cloak and laced leather boots",
+      "moderate": "a canyon-warden look — a fitted leather jerkin over a sleeveless tunic and a knee-length leather skirt bound with crossing straps hung with little silver raindrop beads, silver pauldrons shaped like twin snow-capped peaks, a rain-beaded fur cloak and laced leather boots",
+      "low": "a canyon-warden look — a long-sleeved leather coat over a high-necked tunic and fitted trousers, crossing straps hung with little silver raindrop beads, silver pauldrons shaped like twin snow-capped peaks, a long rain-beaded fur cloak and tall laced boots"
+     }
+    },
+    "steampunk": {
+     "job_ko": "개스타운 증기 시계 휘파람 조율사",
+     "base": "maintenance_shed",
+     "place": "the top of the tall glass-cased steam clock on a corner of the cobbled old quarter of her gaslamp harbour city at dusk — little brass whistle pipes in a row on its crown, the gears turning behind the glass beneath her, white steam blooming into the cool air and the gaslit lane and harbour masts below",
+     "activity": "she is the whistle tuner of the old steam clock, down on one knee on its crown with both hands on her tuning key, easing a brass whistle pipe into pitch as the quarter-hour chime sings out in a burst of white steam",
+     "preset": "half_kneel_both",
+     "use": "sig_both",
+     "prop": "a long slender brass tuning key with a tiny steam-whistle pipe at its tip",
+     "outfit": {
+      "bold": "a whistle-tuner aeronaut look fitted to her body — a cropped brass-buttoned flight jacket over a fitted corset top, high-waisted shorts, crossing harness straps with a little glass-cased brass steam clock where they meet, goggles pushed up on her head, a long white scarf streaming like a sail and laced boots",
+      "moderate": "a whistle-tuner aeronaut look — a cropped brass-buttoned flight jacket over a fitted blouse and waistcoat, a knee-length skirt, crossing harness straps with a little glass-cased brass steam clock where they meet, goggles pushed up on her head, a long white scarf streaming like a sail and laced boots",
+      "low": "a whistle-tuner aeronaut look — a long-sleeved brass-buttoned flight jacket over a high-collared blouse, fitted trousers, crossing harness straps with a little glass-cased brass steam clock where they meet, goggles pushed up on her head, a long white scarf streaming like a sail and tall laced boots"
+     }
+    },
+    "cyberpunk": {
+     "job_ko": "산 위 야간 슬로프의 빗속 구조대원",
+     "base": "ski_slope",
+     "place": "a lit ski run high on the mountainside above her far-future city two centuries on at night — snow and sleet streaking through the floodlights, glowing markers along the run, the rain-glazed towers and the light-strung suspension bridge shining far below by the dark sea",
+     "activity": "she is a mountain rescuer of the night slopes, standing firm in the falling snow and raising her glowing dome-shaped rescue drone into the air to send it searching the dark trees for a lost skier",
+     "preset": "stand_raise_3q",
+     "use": "sig_raise",
+     "prop": "a grapefruit-sized rescue drone shaped like a little geodesic dome of glowing cyan triangular panels, just lifting off from her raised palm",
+     "outfit": {
+      "bold": "a mountain-rescuer look fitted to her body — a sleeveless high-cut rescue bodysuit with reflective strips sweeping from shoulder to waist like suspension cables strung with tiny glowing lights, a cropped open rescue jacket, a slim visor band of small glowing triangular facets pushed up in her hair, a medical-drone holster at her hip and sturdy boots",
+      "moderate": "a mountain-rescuer look — a fitted short-sleeved rescue suit with reflective strips sweeping from shoulder to waist like suspension cables strung with tiny glowing lights, a slim visor band of small glowing triangular facets pushed up in her hair, a medical-drone holster at her hip and sturdy boots",
+      "low": "a mountain-rescuer look — a long-sleeved high-collared full rescue suit with reflective strips sweeping from shoulder to waist like suspension cables strung with tiny glowing lights, a long weatherproof rescue coat, a slim visor band of small glowing triangular facets pushed up in her hair, a medical-drone holster at her hip and sturdy boots"
+     }
+    }
+   }
+  },
+  "cusco": {
+   "root": {
+    "ko": "돌을 잇고 · 길을 엮고 · 매듭으로 기억하는 세상의 배꼽 — 쿠스코는 13세기부터 1532년까지 잉카 제국의 수도로 네 구역마다 길이 제국의 네 지방으로 나갔고(https://en.wikipedia.org/wiki/Cusco), 삭사이와만의 성벽은 회반죽 없이 맞춘 돌이라 종이 한 장 들어가지 않으며(https://en.wikipedia.org/wiki/Sacsayhuam%C3%A1n), 왕의 길은 깊은 협곡을 식물 밧줄 다리로 건넜고 케스와차카에선 지금도 마을 사람들이 이추 풀로 다리를 해마다 다시 엮으며(https://en.wikipedia.org/wiki/Inca_road_system · https://en.wikipedia.org/wiki/Q%27eswachaka), 키푸카마욕은 매듭 끈 키푸로 인구 · 세금 · 달력을 적었다(https://en.wikipedia.org/wiki/Quipu) → 요새 성벽의 돌 잇는 마법사(판타지) · 왕의 길 풀 다리 엮는 탐험가(스팀펑크) · 빛 키푸 기록지기(사이버펑크). 2026-11-29 시안 — 시험 그림 전",
+    "from": "story"
+   },
+   "mode": "per_world",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "요새 성벽의 돌 잇는 마법사",
+     "base": "street_rooftop",
+     "place": "the top of the colossal three-tiered fitted-stone walls of the hill fortress above her world's mountain capital in golden late-afternoon light — boulders larger than houses locked together around her, a fresh seam between two great stones glowing faint gold, the capital's roofs and green terraced valley far below and snow peaks beyond",
+     "activity": "she is the stone-binder of the fortress walls, kneeling on one knee at the seam between two colossal stones and tapping it with her glowing hammerstone so the stones settle together so tightly that not even a sheet of paper could slip between them",
+     "preset": "half_kneel_use",
+     "use": "sig_hold",
+     "prop": "a smooth round hammerstone of dark river rock glowing faintly gold along its striking face",
+     "outfit": {
+      "bold": "a stone-binder battle-mage look fitted to her body — a light breastplate of many-angled grey stone and gold plates fitted without a gap, cropped above a bare midriff, gold bracers, short robe panels split from the waist woven with small geometric squares in cochineal scarlet, gold and indigo over high-cut fitted shorts, and laced sandals",
+      "moderate": "a stone-binder battle-mage look — a light breastplate of many-angled grey stone and gold plates fitted without a gap over a fitted sleeveless tunic, gold bracers, knee-length robe panels split from the waist woven with small geometric squares in cochineal scarlet, gold and indigo, and laced boots",
+      "low": "a stone-binder battle-mage look — a light breastplate of many-angled grey stone and gold plates fitted without a gap over a long-sleeved tunic, gold bracers, ankle-length robe panels split from the waist woven with small geometric squares in cochineal scarlet, gold and indigo, a hand-woven shawl and soft boots"
+     }
+    },
+    "steampunk": {
+     "job_ko": "왕의 길 풀 다리 엮는 탐험가",
+     "base": "travel_trail",
+     "place": "the end of a swaying bridge of hand-woven golden grass rope slung across a deep river gorge on the royal mountain road of her steam world on a bright dry-season morning — thick cables of twisted grass taut beside her, brass survey markers on the cliffs, a little airship drifting over the green terraced slopes beyond",
+     "activity": "she is the bridge-weaving explorer of the royal roads, striding out onto the grass bridge with a fresh coil of twisted rope to bind into its handrail, mapping every crossing of the old road as she goes",
+     "preset": "stride_prop",
+     "use": "sig_hold",
+     "prop": "a heavy coil of hand-twisted golden grass rope, its end bound with a polished brass ring",
+     "outfit": {
+      "bold": "a royal-road explorer look fitted to her body — a cropped many-pocketed expedition jacket with yoke and cuffs of hand-woven bands striped red, pink, mustard and green, open over a fitted corset top, high-waisted shorts, a wide-brimmed hat banded in cochineal-scarlet weaving, a cross-body satchel and laced boots",
+      "moderate": "a royal-road explorer look — a many-pocketed expedition jacket with yoke and cuffs of hand-woven bands striped red, pink, mustard and green over a fitted blouse, a knee-length divided skirt, a wide-brimmed hat banded in cochineal-scarlet weaving, a cross-body satchel and laced boots",
+      "low": "a royal-road explorer look — a long many-pocketed expedition coat with yoke and cuffs of hand-woven bands striped red, pink, mustard and green over a high-collared blouse, full-length trousers, a wide-brimmed hat banded in cochineal-scarlet weaving, a cross-body satchel and tall laced boots"
+     }
+    },
+    "cyberpunk": {
+     "job_ko": "빛 키푸 기록지기",
+     "base": "street_alley",
+     "place": "a narrow lane of ancient mortarless stone in her far-future mountain city two centuries on at night — soft light threading through every seamless joint of the walls around her, the great twelve-cornered stone glowing at her shoulder and drifting light-banners of small geometric squares overhead",
+     "activity": "she is the quipu keeper of the stone city, raising a glowing quipu of fibre-optic cords high into the light so the knots pulsing along each strand can be read — the city's records kept once more in knotted cords, as its first record keepers kept them",
+     "preset": "stand_raise_3q",
+     "use": "sig_raise",
+     "prop": "a glowing quipu of fibre-optic cords hanging from a slim bar of polished stone, knots of light pulsing along each strand",
+     "outfit": {
+      "bold": "a quipu-keeper look fitted to her body — an oversized hooded cloak thrown back over her shoulders, its veil of flickering data light falling in long knotted cords, over a sleek high-cut bodysuit edged with small luminous geometric squares and slim thigh-high boots",
+      "moderate": "a quipu-keeper look — an oversized hooded cloak with a veil of flickering data light falling in long knotted cords, over a fitted bodysuit and slim shorts edged with small luminous geometric squares and slim knee-high boots",
+      "low": "a quipu-keeper look — a long oversized hooded cloak closed at the chest, its veil of flickering data light falling in long knotted cords, over a full-length fitted bodysuit edged with small luminous geometric squares and sleek boots"
+     }
+    }
+   }
+  },
+  "honolulu": {
+   "root": {
+    "ko": "무역풍 · 파도 · 꽃 레이의 섬 도시 — 와이키키의 길고 완만하게 구르는 파도는 서핑 대회 · 아우트리거 카누 경주의 해변이며(https://en.wikipedia.org/wiki/Waikiki) 아우트리거 카누 경주는 하와이의 주 스포츠이고(https://en.wikipedia.org/wiki/Outrigger_canoe), 1900년대 초 일본 이민이 농장 일꾼에게 처음 판 셰이브 아이스는 여러 색 시럽을 뿌린 고운 얼음이며(https://en.wikipedia.org/wiki/Hawaiian_shave_ice), 서핑은 와이키키의 비치 보이들이 되살렸다(https://en.wikipedia.org/wiki/Waikiki_Beach_Boys) → 섬 왕도의 파도 전령(판타지) · 항구 증기 얼음 공장의 셰이브 아이스 장인(스팀펑크) · 두 세기 뒤 와이키키의 서핑 강사(사이버펑크). 2026-11-29 시안 — 시험 그림 전",
+    "from": "story"
+   },
+   "mode": "per_world",
+   "worlds": {
+    "fantasy": {
+     "job_ko": "섬 왕도의 파도 전령",
+     "base": "travel_coast",
+     "place": "the long white-sand shore of her world's island capital in the morning — great slow waves rolling in glass-clear across the turquoise lagoon and breaking into foam, a fleet of carved outrigger canoes with tall woven sails drawn up at the water's edge, the vast green crater cone guarding the end of the shore and a rainbow over the valleys",
+     "activity": "she is the tide herald who reads the swell and calls the canoe race, standing at the water's edge with the trade wind in her hair and raising her koa paddle high to signal the canoes to launch",
+     "preset": "stand_raise_3q",
+     "use": "sig_raise",
+     "prop": "a long outrigger-canoe paddle of polished golden koa wood, its blade inlaid with mother-of-pearl lines like rolling waves",
+     "outfit": {
+      "bold": "a tide-herald look fitted to her body — a strapless bodice of sea-silk shading from lagoon turquoise to white foam, a high-slit skirt of layered wave-like panels, strands of pearls with a rainbow sheen and a fan-shaped mother-of-pearl shell headdress crowned with fresh plumeria",
+      "moderate": "a tide-herald look — an off-shoulder sea-silk gown shading from lagoon turquoise to white foam in layered wave-like panels, slit to the knee, strands of pearls with a rainbow sheen and a fan-shaped mother-of-pearl shell headdress crowned with fresh plumeria",
+      "low": "a tide-herald look — a long-sleeved high-necked gown of layered sea-silk panels shading from lagoon turquoise to white foam, sweeping to the sand, strands of pearls with a rainbow sheen and a fan-shaped mother-of-pearl shell headdress crowned with fresh plumeria"
+     }
+    },
+    "steampunk": {
+     "job_ko": "항구 증기 얼음 공장의 셰이브 아이스 장인",
+     "base": "street_shop",
+     "place": "the painted wooden shave-ice stand beside the gleaming steam ice-works on the harbour of her gaslamp island city at midday — a big brass hand-cranked ice shaver on the counter, rows of brass-capped glass bottles of rainbow syrup, clear blocks of ice fresh from the works and white steamships at the piers beyond",
+     "activity": "she is the shave-ice maker, leaning over the counter and pouring a stripe of rainbow syrup from a brass-capped bottle over a paper cone heaped with snowy shave ice, the big brass hand-cranked ice shaver beside her on the counter",
+     "preset": "counter_work",
+     "use": "sig_both",
+     "prop": "a paper cone heaped with snowy shave ice and a little brass-capped bottle of rainbow syrup tilted over it",
+     "outfit": {
+      "bold": "an ice-works look fitted to her body — a cropped silk blouse printed with bold hibiscus and palm leaves in aloha style, knotted under the bust with sleeves rolled up, a heavy leather work apron over high-cut fitted shorts, a tool harness hung with little bottles of rainbow syrup and one big frosted brass gauntlet glove",
+      "moderate": "an ice-works look — a short-sleeved silk blouse printed with bold hibiscus and palm leaves in aloha style, sleeves rolled up, a heavy leather work apron over a fitted knee-length skirt, a tool harness hung with little bottles of rainbow syrup and one big frosted brass gauntlet glove",
+      "low": "an ice-works look — a long-sleeved silk blouse printed with bold hibiscus and palm leaves in aloha style buttoned to the collar, a heavy leather work apron over fitted trousers, a tool harness hung with little bottles of rainbow syrup and one big frosted brass gauntlet glove"
+     }
+    },
+    "cyberpunk": {
+     "job_ko": "두 세기 뒤 와이키키의 서핑 강사",
+     "base": "surf_beach",
+     "place": "the long beach of her far-future island city at sunset — gentle rolling waves traced with soft ribbons of light, the restored reef glowing teal beneath the water, racks of slim glowing boards by the surf instructors' stand under the palms and pale garden towers along the shore",
+     "activity": "she is the surf instructor, walking up out of the shallows after a lesson, carrying her glowing board low at her side, still dripping, with a pleased, smug look after the waves she just rode",
+     "preset": "stride_prop",
+     "use": "sig_low",
+     "prop": "a slim translucent surfboard of glassy fibre, a hibiscus of soft coral light glowing beneath its skin and its fins lit teal",
+     "outfit": {
+      "bold": "a surf-instructor look fitted to her body — a cropped smart-fabric rash-guard jacket with a drifting aloha print of glowing coral hibiscus worn open over a high-cut bikini, crossing harness straps strung with softly glowing plumeria, prism earrings and tall neoprene-like reef boots",
+      "moderate": "a surf-instructor look — a cropped smart-fabric rash-guard jacket with a drifting aloha print of glowing coral hibiscus zipped over a sporty swim top, fitted board shorts, crossing harness straps strung with softly glowing plumeria, prism earrings and tall reef boots",
+      "low": "a surf-instructor look — a long-sleeved high-collared smart-fabric rash-guard jacket with a drifting aloha print of glowing coral hibiscus, fitted full-length surf leggings, crossing harness straps strung with softly glowing plumeria, prism earrings and tall reef boots"
+     }
+    }
+   }
   }
  }
 }

@@ -2369,6 +2369,230 @@
   "ukulele": { "ko": "우쿨렐레", "note": "2026-11-27 도발적 자세 · 옷 입고 벗기 · 악기(사용자 「도발적이고 뇌쇄적인 포즈나 의상」 · 「악기가 없는거 같아」) — 세계마다 그 세계의 물건으로", "worlds": {
    "fantasy": { "en": "a small four-stringed wooden lute" },
    "steampunk": { "en": "a small brass-fitted four-string guitar" },
-   "cyberpunk": { "en": "a compact clear-bodied four-string guitar lit from inside" } } }
+   "cyberpunk": { "en": "a compact clear-bodied four-string guitar lit from inside" } } },
+  "amsterdam_stroopwafel": { "ko": "갓 구운 스트룹와플", "worlds": {
+   "fantasy": { "en": "a warm round waffle of two thin golden wafers glued together with glistening caramel syrup, set over a steaming cup" },
+   "steampunk": { "en": "a warm round stroopwafel fresh from a brass iron, two thin golden wafers glued together with glistening caramel syrup" },
+   "cyberpunk": { "en": "a warm round stroopwafel, two thin golden wafers glued together with glistening caramel syrup, on a softly glowing paper sleeve" } } },
+  "amsterdam_herring": { "ko": "양파 얹은 날 청어", "worlds": {
+   "fantasy": { "en": "a silver raw herring held up by its tail, sprinkled with diced white onion" },
+   "steampunk": { "en": "a silver raw herring held up by its tail, sprinkled with diced white onion, a little paper flag on the tray" },
+   "cyberpunk": { "en": "a silver raw herring held up by its tail, sprinkled with diced white onion, on a chilled tray" } } },
+  "amsterdam_bitterballen": { "ko": "겨자 곁들인 비터발렌", "worlds": {
+   "fantasy": { "en": "a small earthenware dish of crisp golden fried balls with a pot of coarse mustard" },
+   "steampunk": { "en": "a small blue-and-white plate of crisp golden bitterballen with toothpicks and a pot of mustard" },
+   "cyberpunk": { "en": "a small plate of crisp golden bitterballen with toothpicks and a pot of mustard" } } },
+  "amsterdam_poffertjes": { "ko": "버터 · 슈거파우더 포퍼티어스", "worlds": {
+   "fantasy": { "en": "a little wooden tray of tiny puffed pancakes with a melting knob of butter and a snow of powdered sugar" },
+   "steampunk": { "en": "a little paper tray of tiny puffed poffertjes with a melting knob of butter and a snow of powdered sugar" },
+   "cyberpunk": { "en": "a little tray of tiny puffed poffertjes with a melting knob of butter and powdered sugar, warm on a heated plate" } } },
+  "amsterdam_tulip": { "ko": "불꽃 무늬 튤립", "worlds": {
+   "fantasy": { "en": "a single tulip with white petals flamed in crimson streaks" },
+   "steampunk": { "en": "a single tulip with white petals flamed in crimson streaks, its stem tied with a silk ribbon" },
+   "cyberpunk": { "en": "a single real tulip with white petals flamed in crimson streaks, in a clear slim sleeve" } } },
+  "amsterdam_bicycle": { "ko": "네덜란드 자전거", "worlds": {
+   "fantasy": { "en": "an upright bicycle of carved pale wood with a wicker crate on the front" },
+   "steampunk": { "en": "a tall black upright bicycle with brass trim, a little brass bell and a wicker crate on the front" },
+   "cyberpunk": { "en": "a slim upright bicycle with softly glowing rims and a light cargo crate on the front" } } },
+  "budapest_bath_chess": { "ko": "온천탕 가장자리의 체스판", "worlds": {
+   "fantasy": { "en": "a wooden chessboard set on a little cork float at the edge of the warm pool, its pieces carved from pale and dark wood" },
+   "steampunk": { "en": "a cork-backed folding chessboard floating at the pool's edge with polished wooden pieces" },
+   "cyberpunk": { "en": "a floating chessboard of glowing glass squares with pieces made of light" } } },
+  "budapest_paprika": { "ko": "실에 꿴 말린 빨간 파프리카", "worlds": {
+   "fantasy": { "en": "a long string of dried red paprika peppers and a little linen pouch of ground paprika" },
+   "steampunk": { "en": "a long string of dried red paprika peppers and a small tin of ground paprika with a brass lid" },
+   "cyberpunk": { "en": "a long string of dried red paprika peppers and a small glass jar of ground paprika" } } },
+  "budapest_langos": { "ko": "사워크림 · 치즈 얹은 랑고시", "worlds": {
+   "fantasy": { "en": "a hot golden fried flatbread rubbed with garlic, heaped with sour cream and grated cheese on a wooden board" },
+   "steampunk": { "en": "a hot golden fried flatbread rubbed with garlic, heaped with sour cream and grated cheese on a paper sheet" },
+   "cyberpunk": { "en": "a hot golden fried flatbread heaped with sour cream and grated cheese on a warm tray" } } },
+  "budapest_froccs": { "ko": "프뢰치(포도주 소다) 한 잔", "worlds": {
+   "fantasy": { "en": "a tall glass of chilled white wine topped up with sparkling spring water" },
+   "steampunk": { "en": "a tall glass of chilled white wine and soda water poured from a cut-glass siphon bottle" },
+   "cyberpunk": { "en": "a tall chilled glass of white wine and soda water, its bubbles catching the light" } } },
+  "budapest_dobos": { "ko": "도보시 케이크 한 조각", "worlds": {
+   "fantasy": { "en": "a slice of layered sponge cake with chocolate buttercream under a thin glassy caramel top on a gilt-rimmed plate" },
+   "steampunk": { "en": "a slice of layered sponge cake with chocolate buttercream under a thin glassy caramel top on a china plate" },
+   "cyberpunk": { "en": "a slice of layered sponge cake with chocolate buttercream under a thin glassy caramel top on a softly glowing plate" } } },
+  "seville_castanets": { "ko": "캐스터네츠 한 벌", "worlds": {
+   "fantasy": { "en": "a pair of dark polished chestnut castanets carved with orange blossoms, their cords looped over her thumbs" },
+   "steampunk": { "en": "a pair of dark polished chestnut castanets tied with red silk cords, a tiny brass rivet at each hinge" },
+   "cyberpunk": { "en": "a pair of dark polished wooden castanets tied with red cords, a faint line of light along each rim" } } },
+  "seville_tapas": { "ko": "타파스 몇 접시 — 시금치 병아리콩 · 튀긴 생선 · 하몬", "worlds": {
+   "fantasy": { "en": "small earthenware plates of spinach with chickpeas, crisp fried fish and thin slices of cured ham with olives" },
+   "steampunk": { "en": "small glazed plates of spinach with chickpeas, crisp fried fish and thin slices of cured ham with olives on a marble counter" },
+   "cyberpunk": { "en": "small plates of spinach with chickpeas, crisp fried fish and thin slices of cured ham with olives on a softly glowing tray" } } },
+  "seville_rebujito": { "ko": "레부히토 한 잔(만사니야 셰리 · 레몬 소다)", "worlds": {
+   "fantasy": { "en": "a tall glass of pale dry sherry topped with sparkling lemon water over ice, a sprig of mint in it" },
+   "steampunk": { "en": "a tall pressed-glass tumbler of pale dry sherry topped with fizzing lemon soda over ice, a sprig of mint in it" },
+   "cyberpunk": { "en": "a tall glass of pale dry sherry topped with lemon soda over ice, a sprig of mint in it and its rim catching soft light" } } },
+  "seville_oranges": { "ko": "쓴 세비야 오렌지 몇 알", "worlds": {
+   "fantasy": { "en": "a few small bitter oranges with glossy dark leaves still on their stems, in a woven basket" },
+   "steampunk": { "en": "a few small bitter oranges with glossy dark leaves still on their stems, in a string bag" },
+   "cyberpunk": { "en": "a few small bitter oranges with glossy dark leaves still on their stems, in a clear mesh bag" } } },
+  "seville_ceramic": { "ko": "트리아나 그림 접시", "worlds": {
+   "fantasy": { "en": "a glazed ceramic plate hand-painted with curling flowers in cobalt, ochre and green" },
+   "steampunk": { "en": "a glazed ceramic plate hand-painted with curling flowers in cobalt, ochre and green, wrapped half in brown paper" },
+   "cyberpunk": { "en": "a glazed ceramic plate hand-painted with curling flowers in cobalt, ochre and green, its glaze faintly luminous" } } },
+  "seville_gazpacho": { "ko": "차가운 가스파초 한 잔", "worlds": {
+   "fantasy": { "en": "a chilled earthenware cup of red tomato and cucumber soup with a drizzle of olive oil" },
+   "steampunk": { "en": "a chilled glass of red tomato and cucumber soup with a drizzle of olive oil, beads of cold on the glass" },
+   "cyberpunk": { "en": "a chilled glass of red tomato and cucumber soup with a drizzle of olive oil on a cooling coaster" } } },
+  "seville_shawl": { "ko": "술 달린 수놓은 만톤 숄", "worlds": {
+   "fantasy": { "en": "a square silk shawl embroidered with bright flowers and birds, folded into a triangle, its long knotted fringes swinging" },
+   "steampunk": { "en": "a square silk shawl embroidered with bright flowers and birds, folded into a triangle, its long knotted fringes swinging" },
+   "cyberpunk": { "en": "a square silk shawl embroidered with bright flowers and birds, its long knotted fringes swinging and the threads faintly shimmering" } } },
+  "hanoi_pho": { "ko": "하노이 쌀국수(퍼)", "worlds": {
+   "fantasy": { "en": "a deep earthenware bowl of clear beef broth over flat rice noodles, scattered with fresh herbs and sliced spring onion" },
+   "steampunk": { "en": "a deep painted enamel bowl of clear beef broth over flat rice noodles with fresh herbs and sliced spring onion" },
+   "cyberpunk": { "en": "a deep heat-sealed bowl of clear beef broth over flat rice noodles with fresh herbs, a warming ring glowing softly at its base" } } },
+  "hanoi_egg_coffee": { "ko": "에그커피", "worlds": {
+   "fantasy": { "en": "a small cup of dark coffee crowned with thick golden whipped-egg cream, set in a little bowl of hot water" },
+   "steampunk": { "en": "a small porcelain cup of dark coffee under thick golden whipped-egg cream, standing in a bowl of hot water" },
+   "cyberpunk": { "en": "a small cup of dark coffee under thick golden whipped-egg cream, set on a softly glowing warming dish" } } },
+  "hanoi_bun_cha": { "ko": "분짜", "worlds": {
+   "fantasy": { "en": "a bowl of charcoal-grilled pork patties in sweet-and-sour dipping broth beside a basket of fine rice noodles and fresh herbs" },
+   "steampunk": { "en": "an enamel bowl of charcoal-grilled pork patties in sweet-and-sour dipping broth beside a plate of fine rice noodles and fresh herbs" },
+   "cyberpunk": { "en": "a bowl of charcoal-grilled pork patties in sweet-and-sour dipping broth beside fine rice noodles and fresh herbs on a softly glowing tray" } } },
+  "hanoi_lotus": { "ko": "백엽련 한 송이", "worlds": {
+   "fantasy": { "en": "a hundred-petalled pink lotus on a long stem, its petals glowing softly" },
+   "steampunk": { "en": "a hundred-petalled pink lotus on a long stem, wrapped in brown paper" },
+   "cyberpunk": { "en": "a real hundred-petalled pink lotus on a long stem in a clear sleeve with a softly glowing band" } } },
+  "hanoi_lotus_tea": { "ko": "서호 연꽃차", "worlds": {
+   "fantasy": { "en": "a small clay teapot and tiny cups of green tea scented with lotus stamens" },
+   "steampunk": { "en": "a small clay teapot and tiny porcelain cups of green tea scented with lotus stamens on a brass tray" },
+   "cyberpunk": { "en": "a small clay teapot and tiny cups of lotus-scented green tea on a softly glowing warming base" } } },
+  "hanoi_water_puppet": { "ko": "물인형(옻칠 나무 인형)", "worlds": {
+   "fantasy": { "en": "a small lacquered wooden water puppet of a rice farmer on a long bamboo rod, its vermilion and gold paint glowing faintly" },
+   "steampunk": { "en": "a small lacquered wooden water puppet of a rice farmer on a long bamboo rod, tiny brass gears in its jointed arms" },
+   "cyberpunk": { "en": "a small lacquered wooden water puppet of a rice farmer on a long bamboo rod, fine glowing threads in its restored joints" } } },
+  "hanoi_non_la": { "ko": "논라(원뿔 야자잎 삿갓)", "worlds": {
+   "fantasy": { "en": "a conical hat of pale woven palm leaf on a bamboo frame, tied with a silk ribbon" },
+   "steampunk": { "en": "a varnished conical hat of pale palm leaf on a bamboo frame, tied with a velvet ribbon" },
+   "cyberpunk": { "en": "a translucent conical hat of palm-leaf ribs with light running along them and a glowing chin strap" } } },
+  "hanoi_bia_hoi": { "ko": "비어허이(그날 빚은 생맥주)", "worlds": {
+   "fantasy": { "en": "a thick glass of pale fresh ale poured from the cask that morning" },
+   "steampunk": { "en": "a thick, bubble-flecked glass of pale fresh draught beer" },
+   "cyberpunk": { "en": "a thick, bubble-flecked glass of pale fresh beer poured from a chilled steel keg" } } },
+  "hanoi_com": { "ko": "꼼(풋쌀)", "worlds": {
+   "fantasy": { "en": "a lotus-leaf parcel of flattened young green rice tied with straw" },
+   "steampunk": { "en": "a lotus-leaf parcel of flattened young green rice tied with string" },
+   "cyberpunk": { "en": "a real lotus-leaf parcel of flattened young green rice with a softly glowing tie" } } },
+  "osaka_takoyaki": { "ko": "다코야키", "worlds": {
+   "fantasy": { "en": "a boat-shaped wooden tray of hot golden batter balls brushed with dark sauce and sprinkled with green laver, a slender bamboo pick stuck in one" },
+   "steampunk": { "en": "a paper boat of hot golden batter balls brushed with dark sauce and mayonnaise, flecked with green laver and curling bonito shavings, a slender wooden pick stuck in one" },
+   "cyberpunk": { "en": "a warm sealed tray of golden batter balls brushed with dark sauce and mayonnaise under a softly glowing lid, curling bonito shavings on top" } } },
+  "osaka_okonomiyaki": { "ko": "오코노미야키", "worlds": {
+   "fantasy": { "en": "a thick savoury cabbage pancake sizzling on a hot iron plate under dark glossy sauce, two broad metal spatulas at its edge" },
+   "steampunk": { "en": "a thick savoury cabbage pancake sizzling on an iron griddle under dark sauce and mayonnaise, curling bonito shavings on top and brass-handled spatulas beside it" },
+   "cyberpunk": { "en": "a thick savoury cabbage pancake sizzling on a glowing heat plate under dark sauce and mayonnaise, cut into wedges with steel spatulas" } } },
+  "osaka_kushikatsu": { "ko": "구시카쓰(꼬치튀김)", "worlds": {
+   "fantasy": { "en": "golden deep-fried skewers on a woven tray beside a shared crock of dark sauce and crisp cabbage leaves" },
+   "steampunk": { "en": "golden deep-fried skewers on a wire rack beside a shared steel pot of dark sauce and crisp cabbage leaves" },
+   "cyberpunk": { "en": "golden deep-fried skewers on a softly lit tray beside a shared pot of dark sauce and crisp cabbage leaves" } } },
+  "jaipur_kite": { "ko": "1월 연날리기의 종이 연과 실패", "worlds": {
+   "fantasy": { "en": "a diamond-shaped paper kite of bright tissue on a slim bamboo frame and a wooden spool of string" },
+   "steampunk": { "en": "a diamond-shaped paper kite of bright tissue on a slim bamboo frame and a brass-geared spool of string" },
+   "cyberpunk": { "en": "a diamond-shaped paper kite of bright tissue with a thin glowing edge and a light spool of string" } } },
+  "jaipur_chai": { "ko": "흙 찻잔(쿨하르)의 향신료 밀크티", "worlds": {
+   "fantasy": { "en": "milky spiced tea steaming in a small unglazed clay cup" },
+   "steampunk": { "en": "milky spiced tea steaming in a small unglazed clay cup, poured from a polished brass kettle" },
+   "cyberpunk": { "en": "milky spiced tea steaming in a small unglazed clay cup with a faint warm glow at its base" } } },
+  "jaipur_gems": { "ko": "종이 봉투에 펼친 깎은 원석", "worlds": {
+   "fantasy": { "en": "a folded paper packet of cut emeralds and rubies spilling onto a little velvet tray" },
+   "steampunk": { "en": "a folded paper packet of cut emeralds and rubies on a velvet tray beside a brass jeweller's loupe" },
+   "cyberpunk": { "en": "a folded paper packet of cut emeralds and rubies on a softly lit glass tray" } } },
+  "jaipur_print_block": { "ko": "꽃무늬를 새긴 날염 목판", "worlds": {
+   "fantasy": { "en": "a hand-carved wooden printing block cut with a small floral motif, its face wet with red dye" },
+   "steampunk": { "en": "a hand-carved wooden printing block cut with a small floral motif, fitted with a brass grip and wet with red dye" },
+   "cyberpunk": { "en": "a hand-carved wooden printing block cut with a small floral motif, its face wet with softly glowing dye" } } },
+  "jaipur_blue_pottery": { "ko": "코발트 꽃무늬 블루 포터리 꽃병", "worlds": {
+   "fantasy": { "en": "a small glazed vase painted with flowers and vines in cobalt blue, green and white" },
+   "steampunk": { "en": "a small glazed vase painted with flowers and vines in cobalt blue, green and white, wrapped in brown paper and string" },
+   "cyberpunk": { "en": "a small glazed vase painted with flowers and vines in cobalt blue, green and white, set on a softly glowing stand" } } },
+  "jaipur_dal_baati": { "ko": "기를 바른 달 바티 추르마 한 상", "worlds": {
+   "fantasy": { "en": "golden baked wheat rolls glistening with ghee on a brass plate with a bowl of lentil dal and sweet crumbled churma" },
+   "steampunk": { "en": "golden baked wheat rolls glistening with ghee on an engraved brass plate with a bowl of lentil dal and sweet crumbled churma" },
+   "cyberpunk": { "en": "golden baked wheat rolls glistening with ghee on a warm tray with a bowl of lentil dal and sweet crumbled churma" } } },
+  "jaipur_ghevar": { "ko": "벌집 결의 둥근 단과자 게바르", "worlds": {
+   "fantasy": { "en": "a round honeycomb-textured sweet disc of ghevar topped with thick cream on a leaf plate" },
+   "steampunk": { "en": "a round honeycomb-textured sweet disc of ghevar topped with thick cream in a little paper box tied with string" },
+   "cyberpunk": { "en": "a round honeycomb-textured sweet disc of ghevar topped with thick cream in a clear box with a glowing seal" } } },
+  "neworleans_beignets": { "ko": "베녜", "worlds": {
+   "fantasy": { "en": "a little plate of square golden beignets heaped with powdered sugar" },
+   "steampunk": { "en": "a china plate of square beignets under a snow of powdered sugar" },
+   "cyberpunk": { "en": "a paper boat of square beignets heaped with powdered sugar" } } },
+  "neworleans_beads": { "ko": "카니발 구슬 줄", "worlds": {
+   "fantasy": { "en": "strands of glass beads in purple, green and gold" },
+   "steampunk": { "en": "strands of glass carnival beads in purple, green and gold with a little brass doubloon" },
+   "cyberpunk": { "en": "strands of softly glowing beads in purple, green and gold" } } },
+  "neworleans_trumpet": { "ko": "재즈 트럼펫", "worlds": {
+   "fantasy": { "en": "a gleaming golden trumpet with filigree on its bell" },
+   "steampunk": { "en": "a polished brass cornet with mother-of-pearl valve buttons" },
+   "cyberpunk": { "en": "a slim trumpet of smoked dark glass whose bell glows soft gold" } } },
+  "neworleans_hanky": { "ko": "세컨드 라인 손수건", "worlds": {
+   "fantasy": { "en": "a silk handkerchief embroidered in bright colours, raised to wave" },
+   "steampunk": { "en": "a lace-edged white handkerchief, raised to wave" },
+   "cyberpunk": { "en": "a light handkerchief of shimmering fabric, raised to wave" } } },
+  "neworleans_pralines": { "ko": "프랄린", "worlds": {
+   "fantasy": { "en": "a little cloth pouch of pecan and sugar pralines" },
+   "steampunk": { "en": "a waxed-paper packet of pecan pralines" },
+   "cyberpunk": { "en": "a small box of pecan pralines" } } },
+  "neworleans_snoball": { "ko": "스노볼", "worlds": {
+   "fantasy": { "en": "a carved wooden cup heaped with fluffy shaved ice soaked in bright fruit syrup" },
+   "steampunk": { "en": "a paper cone heaped with fluffy shaved ice soaked in bright syrup" },
+   "cyberpunk": { "en": "a cup of fluffy shaved ice soaked in bright syrup" } } },
+  "neworleans_poboy": { "ko": "포보이", "worlds": {
+   "fantasy": { "en": "a long crusty loaf stuffed with fried shrimp and greens" },
+   "steampunk": { "en": "a long crusty French loaf stuffed with fried shrimp, lettuce and tomato, wrapped in paper" },
+   "cyberpunk": { "en": "a long crusty loaf stuffed with fried shrimp, lettuce and tomato, wrapped in paper" } } },
+  "vancouver_london_fog": { "ko": "런던 포그 — 얼 그레이 · 바닐라 · 스팀 우유 차 라테", "worlds": {
+   "fantasy": { "en": "a wide clay cup of bergamot tea with vanilla and a cloud of steamed milk foam" },
+   "steampunk": { "en": "a fine china cup of bergamot tea with vanilla and a cloud of steamed milk foam" },
+   "cyberpunk": { "en": "a tall glass of bergamot tea latte with vanilla, crowned with a cloud of steamed milk foam" } } },
+  "vancouver_steam_watch": { "ko": "증기 시계 꼴 회중 크로노미터", "worlds": {
+   "fantasy": { "en": "a small crystal-cased pocket clock that breathes a wisp of white mist when it chimes" },
+   "steampunk": { "en": "a brass pocket chronometer built like a tiny glass-cased steam clock, whistle pipes on its crown puffing white steam" },
+   "cyberpunk": { "en": "a pocket replica of an old glass-cased steam clock, softly lit inside, puffing a wisp of vapour as it chimes" } } },
+  "cusco_chicha_morada": { "ko": "치차 모라다 — 보라 옥수수 음료", "worlds": {
+   "fantasy": { "en": "a tall clay cup of deep purple corn drink spiced with cinnamon and clove" },
+   "steampunk": { "en": "a tall glass of deep purple corn drink spiced with cinnamon and clove beside a brass-lidded jug" },
+   "cyberpunk": { "en": "a tall chilled glass of deep purple corn drink spiced with cinnamon and clove, beaded with cold" } } },
+  "cusco_choclo": { "ko": "초클로 — 큰 알 흰 옥수수와 치즈", "worlds": {
+   "fantasy": { "en": "an ear of giant-kernelled white highland corn with a thick slice of fresh white cheese" },
+   "steampunk": { "en": "an ear of giant-kernelled white highland corn with a thick slice of fresh white cheese, wrapped in waxed paper" },
+   "cyberpunk": { "en": "an ear of giant-kernelled white highland corn with a thick slice of fresh white cheese in a warm glowing sleeve" } } },
+  "cusco_lliclla": { "ko": "리클라 — 손으로 짠 어깨 숄과 긴 핀", "worlds": {
+   "fantasy": { "en": "a hand-woven shoulder shawl striped in scarlet, indigo and gold, fastened with a long silver pin" },
+   "steampunk": { "en": "a hand-woven shoulder shawl striped in scarlet, indigo and gold, fastened with a long brass pin" },
+   "cyberpunk": { "en": "a hand-woven shoulder shawl striped in scarlet, indigo and gold, its threads glowing faintly, fastened with a long silver pin" } } },
+  "cusco_chullo": { "ko": "추요 — 귀덮개 달린 손뜨개 털모자", "worlds": {
+   "fantasy": { "en": "a hand-knitted wool hat with long earflaps and braided ties, patterned in bright zigzags" },
+   "steampunk": { "en": "a hand-knitted wool hat with long earflaps and braided ties tipped with little brass beads, patterned in bright zigzags" },
+   "cyberpunk": { "en": "a hand-knitted hat of softly heated fibre with long earflaps and braided ties, patterned in bright glowing zigzags" } } },
+  "cusco_pisco_sour": { "ko": "피스코 사워 — 거품 얹은 칵테일", "worlds": {
+   "fantasy": { "en": "a crystal goblet of pale pisco sour crowned with white foam and three drops of bitters" },
+   "steampunk": { "en": "a cut-glass goblet of pale pisco sour crowned with white foam and three drops of bitters" },
+   "cyberpunk": { "en": "a chilled goblet of pale pisco sour crowned with white foam and three drops of bitters on a softly lit coaster" } } },
+  "cusco_maras_salt": { "ko": "마라스 소금 — 산 소금밭의 굵은 소금", "worlds": {
+   "fantasy": { "en": "a little woven pouch of coarse white mountain salt crystals" },
+   "steampunk": { "en": "a little stoppered glass jar of coarse white mountain salt crystals" },
+   "cyberpunk": { "en": "a little clear capsule of coarse white mountain salt crystals with a softly glowing seal" } } },
+  "honolulu_lei": { "ko": "꽃 레이", "worlds": {
+   "fantasy": { "en": "a fresh garland of plumeria blossoms threaded with tiny glowing petals" },
+   "steampunk": { "en": "a garland of fresh plumeria strung on a silk ribbon with a little brass clasp" },
+   "cyberpunk": { "en": "a garland of fresh plumeria whose petals glow softly from within" } } },
+  "honolulu_shave_ice": { "ko": "셰이브 아이스", "worlds": {
+   "fantasy": { "en": "a carved shell bowl heaped with snowy shaved ice drizzled in glowing fruit syrups" },
+   "steampunk": { "en": "a paper cone of snowy shave ice striped in rainbow syrups in a little brass holder" },
+   "cyberpunk": { "en": "a clear cup of snowy shave ice in rainbow syrups, faintly frosted with cold light" } } },
+  "honolulu_plate_lunch": { "ko": "플레이트 런치", "worlds": {
+   "fantasy": { "en": "a leaf-lined wooden tray of two scoops of rice, roast pork and a little bowl of salad" },
+   "steampunk": { "en": "a paper-lined tin plate of two scoops of rice, macaroni salad and teriyaki beef" },
+   "cyberpunk": { "en": "a smart compostable box of two scoops of rice, macaroni salad and chicken katsu" } } },
+  "honolulu_poke": { "ko": "포케", "worlds": {
+   "fantasy": { "en": "a carved wooden bowl of diced ruby-red raw fish tossed with seaweed and roasted nuts" },
+   "steampunk": { "en": "a little enamel bowl of diced raw tuna glistening with soy and sesame" },
+   "cyberpunk": { "en": "a clear bowl of diced raw tuna over rice, glistening with soy and sesame" } } }
  }
 }

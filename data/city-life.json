@@ -228,6 +228,65 @@
    { "key": "summer", "ko": "긴 한여름", "en": "summer — long and extremely hot, afternoon highs around forty degrees, very dry air and blazing light off the stone", "src": "https://en.wikipedia.org/wiki/Las_Vegas" },
    { "key": "autumn", "ko": "가을", "en": "autumn — the heat easing into warm, dry, golden days and mild desert nights", "src": "https://en.wikipedia.org/wiki/Las_Vegas" },
    { "key": "winter", "ko": "짧은 겨울", "en": "winter — short and mild, cool sunny days with snow lying on the mountains around the valley", "src": "https://en.wikipedia.org/wiki/Las_Vegas" }
+  ],
+  "amsterdam": [
+   { "key": "spring", "ko": "튤립 봄", "en": "spring — cool, brightening days with the sunniest skies of the year in May, tulips in every window box and the canals sparkling between passing showers", "src": "https://en.wikipedia.org/wiki/Amsterdam" },
+   { "key": "summer", "ko": "선선한 여름", "en": "summer — moderately warm, with highs around twenty-two degrees, long light evenings on the canal terraces and an occasional brief shower", "src": "https://en.wikipedia.org/wiki/Amsterdam" },
+   { "key": "autumn", "ko": "비 오는 가을", "en": "autumn — damp and blustery, westerly winds off the North Sea, light rain on the cobbles and leaves floating on the canals", "src": "https://en.wikipedia.org/wiki/Amsterdam" },
+   { "key": "winter", "ko": "잿빛 겨울", "en": "winter — cool, cloudy and damp, short grey days with the canal-house windows lit early, and now and then a frost or a dusting of snow", "src": "https://en.wikipedia.org/wiki/Amsterdam" }
+  ],
+  "budapest": [
+   { "key": "spring", "ko": "봄", "en": "spring — mild days, the parks and the river islands leafing out green and the first sudden showers rolling over the hills", "src": "https://en.wikipedia.org/wiki/Budapest" },
+   { "key": "summer", "ko": "여름", "en": "summer — warm to very hot from May to mid-September, highs around twenty-eight degrees in July and crowds in the outdoor baths and on the river islands", "src": "https://en.wikipedia.org/wiki/Budapest" },
+   { "key": "autumn", "ko": "가을", "en": "autumn — cooling days, the hillside trees of Buda turning gold over the river and mist on the water in the mornings", "src": "https://en.wikipedia.org/wiki/Budapest" },
+   { "key": "winter", "ko": "겨울", "en": "winter — cold and grey from November to early March, days just above freezing, little sunshine, frequent snow and steam rising thick from the outdoor thermal pools", "src": "https://en.wikipedia.org/wiki/Budapest" }
+  ],
+  "seville": [
+   { "key": "spring", "ko": "봄", "en": "spring — warm, bright days and long soft evenings, the season of the city's great spring fair", "src": "https://en.wikipedia.org/wiki/Seville_Fair" },
+   { "key": "summer", "ko": "불볕 여름", "en": "summer — the hottest in continental Europe, cloudless days with highs around thirty-six degrees in July and the city waiting for the cool of late evening", "src": "https://en.wikipedia.org/wiki/Seville" },
+   { "key": "autumn", "ko": "가을", "en": "autumn — still hot at first, then the first rains returning and the light turning soft and golden", "src": "https://en.wikipedia.org/wiki/Seville" },
+   { "key": "winter", "ko": "온화한 겨울", "en": "winter — mild and mostly bright, days around sixteen degrees in January, with the year's rain falling in short spells and December the wettest month", "src": "https://en.wikipedia.org/wiki/Seville" }
+  ],
+  "hanoi": [
+   { "key": "spring", "ko": "이슬비 봄", "en": "spring — from March into April, soft drizzle, grey skies and little sunshine as moist sea winds blow inland", "src": "https://en.wikipedia.org/wiki/Hanoi" },
+   { "key": "summer", "ko": "무더운 비의 여름", "en": "summer — from May to September, hot and humid, with heavy rain on many days", "src": "https://en.wikipedia.org/wiki/Hanoi" },
+   { "key": "autumn", "ko": "온화한 가을", "en": "autumn — October and November, cooling and drier, the days mostly warm and mild", "src": "https://en.wikipedia.org/wiki/Hanoi" },
+   { "key": "winter", "ko": "서늘한 겨울", "en": "winter — from December to February, cool and dry under the north-east monsoon", "src": "https://en.wikipedia.org/wiki/Hanoi" },
+   { "key": "tet", "ko": "설(뗏) · 복숭아꽃", "en": "Tết, the Lunar New Year — homes and streets bright with branches of pink peach blossom", "src": "https://en.wikipedia.org/wiki/T%E1%BA%BFt" }
+  ],
+  "osaka": [
+   { "key": "spring", "ko": "봄 벚꽃 · 매화", "en": "spring — plum and then cherry blossom across the castle park, its grounds crowded with picnics and food stalls", "src": "https://en.wikipedia.org/wiki/Osaka_Castle_Park" },
+   { "key": "tsuyu", "ko": "쓰유(장마)", "en": "the rainy season — from early June to late July, warm, steady rain under low grey skies over the canals", "src": "https://en.wikipedia.org/wiki/Osaka" },
+   { "key": "summer", "ko": "무더운 한여름", "en": "high summer — very hot and humid, hazy sunshine glaring off the canals and the bay", "src": "https://en.wikipedia.org/wiki/Osaka" },
+   { "key": "autumn", "ko": "가을 단풍", "en": "autumn — the maples of the forested hills north of the city turning red and gold around the waterfall", "src": "https://en.wikipedia.org/wiki/Min%C5%8D,_Osaka" },
+   { "key": "winter", "ko": "온화한 겨울", "en": "winter — generally mild, with crisp clear days and only rare snow", "src": "https://en.wikipedia.org/wiki/Osaka" }
+  ],
+  "jaipur": [
+   { "key": "winter", "ko": "짧고 온화한 겨울", "en": "winter — short, mild and dry, cool mornings and bright sunny days, the months when the sky fills with kites", "src": "https://en.wikipedia.org/wiki/Jaipur" },
+   { "key": "summer", "ko": "길고 몹시 더운 여름", "en": "summer — long and extremely hot, white sun blazing on the pink walls and the air shimmering over the plain", "src": "https://en.wikipedia.org/wiki/Jaipur" },
+   { "key": "monsoon", "ko": "몬순 — 7 · 8월의 비", "en": "the monsoon — July and August, when most of the year's rain falls in heavy warm showers", "src": "https://en.wikipedia.org/wiki/Jaipur" }
+  ],
+  "neworleans": [
+   { "key": "spring", "ko": "봄 — 축제 철", "en": "spring — warm, softly humid days and the season of the big outdoor jazz and heritage festival, brass music drifting through the streets", "src": "https://en.wikipedia.org/wiki/New_Orleans_Jazz_%26_Heritage_Festival" },
+   { "key": "summer", "ko": "긴 무더운 여름", "en": "summer — long, hot and humid, the wettest months of the year, heavy air and sudden downpours", "src": "https://en.wikipedia.org/wiki/New_Orleans" },
+   { "key": "autumn", "ko": "가을", "en": "autumn — the long heat slowly easing into warm days and soft evenings on the balconies", "src": "https://en.wikipedia.org/wiki/New_Orleans" },
+   { "key": "winter", "ko": "짧은 겨울 · 카니발 철", "en": "winter — short and generally mild, cool days and the Carnival season of parades in purple, green and gold", "src": "https://en.wikipedia.org/wiki/Mardi_Gras_in_New_Orleans" }
+  ],
+  "vancouver": [
+   { "key": "spring", "ko": "벚꽃의 봄", "en": "spring — weeks of pink cherry blossom along the streets in early spring, soft showers between bright spells and snow still white on the mountains", "src": "https://en.wikipedia.org/wiki/Vancouver_Cherry_Blossom_Festival" },
+   { "key": "summer", "ko": "마른 여름", "en": "summer — the dry months of July and August, warm days around twenty-two degrees, long golden evenings on the beaches", "src": "https://en.wikipedia.org/wiki/Vancouver" },
+   { "key": "autumn", "ko": "비가 돌아오는 가을", "en": "autumn — the rains returning off the Pacific, wet leaves on the pavements and mist hanging in the forests on the mountainsides", "src": "https://en.wikipedia.org/wiki/Vancouver" },
+   { "key": "winter", "ko": "비의 겨울", "en": "winter — mild, wet months of rain nearly every day in the city while fresh snow piles up on the mountains just above it", "src": "https://en.wikipedia.org/wiki/Vancouver" }
+  ],
+  "cusco": [
+   { "key": "dry", "ko": "볕 세고 밤 서리 내리는 건기", "en": "the dry season — April to September, the high-mountain winter of abundant sunshine, deep blue skies and occasional night frosts, July the coldest month", "src": "https://en.wikipedia.org/wiki/Cusco" },
+   { "key": "rainy", "ko": "따뜻하고 비 많은 우기", "en": "the rainy season — October to March, the high-mountain summer of warm days and abundant rain, the valleys and terraces turning green", "src": "https://en.wikipedia.org/wiki/Cusco" }
+  ],
+  "honolulu": [
+   { "key": "spring", "ko": "봄 · 레이 데이", "en": "spring — the rainy months giving way to warm, sunny days, and garlands of fresh flowers everywhere for Lei Day on the first of May", "src": "https://en.wikipedia.org/wiki/Lei_Day" },
+   { "key": "summer", "ko": "마른 여름", "en": "summer — the dry season, hot sunny days with only light passing showers and a steady trade wind blowing nearly every day", "src": "https://en.wikipedia.org/wiki/Climate_of_Hawaii" },
+   { "key": "aloha_festivals", "ko": "알로하 페스티벌 무렵", "en": "September's Aloha Festivals — warm late-summer days, a floral parade through Waikiki and a street party of Hawaiian music, hula and food", "src": "https://en.wikipedia.org/wiki/Aloha_Festivals" },
+   { "key": "winter", "ko": "비 많은 겨울", "en": "winter — the wetter season from about October to April, still warm, with heavier rain on some days, a gentler trade wind and the sun setting over the sea off Waikiki", "src": "https://en.wikipedia.org/wiki/Honolulu" }
   ]
  },
  "weather": {
@@ -484,6 +543,79 @@
    { "key": "monsoon_storm", "ko": "여름 몬순 뇌우", "en": "a summer monsoon thunderstorm — towering clouds over the desert, a sudden hard downpour and lightning on the far mountains, the streets shining wet afterwards", "seasons": ["summer"], "src": "https://en.wikipedia.org/wiki/Las_Vegas" },
    { "key": "mountain_snow", "ko": "눈 덮인 둘레 산", "en": "a cold, bright winter day — the sky washed clean and fresh snow gleaming white on the mountains around the valley", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Las_Vegas" },
    { "key": "rare_snow", "ko": "드문 눈발", "en": "a rare light snowfall — a few soft flakes drifting down over the desert city and barely settling", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Las_Vegas" }
+  ],
+  "amsterdam": [
+   { "key": "drizzle", "ko": "가는 비", "en": "a soft drizzly day — light rain beading on the bicycle saddles and the canal water dimpled under a pale grey sky", "seasons": ["spring", "summer", "autumn", "winter"], "src": "https://en.wikipedia.org/wiki/Amsterdam" },
+   { "key": "bright_may", "ko": "맑은 5월", "en": "a bright, breezy spring day — clear sunshine on the gabled facades and white clouds racing over the rooftops", "seasons": ["spring", "summer"], "src": "https://en.wikipedia.org/wiki/Amsterdam" },
+   { "key": "summer_evening", "ko": "긴 여름 저녁", "en": "a warm, light summer evening — golden low sun along the canals and people lingering outside until late", "seasons": ["summer"], "src": "https://en.wikipedia.org/wiki/Amsterdam" },
+   { "key": "westerly_wind", "ko": "북해 바람", "en": "a blustery day of westerly wind off the North Sea — clouds tearing past, coats and hair whipping and cyclists leaning into the gusts", "seasons": ["autumn", "winter", "spring"], "src": "https://en.wikipedia.org/wiki/Amsterdam" },
+   { "key": "grey_damp", "ko": "흐리고 축축한 날", "en": "a cloudy, damp day — low grey cloud over the rooftops, wet brick and early lamplight reflected in the still canals", "seasons": ["autumn", "winter"], "src": "https://en.wikipedia.org/wiki/Amsterdam" },
+   { "key": "frost", "ko": "서리 낀 맑은 날", "en": "a crisp frosty day under a cold wind from the east — pale clear sky, rimed railings on the bridges and breath steaming in the air", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Amsterdam" },
+   { "key": "snow", "ko": "눈 내린 날", "en": "a rare snowy day — a light dusting of snow on the gables, bridges and parked bicycles, the canals dark and quiet", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Amsterdam" }
+  ],
+  "budapest": [
+   { "key": "sunny", "ko": "맑은 날", "en": "a bright, clear day — sunshine on the river and the palace dome gleaming on its hill", "seasons": ["spring", "summer", "autumn"], "src": "https://en.wikipedia.org/wiki/Budapest" },
+   { "key": "hot_summer", "ko": "아주 더운 여름날", "en": "a very hot summer day — heavy warm air over the stone embankments and everyone heading for the pools and the shade of the island parks", "seasons": ["summer"], "times": ["midday", "commute_pm"], "src": "https://en.wikipedia.org/wiki/Budapest" },
+   { "key": "sudden_shower", "ko": "갑작스러운 소나기", "en": "a sudden heavy shower — dark clouds rolling over the hills and warm rain pouring on the streets before the sun breaks out again", "seasons": ["spring", "summer"], "src": "https://en.wikipedia.org/wiki/Budapest" },
+   { "key": "grey_winter", "ko": "흐린 겨울날", "en": "a grey winter day — low cloud, pale light and breath showing in the cold air", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Budapest" },
+   { "key": "hard_frost", "ko": "꽁꽁 언 밤", "en": "a hard frost — a bitter night well below freezing, frost on the railings and steam pouring off the warm water", "seasons": ["winter"], "times": ["night_out", "past_midnight", "dawn"], "src": "https://en.wikipedia.org/wiki/Budapest" },
+   { "key": "snow", "ko": "눈 오는 날", "en": "a snowy day — soft snow falling and settling on the rooftops, the bridges and the park lawns", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Budapest" }
+  ],
+  "seville": [
+   { "key": "sunny", "ko": "맑은 날", "en": "a bright, cloudless day — hard sunlight on whitewashed walls and glazed tiles and deep shade under the orange trees", "seasons": ["spring", "summer", "autumn", "winter"], "src": "https://en.wikipedia.org/wiki/Seville" },
+   { "key": "summer_blaze", "ko": "한여름 불볕", "en": "a blazing summer afternoon — fierce white heat on the stone, shutters drawn and the streets nearly empty in the glare", "seasons": ["summer"], "src": "https://en.wikipedia.org/wiki/Seville" },
+   { "key": "warm_night", "ko": "더운 여름밤", "en": "a hot summer night — the air still warm long after dark and the squares and riverbanks full of people", "seasons": ["summer"], "src": "https://en.wikipedia.org/wiki/Seville" },
+   { "key": "winter_rain", "ko": "겨울비", "en": "a rainy winter day — a short heavy shower on the tiled roofs, the stone pavements shining wet and the orange trees dripping", "seasons": ["autumn", "winter"], "src": "https://en.wikipedia.org/wiki/Seville" },
+   { "key": "crisp_winter", "ko": "맑고 서늘한 겨울날", "en": "a crisp, clear winter day — cool air and a low golden sun on the palace walls and the bitter oranges ripe on the trees", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Bitter_orange" }
+  ],
+  "hanoi": [
+   { "key": "spring_drizzle", "ko": "봄 이슬비", "en": "a fine spring drizzle — soft, mist-like rain, damp streets and a pale grey sky", "seasons": ["spring"], "src": "https://en.wikipedia.org/wiki/Hanoi" },
+   { "key": "muggy_heat", "ko": "끈적한 무더위", "en": "the heavy, humid heat of summer — still, damp air and a soft haze over the lakes", "seasons": ["summer"], "src": "https://en.wikipedia.org/wiki/Hanoi" },
+   { "key": "summer_downpour", "ko": "여름 큰비", "en": "a sudden heavy summer downpour — warm rain pouring down and the streets running with water", "seasons": ["summer"], "src": "https://en.wikipedia.org/wiki/Hanoi" },
+   { "key": "mild_autumn", "ko": "맑고 온화한 가을날", "en": "a mild, clear autumn day — gentle warmth, dry air and soft light on the lakes", "seasons": ["autumn"], "src": "https://en.wikipedia.org/wiki/Hanoi" },
+   { "key": "winter_chill", "ko": "겨울 북동풍", "en": "a cool, dry winter day under the north-east monsoon — chilly air and jackets buttoned up", "seasons": ["winter", "tet"], "src": "https://en.wikipedia.org/wiki/Hanoi" }
+  ],
+  "osaka": [
+   { "key": "tsuyu_rain", "ko": "장마 비", "en": "a rainy-season rain — soft, steady warm rain, the canal rippling and wet paving shining under grey cloud", "seasons": ["tsuyu"], "src": "https://en.wikipedia.org/wiki/Osaka" },
+   { "key": "muggy_heat", "ko": "끈적한 무더위", "en": "the heavy, humid heat of a summer day — still, damp air and a white haze over the water", "seasons": ["tsuyu", "summer"], "src": "https://en.wikipedia.org/wiki/Osaka" },
+   { "key": "typhoon_rain", "ko": "태풍 비", "en": "rain from a passing typhoon coming up from the south — gusting wind and sweeping rain under fast grey clouds", "seasons": ["summer", "autumn"], "src": "https://en.wikipedia.org/wiki/Osaka" },
+   { "key": "mild_clear", "ko": "맑고 온화한 겨울날", "en": "a mild, clear winter day — crisp air, pale sunshine and long soft shadows", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Osaka" },
+   { "key": "rare_snow", "ko": "드문 눈", "en": "a rare light snowfall — a few soft flakes drifting down and melting as they land", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Osaka" }
+  ],
+  "jaipur": [
+   { "key": "winter_clear", "ko": "맑고 선선한 겨울날 — 파란 하늘 아래 분홍 성벽", "en": "a clear, cool winter day — bright sun and a deep blue sky over the rose-pink walls", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Jaipur" },
+   { "key": "kite_sky", "ko": "1월 연날리기 날 — 하늘 가득 연", "en": "a bright, breezy January day, the sky over the rooftops dotted with hundreds of kites", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Makar_Sankranti" },
+   { "key": "summer_blaze", "ko": "한여름 불볕 — 흰 햇빛과 깊은 그늘", "en": "a blazing hot summer day — white sunlight on the pink stone, deep shade under the arcades and the air shimmering", "seasons": ["summer"], "src": "https://en.wikipedia.org/wiki/Jaipur" },
+   { "key": "monsoon_rain", "ko": "몬순 소나기 — 젖은 분홍 돌길", "en": "a warm, heavy monsoon downpour, the pink stone darkened by the rain and puddles shining in the streets", "seasons": ["monsoon"], "src": "https://en.wikipedia.org/wiki/Jaipur" },
+   { "key": "golden_dusk", "ko": "맑고 마른 해 질 녘 — 장밋빛으로 타오르는 도시", "en": "a clear, dry evening — the low sun turning the pink city a glowing rose-gold", "seasons": ["winter", "summer"], "src": "https://en.wikipedia.org/wiki/Jaipur" }
+  ],
+  "neworleans": [
+   { "key": "muggy_heat", "ko": "끈적한 무더위", "en": "a hot, humid day — heavy, sticky air, a hazy bright sky and everyone seeking the shade of the balconies and oaks", "seasons": ["summer"], "times": ["midday", "commute_pm"], "src": "https://en.wikipedia.org/wiki/New_Orleans" },
+   { "key": "summer_downpour", "ko": "여름 소나기", "en": "a sudden summer downpour — dark clouds rolling in, warm rain drumming hard on the balconies and the streets steaming afterwards", "seasons": ["summer"], "src": "https://en.wikipedia.org/wiki/New_Orleans" },
+   { "key": "warm_clear", "ko": "맑고 따뜻한 날", "en": "a warm, clear day — a blue sky, soft humid air and sunlight falling through the leaves of the live oaks", "seasons": ["spring", "autumn"], "src": "https://en.wikipedia.org/wiki/New_Orleans" },
+   { "key": "mild_winter", "ko": "온화한 겨울날", "en": "a mild winter day — cool air under a soft grey-blue sky, a light jacket weather", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/New_Orleans" },
+   { "key": "rare_snow", "ko": "드문 눈", "en": "a rare snowfall — soft snow settling on the iron-lace balconies and palm fronds of a city that almost never sees it", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/New_Orleans" }
+  ],
+  "vancouver": [
+   { "key": "steady_rain", "ko": "그칠 줄 모르는 가랑비 — 젖은 길에 번지는 불빛", "en": "a steady soft rain, the pavements gleaming wet and the lights blurring in the puddles", "seasons": ["autumn", "winter", "spring"], "src": "https://en.wikipedia.org/wiki/Vancouver" },
+   { "key": "low_cloud", "ko": "산허리에 걸린 낮은 구름 — 축축한 바다 공기", "en": "low grey cloud hanging on the mountainsides and cool, damp sea air — soft, even light", "seasons": ["autumn", "winter", "spring"], "src": "https://en.wikipedia.org/wiki/Vancouver" },
+   { "key": "snowcaps_clear", "ko": "비 갠 맑은 날 — 젖은 도시 위로 하얗게 빛나는 눈 덮인 산", "en": "a clear, crisp day after the rain, the wet city shining under snow-white mountains and a sharp blue sky", "seasons": ["winter", "spring"], "src": "https://en.wikipedia.org/wiki/Vancouver" },
+   { "key": "city_snow", "ko": "드물게 도시에 내리는 눈", "en": "a rare snowfall in the city, soft flakes settling briefly on the trees and rooftops", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Vancouver" },
+   { "key": "dry_sun", "ko": "마른 여름 햇살 — 멀리 눈 덮인 화산까지 보이는 날", "en": "dry, warm summer sunshine and clear air, a distant snow-capped volcano visible far across the water", "seasons": ["summer"], "src": "https://en.wikipedia.org/wiki/Vancouver" },
+   { "key": "blossom_wind", "ko": "벚꽃잎이 흩날리는 바람", "en": "a light breeze scattering pink cherry petals across the street", "seasons": ["spring"], "src": "https://en.wikipedia.org/wiki/Vancouver_Cherry_Blossom_Festival" }
+  ],
+  "cusco": [
+   { "key": "frost_morning", "ko": "밤 서리 뒤 맑고 차가운 건기 아침", "en": "a crisp, clear dry-season morning after a night frost, the thin high-mountain air bright and the sky a deep blue", "seasons": ["dry"], "src": "https://en.wikipedia.org/wiki/Cusco" },
+   { "key": "high_sun", "ko": "고원의 센 볕", "en": "the strong, bright sunshine of the high mountains, sharp shadows on the stone and a cloudless sky", "seasons": ["dry"], "src": "https://en.wikipedia.org/wiki/Cusco" },
+   { "key": "rain_afternoon", "ko": "산 너머 몰려오는 우기 오후의 비", "en": "a rainy-season afternoon downpour rolling in over the mountains, the cobbles and fitted stones gleaming wet", "seasons": ["rainy"], "src": "https://en.wikipedia.org/wiki/Cusco" },
+   { "key": "hail", "ko": "갑자기 쏟아졌다 그치는 우박", "en": "a sudden shower of small hailstones rattling on the stones and roofs, then the sun breaking through again", "src": "https://en.wikipedia.org/wiki/Cusco" }
+  ],
+  "honolulu": [
+   { "key": "trade_wind_day", "ko": "무역풍 맑은 날", "en": "a bright trade-wind day — warm sun, white clouds sailing in over the green ridges and palms tossing in a steady breeze", "seasons": ["spring", "summer", "aloha_festivals"], "src": "https://en.wikipedia.org/wiki/Climate_of_Hawaii" },
+   { "key": "light_shower", "ko": "가벼운 지나가는 비", "en": "a light passing shower — a few minutes of fine warm rain from a half-sunny sky, then everything glistening", "seasons": ["spring", "summer", "aloha_festivals", "winter"], "src": "https://en.wikipedia.org/wiki/Honolulu" },
+   { "key": "hot_sunny", "ko": "뜨거운 한낮", "en": "a hot, sunny day — blazing sand, a deep blue sky and everyone heading for the water and the shade", "seasons": ["summer", "aloha_festivals"], "times": ["midday", "commute_pm"], "src": "https://en.wikipedia.org/wiki/Honolulu" },
+   { "key": "winter_rain", "ko": "겨울비", "en": "a heavier winter rain — grey clouds low over the mountains and warm, steady rain on the streets and palms", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Honolulu" },
+   { "key": "kona_storm", "ko": "코나 폭풍", "en": "a kona storm — the trade wind gone, a wind from the leeward side and long, widespread rain sweeping over the city", "seasons": ["winter"], "src": "https://en.wikipedia.org/wiki/Climate_of_Hawaii" }
   ]
  },
  "heritage": {
@@ -507,7 +639,7 @@
    "philippines": ["barong_inspired"]
   },
   "never": ["abaya_modern", "burkini_modest"],
-  "cities": { "seoul": ["korea"], "tokyo": ["japan"], "beijing": ["china"], "istanbul": ["turkey"], "cairo": ["egypt"], "busan": ["korea"], "mexicocity": ["mexico"], "daejeon": ["korea"], "dubai": ["gulf"], "hongkong": ["china"], "vienna": ["alpine"], "edinburgh": ["scotland"], "kyoto": ["japan"], "moscow": ["eastern_europe"], "gyeongju": ["korea"] }
+  "cities": { "seoul": ["korea"], "tokyo": ["japan"], "beijing": ["china"], "istanbul": ["turkey"], "cairo": ["egypt"], "busan": ["korea"], "mexicocity": ["mexico"], "daejeon": ["korea"], "dubai": ["gulf"], "hongkong": ["china"], "vienna": ["alpine"], "edinburgh": ["scotland"], "kyoto": ["japan"], "moscow": ["eastern_europe"], "gyeongju": ["korea"], "hanoi": ["vietnam"], "osaka": ["japan"], "jaipur": ["south_asia"], "cusco": ["andes"] }
  },
  "cities": {
   "seoul": {
@@ -16653,6 +16785,5468 @@
        "props": [
         "street_food",
         "shopping_bag",
+        "phone"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "amsterdam": {
+   "scenes": [
+    {
+     "key": "canal_bike",
+     "ko": "운하 자전거 — 박공 집과 둥근 다리를 지나 운하 따라 달리기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Cycling_in_Amsterdam",
+      "https://en.wikipedia.org/wiki/Canals_of_Amsterdam"
+     ],
+     "base": "street_bike_path",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "workwear",
+      "dongtan",
+      "retro",
+      "active"
+     ],
+     "en": "cycling along a canal of the 17th-century ring on an upright Dutch bicycle, past tall gabled houses and over little humped bridges, one of the city's hundreds of thousands of bicycles",
+     "worlds": {
+      "fantasy": {
+       "en": "riding a light bicycle of carved pale wood along a lantern-lit canal of the capital, tall gabled merchant houses leaning over the water and little humped stone bridges ahead",
+       "props": [
+        "amsterdam_bicycle",
+        "flowers",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "riding a tall brass-trimmed bicycle along a gaslit canal, tall gabled houses mirrored in the water and little steam launches puttering under the humped bridges",
+       "props": [
+        "amsterdam_bicycle",
+        "flowers",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "riding a slim glowing bicycle along a canal of the old ring two centuries on, the gabled houses kept exactly as they were and the clear water softly lit beneath the bridges",
+       "props": [
+        "amsterdam_bicycle",
+        "phone",
+        "bag"
+       ]
+      }
+     }
+    },
+    {
+     "key": "canal_boat",
+     "ko": "운하 배 — 낮은 다리 밑과 집배 곁을 미끄러지는 작은 지붕 없는 배",
+     "src": [
+      "https://en.wikipedia.org/wiki/Canals_of_Amsterdam",
+      "https://en.wikipedia.org/wiki/Houseboat"
+     ],
+     "base": "canal_gondola",
+     "seasons": [
+      "spring",
+      "summer",
+      "autumn"
+     ],
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "evening",
+      "resort"
+     ],
+     "en": "drifting through the canal ring in a small open boat, gliding under low arched bridges past moored houseboats and the gabled merchant houses",
+     "worlds": {
+      "fantasy": {
+       "en": "a small open wooden boat gliding through the lantern-lit canal ring of the capital, under low stone arches and past tall gabled merchant houses",
+       "props": [
+        "drink_glass",
+        "flowers",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "a small open steam launch with polished brass trim gliding through the canal ring, under low arched bridges and past moored houseboats hung with flower boxes",
+       "props": [
+        "drink_glass",
+        "camera",
+        "flowers"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a small silent open boat gliding through the canal ring two centuries on, the clear water glowing softly under the low bridges and the old houseboats and gabled houses kept as they are",
+       "props": [
+        "drink_glass",
+        "camera",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "houseboat",
+     "ko": "집배 아침 — 운하에 묶인 집배 갑판에서 커피 한 잔",
+     "src": [
+      "https://en.wikipedia.org/wiki/Houseboat",
+      "https://en.wikipedia.org/wiki/Canals_of_Amsterdam"
+     ],
+     "base": "home_veranda",
+     "times": [
+      "dawn",
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "homewear",
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "a slow morning on the deck of a houseboat moored on a canal, one of the city's floating homes, with a hot coffee as bicycles rattle past on the quay above",
+     "worlds": {
+      "fantasy": {
+       "en": "the flower-hung deck of a little floating house moored on a canal of the capital in the morning, a warm cup in hand and gabled houses rising above the quay",
+       "props": [
+        "cup",
+        "book",
+        "flowers"
+       ]
+      },
+      "steampunk": {
+       "en": "the deck of a converted barge-house moored on a canal in the morning, potted tulips and a little brass stove puffing clean steam, bicycles rattling past on the quay",
+       "props": [
+        "cup",
+        "book",
+        "flowers"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the deck of a floating house two centuries on, moored on a softly glowing canal in the morning, potted plants along the rail and the old gabled houses above the quay",
+       "props": [
+        "cup",
+        "book",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "flower_market",
+     "ko": "떠 있는 꽃 시장 — 싱얼 운하 위 꽃 노점의 튤립과 알뿌리",
+     "src": [
+      "https://en.wikipedia.org/wiki/Bloemenmarkt"
+     ],
+     "base": "flower_market",
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "browsing the floating flower market on the Singel canal, its stalls afloat on the water since 1862, heaped with tulips and paper bags of bulbs",
+     "worlds": {
+      "fantasy": {
+       "en": "a row of flower stalls floating on a canal of the capital, wooden pails of tulips and baskets of bulbs under painted awnings",
+       "props": [
+        "flower_bucket",
+        "amsterdam_tulip",
+        "shopping_bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a row of floating flower stalls of painted wood and glass along a gaslit canal, zinc buckets of tulips and paper sacks of bulbs under striped awnings",
+       "props": [
+        "flower_bucket",
+        "amsterdam_tulip",
+        "shopping_bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a row of floating flower stalls on a softly glowing canal two centuries on, frosted tubs of real fresh tulips and bulbs in clear sachets",
+       "props": [
+        "flower_bucket",
+        "amsterdam_tulip",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "stroopwafel_market",
+     "ko": "긴 낮 거리 시장 — 그 자리에서 구운 스트룹와플",
+     "src": [
+      "https://en.wikipedia.org/wiki/Albert_Cuyp_Market",
+      "https://en.wikipedia.org/wiki/Stroopwafel"
+     ],
+     "base": "street_market",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "subculture"
+     ],
+     "en": "wandering a long daily street market of an old neighbourhood, stalls of fish, cloth and produce from many lands, with a stroopwafel pressed fresh at the stall, warm caramel syrup oozing from it",
+     "worlds": {
+      "fantasy": {
+       "en": "a long open-air market street of the capital, stalls of cloth, cheeses and fish under canvas, a baker pressing thin syrup-filled waffles on a hot iron",
+       "props": [
+        "amsterdam_stroopwafel",
+        "shopping_bag",
+        "money"
+       ]
+      },
+      "steampunk": {
+       "en": "a long gaslit market street of striped awnings, stalls of cloth, fish and produce, a brass waffle iron hissing clean steam as thin caramel waffles are pressed fresh",
+       "props": [
+        "amsterdam_stroopwafel",
+        "shopping_bag",
+        "money"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a long street market two centuries on, its stalls of cloth, fish and produce from many lands under softly glowing canopies, thin caramel waffles pressed fresh at a stall",
+       "props": [
+        "amsterdam_stroopwafel",
+        "shopping_bag",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "herring_stall",
+     "ko": "날 청어 — 노점에서 꼬리를 들고 양파 얹은 청어 한 마리",
+     "src": [
+      "https://en.wikipedia.org/wiki/Soused_herring"
+     ],
+     "base": "street_noodle_stall",
+     "seasons": [
+      "spring",
+      "summer"
+     ],
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "workwear",
+      "dongtan",
+      "retro"
+     ],
+     "en": "a quick stop at a herring stall by a canal bridge for a raw, lightly brined new herring with diced onion, lifted by the tail and eaten from above",
+     "worlds": {
+      "fantasy": {
+       "en": "a little painted fish stall by a canal bridge of the capital, silver herring laid out on ice beside bowls of diced onion and small flags of paper",
+       "props": [
+        "amsterdam_herring",
+        "money",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a little painted fish cart of wood and brass by a canal bridge, silver herring laid out on ice beside dishes of diced onion",
+       "props": [
+        "amsterdam_herring",
+        "money",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a little fish stall by a canal bridge two centuries on, silver herring on a softly lit chilled counter beside dishes of diced onion",
+       "props": [
+        "amsterdam_herring",
+        "money",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "brown_cafe",
+     "ko": "브라운 카페 — 어둑한 촛불 아래 맥주와 겨자 찍은 비터발렌",
+     "src": [
+      "https://en.wikipedia.org/wiki/Amsterdam",
+      "https://en.wikipedia.org/wiki/Bitterballen"
+     ],
+     "base": "night_bar",
+     "indoor": true,
+     "times": [
+      "commute_pm",
+      "night_out",
+      "past_midnight"
+     ],
+     "outfits": [
+      "everyday",
+      "evening",
+      "retro",
+      "subculture"
+     ],
+     "en": "an evening in a brown café, an old neighbourhood bar of dark wood, dimmed lights and candles, with a beer and a plate of crisp bitterballen dipped in mustard",
+     "worlds": {
+      "fantasy": {
+       "en": "an old tavern of dark smoke-browned wood in the capital at night, candles on the tables, a long carved bar and small crisp fried snacks with a pot of mustard",
+       "props": [
+        "pint",
+        "amsterdam_bitterballen",
+        "money"
+       ]
+      },
+      "steampunk": {
+       "en": "an old bar of dark varnished wood and brass taps at night, dim gas lamps and candles, a long counter and small crisp fried snacks with a pot of mustard",
+       "props": [
+        "pint",
+        "amsterdam_bitterballen",
+        "money"
+       ]
+      },
+      "cyberpunk": {
+       "en": "an old brown bar kept exactly as it is two centuries on, dark wood, candles and dimmed lights, small crisp fried snacks with a pot of mustard on the table",
+       "props": [
+        "pint",
+        "amsterdam_bitterballen",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "museum_rink",
+     "ko": "미술관 앞 겨울 스케이트장 — 얼음 위를 돌고 포퍼티어스 한 접시",
+     "src": [
+      "https://en.wikipedia.org/wiki/Amsterdam",
+      "https://en.wikipedia.org/wiki/Rijksmuseum",
+      "https://en.wikipedia.org/wiki/Poffertjes"
+     ],
+     "base": "ice_rink",
+     "seasons": [
+      "winter"
+     ],
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "active",
+      "retro",
+      "dongtan"
+     ],
+     "en": "skating on the winter ice rink that the pond in front of the great state museum becomes, then warming up with a paper tray of little puffed poffertjes in butter and powdered sugar from a stand",
+     "worlds": {
+      "fantasy": {
+       "en": "a frozen pond before a great museum-palace of carved brick in the capital, a passage running through its heart, skaters circling under strings of lanterns and a stand frying tiny puffed pancakes",
+       "props": [
+        "ice_skates",
+        "amsterdam_poffertjes",
+        "cocoa_mug"
+       ]
+      },
+      "steampunk": {
+       "en": "a frozen pond before a grand museum of carved brick, a passage running through its heart, skaters circling under gas lamps and a stand frying tiny puffed pancakes on a dimpled copper pan",
+       "props": [
+        "ice_skates",
+        "amsterdam_poffertjes",
+        "cocoa_mug"
+       ]
+      },
+      "cyberpunk": {
+       "en": "an ice rink on the pond before the old museum two centuries on, its great passage kept as it is, the ice softly lit and a stand frying tiny puffed pancakes",
+       "props": [
+        "ice_skates",
+        "amsterdam_poffertjes",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "ij_ferry",
+     "ko": "IJ 나룻배 — 중앙역 뒤 넓은 물을 자전거와 함께 건너기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Amsterdam",
+      "https://en.wikipedia.org/wiki/Amsterdam_Centraal_station"
+     ],
+     "base": "travel_ferry",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "workwear",
+      "dongtan",
+      "subculture"
+     ],
+     "en": "crossing the wide IJ on one of the free ferries behind the central station, standing among cyclists with her bicycle as the north bank comes closer",
+     "worlds": {
+      "fantasy": {
+       "en": "a broad flat ferry boat crossing the wide harbour water of the capital, riders with bicycles of carved wood standing on deck and tall ships moored behind",
+       "props": [
+        "amsterdam_bicycle",
+        "bag",
+        "cup"
+       ]
+      },
+      "steampunk": {
+       "en": "a broad paddle-wheel steam ferry crossing the wide harbour water behind the grand twin-turreted station, brass rails and bicycles lined up on the open deck",
+       "props": [
+        "amsterdam_bicycle",
+        "ticket",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a silent flat ferry two centuries on gliding across the wide harbour water from the old twin-turreted station, riders with glowing bicycles on the open deck and pale glass towers on the far bank",
+       "props": [
+        "amsterdam_bicycle",
+        "phone",
+        "bag"
+       ]
+      }
+     }
+    },
+    {
+     "key": "park_theatre",
+     "ko": "도시에서 가장 큰 공원 — 여름 저녁 무료 야외 극장",
+     "src": [
+      "https://en.wikipedia.org/wiki/Vondelpark"
+     ],
+     "base": "stage_open_air",
+     "seasons": [
+      "summer"
+     ],
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "evening"
+     ],
+     "en": "a summer evening at the free open-air theatre in the city's largest park, sitting on the terraced seats among the trees for a concert or a dance show",
+     "worlds": {
+      "fantasy": {
+       "en": "an open-air stage among the great trees of the capital's largest park on a summer evening, lanterns in the branches and an audience on the terraced seats",
+       "props": [
+        "drink_glass",
+        "flowers",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "an open-air stage of painted wood among the great trees of the city's largest park on a summer evening, gas lamps along the terraced seats",
+       "props": [
+        "drink_glass",
+        "flowers",
+        "book"
+       ]
+      },
+      "cyberpunk": {
+       "en": "an open-air stage among the great trees of the city's largest park two centuries on, softly glowing terraced seats and the music drifting through the summer evening",
+       "props": [
+        "drink_glass",
+        "flowers",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "orange_holiday",
+     "ko": "봄 축제 날 — 주황 옷 차림, 거리 자유 시장과 운하 위 잔치",
+     "src": [
+      "https://en.wikipedia.org/wiki/Koningsdag"
+     ],
+     "base": "street_market",
+     "seasons": [
+      "spring"
+     ],
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "subculture",
+      "dongtan",
+      "active"
+     ],
+     "en": "out on the orange spring holiday of 27 April, dressed in orange like everyone else, browsing the free street flea market of blankets and secondhand treasures as the canals fill with partygoers and music",
+     "worlds": {
+      "fantasy": {
+       "en": "the capital on its orange spring holiday, streets of blankets spread with old treasures for sale, orange ribbons and garlands everywhere and boats crowded on the canals",
+       "props": [
+        "shopping_bag",
+        "money",
+        "drink_glass"
+       ]
+      },
+      "steampunk": {
+       "en": "a gaslit city on its orange spring holiday, blankets of secondhand curios along the quays, orange bunting strung over the canals and steam launches crowded with revellers",
+       "props": [
+        "shopping_bag",
+        "money",
+        "drink_glass"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the far-future city on its orange spring holiday, glowing orange along every quay, a free market of old treasures on the pavements and boats crowded on the canals",
+       "props": [
+        "shopping_bag",
+        "drink_glass",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "tulip_fields",
+     "ko": "튤립 정원 나들이 — 봄 여덟 주만 여는 리서의 튤립 정원",
+     "src": [
+      "https://en.wikipedia.org/wiki/Keukenhof"
+     ],
+     "base": "street_park",
+     "seasons": [
+      "spring"
+     ],
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "resort"
+     ],
+     "en": "a day trip to the great spring tulip gardens at Lisse, open for eight weeks a year, walking among millions of tulips in bloom",
+     "worlds": {
+      "fantasy": {
+       "en": "vast spring gardens in the countryside beyond the capital, endless beds of tulips in every colour along still water",
+       "props": [
+        "flowers",
+        "camera",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "vast spring gardens beyond the city, endless beds of tulips in every colour along a canal with a little steam launch",
+       "props": [
+        "flowers",
+        "camera",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "vast spring gardens beyond the far-future city, endless beds of real tulips in every colour along still water and quiet flying vehicles far overhead",
+       "props": [
+        "flowers",
+        "camera",
+        "phone"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "budapest": {
+   "scenes": [
+    {
+     "key": "thermalchess",
+     "ko": "노천 온천탕 체스 — 큰 네오바로크 목욕당의 김 오르는 노천탕, 탕 가장자리에 띄운 판으로 두는 체스",
+     "src": [
+      "https://en.wikipedia.org/wiki/Sz%C3%A9chenyi_thermal_bath"
+     ],
+     "base": "hotspring_pool",
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "swimwear",
+      "bath"
+     ],
+     "en": "a soak in the steaming outdoor thermal pool of the great neo-baroque bath in the city park, where bathers play chess on boards set at the edge of the warm water",
+     "worlds": {
+      "fantasy": {
+       "en": "a vast open-air pool of hot spring water before a grand domed bathhouse of pale stone in the capital's great park, steam rising around bathers who play chess on boards at the stone edge",
+       "props": [
+        "budapest_bath_chess",
+        "water_bottle"
+       ]
+      },
+      "steampunk": {
+       "en": "a vast open-air thermal pool before a grand domed bathhouse of pale stone and brass-framed windows, clean white steam drifting over bathers who play chess on boards at the pool's edge",
+       "props": [
+        "budapest_bath_chess",
+        "water_bottle"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the vast outdoor thermal pool of the old neo-baroque bath two centuries on, kept as it was, steam glowing softly over bathers who play chess on floating boards of light",
+       "props": [
+        "budapest_bath_chess",
+        "water_bottle"
+       ]
+      }
+     }
+    },
+    {
+     "key": "nouveaubath",
+     "ko": "아르누보 온천 — 언덕 아래 강가, 유리 지붕 본관과 모자이크 타일 탕",
+     "src": [
+      "https://en.wikipedia.org/wiki/Gell%C3%A9rt_Baths"
+     ],
+     "base": "water_pool",
+     "indoor": true,
+     "times": [
+      "dawn",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "swimwear",
+      "retro"
+     ],
+     "en": "a swim in the Art Nouveau thermal bath at the foot of the hill on the Buda riverside, its main hall under a glass roof and its pools decorated with mosaic tiles",
+     "worlds": {
+      "fantasy": {
+       "en": "a long pool of warm spring water in a pillared hall under a roof of clear crystal panes, its walls and floor glittering with mosaic tiles",
+       "props": [
+        "water_bottle",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "a long pool of warm spring water under a glass roof on slender iron ribs, its walls glittering with mosaic tiles and brass taps along the edge",
+       "props": [
+        "water_bottle",
+        "book"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the old glass-roofed bath hall two centuries on, its mosaic tiles softly lit and the warm water glowing under the glass",
+       "props": [
+        "water_bottle",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "markethall",
+     "ko": "중앙 시장 — 강철 궁륭 아래 파프리카 줄 · 소시지 · 과자 가게, 일렁이는 유약 타일 지붕",
+     "src": [
+      "https://en.wikipedia.org/wiki/Great_Market_Hall_(Budapest)",
+      "https://en.wikipedia.org/wiki/Paprika"
+     ],
+     "base": "street_market",
+     "times": [
+      "dawn",
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan"
+     ],
+     "en": "shopping under the steel vaults of the Great Market Hall at the Pest end of the bridge, ground-floor stalls of paprika strings, sausages and pastries beneath its roof of colourful glazed tiles",
+     "worlds": {
+      "fantasy": {
+       "en": "a vast market hall of carved stone and iron vaults beneath a roof of shimmering glazed tiles, its stalls hung with strings of dried red peppers, sausages and honey cakes",
+       "props": [
+        "budapest_paprika",
+        "shopping_bag",
+        "money"
+       ]
+      },
+      "steampunk": {
+       "en": "a vast market hall of iron girders and glass beneath a roof of shimmering patterned tiles, its stalls hung with strings of dried red peppers and sausages under gas lamps",
+       "props": [
+        "budapest_paprika",
+        "shopping_bag",
+        "money"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the old steel-vaulted market hall two centuries on, its glazed tile roof kept as it was, stalls of dried red peppers and sausages under soft light",
+       "props": [
+        "budapest_paprika",
+        "shopping_bag",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "langos",
+     "ko": "랑고시 가판 — 마늘 문지른 튀긴 납작빵에 사워크림 · 간 치즈",
+     "src": [
+      "https://en.wikipedia.org/wiki/L%C3%A1ngos",
+      "https://en.wikipedia.org/wiki/Hungarian_cuisine"
+     ],
+     "base": "street_noodle_stall",
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "subculture",
+      "dongtan"
+     ],
+     "en": "a hot lángos from a market stall, a deep-fried flatbread rubbed with garlic and heaped with sour cream and grated cheese",
+     "worlds": {
+      "fantasy": {
+       "en": "a little wooden stall at the edge of the capital's market, flatbreads sizzling in a great iron pan of oil and served on the narrow counter",
+       "props": [
+        "budapest_langos",
+        "money"
+       ]
+      },
+      "steampunk": {
+       "en": "a little painted wooden stall with a brass-trimmed counter, flatbreads sizzling in a steam-heated pan and served on paper",
+       "props": [
+        "budapest_langos",
+        "money"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a little street stall two centuries on, its narrow counter softly glowing, flatbreads fried fresh and served hot",
+       "props": [
+        "budapest_langos",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "ruinbar",
+     "ko": "폐허 바 — 허물어진 옛 아파트 안뜰의 별난 가구 · 줄 조명, 손에는 프뢰치",
+     "src": [
+      "https://en.wikipedia.org/wiki/Ruin_bar",
+      "https://en.wikipedia.org/wiki/Spritzer",
+      "https://en.wikipedia.org/wiki/Budapest"
+     ],
+     "base": "night_bar",
+     "times": [
+      "night_out",
+      "past_midnight"
+     ],
+     "outfits": [
+      "evening",
+      "subculture",
+      "everyday",
+      "retro"
+     ],
+     "en": "a night in a ruin bar, an abandoned old apartment building turned into a bar that keeps its crumbling walls, quirky furnishings and strings of lights in the open courtyard, with a tall glass of fröccs, white wine and soda water",
+     "worlds": {
+      "fantasy": {
+       "en": "the open courtyard of a tumbledown old stone mansion turned into a lamplit tavern, its crumbling walls kept bare, odd old chairs and tables everywhere and strings of little lamps overhead",
+       "props": [
+        "budapest_froccs",
+        "money"
+       ]
+      },
+      "steampunk": {
+       "en": "the open courtyard of a crumbling old apartment house turned into a gaslit bar, its peeling walls kept as they are, odd old armchairs and a tangle of little glowing bulbs overhead",
+       "props": [
+        "budapest_froccs",
+        "money"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a crumbling old apartment courtyard two centuries on, kept half-ruined on purpose, filled with mismatched furniture and strings of soft light",
+       "props": [
+        "budapest_froccs",
+        "music"
+       ]
+      }
+     }
+    },
+    {
+     "key": "yellowmetro",
+     "ko": "노란 지하철 — 가로수 큰길 바로 밑을 달리는 1896년 대륙 첫 전철 지하철",
+     "src": [
+      "https://en.wikipedia.org/wiki/Line_1_(Budapest_Metro)",
+      "https://en.wikipedia.org/wiki/Budapest"
+     ],
+     "base": "subway_car",
+     "indoor": true,
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "riding the little yellow metro of Line 1 just beneath the grand tree-lined avenue, the first electrified underground on the European mainland, opened in 1896",
+     "worlds": {
+      "fantasy": {
+       "en": "a little enchanted carriage gliding through a shallow tiled tunnel just beneath the capital's grand avenue, wooden benches and small lamps inside",
+       "props": [
+        "ticket",
+        "book",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a little bright-yellow carriage of polished wood and brass rolling through a shallow tiled tunnel just beneath the grand avenue, its small lamps swaying",
+       "props": [
+        "ticket",
+        "book",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a quiet yellow carriage two centuries on, still running the old shallow line beneath the grand avenue, its wooden panels softly lit",
+       "props": [
+        "ticket",
+        "phone",
+        "music"
+       ]
+      }
+     }
+    },
+    {
+     "key": "funicular",
+     "ko": "성 언덕 푸니쿨라 — 사슬 다리 앞 광장에서 왕궁까지 95미터를 오르는 작은 두 칸",
+     "src": [
+      "https://en.wikipedia.org/wiki/Budapest_Castle_Hill_Funicular",
+      "https://en.wikipedia.org/wiki/Buda_Castle"
+     ],
+     "base": "travel_cablecar",
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan"
+     ],
+     "en": "riding the little funicular from the riverside square at the chain bridge up the castle hill to the royal palace, two small carriages on a steep 95-metre track",
+     "worlds": {
+      "fantasy": {
+       "en": "a little wooden carriage drawn up a steep stone track from the bridgehead to the domed royal palace on the castle hill, the river widening below",
+       "props": [
+        "ticket",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a little stepped carriage of brass and polished wood climbing a steep track from the bridgehead to the domed palace, the great chain bridge and the river below",
+       "props": [
+        "ticket",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the little stepped funicular carriage two centuries on, still climbing the old steep track to the domed palace above the river",
+       "props": [
+        "ticket",
+        "camera"
+       ]
+      }
+     }
+    },
+    {
+     "key": "rivercruise",
+     "ko": "밤의 다뉴브 유람선 — 양쪽 강둑에 불 밝힌 왕궁과 다리들",
+     "src": [
+      "https://en.wikipedia.org/wiki/Budapest",
+      "https://en.wikipedia.org/wiki/Danube_Promenade"
+     ],
+     "base": "travel_ferry",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan"
+     ],
+     "en": "an evening sightseeing boat on the Danube, the castle hill and the bridges lit along both banks",
+     "worlds": {
+      "fantasy": {
+       "en": "the deck of a lamplit river barge gliding down the broad river at night, the domed palace and the great chain bridge glowing on the banks",
+       "props": [
+        "drink_glass",
+        "camera"
+       ]
+      },
+      "steampunk": {
+       "en": "the deck of a little paddle steamer gliding down the broad river at night, gaslit bridges and the domed palace glowing on the banks",
+       "props": [
+        "drink_glass",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the deck of a quiet riverboat two centuries on, gliding down the broad river at night past the old chain bridge and the palace, both kept and lit",
+       "props": [
+        "drink_glass",
+        "camera"
+       ]
+      }
+     }
+    },
+    {
+     "key": "icerink",
+     "ko": "시민 공원 아이스링크 — 겨울마다 공원 호수에 까는 큰 얼음판, 네오바로크 링크 집과 동화 같은 성",
+     "src": [
+      "https://en.wikipedia.org/wiki/City_Park_Ice_Rink"
+     ],
+     "base": "ice_rink",
+     "seasons": [
+      "winter"
+     ],
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "active",
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "skating on the City Park Ice Rink, one of the largest ice surfaces in Europe, laid on the park lake each winter before the neo-baroque rink house and a fairy-tale castle",
+     "worlds": {
+      "fantasy": {
+       "en": "a great frozen lake in the capital's park before a fairy-tale castle of many towers and a grand rink house of pale stone, skaters gliding under lamps",
+       "props": [
+        "ice_skates",
+        "cocoa_mug"
+       ]
+      },
+      "steampunk": {
+       "en": "a great frozen lake before a grand rink house of pale stone and a fairy-tale castle, skaters gliding under gas lamps strung across the ice",
+       "props": [
+        "ice_skates",
+        "cocoa_mug"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the great park lake two centuries on, frozen as it always was before the old rink house and the fairy-tale castle, the ice edged with soft light",
+       "props": [
+        "ice_skates",
+        "cocoa_mug"
+       ]
+      }
+     }
+    },
+    {
+     "key": "islandrun",
+     "ko": "강 위 공원 섬 달리기 — 섬을 한 바퀴 도는 5.35킬로미터 고무 달리기 길",
+     "src": [
+      "https://en.wikipedia.org/wiki/Margaret_Island",
+      "https://en.wikipedia.org/wiki/Budapest"
+     ],
+     "base": "street_park",
+     "times": [
+      "dawn",
+      "commute_am",
+      "commute_pm"
+     ],
+     "outfits": [
+      "active",
+      "everyday",
+      "dongtan"
+     ],
+     "en": "a run on the 5.35-kilometre rubber running track that loops the long park island in the Danube",
+     "worlds": {
+      "fantasy": {
+       "en": "a soft path looping a long green park island in the middle of the broad river, old trees and lawns on one side and the water glittering on the other",
+       "props": [
+        "water_bottle",
+        "music"
+       ]
+      },
+      "steampunk": {
+       "en": "a smooth path looping a long green park island in the broad river, gas lamps along the way and paddle steamers passing on the water",
+       "props": [
+        "water_bottle",
+        "watch"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the long park island in the river two centuries on, its springy running track softly lit around the shore",
+       "props": [
+        "water_bottle",
+        "music"
+       ]
+      }
+     }
+    },
+    {
+     "key": "opera",
+     "ko": "가로수 큰길의 오페라 극장 — 큰길의 보석인 네오르네상스 극장의 밤 공연",
+     "src": [
+      "https://en.wikipedia.org/wiki/Budapest"
+     ],
+     "base": "evening_opera",
+     "indoor": true,
+     "times": [
+      "night_out"
+     ],
+     "outfits": [
+      "evening",
+      "retro"
+     ],
+     "en": "a night at the opera house on the grand tree-lined avenue, one of the jewels of the avenue's neo-Renaissance buildings",
+     "worlds": {
+      "fantasy": {
+       "en": "a gilded neo-Renaissance theatre on the capital's grand avenue, red velvet tiers rising to a painted ceiling under a great crystal chandelier",
+       "props": [
+        "ticket",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a gilded neo-Renaissance theatre on the grand avenue, red velvet boxes glowing in gaslight beneath a painted ceiling",
+       "props": [
+        "ticket",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the old gilded neo-Renaissance theatre two centuries on, kept as it was, its red velvet tiers softly lit",
+       "props": [
+        "ticket",
+        "bag"
+       ]
+      }
+     }
+    },
+    {
+     "key": "dobos",
+     "ko": "옛 카페의 도보시 케이크 — 스펀지와 초콜릿 버터크림 위 얇고 바삭한 캐러멜",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hungarian_cuisine",
+      "https://en.wikipedia.org/wiki/Budapest"
+     ],
+     "base": "street_cafe",
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan"
+     ],
+     "en": "a slice of the city's famous caramel-topped layer cake at a grand old café, layers of sponge and chocolate buttercream under a thin crisp layer of caramel",
+     "worlds": {
+      "fantasy": {
+       "en": "a grand old café of the capital with mirrored walls and marble tables, cakes under glass domes on the long counter",
+       "props": [
+        "budapest_dobos",
+        "cup"
+       ]
+      },
+      "steampunk": {
+       "en": "a grand old café with gilded mirrors, marble tables and a brass coffee urn, cakes under glass domes on the long counter",
+       "props": [
+        "budapest_dobos",
+        "cup"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a grand old café two centuries on, its mirrors and marble tables kept as they were, cakes glowing softly under glass",
+       "props": [
+        "budapest_dobos",
+        "cup"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "seville": {
+   "scenes": [
+    {
+     "key": "tapas_round",
+     "ko": "타파스 바 돌기 — 바에서 바로 옮겨 다니며 서서 먹는 작은 접시",
+     "src": [
+      "https://en.wikipedia.org/wiki/Seville"
+     ],
+     "base": "night_bar",
+     "times": [
+      "commute_pm",
+      "night_out",
+      "past_midnight"
+     ],
+     "outfits": [
+      "everyday",
+      "evening",
+      "dongtan",
+      "retro"
+     ],
+     "en": "standing at the crowded counter of a little tapas bar on an evening round from one bar to the next, small plates of spinach with chickpeas, fried fish and cured ham before her",
+     "worlds": {
+      "fantasy": {
+       "en": "the crowded counter of a little tiled tavern of the capital on an evening round from one tavern to the next, earthenware plates of spinach with chickpeas, fried fish and cured ham passed over the bar",
+       "props": [
+        "seville_tapas",
+        "drink_glass",
+        "money"
+       ]
+      },
+      "steampunk": {
+       "en": "the crowded marble counter of a little gaslit tapas bar on an evening round from one bar to the next, cured hams hanging from the beams and small plates of spinach with chickpeas and fried fish",
+       "props": [
+        "seville_tapas",
+        "drink_glass",
+        "money"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the crowded counter of a little tapas bar kept as it is two centuries on, softly glowing tiles behind the bar and small plates of spinach with chickpeas, fried fish and cured ham",
+       "props": [
+        "seville_tapas",
+        "drink_glass",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "orange_street",
+     "ko": "쓴 오렌지 나무 가로수 길 — 열매 달린 나무 그늘 아래 출근길",
+     "src": [
+      "https://en.wikipedia.org/wiki/Seville",
+      "https://en.wikipedia.org/wiki/Bitter_orange"
+     ],
+     "base": "street_alley",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "workwear",
+      "dongtan",
+      "retro"
+     ],
+     "en": "walking down a narrow street lined with bitter-orange trees heavy with fruit, whitewashed walls, wrought-iron balconies and a glimpse of a tiled patio through an open gate",
+     "worlds": {
+      "fantasy": {
+       "en": "a narrow whitewashed lane of the capital lined with orange trees heavy with fruit, wrought-iron balconies overhead and a glimpse of a tiled courtyard and fountain through an open gate",
+       "props": [
+        "seville_oranges",
+        "bag",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "a narrow whitewashed street lined with orange trees heavy with fruit beneath brass gas lamps, wrought-iron balconies overhead and a glimpse of a tiled patio through an open gate",
+       "props": [
+        "seville_oranges",
+        "bag",
+        "book"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a narrow whitewashed street of orange trees kept as it is two centuries on, the trees heavy with fruit, wrought-iron balconies and a softly lit tiled patio glimpsed through an open gate",
+       "props": [
+        "seville_oranges",
+        "bag",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "fair_marquee",
+     "ko": "봄 축제 천막 — 줄무늬 카세타 안에서 짝지어 추는 세비야나스",
+     "src": [
+      "https://en.wikipedia.org/wiki/Seville_Fair",
+      "https://en.wikipedia.org/wiki/Sevillanas"
+     ],
+     "base": "stage_festival",
+     "seasons": [
+      "spring"
+     ],
+     "times": [
+      "night_out",
+      "past_midnight"
+     ],
+     "outfits": [
+      "evening",
+      "everyday",
+      "retro",
+      "costume"
+     ],
+     "en": "dancing sevillanas in pairs inside a striped marquee at the city's spring fair late into the night, friends clapping along and small glasses of dry sherry on the tables",
+     "worlds": {
+      "fantasy": {
+       "en": "a striped silk pavilion at the capital's spring fair late at night, glowing paper lanterns overhead, couples turning in the four-part dance and friends clapping along",
+       "props": [
+        "seville_castanets",
+        "seville_rebujito",
+        "seville_shawl"
+       ]
+      },
+      "steampunk": {
+       "en": "a striped marquee at the spring fair lit by gaslight and strings of paper lanterns late at night, couples turning in the four-part dance on the boards and a brass-horned phonograph playing",
+       "props": [
+        "seville_castanets",
+        "seville_rebujito",
+        "seville_shawl"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a striped marquee at the spring fair two centuries on, strings of softly glowing paper lanterns overhead, couples turning in the four-part dance late into the night and friends clapping along",
+       "props": [
+        "seville_castanets",
+        "seville_rebujito",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "plaza_bench",
+     "ko": "스페인 광장 지방 타일 벤치 — 반원 광장 그늘에 앉아 쉬기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Plaza_de_Espa%C3%B1a,_Seville",
+      "https://en.wikipedia.org/wiki/Seville"
+     ],
+     "base": "street_park",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "editorial"
+     ],
+     "en": "resting on one of the painted-tile alcove benches of the great half-circle plaza, the tiled bridges over the moat and the long brick arcade curving away behind her",
+     "worlds": {
+      "fantasy": {
+       "en": "a painted-tile alcove bench of the capital's great half-circle plaza, little tiled bridges arching over the moat and the long arcade of brick and glazed tiles curving away behind her",
+       "props": [
+        "book",
+        "seville_shawl",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a painted-tile alcove bench of the great half-circle plaza, brass-railed bridges arching over the moat, glazed-tile gas lamps and the long brick arcade curving away behind her",
+       "props": [
+        "book",
+        "camera",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a restored painted-tile alcove bench of the great half-circle plaza two centuries on, the tiled bridges over the moat softly lit and the long brick arcade curving away behind her",
+       "props": [
+        "phone",
+        "camera",
+        "bag"
+       ]
+      }
+     }
+    },
+    {
+     "key": "palace_gardens",
+     "ko": "알카사르 정원 산책 — 연못 · 분수 · 정자 사이를 걷기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Alc%C3%A1zar_of_Seville"
+     ],
+     "base": "park_pond",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "resort"
+     ],
+     "en": "strolling through the old palace gardens past a long pond, fountains, a pavilion and walls of glazed tiles, with tall palms and fruit trees in the beds",
+     "worlds": {
+      "fantasy": {
+       "en": "the palace gardens of the capital, a long pond and murmuring fountains, a tiled pavilion and orange trees between walls of glazed tiles and carved plaster",
+       "props": [
+        "flowers",
+        "book",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "the old palace gardens in the afternoon, a long pond and fountains, a tiled pavilion and orange trees, a brass-framed glass gloriette glinting among the beds",
+       "props": [
+        "flowers",
+        "camera",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the old palace gardens kept exactly as they are two centuries on, a long pond and fountains, a tiled pavilion and orange trees, faint guiding lights in the paths",
+       "props": [
+        "flowers",
+        "phone",
+        "bag"
+       ]
+      }
+     }
+    },
+    {
+     "key": "parasol_walkway",
+     "ko": "메트로폴 파라솔 꼭대기 산책로 — 해 질 녘 구불구불한 나무 양산 위에서 보는 옛 동네",
+     "src": [
+      "https://en.wikipedia.org/wiki/Metropol_Parasol"
+     ],
+     "base": "street_rooftop",
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "subculture",
+      "editorial"
+     ],
+     "en": "walking the curving panoramic walkway on top of the giant timber parasols at sunset, the honeycomb lattice all around and the rooftops of the old city below",
+     "worlds": {
+      "fantasy": {
+       "en": "a curving walkway high on a vast canopy of carved pale timber shaped like giant parasols over the capital's market square at sunset, its honeycomb lattice all around and the rooftops below",
+       "props": [
+        "book",
+        "bag",
+        "drink_glass"
+       ]
+      },
+      "steampunk": {
+       "en": "a curving brass-railed walkway on top of a vast honeycomb canopy of pale timber over the market square at sunset, rooftops and an airship drifting by below",
+       "props": [
+        "camera",
+        "bag",
+        "drink_glass"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the curving rooftop walkway of the giant honeycomb timber parasols two centuries on, the lattice glowing amber at dusk and the old rooftops spread below",
+       "props": [
+        "phone",
+        "camera",
+        "drink_glass"
+       ]
+      }
+     }
+    },
+    {
+     "key": "betis_river",
+     "ko": "트리아나 강가 거리 — 해 질 녘 강둑에 걸터앉아 건너편 황금 탑 보기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Triana,_Seville",
+      "https://en.wikipedia.org/wiki/Torre_del_Oro"
+     ],
+     "base": "water_river",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "evening"
+     ],
+     "en": "sitting on the river wall of the waterfront street in Triana at dusk, bars and restaurants behind her and the old golden watchtower glowing across the river",
+     "worlds": {
+      "fantasy": {
+       "en": "the river wall of the potters' quarter of the capital at dusk, little taverns lit behind her and the twelve-sided golden watchtower gleaming across the slow river",
+       "props": [
+        "drink_glass",
+        "seville_tapas",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "the river wall of the potters' quarter at dusk under gas lamps, a paddle steamer gliding past and the twelve-sided golden watchtower gleaming across the river",
+       "props": [
+        "drink_glass",
+        "seville_tapas",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the river wall of the old potters' quarter two centuries on at dusk, softly lit bars behind her and the golden watchtower glowing across the river under quiet flying vehicles",
+       "props": [
+        "drink_glass",
+        "phone",
+        "bag"
+       ]
+      }
+     }
+    },
+    {
+     "key": "triana_pottery",
+     "ko": "트리아나 도자기 가게 — 유약 바른 접시 · 타일이 쌓인 공방 둘러보기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Triana,_Seville"
+     ],
+     "base": "street_shop",
+     "indoor": true,
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "workwear"
+     ],
+     "en": "browsing a pottery and tile workshop in Triana, shelves of glazed plates and painted tiles in cobalt, ochre and green stacked to the ceiling",
+     "worlds": {
+      "fantasy": {
+       "en": "a potter's workshop in the capital's potters' quarter, shelves of glazed plates and painted tiles in cobalt, ochre and green stacked to the rafters and a kiln glowing at the back",
+       "props": [
+        "seville_ceramic",
+        "bag",
+        "money"
+       ]
+      },
+      "steampunk": {
+       "en": "a gaslit pottery and tile workshop in the potters' quarter, shelves of glazed plates and painted tiles in cobalt, ochre and green and a brass-doored kiln at the back",
+       "props": [
+        "seville_ceramic",
+        "bag",
+        "money"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a pottery and tile workshop in the old potters' quarter two centuries on, shelves of freshly glazed plates and painted tiles in cobalt, ochre and green under soft light",
+       "props": [
+        "seville_ceramic",
+        "bag",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "flamenco_night",
+     "ko": "플라멩코 밤 — 작은 무대 앞에서 손뼉과 발 구름을 듣기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Flamenco",
+      "https://en.wikipedia.org/wiki/Seville"
+     ],
+     "base": "night_jazz",
+     "indoor": true,
+     "times": [
+      "night_out",
+      "past_midnight"
+     ],
+     "outfits": [
+      "evening",
+      "everyday",
+      "retro"
+     ],
+     "en": "watching a flamenco show at a small table in front of a low wooden stage, a singer, a guitarist and a dancer stamping out the rhythm as the room claps along",
+     "worlds": {
+      "fantasy": {
+       "en": "a candlelit flamenco hall of the capital, a low wooden stage where a singer, a guitarist and a dancer stamp out the rhythm and the whole room claps along",
+       "props": [
+        "drink_glass",
+        "seville_castanets",
+        "seville_shawl"
+       ]
+      },
+      "steampunk": {
+       "en": "a gaslit flamenco café, a low wooden stage where a singer, a guitarist and a dancer stamp out the rhythm, brass lamps glowing on the tiled walls",
+       "props": [
+        "drink_glass",
+        "seville_castanets",
+        "seville_shawl"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a small flamenco hall kept as it is two centuries on, a glowing wooden stage where a singer, a guitarist and a dancer stamp out the rhythm and the room claps along",
+       "props": [
+        "drink_glass",
+        "phone",
+        "seville_castanets"
+       ]
+      }
+     }
+    },
+    {
+     "key": "river_rowing",
+     "ko": "과달키비르강 조정 — 이른 아침 강 위에서 노 젓기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Seville"
+     ],
+     "base": "kayak_river",
+     "times": [
+      "dawn",
+      "commute_am"
+     ],
+     "outfits": [
+      "active",
+      "everyday"
+     ],
+     "en": "rowing on the calm Guadalquivir in the early morning, one of Europe's great rowing training waters, the city's bridges and riverside palms in soft light",
+     "worlds": {
+      "fantasy": {
+       "en": "a slender wooden rowing boat on the wide, calm river of the capital at dawn, the golden watchtower and arched bridges in the soft first light",
+       "props": [
+        "paddle",
+        "water_bottle",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a slender varnished rowing shell on the wide, calm river at dawn, brass oarlocks gleaming and the golden watchtower and iron bridge in the soft first light",
+       "props": [
+        "paddle",
+        "water_bottle",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a slender rowing shell on the wide, calm river at dawn two centuries on, the harp-like bridge and the riverside towers in the soft first light",
+       "props": [
+        "paddle",
+        "water_bottle",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "gazpacho_lunch",
+     "ko": "여름 한낮 집에서 차가운 가스파초 — 덧창 닫은 서늘한 부엌",
+     "src": [
+      "https://en.wikipedia.org/wiki/Gazpacho",
+      "https://en.wikipedia.org/wiki/Seville"
+     ],
+     "base": "home_kitchen",
+     "indoor": true,
+     "seasons": [
+      "summer"
+     ],
+     "times": [
+      "midday"
+     ],
+     "outfits": [
+      "homewear",
+      "everyday",
+      "dongtan"
+     ],
+     "en": "pouring chilled gazpacho at home at midday in high summer, the shutters closed against the heat and a cool tiled kitchen in half-light",
+     "worlds": {
+      "fantasy": {
+       "en": "a cool tiled kitchen of the capital at midday in high summer, the shutters closed against the heat, a chilled earthenware jug of red tomato soup and bread on the table",
+       "props": [
+        "seville_gazpacho",
+        "bowl",
+        "cup"
+       ]
+      },
+      "steampunk": {
+       "en": "a cool tiled kitchen at midday in high summer, the shutters closed against the heat, a brass ice chest and a chilled glass jug of red tomato soup on the table",
+       "props": [
+        "seville_gazpacho",
+        "bowl",
+        "cup"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a cool tiled kitchen at midday in high summer two centuries on, smart shutters dimmed against the heat and a chilled jug of red tomato soup on the counter",
+       "props": [
+        "seville_gazpacho",
+        "bowl",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "bike_lane",
+     "ko": "초록 자전거 길 — 큰길의 높인 자전거 길로 출근하기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Seville"
+     ],
+     "base": "street_bike_path",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "workwear",
+      "active",
+      "dongtan"
+     ],
+     "en": "cycling to work along one of the green, kerb-raised bicycle lanes that run down the city's main avenues, orange trees and tiled facades passing by",
+     "worlds": {
+      "fantasy": {
+       "en": "a green-paved riding lane down a broad avenue of the capital, orange trees and tiled facades passing by as she rides a light wooden bicycle",
+       "props": [
+        "bag",
+        "seville_oranges",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "a green-paved cycle lane down a broad avenue under brass gas lamps, orange trees and tiled facades passing by as she rides a tall brass-trimmed bicycle",
+       "props": [
+        "bag",
+        "seville_oranges",
+        "book"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a softly glowing green cycle lane down a broad avenue two centuries on, orange trees and tiled facades passing by as she rides a light quiet bicycle",
+       "props": [
+        "bag",
+        "phone",
+        "water_bottle"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "hanoi": {
+   "scenes": [
+    {
+     "key": "pho_dawn",
+     "ko": "새벽 길가 쌀국수 — 낮은 의자에 앉아 맑은 소고기 국물 한 그릇",
+     "src": [
+      "https://en.wikipedia.org/wiki/Pho",
+      "https://en.wikipedia.org/wiki/Hanoi"
+     ],
+     "base": "street_noodle_stall",
+     "times": [
+      "dawn",
+      "commute_am"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan"
+     ],
+     "en": "eating breakfast at a pavement phở stall at dawn, perched on a tiny stool over a bowl of clear beef broth and flat rice noodles while the street wakes around her",
+     "worlds": {
+      "fantasy": {
+       "en": "a little dawn noodle stall at the edge of a lane of the lake-capital, a great pot of clear beef broth steaming over a wood fire and low wooden stools set out on the stones",
+       "props": [
+        "hanoi_pho",
+        "money"
+       ]
+      },
+      "steampunk": {
+       "en": "a little dawn noodle stall on a gaslit pavement, a great copper cauldron of clear beef broth breathing clean steam and low wooden stools along the kerb",
+       "props": [
+        "hanoi_pho",
+        "money"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a pavement noodle stall two centuries on before dawn, a great cauldron of clear beef broth steaming under a glowing awning and tiny glowing stools set out along the sky lane",
+       "props": [
+        "hanoi_pho",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "egg_coffee",
+     "ko": "에그커피 — 뜨거운 물그릇에 담긴 달걀 크림 커피",
+     "src": [
+      "https://en.wikipedia.org/wiki/Egg_coffee"
+     ],
+     "base": "street_cafe",
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan",
+      "subculture"
+     ],
+     "en": "sitting in a narrow upstairs café of the Old Quarter over a little cup of egg coffee — dark coffee under thick golden whipped-egg cream, the cup standing in a bowl of hot water",
+     "worlds": {
+      "fantasy": {
+       "en": "a narrow upstairs tea room of the old guild streets, small cups of dark coffee crowned with golden whipped-egg cream set in bowls of hot water on a low lacquered table",
+       "props": [
+        "hanoi_egg_coffee",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "a narrow upstairs café above a guild street, a brass coffee drip and little porcelain cups of dark coffee under golden whipped-egg cream warming in bowls of hot water",
+       "props": [
+        "hanoi_egg_coffee",
+        "book"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a narrow upstairs café two centuries on, little cups of dark coffee under golden whipped-egg cream warming on softly glowing dishes beside a window over the sky lanes",
+       "props": [
+        "hanoi_egg_coffee",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "bun_cha_lunch",
+     "ko": "점심 분짜 — 숯불에 구운 돼지고기와 쌀국수 · 새콤달콤한 국물",
+     "src": [
+      "https://en.wikipedia.org/wiki/Bun_cha"
+     ],
+     "base": "street_diner",
+     "times": [
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "workwear",
+      "dongtan",
+      "retro"
+     ],
+     "en": "eating a lunchtime bowl of bún chả at a crowded little shop — charcoal-grilled pork patties in a sweet-and-sour dipping broth with cool rice noodles and a heap of fresh herbs",
+     "worlds": {
+      "fantasy": {
+       "en": "a crowded little lunch house of the lake-capital, pork patties sizzling on a charcoal brazier at the door and baskets of fine rice noodles and fresh herbs on every table",
+       "props": [
+        "hanoi_bun_cha",
+        "money"
+       ]
+      },
+      "steampunk": {
+       "en": "a crowded little lunch room off a guild street, pork patties sizzling over a brass charcoal grill at the door and enamel bowls of dipping broth with fine rice noodles",
+       "props": [
+        "hanoi_bun_cha",
+        "money"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a crowded little lunch shop two centuries on, pork patties still grilled over real charcoal at the door beside glowing order slates and bowls of dipping broth with fine rice noodles",
+       "props": [
+        "hanoi_bun_cha",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "lake_morning",
+     "ko": "호안끼엠 호숫가 새벽 — 버드나무 물가에서 몸을 푸는 사람들",
+     "src": [
+      "https://en.wikipedia.org/wiki/Ho%C3%A0n_Ki%E1%BA%BFm_Lake"
+     ],
+     "base": "street_park",
+     "times": [
+      "dawn",
+      "commute_am"
+     ],
+     "outfits": [
+      "active",
+      "everyday",
+      "dongtan"
+     ],
+     "en": "out for an early walk on the willow-lined shore of the small green-water lake at the heart of the old city, people stretching and exercising along the water in the cool morning",
+     "worlds": {
+      "fantasy": {
+       "en": "the willow-lined shore of a small green-water lake at the heart of the lake-capital at dawn, mist on the still water and early risers stretching slowly along its edge",
+       "props": [
+        "water_bottle",
+        "hanoi_non_la"
+       ]
+      },
+      "steampunk": {
+       "en": "the willow-lined promenade of a small green-water lake at dawn, gas lamps still glowing and early risers stretching slowly beside the cast-iron benches",
+       "props": [
+        "water_bottle",
+        "hanoi_non_la"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the willow-lined shore of the still green-water lake two centuries on at dawn, glowing paths along the water and early risers stretching slowly beside floating lotus gardens",
+       "props": [
+        "water_bottle",
+        "music"
+       ]
+      }
+     }
+    },
+    {
+     "key": "train_lane",
+     "ko": "기찻길 골목 — 집 문턱 바로 앞으로 기차가 지나가는 좁은 골목 카페",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hanoi_Train_Street"
+     ],
+     "base": "street_alley",
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan",
+      "subculture"
+     ],
+     "en": "sitting on a low stool at a little café on the narrow lane where a single railway track runs right between the house fronts, pulling her stool back to the wall as a train approaches",
+     "worlds": {
+      "fantasy": {
+       "en": "a narrow lane of the lake-capital where a single track of iron rails runs right past the doorways, low wooden stools and small cups of tea set out on the stones between the rails and the walls",
+       "props": [
+        "cup",
+        "camera"
+       ]
+      },
+      "steampunk": {
+       "en": "a narrow lane where a single railway track runs right past the doorways, a little brass steam train easing through in white steam as café stools are pulled back to the walls",
+       "props": [
+        "cup",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a narrow lane two centuries on where the old railway track still runs right past the doorways, a sleek quiet train gliding through as glowing café stools fold back into the walls",
+       "props": [
+        "cup",
+        "camera"
+       ]
+      }
+     }
+    },
+    {
+     "key": "moto_rush",
+     "ko": "오토바이 물결 출근길 — 신호에서 기다리는 스쿠터의 강",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hanoi"
+     ],
+     "base": "scooter_cafe",
+     "times": [
+      "commute_am",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "workwear",
+      "dongtan"
+     ],
+     "en": "riding to work on her motorbike in the morning rush, pausing at a crossing in a river of scooters that streams on around her",
+     "worlds": {
+      "fantasy": {
+       "en": "a crossing of the lake-capital in the morning bustle, a river of little two-wheeled rune-gliders and bicycles streaming around her beneath the flame trees",
+       "props": [
+        "scooter",
+        "helmet"
+       ]
+      },
+      "steampunk": {
+       "en": "a busy crossing of the guild streets in the morning bustle, a river of little brass steam scooters and bicycles puffing soft white steam around her",
+       "props": [
+        "scooter",
+        "helmet"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a sky-lane crossing two centuries on in the morning rush, a glowing river of quiet hover scooters streaming around her from every direction",
+       "props": [
+        "scooter",
+        "helmet"
+       ]
+      }
+     }
+    },
+    {
+     "key": "bridge_walk",
+     "ko": "롱비엔 다리 산책 — 해 질 녘 붉은 강 위 옛 강철 다리 보행로",
+     "src": [
+      "https://en.wikipedia.org/wiki/Long_Bi%C3%AAn_Bridge"
+     ],
+     "base": "street_bike_path",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan"
+     ],
+     "en": "walking the old steel cantilever bridge over the Red River at sunset, bicycles and mopeds passing on the narrow lane beside her and a train rumbling over the middle track",
+     "worlds": {
+      "fantasy": {
+       "en": "the walkway of a long bridge of dark latticed iron over a broad red river at sunset, bicycles and handcarts passing and the misty lake-capital behind her",
+       "props": [
+        "camera",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "the riveted iron walkway of the long cantilever bridge over the broad red river at sunset, bicycles passing and a little steam train puffing clean white steam over the middle track",
+       "props": [
+        "camera",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the restored latticed walkway of the old bridge two centuries on at sunset, long arched bridges of light crossing the broad red river beyond it and quiet trains gliding over the middle track",
+       "props": [
+        "camera",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "dong_xuan",
+     "ko": "동쑤언 시장 — 큰 철 지붕 아래 가장 큰 지붕 시장",
+     "src": [
+      "https://en.wikipedia.org/wiki/%C4%90%E1%BB%93ng_Xu%C3%A2n_Market",
+      "https://en.wikipedia.org/wiki/Old_Quarter,_Hanoi"
+     ],
+     "base": "street_market",
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan"
+     ],
+     "en": "shopping in the city's largest covered market, a three-storey hall of stalls stacked with fabric, household goods and fresh food at the edge of the Old Quarter",
+     "worlds": {
+      "fantasy": {
+       "en": "a vast covered market hall of the lake-capital, stalls heaped with bolts of silk, woven baskets and fresh greens under high lacquered beams",
+       "props": [
+        "shopping_bag",
+        "money"
+       ]
+      },
+      "steampunk": {
+       "en": "a vast covered market hall under a great iron roof, stalls heaped with bolts of silk, enamelware and fresh greens in the warm light of its tall windows",
+       "props": [
+        "shopping_bag",
+        "money"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a vast covered market hall two centuries on, its great old iron roof kept above tiers of glowing stalls of fabric, homeware and fresh greens",
+       "props": [
+        "shopping_bag",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "puppet_show",
+     "ko": "물인형극 관람 — 물 위에서 춤추는 옻칠 나무 인형",
+     "src": [
+      "https://en.wikipedia.org/wiki/Water_puppetry"
+     ],
+     "base": "evening_opera",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "evening",
+      "dongtan",
+      "retro"
+     ],
+     "en": "watching a water-puppet show from the front rows, lacquered wooden puppets of farmers and fishermen dancing over a shimmering pool to drums and bamboo flutes",
+     "worlds": {
+      "fantasy": {
+       "en": "the front row of a water-puppet theatre of the lake-capital, lacquered wooden puppets of farmers and fishermen gliding over a shimmering pool to drums and bamboo flutes",
+       "props": [
+        "hanoi_water_puppet",
+        "ticket"
+       ]
+      },
+      "steampunk": {
+       "en": "the front row of a gaslit water-puppet theatre, lacquered wooden puppets of farmers and fishermen gliding over a shimmering pool on hidden brass rods to drums and bamboo flutes",
+       "props": [
+        "hanoi_water_puppet",
+        "ticket"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the front row of a water-puppet theatre two centuries on, the old lacquered wooden puppets of farmers and fishermen still gliding over the pool on bamboo rods, lit by soft glowing spotlights",
+       "props": [
+        "hanoi_water_puppet",
+        "ticket"
+       ]
+      }
+     }
+    },
+    {
+     "key": "lotus_lake",
+     "ko": "서호 연꽃 — 백엽련 연못가에서 연꽃차 한 잔",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lotus_tea",
+      "https://en.wikipedia.org/wiki/West_Lake_(Hanoi)"
+     ],
+     "base": "park_pond",
+     "times": [
+      "dawn",
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "visiting the lotus ponds by the city's great lake in the early morning, among hundred-petalled pink lotus, with a small pot of lotus-scented green tea",
+     "worlds": {
+      "fantasy": {
+       "en": "the edge of a misty lotus pond of the great lake at dawn, hundred-petalled pink lotus rising on long stems and a small pot of lotus-scented tea on a bamboo mat",
+       "props": [
+        "hanoi_lotus",
+        "hanoi_lotus_tea"
+       ]
+      },
+      "steampunk": {
+       "en": "a wooden jetty over a lotus pond of the great lake in the early morning, hundred-petalled pink lotus all around and a small clay teapot of lotus-scented tea on a brass tray",
+       "props": [
+        "hanoi_lotus",
+        "hanoi_lotus_tea"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a floating walkway over a lotus pond of the great lake two centuries on, real hundred-petalled pink lotus beside glowing water lights and a small pot of lotus-scented tea",
+       "props": [
+        "hanoi_lotus",
+        "hanoi_lotus_tea"
+       ]
+      }
+     }
+    },
+    {
+     "key": "bia_hoi",
+     "ko": "길모퉁이 비어허이 — 그날 빚은 생맥주와 낮은 의자",
+     "src": [
+      "https://en.wikipedia.org/wiki/Bia_h%C6%A1i"
+     ],
+     "base": "street_noodle_stall",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "subculture",
+      "retro"
+     ],
+     "en": "having a glass of fresh draught beer brewed that morning on a street corner after work, low stools spilling across the pavement and friends crowded round little tables",
+     "worlds": {
+      "fantasy": {
+       "en": "a busy street corner of the lake-capital at dusk, low wooden stools spilling across the stones and thick glasses of pale fresh ale poured from a cask",
+       "props": [
+        "hanoi_bia_hoi",
+        "street_food"
+       ]
+      },
+      "steampunk": {
+       "en": "a busy gaslit street corner at dusk, low wooden stools spilling across the pavement and thick, bubble-flecked glasses of pale fresh beer poured from a brass-bound cask",
+       "props": [
+        "hanoi_bia_hoi",
+        "street_food"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a busy street corner two centuries on at dusk, tiny glowing stools spilling across the pavement and thick glasses of pale fresh beer poured from a chilled steel keg",
+       "props": [
+        "hanoi_bia_hoi",
+        "street_food"
+       ]
+      }
+     }
+    },
+    {
+     "key": "com_autumn",
+     "ko": "가을 꼼 — 연잎에 싼 풋쌀 한 줌",
+     "src": [
+      "https://en.wikipedia.org/wiki/C%E1%BB%91m"
+     ],
+     "base": "street_shop",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan"
+     ],
+     "seasons": [
+      "autumn"
+     ],
+     "en": "buying a lotus-leaf parcel of cốm — young green rice roasted and pounded flat — from a little shop of the Old Quarter on a mild autumn day",
+     "worlds": {
+      "fantasy": {
+       "en": "a little shop of the old guild streets on a mild autumn day, heaps of flattened young green rice wrapped in lotus leaves and tied with straw",
+       "props": [
+        "hanoi_com",
+        "shopping_bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a little shop of the guild streets on a mild autumn day, flattened young green rice in lotus-leaf parcels tied with string on a polished wooden counter",
+       "props": [
+        "hanoi_com",
+        "shopping_bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a little shop two centuries on on a mild autumn day, flattened young green rice still wrapped in real lotus leaves on a softly glowing counter",
+       "props": [
+        "hanoi_com",
+        "phone"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "osaka": {
+   "scenes": [
+    {
+     "key": "dotonbori_walk",
+     "ko": "도톤보리 운하 산책길의 밤",
+     "src": [
+      "https://en.wikipedia.org/wiki/D%C5%8Dtonbori"
+     ],
+     "base": "street_alley",
+     "times": [
+      "commute_pm",
+      "night_out",
+      "past_midnight"
+     ],
+     "outfits": [
+      "everyday",
+      "subculture",
+      "dongtan",
+      "retro"
+     ],
+     "en": "strolling the canal-side boardwalk of Dōtonbori at night under huge illuminated and mechanized signboards, their colours shimmering on the water",
+     "worlds": {
+      "fantasy": {
+       "en": "the canal-side promenade of the capital's pleasure quarter at night, great painted and gilded shop signs carved in the shapes of steaming dishes glowing with spirit lights, their colours shimmering on the dark water",
+       "props": [
+        "osaka_takoyaki",
+        "lamp"
+       ]
+      },
+      "steampunk": {
+       "en": "the lamplit canal walk of the theatre quarter at night, enormous clockwork signboards of painted tin and brass turning and bowing over the water, gas lamps doubled in the canal and a little river steamer gliding past",
+       "props": [
+        "osaka_takoyaki",
+        "lamp"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the canal boardwalk two centuries on, towering cliffs of glowing signboards with no readable text stacked dozens of storeys high, their colours rippling across the black water and quiet water-taxis gliding beneath",
+       "props": [
+        "osaka_takoyaki",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "takoyaki_stand",
+     "ko": "다코야키 노점 앞",
+     "src": [
+      "https://en.wikipedia.org/wiki/Takoyaki",
+      "https://en.wikipedia.org/wiki/D%C5%8Dtonbori"
+     ],
+     "base": "street_noodle_stall",
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "subculture",
+      "retro"
+     ],
+     "en": "waiting at a takoyaki stand while the cook turns batter balls with a pick in a cast-iron griddle of hemispherical molds",
+     "worlds": {
+      "fantasy": {
+       "en": "a street stall of the capital's food quarter, a cook turning golden batter balls one by one in a black iron griddle of round hollows over charcoal, fragrant smoke curling up and an indigo cloth curtain over the counter",
+       "props": [
+        "osaka_takoyaki",
+        "bowl"
+       ]
+      },
+      "steampunk": {
+       "en": "a little stall with a striped awning by the canal, golden batter balls flipped with slender picks in a steam-heated cast-iron griddle of round hollows, brass sauce pots on the counter and a queue waiting",
+       "props": [
+        "osaka_takoyaki",
+        "drink_glass"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a compact street-food stall two centuries on, a cook flicking golden batter balls over in a glowing induction griddle of round hollows, small holographic order tags floating above the counter",
+       "props": [
+        "osaka_takoyaki",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "okonomiyaki_teppan",
+     "ko": "철판 오코노미야키 가게",
+     "src": [
+      "https://en.wikipedia.org/wiki/Okonomiyaki"
+     ],
+     "base": "street_diner",
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "sitting at a restaurant table with a built-in hot iron griddle, an okonomiyaki sizzling between metal spatulas",
+     "worlds": {
+      "fantasy": {
+       "en": "a low wooden eating house of the capital, a hot iron plate set into the table, a thick savoury cabbage pancake sizzling under dark glossy sauce and two broad metal spatulas resting at its edge",
+       "props": [
+        "osaka_okonomiyaki",
+        "drink_glass"
+       ]
+      },
+      "steampunk": {
+       "en": "an eating house of polished wood with a steam-heated iron griddle set into every table, a savoury cabbage pancake sizzling under dark sauce, brass-handled spatulas and gaslight on the tiled walls",
+       "props": [
+        "osaka_okonomiyaki",
+        "pint"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a griddle diner two centuries on, a glowing heat plate set into the table, a savoury cabbage pancake sizzling under dark sauce, steel spatulas and soft light panels in the walls",
+       "props": [
+        "osaka_okonomiyaki",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "kushikatsu_bar",
+     "ko": "신세카이 구시카쓰 집",
+     "src": [
+      "https://en.wikipedia.org/wiki/Kushikatsu",
+      "https://en.wikipedia.org/wiki/Shinsekai"
+     ],
+     "base": "night_bar",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "evening",
+      "retro",
+      "dongtan"
+     ],
+     "en": "at the counter of a kushikatsu bar in Shinsekai, golden fried skewers dipped once into a shared pot of sauce, raw cabbage leaves on the side",
+     "worlds": {
+      "fantasy": {
+       "en": "the crowded counter of a frying house at the foot of a tall tower in the capital's new pleasure quarter, golden fried skewers piled on a woven tray, a shared crock of dark sauce for a single dip and crisp cabbage leaves",
+       "props": [
+        "osaka_kushikatsu",
+        "drink_glass"
+       ]
+      },
+      "steampunk": {
+       "en": "the counter of a skewer bar in the new amusement quarter beneath the lattice-iron tower, golden fried skewers lifted from bubbling oil, a shared steel pot of dark sauce for one dip only, crisp cabbage leaves and warm gas lamps",
+       "props": [
+        "osaka_kushikatsu",
+        "pint"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a skewer bar two centuries on beneath the old tower's glowing lattice, golden fried skewers on a softly lit counter, a shared pot of dark sauce for one dip only and crisp cabbage leaves",
+       "props": [
+        "osaka_kushikatsu",
+        "drink_glass"
+       ]
+      }
+     }
+    },
+    {
+     "key": "tenjinbashi_arcade",
+     "ko": "덴진바시스지 상점가",
+     "src": [
+      "https://en.wikipedia.org/wiki/Osaka"
+     ],
+     "base": "street_market",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan",
+      "workwear"
+     ],
+     "en": "shopping along the 2.6-kilometre covered arcade of Tenjinbashi-suji, its shops of everyday goods, clothes and food stretching on under the roof",
+     "worlds": {
+      "fantasy": {
+       "en": "a covered market street of the capital running on and on under a long roof of timber and translucent paper, shops of cloth, pottery and sweets behind indigo shop curtains",
+       "props": [
+        "shopping_bag",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "an endless covered shopping street under a long glass-and-iron arcade roof, shopfronts of polished wood and brass, bolts of cloth, sweets in glass jars and gas lamps hanging all the way down",
+       "props": [
+        "shopping_bag",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the covered shopping street two centuries on, still stretching for kilometres under a translucent smart roof, small shops of everyday goods glowing softly and delivery drones gliding overhead",
+       "props": [
+        "shopping_bag",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "castle_hanami",
+     "ko": "오사카성 공원 벚꽃놀이",
+     "src": [
+      "https://en.wikipedia.org/wiki/Osaka_Castle",
+      "https://en.wikipedia.org/wiki/Osaka_Castle_Park"
+     ],
+     "base": "street_park",
+     "seasons": [
+      "spring"
+     ],
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "traditional",
+      "dongtan",
+      "retro"
+     ],
+     "en": "cherry-blossom viewing in Osaka Castle Park, the grounds crowded with food vendors and taiko drummers and the castle keep above the blossom",
+     "worlds": {
+      "fantasy": {
+       "en": "the castle park of the capital in full cherry blossom, picnic cloths under the trees, food stalls and drummers on great barrel drums, and the gold-leafed keep rising above the pale blossom on its walls of giant fitted stones",
+       "props": [
+        "bowl",
+        "flowers"
+       ]
+      },
+      "steampunk": {
+       "en": "the castle park in full cherry blossom, picnic rugs under the trees, food stalls with striped awnings and drummers on great barrel drums, and the castle keep rising over its stone walls and the moat",
+       "props": [
+        "bowl",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the castle park two centuries on in full cherry blossom, the old keep on its stone walls softly lit, food stalls of light under the trees, drummers on great barrel drums and quiet flying vehicles far overhead",
+       "props": [
+        "bowl",
+        "camera"
+       ]
+      }
+     }
+    },
+    {
+     "key": "nakanoshima_roses",
+     "ko": "나카노시마 공원 장미 정원",
+     "src": [
+      "https://en.wikipedia.org/wiki/Nakanoshima",
+      "https://en.wikipedia.org/wiki/Osaka"
+     ],
+     "base": "street_park",
+     "seasons": [
+      "spring",
+      "summer",
+      "autumn"
+     ],
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "workwear"
+     ],
+     "en": "strolling the rose garden of Nakanoshima Park on the long sandbank island between two rivers, the Neo-Renaissance public hall nearby",
+     "worlds": {
+      "fantasy": {
+       "en": "a rose garden on a long river island of the capital, arched trellises heavy with roses, the two rivers flowing on either side and a grand hall of carved stone beyond",
+       "props": [
+        "flowers",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "the rose garden on the long river island, wrought-iron rose arches, the two rivers on either side with little steam launches, and a grand Neo-Renaissance public hall of brick and stone",
+       "props": [
+        "flowers",
+        "book"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the river-island rose garden two centuries on, roses climbing softly glowing trellis arches, the two rivers on either side and the old Neo-Renaissance hall standing among slender glass towers",
+       "props": [
+        "flowers",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "midosuji_rush",
+     "ko": "미도스지선 출근길",
+     "src": [
+      "https://en.wikipedia.org/wiki/Osaka_Metro"
+     ],
+     "base": "subway_car",
+     "times": [
+      "commute_am",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "workwear",
+      "dongtan",
+      "subculture"
+     ],
+     "en": "the morning rush on the Midōsuji subway line, the busiest line of the city's metro",
+     "worlds": {
+      "fantasy": {
+       "en": "a long carriage of the capital's underground spirit-railway gliding through carved stone tunnels, warm wooden benches, hanging rings of braided cord and spirit lights drifting along the ceiling",
+       "props": [
+        "bag",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "a crowded underground railway carriage of polished wood and brass, leather hand straps swaying, gaslit tunnel walls flickering past the windows",
+       "props": [
+        "bag",
+        "watch"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a sleek, silent maglev subway car two centuries on, curved softly glowing seats, light strips along the ceiling and commuters packed close in the morning rush",
+       "props": [
+        "bag",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "tempozan_wheel",
+     "ko": "덴포잔 대관람차",
+     "src": [
+      "https://en.wikipedia.org/wiki/Tempozan_Ferris_Wheel"
+     ],
+     "base": "amuse_wheel",
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "evening",
+      "retro"
+     ],
+     "en": "riding the giant Ferris wheel at Tempozan Harbor Village over Osaka Bay, its coloured lights forecasting the next day's weather",
+     "worlds": {
+      "fantasy": {
+       "en": "a cabin of a giant enchanted wheel turning slowly beside the bay of the capital, its rim of spirit lights changing colour to foretell tomorrow's weather, the sea and the harbour far below",
+       "props": [
+        "camera",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a brass-and-glass cabin of a giant steam-driven pleasure wheel by the harbour, its rim of coloured lamps glowing to forecast tomorrow's weather, the bay and little steamships far below",
+       "props": [
+        "camera",
+        "watch"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a glass cabin of the giant harbour wheel two centuries on, its rim of light shifting colour to forecast tomorrow's weather, the bay and the glowing artificial islands far below",
+       "props": [
+        "camera",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "amemura_vintage",
+     "ko": "아메리카무라 구제 옷 골목",
+     "src": [
+      "https://en.wikipedia.org/wiki/Amerikamura"
+     ],
+     "base": "street_shop",
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "subculture",
+      "retro",
+      "everyday",
+      "dongtan"
+     ],
+     "en": "browsing imported secondhand American vintage clothes and records in Amerikamura, near the little concrete Triangle Park",
+     "worlds": {
+      "fantasy": {
+       "en": "a crooked lane of the capital's young quarter, tiny shops heaped with secondhand embroidered coats and travellers' garments from far lands, lutes hung on the walls and a small paved square where young people gather",
+       "props": [
+        "shopping_bag",
+        "music"
+       ]
+      },
+      "steampunk": {
+       "en": "a lane of tiny secondhand clothing shops in the young quarter, racks of foreign coats and waistcoats, a hand-cranked phonograph playing and a small paved triangular square where young people gather",
+       "props": [
+        "shopping_bag",
+        "music"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the vintage quarter two centuries on, tiny shops of reworked secondhand clothes and old records under glowing awnings, and a small triangular plaza crowded with young people at dusk",
+       "props": [
+        "shopping_bag",
+        "music"
+       ]
+      }
+     }
+    },
+    {
+     "key": "namba_theatre",
+     "ko": "난바 극장의 밤 — 가부키 · 만자이",
+     "src": [
+      "https://en.wikipedia.org/wiki/Osaka",
+      "https://en.wikipedia.org/wiki/Manzai"
+     ],
+     "base": "evening_opera",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "evening",
+      "traditional",
+      "retro",
+      "everyday"
+     ],
+     "en": "an evening at a theatre near Namba station, where kabuki plays and manzai comedy double acts are staged",
+     "worlds": {
+      "fantasy": {
+       "en": "the lantern-lit lobby of a grand wooden playhouse in the capital's theatre quarter, painted curtains, red lacquer pillars and a ripple of laughter drifting from a comic double act on the stage",
+       "props": [
+        "ticket",
+        "drink_glass"
+       ]
+      },
+      "steampunk": {
+       "en": "the gaslit lobby of a grand theatre in the theatre quarter, red velvet and brass rails, painted scenery glimpsed through the doors and laughter rolling out from a comic double act on stage",
+       "props": [
+        "ticket",
+        "drink_glass"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the lobby of a theatre two centuries on, warm wood and softly glowing panels, laughter rolling out from a comic double act on the stage beyond the doors",
+       "props": [
+        "ticket",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "minoo_falls",
+     "ko": "미노오 폭포 단풍길",
+     "src": [
+      "https://en.wikipedia.org/wiki/Min%C5%8D,_Osaka"
+     ],
+     "base": "travel_trail",
+     "seasons": [
+      "autumn"
+     ],
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "active",
+      "dongtan",
+      "adventure"
+     ],
+     "en": "walking the forest path to Minoh Falls in autumn, the waterfall framed by Japanese maples in red foliage",
+     "worlds": {
+      "fantasy": {
+       "en": "a mossy forest path in the hills above the capital, maples blazing red and gold over a stream, leading to a tall waterfall falling into a clear pool",
+       "props": [
+        "bag",
+        "water_bottle"
+       ]
+      },
+      "steampunk": {
+       "en": "a forest path in the hills north of the city, maples blazing red and gold, a little wooden footbridge over the stream and a tall waterfall ahead",
+       "props": [
+        "bag",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the hill forest path two centuries on, maples blazing red and gold, softly glowing trail markers along the stream and a tall waterfall ahead",
+       "props": [
+        "bag",
+        "camera"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "jaipur": {
+   "scenes": [
+    {
+     "key": "windpalace_cafe",
+     "ko": "하와 마할 맞은편 옥상 카페에서 아침 차",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hawa_Mahal",
+      "https://en.wikipedia.org/wiki/Kulhar"
+     ],
+     "base": "street_rooftop",
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "traditional"
+     ],
+     "en": "drinking morning chai on a rooftop café across the street from the Hawa Mahal, its five storeys of tiny latticed windows glowing pink in the early sun",
+     "worlds": {
+      "fantasy": {
+       "en": "a rooftop terrace across the street from a five-storey rose-pink palace façade of tiny latticed windows, morning sun on the pink stone and a little brass tray of tea beside her",
+       "props": [
+        "jaipur_chai",
+        "camera",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a rooftop café terrace across the street from a five-storey rose-pink palace façade of tiny latticed windows, brass tables and a gleaming brass tea urn breathing soft white steam",
+       "props": [
+        "jaipur_chai",
+        "camera",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a rooftop café terrace two centuries on across the street from the rose-pink honeycomb palace façade, its latticed windows softly lit from within and the table glowing faintly",
+       "props": [
+        "jaipur_chai",
+        "camera",
+        "bag"
+       ]
+      }
+     }
+    },
+    {
+     "key": "gem_bazaar",
+     "ko": "아케이드 보석 시장에서 원석 고르기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Jaipur"
+     ],
+     "base": "street_market",
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "evening",
+      "traditional"
+     ],
+     "en": "choosing loose gemstones at a jeweller's counter in the arcaded bazaars of the walled city, where gemstone cutting and jewellery are a trade of the city",
+     "worlds": {
+      "fantasy": {
+       "en": "a jeweller's counter under a rose-pink arcade, folded paper packets of cut gems open on a velvet tray and little brass scales glinting",
+       "props": [
+        "jaipur_gems",
+        "shopping_bag",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a jeweller's counter under a rose-pink arcade, a gem-cutter spinning a little brass polishing wheel and a brass loupe beside velvet trays of cut stones",
+       "props": [
+        "jaipur_gems",
+        "shopping_bag",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a jeweller's booth under a rose-pink arcade kept two centuries on, cut stones glittering on a softly lit glass tray and a quiet scanner ring humming",
+       "props": [
+        "jaipur_gems",
+        "shopping_bag",
+        "bag"
+       ]
+      }
+     }
+    },
+    {
+     "key": "print_workshop",
+     "ko": "산가네르 목판 날염 공방 — 흰 천에 꽃무늬 찍기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Sanganer"
+     ],
+     "base": "studio_art",
+     "indoor": true,
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "workwear",
+      "dongtan",
+      "traditional"
+     ],
+     "en": "watching and trying hand block printing at a workshop in Sanganer, stamping small floral buttas onto white cotton laid along long tables",
+     "worlds": {
+      "fantasy": {
+       "en": "a long printing table of white cotton in a sunlit workshop courtyard, carved wooden blocks and shallow trays of red and indigo dye beside her",
+       "props": [
+        "jaipur_print_block",
+        "book",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a long printing table of white cotton in a sunlit workshop courtyard, carved wooden blocks, brass-rimmed dye trays and a brass hand-press",
+       "props": [
+        "jaipur_print_block",
+        "book",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a light-filled printing hall two centuries on, long tables of white cloth and carved wooden blocks beside softly glowing dye trays",
+       "props": [
+        "jaipur_print_block",
+        "book",
+        "bag"
+       ]
+      }
+     }
+    },
+    {
+     "key": "kite_rooftop",
+     "ko": "1월 연날리기 — 지붕 위에서 연 띄우기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Makar_Sankranti",
+      "https://en.wikipedia.org/wiki/Kite_flying"
+     ],
+     "base": "street_rooftop",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "seasons": [
+      "winter"
+     ],
+     "outfits": [
+      "everyday",
+      "active",
+      "dongtan",
+      "traditional"
+     ],
+     "en": "flying kites from a flat rooftop of the old city in mid-January, when the sky over Jaipur fills with kites",
+     "worlds": {
+      "fantasy": {
+       "en": "a flat rose-pink rooftop above the walled city on a bright breezy day, paper kites of every colour filling the sky and a spool of string at her feet",
+       "props": [
+        "jaipur_kite",
+        "cup",
+        "camera"
+       ]
+      },
+      "steampunk": {
+       "en": "a flat rose-pink rooftop above the walled city on a bright breezy day, paper kites filling the sky, a brass-geared string reel at her feet and a little airship far off",
+       "props": [
+        "jaipur_kite",
+        "cup",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a flat rose-pink rooftop two centuries on, paper kites and luminous kites filling the bright sky together above the glowing old city",
+       "props": [
+        "jaipur_kite",
+        "cup",
+        "camera"
+       ]
+      }
+     }
+    },
+    {
+     "key": "hillfort_climb",
+     "ko": "호수 위 언덕 요새로 걸어 오르기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Amer_Fort"
+     ],
+     "base": "travel_lookout",
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "active",
+      "dongtan",
+      "adventure"
+     ],
+     "en": "walking up the ramparts of the red sandstone and marble hill fort above Maota Lake, about 11 km from the city",
+     "worlds": {
+      "fantasy": {
+       "en": "a rampart walk of a red sandstone hill fort above a still lake, crenellated walls snaking along the rugged ridge and a saffron garden below",
+       "props": [
+        "water_bottle",
+        "camera",
+        "sun_hat"
+       ]
+      },
+      "steampunk": {
+       "en": "a rampart walk of a red sandstone hill fort above a still lake, a brass telescope on the parapet and walls snaking along the rugged ridge",
+       "props": [
+        "water_bottle",
+        "camera",
+        "sun_hat"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a rampart walk of the old red sandstone hill fort two centuries on, soft guide-lights along the parapet and the lake shining below",
+       "props": [
+        "water_bottle",
+        "camera",
+        "sun_hat"
+       ]
+      }
+     }
+    },
+    {
+     "key": "mirror_hall",
+     "ko": "언덕 요새의 거울 궁전 — 볼록 거울 천장 아래",
+     "src": [
+      "https://en.wikipedia.org/wiki/Amer_Fort"
+     ],
+     "base": "evening_museum",
+     "indoor": true,
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "evening",
+      "dongtan",
+      "traditional"
+     ],
+     "en": "stepping into the mirror palace of the hill fort, its walls and ceiling of glass inlay and convex mirrors glittering like a jewel box",
+     "worlds": {
+      "fantasy": {
+       "en": "a hall whose walls and ceiling are inlaid with countless tiny convex mirrors, a single candle-flame multiplied into a sky of stars around her",
+       "props": [
+        "lamp",
+        "camera",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a hall whose walls and ceiling are inlaid with countless tiny convex mirrors, a brass gaslamp multiplied into a sky of glittering points",
+       "props": [
+        "lamp",
+        "camera",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a hall of countless tiny convex mirrors kept two centuries on, one soft floating light multiplied into a sky of stars",
+       "props": [
+        "lamp",
+        "camera",
+        "bag"
+       ]
+      }
+     }
+    },
+    {
+     "key": "lake_palace_dusk",
+     "ko": "해 질 녘 호숫가 산책 — 물 위에 뜬 궁전",
+     "src": [
+      "https://en.wikipedia.org/wiki/Jal_Mahal"
+     ],
+     "base": "park_pond",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "evening",
+      "dongtan",
+      "traditional"
+     ],
+     "en": "walking the promenade of Man Sagar Lake at dusk, the five-storey sandstone water palace standing in the middle of the lake with the hills behind",
+     "worlds": {
+      "fantasy": {
+       "en": "a lakeside promenade at dusk, a pale sandstone palace standing in the still water with four corner pavilions on its roof and the rugged hills behind",
+       "props": [
+        "jaipur_ghevar",
+        "camera",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a lakeside promenade at dusk lined with brass gaslamps, a pale sandstone palace in the still water and a little brass steam launch at the jetty",
+       "props": [
+        "jaipur_ghevar",
+        "camera",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a lakeside promenade two centuries on, the pale palace in the water softly lit from within and its reflection shimmering in the dusk",
+       "props": [
+        "jaipur_ghevar",
+        "camera",
+        "bag"
+       ]
+      }
+     }
+    },
+    {
+     "key": "observatory_noon",
+     "ko": "한낮의 천문대 — 거대한 해시계 그림자 읽기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur"
+     ],
+     "base": "street_park",
+     "times": [
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "active"
+     ],
+     "en": "visiting the open-air Jantar Mantar at midday to watch the shadow move on the giant stone sundial, among its marble hemispheres and dials",
+     "worlds": {
+      "fantasy": {
+       "en": "an open-air court of giant stone and marble instruments at noon, the shadow of a sundial taller than the rooftops sliding along its curving scale",
+       "props": [
+        "book",
+        "camera",
+        "sun_hat"
+       ]
+      },
+      "steampunk": {
+       "en": "an open-air court of giant stone and marble instruments at noon fitted with brass scales and glass lenses, a clockwork pointer ticking beside the great sundial",
+       "props": [
+        "book",
+        "camera",
+        "sun_hat"
+       ]
+      },
+      "cyberpunk": {
+       "en": "an open-air court of the old stone and marble instruments two centuries on, faint light-lines tracing the hours along the sundial's shadow",
+       "props": [
+        "book",
+        "camera",
+        "sun_hat"
+       ]
+      }
+     }
+    },
+    {
+     "key": "blue_pottery",
+     "ko": "블루 포터리 가게 — 코발트 꽃무늬 접시와 꽃병",
+     "src": [
+      "https://en.wikipedia.org/wiki/Blue_pottery_of_Jaipur"
+     ],
+     "base": "street_shop",
+     "indoor": true,
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "browsing a blue pottery shop of plates, vases, tiles and door knobs glazed in cobalt blue, green and white",
+     "worlds": {
+      "fantasy": {
+       "en": "a little shop lined floor to ceiling with glazed pottery in cobalt blue, green and white, plates and vases painted with flowers and vines",
+       "props": [
+        "jaipur_blue_pottery",
+        "shopping_bag",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a little shop lined with glazed pottery in cobalt blue, green and white on brass-railed shelves, a small brass-doored kiln glowing in the back",
+       "props": [
+        "jaipur_blue_pottery",
+        "shopping_bag",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a little shop two centuries on lined with glazed pottery in cobalt blue, green and white on softly lit shelves",
+       "props": [
+        "jaipur_blue_pottery",
+        "shopping_bag",
+        "bag"
+       ]
+      }
+     }
+    },
+    {
+     "key": "dal_baati",
+     "ko": "저녁 상 — 화덕에 구운 달 바티 추르마",
+     "src": [
+      "https://en.wikipedia.org/wiki/Dal_bati",
+      "https://en.wikipedia.org/wiki/Jaipur"
+     ],
+     "base": "street_diner",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "traditional",
+      "homewear"
+     ],
+     "en": "eating dal baati churma for supper — hard wheat baati baked in a hot oven and brushed with ghee, with spiced lentil dal and sweet crumbled churma",
+     "worlds": {
+      "fantasy": {
+       "en": "a low table in a courtyard eatery under lamplight, golden baked wheat rolls glistening with ghee beside bowls of lentil dal and sweet churma",
+       "props": [
+        "jaipur_dal_baati",
+        "cup",
+        "lamp"
+       ]
+      },
+      "steampunk": {
+       "en": "a low table in a courtyard eatery under brass gaslamps, golden baked wheat rolls from a brass-doored oven beside bowls of lentil dal and sweet churma",
+       "props": [
+        "jaipur_dal_baati",
+        "cup",
+        "lamp"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a low table in a courtyard eatery two centuries on, golden baked wheat rolls glistening with ghee beside bowls of dal on a softly glowing tray",
+       "props": [
+        "jaipur_dal_baati",
+        "cup",
+        "lamp"
+       ]
+      }
+     }
+    },
+    {
+     "key": "chai_stall",
+     "ko": "골목 찻집 — 흙 찻잔(쿨하르)의 차 한 잔",
+     "src": [
+      "https://en.wikipedia.org/wiki/Kulhar"
+     ],
+     "base": "street_noodle_stall",
+     "times": [
+      "dawn",
+      "commute_am",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "workwear",
+      "subculture"
+     ],
+     "en": "drinking hot spiced tea from a disposable unglazed clay cup at a bazaar tea stall in the lanes of the old city",
+     "worlds": {
+      "fantasy": {
+       "en": "a tea stall in a rose-pink lane, milky spiced tea poured from high into small unglazed clay cups, a stack of them on the counter",
+       "props": [
+        "jaipur_chai",
+        "street_food",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a tea stall in a rose-pink lane, a gleaming brass kettle steaming over a little burner and small unglazed clay cups stacked on the counter",
+       "props": [
+        "jaipur_chai",
+        "street_food",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a tea stall in a rose-pink lane two centuries on, spiced tea poured into small unglazed clay cups under a softly glowing awning",
+       "props": [
+        "jaipur_chai",
+        "street_food",
+        "bag"
+       ]
+      }
+     }
+    },
+    {
+     "key": "cinema_night",
+     "ko": "밤의 머랭 영화관 — 아르 모데른 로비에서 영화 보기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Raj_Mandir_Cinema"
+     ],
+     "base": "cinema_lobby",
+     "indoor": true,
+     "times": [
+      "night_out"
+     ],
+     "outfits": [
+      "evening",
+      "everyday",
+      "dongtan",
+      "retro",
+      "traditional"
+     ],
+     "en": "going to a film at the city's famous 1976 Art Moderne cinema with its meringue-shaped auditorium, one of the symbols of Jaipur",
+     "worlds": {
+      "fantasy": {
+       "en": "a grand curving hall of pale swirled plaster like meringue, lamplight glowing in its soft ripples and velvet curtains drawn back",
+       "props": [
+        "ticket",
+        "popcorn_tub",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a grand curving hall of pale swirled plaster like meringue under brass gaslamps, a brass ticket booth and a hand-cranked projector glimpsed above",
+       "props": [
+        "ticket",
+        "popcorn_tub",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a grand curving hall of pale swirled plaster like meringue kept two centuries on, its ripples softly lit from within",
+       "props": [
+        "ticket",
+        "popcorn_tub",
+        "bag"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "neworleans": {
+   "scenes": [
+    {
+     "key": "beignet_cafe",
+     "ko": "베녜와 카페오레 — 옛 구역 노천 카페의 아침",
+     "src": [
+      "https://en.wikipedia.org/wiki/New_Orleans",
+      "https://en.wikipedia.org/wiki/Beignet"
+     ],
+     "base": "street_cafe",
+     "times": [
+      "dawn",
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan"
+     ],
+     "en": "breakfast at an open-air café in the French Quarter, square beignets heaped with powdered sugar and a café au lait made with coffee and chicory",
+     "worlds": {
+      "fantasy": {
+       "en": "an open-air arcade café of the river capital's old quarter in the morning, carved columns hung with ferns and little marble tables dusted white with sugar",
+       "props": [
+        "neworleans_beignets",
+        "cup",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "an open-air café under a striped canvas awning in the gaslit old quarter in the morning, green bentwood chairs, brass coffee urns steaming softly and marble tables dusted white with sugar",
+       "props": [
+        "neworleans_beignets",
+        "cup",
+        "book"
+       ]
+      },
+      "cyberpunk": {
+       "en": "an open-air café two centuries on in the preserved old quarter in the morning, little tables under a softly glowing canopy and the iron-lace galleries across the lane",
+       "props": [
+        "neworleans_beignets",
+        "cup",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "streetcar_ride",
+     "ko": "초록 노면전차 — 가장 오래된 노선을 타고 저택 대로로",
+     "src": [
+      "https://en.wikipedia.org/wiki/St._Charles_Streetcar_Line",
+      "https://en.wikipedia.org/wiki/Garden_District,_New_Orleans"
+     ],
+     "base": "tram_inside",
+     "indoor": true,
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan",
+      "workwear"
+     ],
+     "en": "riding the green streetcar on the oldest continuously operating streetcar line in the world, wooden seats and open windows passing the mansions of the Garden District",
+     "worlds": {
+      "fantasy": {
+       "en": "a little green-lacquered carriage of carved wood gliding on an enchanted rail down a grand avenue of white-columned mansions, its windows open to the warm air",
+       "props": [
+        "ticket",
+        "book",
+        "flowers"
+       ]
+      },
+      "steampunk": {
+       "en": "inside a little olive-green streetcar of varnished wood and brass, wooden seats and open windows sliding past white-columned mansions and gaslamps",
+       "props": [
+        "ticket",
+        "book",
+        "flowers"
+       ]
+      },
+      "cyberpunk": {
+       "en": "inside a silent streetcar of glowing green glass two centuries on, the old wooden seats kept, gliding past white-columned mansions behind the trees",
+       "props": [
+        "ticket",
+        "phone",
+        "book"
+       ]
+      }
+     }
+    },
+    {
+     "key": "frenchmen_jazz",
+     "ko": "프렌치먼 거리 재즈 클럽의 밤",
+     "src": [
+      "https://en.wikipedia.org/wiki/Frenchmen_Street",
+      "https://en.wikipedia.org/wiki/New_Orleans"
+     ],
+     "base": "night_jazz",
+     "indoor": true,
+     "times": [
+      "night_out",
+      "past_midnight"
+     ],
+     "outfits": [
+      "evening",
+      "retro",
+      "everyday",
+      "subculture"
+     ],
+     "en": "a night of live music in a small club on Frenchmen Street, a jazz band playing close enough to touch",
+     "worlds": {
+      "fantasy": {
+       "en": "a small crowded music hall of the old quarter at night, carved wooden walls glowing with lamplight and a band of horns and drums playing on a low stage",
+       "props": [
+        "drink_glass",
+        "music",
+        "neworleans_trumpet"
+       ]
+      },
+      "steampunk": {
+       "en": "a small gaslit music hall of dark wood and brass at night, a jazz band of cornet, trombone and clarinet playing on a low stage beneath hanging bulbs",
+       "props": [
+        "drink_glass",
+        "music",
+        "neworleans_trumpet"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a small club two centuries on along a narrow street of old cottages at night, a live jazz band on a low stage, warm light and music spilling out of the open doors",
+       "props": [
+        "drink_glass",
+        "neworleans_trumpet",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "gallery_balcony",
+     "ko": "철 레이스 발코니의 저녁 — 고사리 화분 늘어진 난간",
+     "src": [
+      "https://en.wikipedia.org/wiki/French_Quarter",
+      "https://en.wikipedia.org/wiki/New_Orleans"
+     ],
+     "base": "home_balcony",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "homewear",
+      "everyday",
+      "evening",
+      "retro"
+     ],
+     "en": "an evening on a French Quarter balcony of ornate cast iron, ferns and flowers spilling over the railing above the street",
+     "worlds": {
+      "fantasy": {
+       "en": "a high balcony of black iron lace on a pastel house of the old quarter at dusk, ferns and flowers spilling over the railing above a lamplit lane",
+       "props": [
+        "drink_glass",
+        "flowers",
+        "cup"
+       ]
+      },
+      "steampunk": {
+       "en": "a cast-iron lace balcony on a pastel townhouse at dusk, hanging ferns and flower pots along the railing and gaslamps flickering on in the lane below",
+       "props": [
+        "drink_glass",
+        "flowers",
+        "cup"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a preserved cast-iron lace balcony two centuries on, ferns along the railing and soft drifting light in the lane below",
+       "props": [
+        "drink_glass",
+        "flowers",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "carnival_parade",
+     "ko": "마디그라 행렬 — 수레에서 쏟아지는 구슬 받기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Mardi_Gras_in_New_Orleans"
+     ],
+     "base": "amuse_parade",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "seasons": [
+      "winter"
+     ],
+     "outfits": [
+      "costume",
+      "subculture",
+      "everyday",
+      "dongtan",
+      "roleplay"
+     ],
+     "en": "catching throws at a Mardi Gras parade, krewe floats rolling past and masked riders tossing strings of beads and doubloons in purple, green and gold",
+     "worlds": {
+      "fantasy": {
+       "en": "a lamplit avenue of the river capital on a carnival night, towering floats of gilded carved figures rolling past and masked riders flinging strands of glass beads in purple, green and gold",
+       "props": [
+        "neworleans_beads",
+        "camera",
+        "drink_glass"
+       ]
+      },
+      "steampunk": {
+       "en": "a gaslit avenue on a carnival night, towering floats of painted papier-mâché and brass rolling past and masked riders tossing strands of glass beads and little brass doubloons in purple, green and gold",
+       "props": [
+        "neworleans_beads",
+        "camera",
+        "drink_glass"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a carnival night two centuries on, towering floats of light gliding down the avenue and masked riders tossing glowing beads in purple, green and gold",
+       "props": [
+        "neworleans_beads",
+        "camera",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "second_line",
+     "ko": "세컨드 라인 — 브라스 밴드를 따라 손수건 흔들며 춤추는 일요일 행렬",
+     "src": [
+      "https://en.wikipedia.org/wiki/Second_line_(parades)"
+     ],
+     "base": "street_alley",
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "seasons": [
+      "spring",
+      "autumn",
+      "winter"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan",
+      "subculture"
+     ],
+     "en": "dancing in a Sunday second line, following a brass band through the neighbourhood streets with a handkerchief raised",
+     "worlds": {
+      "fantasy": {
+       "en": "a narrow lane of painted cottages on a festival afternoon, a band of horns and drums parading through and the crowd dancing behind with silk handkerchiefs",
+       "props": [
+        "neworleans_hanky",
+        "drink_glass",
+        "camera"
+       ]
+      },
+      "steampunk": {
+       "en": "a narrow lane of painted narrow cottages on a sunny afternoon, a brass band of tubas and trumpets parading through and the crowd dancing behind with handkerchiefs",
+       "props": [
+        "neworleans_hanky",
+        "drink_glass",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a neighbourhood street two centuries on, a brass band parading between old painted cottages and the crowd dancing behind with handkerchiefs",
+       "props": [
+        "neworleans_hanky",
+        "drink_glass",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "steamboat_cruise",
+     "ko": "증기 외륜선 강 유람 — 칼리오페 가락과 붉은 외륜",
+     "src": [
+      "https://en.wikipedia.org/wiki/Natchez_(steamboat)",
+      "https://en.wikipedia.org/wiki/New_Orleans"
+     ],
+     "base": "travel_ferry",
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "evening",
+      "dongtan"
+     ],
+     "en": "a cruise on the Mississippi aboard a sternwheel steamboat, its steam calliope playing as the paddle wheel churns the brown water",
+     "worlds": {
+      "fantasy": {
+       "en": "the upper deck of a great white riverboat of carved wood on a vast brown river at the crescent bend, its tall paddle wheel churning and pipes playing a tune over the water",
+       "props": [
+        "camera",
+        "drink_glass",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "the gingerbread-trimmed upper deck of a tall white sternwheel steamboat on the brown river, its red paddle wheel churning and the steam calliope piping a tune in clean white puffs",
+       "props": [
+        "camera",
+        "drink_glass",
+        "book"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the deck of a sleek glass paddle-wheel riverboat two centuries on, gliding quietly along the brown river at the crescent bend",
+       "props": [
+        "camera",
+        "drink_glass",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "french_market",
+     "ko": "프렌치 마켓 — 강가의 오래된 장터 구경",
+     "src": [
+      "https://en.wikipedia.org/wiki/French_Market"
+     ],
+     "base": "street_market",
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "browsing the French Market along the river, the oldest of its kind in the United States, with food stalls, fruit and vegetables and a weekend flea market",
+     "worlds": {
+      "fantasy": {
+       "en": "a long arcaded market hall of the old quarter along the river, stalls heaped with fruit, spices, sweets and trinkets under hanging lamps",
+       "props": [
+        "neworleans_pralines",
+        "shopping_bag",
+        "street_food"
+       ]
+      },
+      "steampunk": {
+       "en": "a long colonnaded market shed along the river, stalls of fruit, vegetables, sweets and curios under gaslamps and iron columns",
+       "props": [
+        "neworleans_pralines",
+        "shopping_bag",
+        "street_food"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the old riverside market hall two centuries on, stalls of real fruit, sweets and handmade curios under a softly glowing roof",
+       "props": [
+        "neworleans_pralines",
+        "shopping_bag",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "garden_district",
+     "ko": "가든 디스트릭트 산책 — 흰 기둥 저택과 장식 처마",
+     "src": [
+      "https://en.wikipedia.org/wiki/Garden_District,_New_Orleans"
+     ],
+     "base": "street_park",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan",
+      "active"
+     ],
+     "en": "strolling the Garden District past one of the best-preserved collections of historic mansions in the South, white columns and gingerbread trim behind iron fences",
+     "worlds": {
+      "fantasy": {
+       "en": "a quiet avenue of white-columned mansions and carved-trim villas behind wrought-iron fences, gardens of flowering vines in the warm afternoon",
+       "props": [
+        "camera",
+        "book",
+        "flowers"
+       ]
+      },
+      "steampunk": {
+       "en": "a quiet avenue of white-columned mansions and gingerbread-trimmed houses behind wrought-iron fences, gardens of flowering vines and gaslamps at the gates",
+       "props": [
+        "camera",
+        "book",
+        "flowers"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the old avenue of white-columned mansions two centuries on, kept as they were behind wrought-iron fences, softly glowing paths through the gardens",
+       "props": [
+        "camera",
+        "book",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "oak_park",
+     "ko": "시티 파크 — 이끼 드리운 늙은 참나무 숲과 석호",
+     "src": [
+      "https://en.wikipedia.org/wiki/City_Park_(New_Orleans)",
+      "https://en.wikipedia.org/wiki/Spanish_moss"
+     ],
+     "base": "park_pond",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "active",
+      "dongtan",
+      "retro"
+     ],
+     "en": "an afternoon in City Park beneath the world's largest collection of mature live oaks, grey-green Spanish moss hanging over the lagoon",
+     "worlds": {
+      "fantasy": {
+       "en": "an ancient grove of vast spreading live oaks hung with grey-green moss beside a still lagoon, little arched bridges and drifting spirit lights",
+       "props": [
+        "book",
+        "flowers",
+        "cup"
+       ]
+      },
+      "steampunk": {
+       "en": "a grove of vast spreading live oaks hung with grey-green moss beside a lagoon, little rowing boats and a white bandstand",
+       "props": [
+        "book",
+        "flowers",
+        "cup"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the ancient live oak grove two centuries on, the great trees untouched and hung with grey-green moss above a lagoon edged with softly glowing paths",
+       "props": [
+        "book",
+        "water_bottle",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "snoball_stand",
+     "ko": "스노볼 가판 — 더운 오후의 시럽 얼음",
+     "src": [
+      "https://en.wikipedia.org/wiki/Sno-ball"
+     ],
+     "base": "food_truck",
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "seasons": [
+      "spring",
+      "summer",
+      "autumn"
+     ],
+     "outfits": [
+      "everyday",
+      "active",
+      "dongtan",
+      "resort"
+     ],
+     "en": "cooling off at a neighbourhood sno-ball stand on a hot afternoon, fluffy finely shaved ice soaked in bright flavoured syrup",
+     "worlds": {
+      "fantasy": {
+       "en": "a little painted kiosk on a sunny corner of the old town, mounds of fluffy shaved ice soaked in bright fruit syrups",
+       "props": [
+        "neworleans_snoball",
+        "drink_glass",
+        "camera"
+       ]
+      },
+      "steampunk": {
+       "en": "a little painted wooden sno-ball stand on a hot sunny corner, a brass hand-cranked ice shaver and rows of bright syrup bottles",
+       "props": [
+        "neworleans_snoball",
+        "drink_glass",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a little sno-ball stand two centuries on, a softly glowing counter and rows of bright syrups over fluffy shaved ice",
+       "props": [
+        "neworleans_snoball",
+        "drink_glass",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "poboy_lunch",
+     "ko": "포보이 점심 — 길모퉁이 샌드위치 가게",
+     "src": [
+      "https://en.wikipedia.org/wiki/Po%27_boy"
+     ],
+     "base": "street_diner",
+     "indoor": true,
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "workwear",
+      "dongtan",
+      "retro"
+     ],
+     "en": "lunch at a corner sandwich shop, a dressed po' boy of fried shrimp on crisp New Orleans French bread",
+     "worlds": {
+      "fantasy": {
+       "en": "a cosy corner cookshop of the old quarter at noon, long loaves of crusty bread stuffed with fried shrimp and greens on wooden counters",
+       "props": [
+        "neworleans_poboy",
+        "drink_glass",
+        "cup"
+       ]
+      },
+      "steampunk": {
+       "en": "a corner sandwich shop of polished wood and brass at noon, long crusty loaves heaped with fried shrimp on the counter",
+       "props": [
+        "neworleans_poboy",
+        "drink_glass",
+        "cup"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a corner sandwich shop two centuries on, real crusty loaves heaped with fried shrimp on a softly glowing counter",
+       "props": [
+        "neworleans_poboy",
+        "drink_glass",
+        "cup"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "vancouver": {
+   "scenes": [
+    {
+     "key": "seawall_ride",
+     "ko": "스탠리 공원 방파제 길 — 바다 옆 자전거 한 바퀴",
+     "src": [
+      "https://en.wikipedia.org/wiki/Stanley_Park_Seawall",
+      "https://en.wikipedia.org/wiki/Stanley_Park"
+     ],
+     "base": "bike_riverside",
+     "times": [
+      "dawn",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "active",
+      "everyday",
+      "dongtan"
+     ],
+     "en": "cycling the one-way bike lane of the seawall around the great forest park, the sea on one side and tall trees on the other",
+     "worlds": {
+      "fantasy": {
+       "en": "a broad stone seawall path curving around a forested headland of giant firs, the sea inlet glittering beside it and snow-capped peaks across the water",
+       "props": [
+        "water_bottle",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a broad stone seawall promenade curving around a forested headland, a brass-framed bicycle, sailing ships and steamers on the glittering inlet and snowy peaks across the water",
+       "props": [
+        "water_bottle",
+        "watch"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a broad seawall path two centuries on curving around a forested headland, soft guide lights set in the stone, the inlet glittering beside it and glass towers beyond",
+       "props": [
+        "water_bottle",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "island_market",
+     "ko": "그랜빌 아일랜드 공설 시장 — 다리 아래 섬 시장 장보기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Granville_Island"
+     ],
+     "base": "street_market",
+     "indoor": true,
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "shopping in the big public market hall on the little island under the bridge, stalls of fruit, fish, cheese and baked goods",
+     "worlds": {
+      "fantasy": {
+       "en": "a great timber market hall on a little island beneath a high stone bridge, stalls heaped with berries, cheeses and fresh bread and the water glinting through the doors",
+       "props": [
+        "shopping_bag",
+        "flowers",
+        "street_food"
+       ]
+      },
+      "steampunk": {
+       "en": "a great market hall of corrugated iron and glass on a little island beneath a riveted iron bridge, stalls heaped with berries, cheeses and fresh bread under gaslamps",
+       "props": [
+        "shopping_bag",
+        "flowers",
+        "street_food"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a great market hall two centuries on on a little island beneath a sweeping bridge, stalls of berries, cheeses and fresh bread under soft hanging light",
+       "props": [
+        "shopping_bag",
+        "flowers",
+        "street_food"
+       ]
+      }
+     }
+    },
+    {
+     "key": "creek_ferry",
+     "ko": "폴스 크릭 작은 여객선 — 섬으로 건너는 짧은 물길",
+     "src": [
+      "https://en.wikipedia.org/wiki/Vancouver",
+      "https://en.wikipedia.org/wiki/Granville_Island"
+     ],
+     "base": "travel_ferry",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "riding one of the tiny passenger ferries across the narrow creek to the market island, the city towers on the far shore",
+     "worlds": {
+      "fantasy": {
+       "en": "a tiny painted ferry boat crossing a narrow green inlet to a market island, a high stone bridge overhead and the capital's rooftops along the shore",
+       "props": [
+        "ticket",
+        "bag",
+        "cup"
+       ]
+      },
+      "steampunk": {
+       "en": "a tiny brass-trimmed steam ferry crossing a narrow inlet to a market island, a riveted iron bridge overhead and gaslit warehouses along the shore",
+       "props": [
+        "ticket",
+        "bag",
+        "cup"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a tiny quiet electric ferry two centuries on crossing a narrow inlet to a market island, glass towers along the shore and a sweeping bridge overhead",
+       "props": [
+        "ticket",
+        "bag",
+        "cup"
+       ]
+      }
+     }
+    },
+    {
+     "key": "skytrain",
+     "ko": "스카이트레인 — 고가 위를 달리는 무인 열차로 출근",
+     "src": [
+      "https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)"
+     ],
+     "base": "subway_car",
+     "indoor": true,
+     "times": [
+      "commute_am",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "workwear",
+      "dongtan",
+      "subculture"
+     ],
+     "en": "riding the driverless automated train along its elevated guideway, the city and the mountains sliding past the windows",
+     "worlds": {
+      "fantasy": {
+       "en": "a driverless enchanted carriage gliding along a raised stone track above the rooftops, mountains and the sea inlet sliding past its windows",
+       "props": [
+        "ticket",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "a driverless clockwork carriage gliding along a raised iron track above the gaslit rooftops, the snowy mountains sliding past its windows",
+       "props": [
+        "ticket",
+        "watch"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a driverless train two centuries on gliding along a raised glass track between the towers, the rain-streaked city and mountains sliding past its windows",
+       "props": [
+        "ticket",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "seaplane_hop",
+     "ko": "수상 비행기 — 항구 물 위에서 떠올라 섬으로",
+     "src": [
+      "https://en.wikipedia.org/wiki/Vancouver_Harbour_Water_Airport"
+     ],
+     "base": "plane_window",
+     "indoor": true,
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "a window seat in a small seaplane lifting off the harbour water, the towers, the forest park and the mountains spread below",
+     "worlds": {
+      "fantasy": {
+       "en": "a window seat in a winged sky-boat of carved wood and sailcloth lifting off the harbour water, the capital, the forested headland and the snowy peaks spread below",
+       "props": [
+        "camera",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a window seat in a brass-floated seaplane lifting off the harbour water, spray streaming past, the gaslit city and the snowy peaks spread below",
+       "props": [
+        "camera",
+        "watch"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a window seat in a quiet flying craft two centuries on lifting off the harbour water, the glowing towers, the forest park and the mountains spread below",
+       "props": [
+        "camera",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "night_ski",
+     "ko": "그라우스 산 야간 스키 — 발아래 도시 불빛",
+     "src": [
+      "https://en.wikipedia.org/wiki/Grouse_Mountain"
+     ],
+     "base": "ski_slope",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "seasons": [
+      "winter"
+     ],
+     "outfits": [
+      "active",
+      "everyday",
+      "retro"
+     ],
+     "en": "night skiing on a lit run on the mountain just above the city, the lights of the city and the harbour spread out far below",
+     "worlds": {
+      "fantasy": {
+       "en": "a lit snow run high on the mountain above the capital at night, orbs of soft light along the slope and the city's lights spread far below by the sea",
+       "props": [
+        "ski_goggles",
+        "cocoa_mug"
+       ]
+      },
+      "steampunk": {
+       "en": "a gaslit snow run high on the mountain above the city at night, brass lamp posts along the slope and the city's lights spread far below by the harbour",
+       "props": [
+        "ski_goggles",
+        "cocoa_mug"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a lit ski run two centuries on high on the mountain above the city at night, glowing markers along the slope and the city's towers shining far below",
+       "props": [
+        "ski_goggles",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "canyon_bridge",
+     "ko": "린 캐니언 흔들다리 — 비숲 협곡 위를 건너기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lynn_Canyon_Park"
+     ],
+     "base": "travel_trail",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "active",
+      "everyday",
+      "adventure"
+     ],
+     "en": "crossing the swaying suspension footbridge high over the rainforest canyon, giant firs and cedars dripping with moss all around",
+     "worlds": {
+      "fantasy": {
+       "en": "a swaying rope-and-plank bridge high over a rushing rainforest canyon, moss-hung giant firs and cedars all around and mist in the air",
+       "props": [
+        "water_bottle",
+        "camera"
+       ]
+      },
+      "steampunk": {
+       "en": "a swaying suspension footbridge of steel cable and timber high over a rushing rainforest canyon, moss-hung giant firs all around and mist in the air",
+       "props": [
+        "water_bottle",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a swaying suspension footbridge two centuries on, soft guide lights along its cables, high over a rushing rainforest canyon among moss-hung giant firs",
+       "props": [
+        "water_bottle",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "kits_pool",
+     "ko": "키칠라노 바닷물 수영장 — 바다 곁 긴 야외 풀",
+     "src": [
+      "https://en.wikipedia.org/wiki/Kitsilano_Beach"
+     ],
+     "base": "water_pool",
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "seasons": [
+      "summer"
+     ],
+     "outfits": [
+      "swimwear",
+      "active",
+      "retro"
+     ],
+     "en": "swimming in the long outdoor saltwater pool beside the beach, the sea and the mountains beyond the deck",
+     "worlds": {
+      "fantasy": {
+       "en": "a long outdoor pool of clear seawater set in pale stone beside a sandy beach, the sea inlet and snowy peaks beyond",
+       "props": [
+        "float_ring",
+        "water_bottle"
+       ]
+      },
+      "steampunk": {
+       "en": "a long outdoor seawater bathing pool with brass rails and striped changing huts beside a sandy beach, the inlet and snowy peaks beyond",
+       "props": [
+        "float_ring",
+        "deckchair"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a long outdoor seawater pool two centuries on, its water softly lit from below beside a sandy beach, the inlet and the mountains beyond",
+       "props": [
+        "float_ring",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "bay_sunset",
+     "ko": "잉글리시 베이 해변의 노을 — 닻 내린 화물선들",
+     "src": [
+      "https://en.wikipedia.org/wiki/English_Bay_(Vancouver)"
+     ],
+     "base": "water_beach",
+     "times": [
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "swimwear",
+      "dongtan"
+     ],
+     "en": "watching the sunset from the city beach on the bay, big freighters waiting at anchor on the glowing water",
+     "worlds": {
+      "fantasy": {
+       "en": "a sandy city beach on a wide bay at sunset, great merchant ships riding at anchor on the gold water and driftwood logs along the sand",
+       "props": [
+        "mat",
+        "cup"
+       ]
+      },
+      "steampunk": {
+       "en": "a sandy city beach on a wide bay at sunset, great steam freighters riding at anchor on the gold water and driftwood logs along the sand",
+       "props": [
+        "mat",
+        "cup"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a sandy city beach on a wide bay at sunset two centuries on, vast quiet cargo ships riding at anchor on the gold water and driftwood logs along the sand",
+       "props": [
+        "mat",
+        "cup"
+       ]
+      }
+     }
+    },
+    {
+     "key": "cherry_streets",
+     "ko": "벚꽃 거리 — 분홍 꽃 터널 아래 산책",
+     "src": [
+      "https://en.wikipedia.org/wiki/Vancouver_Cherry_Blossom_Festival",
+      "https://en.wikipedia.org/wiki/Vancouver"
+     ],
+     "base": "street_park",
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "seasons": [
+      "spring"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "walking under a tunnel of pink cherry blossom along a quiet residential street in early spring",
+     "worlds": {
+      "fantasy": {
+       "en": "a quiet street of painted timber houses under a tunnel of pink cherry blossom, petals drifting onto the cobbles",
+       "props": [
+        "flowers",
+        "camera"
+       ]
+      },
+      "steampunk": {
+       "en": "a quiet street of gabled timber houses under a tunnel of pink cherry blossom, petals drifting past the gaslamps",
+       "props": [
+        "flowers",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a quiet street two centuries on under a tunnel of pink cherry blossom, petals drifting past softly glowing house fronts",
+       "props": [
+        "flowers",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "gastown_night",
+     "ko": "개스타운 자갈 골목의 밤 — 증기 시계 곁 식당가",
+     "src": [
+      "https://en.wikipedia.org/wiki/Gastown",
+      "https://en.wikipedia.org/wiki/Steam_clock"
+     ],
+     "base": "street_alley",
+     "times": [
+      "night_out"
+     ],
+     "outfits": [
+      "evening",
+      "everyday",
+      "subculture"
+     ],
+     "en": "an evening out on the cobbled streets of the old quarter, restaurants glowing along the lane and the steam clock whistling on the corner",
+     "worlds": {
+      "fantasy": {
+       "en": "a cobbled lane of the capital's oldest quarter at night, warm-lit taverns along the street and a tall glass-cased clock on the corner breathing white mist",
+       "props": [
+        "drink_glass",
+        "lamp"
+       ]
+      },
+      "steampunk": {
+       "en": "a cobbled lane of the oldest quarter at night, warm-lit restaurants along the street and the glass-cased steam clock on the corner whistling and puffing white steam",
+       "props": [
+        "drink_glass",
+        "vancouver_steam_watch"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a cobbled lane of the old quarter two centuries on at night, glowing restaurant fronts along the street and the old glass-cased steam clock still whistling on the corner",
+       "props": [
+        "drink_glass",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "rain_cafe",
+     "ko": "비 오는 날 카페의 런던 포그 — 창밖 빗줄기",
+     "src": [
+      "https://en.wikipedia.org/wiki/London_fog_(drink)",
+      "https://en.wikipedia.org/wiki/Vancouver"
+     ],
+     "base": "street_cafe",
+     "indoor": true,
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "seasons": [
+      "autumn",
+      "winter",
+      "spring"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "sitting by the rain-streaked window of a neighbourhood café with a foamy bergamot tea latte on a wet grey day",
+     "worlds": {
+      "fantasy": {
+       "en": "a cosy timber tea house with rain streaming down its windows, a foamy cup of bergamot tea with vanilla and steamed milk on the table",
+       "props": [
+        "vancouver_london_fog",
+        "book",
+        "umbrella"
+       ]
+      },
+      "steampunk": {
+       "en": "a cosy gaslit café with rain streaming down its tall windows, a foamy cup of bergamot tea with vanilla and steamed milk on the marble table",
+       "props": [
+        "vancouver_london_fog",
+        "book",
+        "umbrella"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a cosy café two centuries on with rain streaming down its glass wall, a foamy bergamot tea latte on the table and the wet towers glowing outside",
+       "props": [
+        "vancouver_london_fog",
+        "phone",
+        "umbrella"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "cusco": {
+   "scenes": [
+    {
+     "key": "plaza_arcades",
+     "ko": "아르마스 광장 — 돌 회랑 아래 카페의 오후",
+     "src": [
+      "https://en.wikipedia.org/wiki/Plaza_de_Armas_(Cusco)",
+      "https://en.wikipedia.org/wiki/Cusco"
+     ],
+     "base": "street_cafe",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "traditional"
+     ],
+     "en": "an afternoon at a café under the stone arcades of the Plaza de Armas, the city's main square built on the old Inca plaza, restaurants and shops lining its portals",
+     "worlds": {
+      "fantasy": {
+       "en": "the vast central square of a mountain capital, a café table beneath stone arcades on walls of perfectly fitted grey stone, woven banners stirring and snow peaks beyond the roofs",
+       "props": [
+        "cusco_chicha_morada",
+        "cusco_choclo",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "the great arcaded square of a gaslit mountain city, a café table beneath stone arches set on foundations of fitted grey stone, brass gaslamps and carved wooden balconies above",
+       "props": [
+        "espresso",
+        "cusco_choclo",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the great arcaded square of the mountain city kept two centuries on, a café table beneath old stone arches, soft light threading the fitted stone joints and light-banners drifting overhead",
+       "props": [
+        "cusco_chicha_morada",
+        "cusco_choclo",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "stone_lane",
+     "ko": "하툰 루미요크 골목 — 열두 모서리 돌 앞을 지나는 길",
+     "src": [
+      "https://en.wikipedia.org/wiki/Inca_architecture"
+     ],
+     "base": "street_alley",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "subculture"
+     ],
+     "en": "walking the narrow Hatun Rumiyoc lane past the famous twelve-angled stone set in a mortarless Inca wall",
+     "worlds": {
+      "fantasy": {
+       "en": "a narrow lane between palace walls of grey stone fitted without mortar, a great twelve-cornered stone set in the wall and trapezoidal doorways along the way",
+       "props": [
+        "camera",
+        "cusco_lliclla",
+        "water_bottle"
+       ]
+      },
+      "steampunk": {
+       "en": "a narrow lane between walls of grey stone fitted without mortar under brass gaslamps, a great twelve-cornered stone set in the wall and trapezoidal doorways along the way",
+       "props": [
+        "camera",
+        "cusco_lliclla",
+        "shopping_bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a narrow lane of ancient mortarless stone kept two centuries on, soft light threading the seams around a great twelve-cornered stone",
+       "props": [
+        "phone",
+        "cusco_lliclla",
+        "camera"
+       ]
+      }
+     }
+    },
+    {
+     "key": "weaving_centre",
+     "ko": "전통 직물 센터 — 등허리 베틀과 천연 염색 구경",
+     "src": [
+      "https://en.wikipedia.org/wiki/Center_for_Traditional_Textiles_of_Cusco",
+      "https://en.wikipedia.org/wiki/Andean_textiles"
+     ],
+     "base": "museum_workshop",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "retro",
+      "traditional"
+     ],
+     "en": "watching weavers from the mountain villages work backstrap looms and dye wool with cochineal and indigo at the city's traditional textile centre",
+     "worlds": {
+      "fantasy": {
+       "en": "a weavers' hall of fitted stone with backstrap looms tied to the pillars, half-woven bright cloth stretched on them, skeins of wool dyed cochineal scarlet, indigo and gold hanging overhead",
+       "props": [
+        "cusco_lliclla",
+        "cusco_chullo",
+        "cup"
+       ]
+      },
+      "steampunk": {
+       "en": "a gaslit weavers' hall with backstrap looms tied to iron posts beside brass dye vats, half-woven bright cloth stretched on them, skeins of cochineal scarlet, indigo and gold drying on racks",
+       "props": [
+        "cusco_lliclla",
+        "cusco_chullo",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a bright weavers' hall kept two centuries on with backstrap looms still tied to the posts, half-woven bright cloth stretched on them, skeins of cochineal scarlet, indigo and gold hanging under soft light",
+       "props": [
+        "cusco_lliclla",
+        "cusco_chullo",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "valley_market",
+     "ko": "피삭 일요 장 — 골짜기 마을의 큰 장",
+     "src": [
+      "https://en.wikipedia.org/wiki/Pisac",
+      "https://en.wikipedia.org/wiki/Cusco"
+     ],
+     "base": "street_market",
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "traditional",
+      "active"
+     ],
+     "en": "the Sunday market of Pisac in the Urubamba valley north-east of Cusco, where villagers from the surrounding communities come to sell their produce",
+     "worlds": {
+      "fantasy": {
+       "en": "a valley town market beneath green terraced slopes, stalls heaped with potatoes of every colour, giant white corn and woven cloth in the bright sun",
+       "props": [
+        "cusco_choclo",
+        "shopping_bag",
+        "cusco_chullo"
+       ]
+      },
+      "steampunk": {
+       "en": "a valley town market beneath green terraced slopes, striped awnings over stalls heaped with potatoes of every colour, giant white corn and woven cloth, a brass scale on each counter",
+       "props": [
+        "cusco_choclo",
+        "shopping_bag",
+        "cusco_chullo"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a valley town market kept two centuries on beneath green terraced slopes, stalls heaped with potatoes of every colour, giant white corn and woven cloth under softly glowing awnings",
+       "props": [
+        "cusco_choclo",
+        "shopping_bag",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "fortress_field",
+     "ko": "삭사이와만 성벽 안 풀밭 — 아침 달리기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Sacsayhuam%C3%A1n"
+     ],
+     "base": "street_park",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "active",
+      "everyday",
+      "dongtan"
+     ],
+     "en": "a morning run on the great grass field inside the walls of Sacsayhuamán on the hill above the city, where locals jog and exercise",
+     "worlds": {
+      "fantasy": {
+       "en": "a wide grass field below three tiers of colossal fitted-stone walls on the hill above the capital, the city's roofs spread out below",
+       "props": [
+        "water_bottle",
+        "cusco_chicha_morada",
+        "mat"
+       ]
+      },
+      "steampunk": {
+       "en": "a wide grass field below three tiers of colossal fitted-stone walls on the hill above the steam city, a little brass airship drifting over the roofs below",
+       "props": [
+        "water_bottle",
+        "watch",
+        "mat"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a wide grass field below the colossal fitted-stone walls kept two centuries on and softly lit from below, the glowing city spread out beneath",
+       "props": [
+        "water_bottle",
+        "phone",
+        "mat"
+       ]
+      }
+     }
+    },
+    {
+     "key": "rainbow_trek",
+     "ko": "비니쿤카 — 무지개 산 트레킹",
+     "src": [
+      "https://en.wikipedia.org/wiki/Vinicunca"
+     ],
+     "base": "travel_trail",
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "active",
+      "adventure",
+      "everyday"
+     ],
+     "en": "hiking up Vinicunca, the Rainbow Mountain south-east of Cusco, its slopes striped red, pink, mustard yellow and green by its minerals",
+     "worlds": {
+      "fantasy": {
+       "en": "a high mountain trail beneath a ridge striped in red, pink, mustard yellow and green, glacier peaks shining beyond",
+       "props": [
+        "water_bottle",
+        "cusco_chullo",
+        "camera"
+       ]
+      },
+      "steampunk": {
+       "en": "a high mountain trail beneath a ridge striped in red, pink, mustard yellow and green, brass survey markers along the path and glacier peaks shining beyond",
+       "props": [
+        "water_bottle",
+        "cusco_chullo",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a high mountain trail kept two centuries on beneath a ridge striped in red, pink, mustard yellow and green, a softly glowing trail line underfoot and glacier peaks beyond",
+       "props": [
+        "water_bottle",
+        "cusco_chullo",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "citadel_view",
+     "ko": "산 성채를 내려다보는 아침 — 마추픽추",
+     "src": [
+      "https://en.wikipedia.org/wiki/Machu_Picchu",
+      "https://en.wikipedia.org/wiki/Inca_Trail_to_Machu_Picchu"
+     ],
+     "base": "travel_lookout",
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "active",
+      "adventure",
+      "everyday"
+     ],
+     "en": "the morning view over Machu Picchu, the fifteenth-century Inca citadel on its mountain saddle, reached by the Inca Trail or by train from Cusco",
+     "worlds": {
+      "fantasy": {
+       "en": "a high mountain lookout over a stone citadel of terraces and fitted-stone houses on a green saddle between steep peaks, clouds drifting below",
+       "props": [
+        "camera",
+        "water_bottle",
+        "cusco_chullo"
+       ]
+      },
+      "steampunk": {
+       "en": "a high mountain lookout over a stone citadel of terraces and fitted-stone houses on a green saddle between steep peaks, a brass telescope on its stand and clouds drifting below",
+       "props": [
+        "camera",
+        "water_bottle",
+        "watch"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a high mountain lookout over a stone citadel kept two centuries on, terraces and fitted-stone houses on a green saddle between steep peaks, a quiet maglev line threading the valley far below",
+       "props": [
+        "phone",
+        "water_bottle",
+        "camera"
+       ]
+      }
+     }
+    },
+    {
+     "key": "valley_train",
+     "ko": "산 성채로 가는 골짜기 열차",
+     "src": [
+      "https://en.wikipedia.org/wiki/Machu_Picchu",
+      "https://en.wikipedia.org/wiki/Aguas_Calientes,_Peru"
+     ],
+     "base": "travel_rural_station",
+     "times": [
+      "commute_am",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "active",
+      "dongtan"
+     ],
+     "en": "boarding the morning tourist train from Cusco down the valley toward Machu Picchu, the line ending at the riverside town below the ruins",
+     "worlds": {
+      "fantasy": {
+       "en": "a small valley waystation with a wooden bench beside a rushing green river, a painted wagon train of the royal road waiting under steep forested peaks",
+       "props": [
+        "ticket",
+        "luggage",
+        "cusco_choclo"
+       ]
+      },
+      "steampunk": {
+       "en": "a little valley station with a wooden bench beside a rushing green river, a gleaming brass steam train puffing white steam under steep forested peaks",
+       "props": [
+        "ticket",
+        "luggage",
+        "watch"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a little valley station kept two centuries on beside a rushing green river, a sleek quiet maglev train gliding in under steep forested peaks",
+       "props": [
+        "ticket",
+        "luggage",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "hot_baths",
+     "ko": "아과스 칼리엔테스 온천 — 강가 마을의 뜨거운 물",
+     "src": [
+      "https://en.wikipedia.org/wiki/Aguas_Calientes,_Peru"
+     ],
+     "base": "hotspring_pool",
+     "times": [
+      "midday",
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "swimwear",
+      "resort",
+      "bath"
+     ],
+     "en": "soaking in the natural hot baths of Aguas Calientes, the riverside town below Machu Picchu that takes its name from them",
+     "worlds": {
+      "fantasy": {
+       "en": "open-air hot pools of smooth stone in a deep forested gorge, warm water steaming in the cool mountain air and a river rushing below",
+       "props": [
+        "water_bottle",
+        "cusco_chicha_morada",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "open-air hot pools of smooth stone with polished brass rails in a deep forested gorge, warm water steaming in the cool mountain air and a river rushing below",
+       "props": [
+        "water_bottle",
+        "cusco_chicha_morada",
+        "book"
+       ]
+      },
+      "cyberpunk": {
+       "en": "open-air hot pools kept two centuries on in a deep forested gorge, warm water steaming and softly lit from beneath and a river rushing below",
+       "props": [
+        "water_bottle",
+        "cusco_chicha_morada",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "salt_pans",
+     "ko": "마라스 소금밭 — 산비탈의 소금 웅덩이 수천 개",
+     "src": [
+      "https://en.wikipedia.org/wiki/Salineras_de_Maras"
+     ],
+     "base": "travel_lookout",
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "active",
+      "adventure"
+     ],
+     "en": "visiting the Maras salt pans, about 4,500 small salt wells fed by a salty spring and terraced down a mountain slope, harvested by local families",
+     "worlds": {
+      "fantasy": {
+       "en": "thousands of small salt pools stepping down a steep mountain slope, white crust glittering in the sun and a salty spring trickling between them",
+       "props": [
+        "cusco_maras_salt",
+        "camera",
+        "water_bottle"
+       ]
+      },
+      "steampunk": {
+       "en": "thousands of small salt pools stepping down a steep mountain slope, white crust glittering in the sun, little brass sluice gates between them",
+       "props": [
+        "cusco_maras_salt",
+        "camera",
+        "water_bottle"
+       ]
+      },
+      "cyberpunk": {
+       "en": "thousands of small salt pools kept two centuries on stepping down a steep mountain slope, white crust glittering and fine glowing channels between them",
+       "props": [
+        "cusco_maras_salt",
+        "phone",
+        "water_bottle"
+       ]
+      }
+     }
+    },
+    {
+     "key": "anticucho_cart",
+     "ko": "밤거리의 안티쿠초 수레 — 감자를 끝에 꽂은 꼬치",
+     "src": [
+      "https://en.wikipedia.org/wiki/Anticucho"
+     ],
+     "base": "street_noodle_stall",
+     "times": [
+      "night_out",
+      "past_midnight"
+     ],
+     "outfits": [
+      "everyday",
+      "dongtan",
+      "subculture",
+      "retro"
+     ],
+     "en": "a late snack of anticuchos, grilled marinated skewers with a boiled potato on the end, from a street cart at night",
+     "worlds": {
+      "fantasy": {
+       "en": "a night street stall under a tarp against old fitted-stone walls, skewers sizzling over a charcoal brazier with a boiled potato on the end of each",
+       "props": [
+        "skewer",
+        "cusco_chicha_morada",
+        "cup"
+       ]
+      },
+      "steampunk": {
+       "en": "a night street stall under a tarp against old fitted-stone walls, skewers sizzling on a steam-heated iron griddle beneath a brass lamp, a boiled potato on the end of each",
+       "props": [
+        "skewer",
+        "cusco_chicha_morada",
+        "cup"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a night street stall kept two centuries on against old fitted-stone walls, skewers sizzling on a glowing grill with a boiled potato on the end of each",
+       "props": [
+        "skewer",
+        "cusco_chicha_morada",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "pisco_night",
+     "ko": "옛 도시 바의 피스코 사워 한 잔",
+     "src": [
+      "https://en.wikipedia.org/wiki/Pisco_sour",
+      "https://en.wikipedia.org/wiki/Cusco"
+     ],
+     "base": "night_bar",
+     "times": [
+      "night_out",
+      "past_midnight"
+     ],
+     "outfits": [
+      "evening",
+      "everyday",
+      "dongtan",
+      "retro"
+     ],
+     "en": "a pisco sour at a bar in the old city at night, the foamy cocktail of grape brandy, lime and egg white",
+     "worlds": {
+      "fantasy": {
+       "en": "a candlelit tavern beneath walls of fitted grey stone, a carved wooden counter and woven hangings in scarlet and indigo",
+       "props": [
+        "cusco_pisco_sour",
+        "drink_glass",
+        "music"
+       ]
+      },
+      "steampunk": {
+       "en": "a gaslit bar beneath walls of fitted grey stone, polished brass taps and a carved wooden counter",
+       "props": [
+        "cusco_pisco_sour",
+        "drink_glass",
+        "music"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a dim bar kept two centuries on beneath walls of ancient fitted stone, soft light threading the seams behind the counter",
+       "props": [
+        "cusco_pisco_sour",
+        "drink_glass",
+        "phone"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "honolulu": {
+   "scenes": [
+    {
+     "key": "waikiki_surf",
+     "ko": "와이키키 서핑 — 길고 완만하게 구르는 파도에서 롱보드 타기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Waikiki"
+     ],
+     "base": "surf_beach",
+     "times": [
+      "commute_am",
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "swimwear",
+      "active",
+      "resort"
+     ],
+     "en": "surfing Waikiki's long, gentle rolling break on a longboard among beginners and old hands, the green crater cone at the far end of the beach",
+     "worlds": {
+      "fantasy": {
+       "en": "a long white-sand shore of a myth-world island where great slow waves roll in glass-clear, surfers gliding on carved wooden boards",
+       "props": [
+        "surfboard",
+        "honolulu_lei",
+        "water_bottle"
+       ]
+      },
+      "steampunk": {
+       "en": "a long sunny beach of a gaslamp harbour city, gentle rolling waves and surfers on long varnished wooden boards, striped bathing tents along the sand",
+       "props": [
+        "surfboard",
+        "water_bottle",
+        "sun_hat"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the long beach two centuries on, gentle waves traced with ribbons of light as they roll in and surfers on slim glowing boards beneath pale garden towers",
+       "props": [
+        "surfboard",
+        "water_bottle",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "waikiki_sand",
+     "ko": "와이키키 해변 — 모래 위 깔개에서 볕 쬐고 헤엄치기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Waikiki"
+     ],
+     "base": "water_beach",
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "swimwear",
+      "resort",
+      "drape",
+      "everyday"
+     ],
+     "en": "lying on a mat on the sand of Waikiki Beach between swims, the turquoise water in front and the green crater cone rising at the end of the shore",
+     "worlds": {
+      "fantasy": {
+       "en": "a white-sand shore of a myth-world island lagoon, palms leaning over the warm turquoise water and a great green crater cone at the end of the beach",
+       "props": [
+        "coconut",
+        "mat",
+        "honolulu_lei"
+       ]
+      },
+      "steampunk": {
+       "en": "a sunny beach of a gaslamp harbour city, striped canvas bathing tents and wooden deckchairs on the sand, a green crater cone beyond the bay",
+       "props": [
+        "coconut",
+        "deckchair",
+        "sun_hat"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the beach two centuries on, smart shade sails over the white sand, clear turquoise water and the green crater cone kept wild at the end of the shore",
+       "props": [
+        "coconut",
+        "mat",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "canoe_paddle",
+     "ko": "아우트리거 카누 — 산호초 안쪽 잔잔한 물에서 여럿이 노 젓기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Outrigger_canoe",
+      "https://en.wikipedia.org/wiki/Waikiki"
+     ],
+     "base": "kayak_river",
+     "times": [
+      "dawn",
+      "commute_am",
+      "commute_pm"
+     ],
+     "outfits": [
+      "active",
+      "swimwear",
+      "everyday"
+     ],
+     "en": "paddling an outrigger canoe with a crew across the calm water inside the reef off Waikiki, the float on its spars skimming beside the hull",
+     "worlds": {
+      "fantasy": {
+       "en": "a long carved outrigger canoe with a woven sail gliding across a turquoise lagoon of a myth-world island, its crew paddling in time",
+       "props": [
+        "paddle",
+        "water_bottle",
+        "honolulu_lei"
+       ]
+      },
+      "steampunk": {
+       "en": "a long varnished wooden outrigger canoe with brass fittings skimming the calm bay of a gaslamp harbour city, a crew paddling in time",
+       "props": [
+        "paddle",
+        "water_bottle",
+        "watch"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a sleek hydrofoil outrigger canoe two centuries on skimming the lagoon under a sail of light, its crew paddling in time",
+       "props": [
+        "paddle",
+        "water_bottle",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "diamondhead_hike",
+     "ko": "다이아몬드 헤드 새벽 산행 — 분화구 가장자리에서 와이키키 내려다보기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Diamond_Head,_Hawaii"
+     ],
+     "base": "travel_lookout",
+     "times": [
+      "dawn",
+      "commute_am"
+     ],
+     "outfits": [
+      "active",
+      "everyday",
+      "adventure"
+     ],
+     "en": "climbing the short summit trail of Diamond Head at sunrise and looking out from the crater rim over Waikiki and the sea",
+     "worlds": {
+      "fantasy": {
+       "en": "the green rim of a great crater cone above a myth-world island capital at sunrise, the white shore and lagoon far below",
+       "props": [
+        "water_bottle",
+        "camera",
+        "sun_hat"
+       ]
+      },
+      "steampunk": {
+       "en": "the grassy rim of a great crater cone above a gaslamp harbour city at sunrise, steamships on the sea and white steam rising from the harbour below",
+       "props": [
+        "water_bottle",
+        "camera",
+        "sun_hat"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the wild green rim of the crater cone two centuries on at sunrise, pale glass garden towers and glowing surf along the shore below",
+       "props": [
+        "water_bottle",
+        "camera",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "shave_ice",
+     "ko": "셰이브 아이스 가게 — 무지개 시럽 얼음 사 먹기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hawaiian_shave_ice"
+     ],
+     "base": "street_shop",
+     "times": [
+      "midday",
+      "commute_pm"
+     ],
+     "outfits": [
+      "everyday",
+      "resort",
+      "dongtan",
+      "retro"
+     ],
+     "en": "buying a rainbow shave ice at a little stand in the afternoon heat, the snowy shavings soaking up bright syrups in a paper cone",
+     "worlds": {
+      "fantasy": {
+       "en": "a painted little sweets stall of a myth-world island town, snowy shaved ice heaped in shell bowls and glowing fruit syrups in glass jars",
+       "props": [
+        "honolulu_shave_ice",
+        "bag",
+        "sun_hat"
+       ]
+      },
+      "steampunk": {
+       "en": "a painted wooden shave-ice stand on a sunny street of a gaslamp harbour city, a brass hand-cranked ice shaver and rows of rainbow syrup bottles",
+       "props": [
+        "honolulu_shave_ice",
+        "bag",
+        "sun_hat"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a shave-ice counter two centuries on, a softly frosted glass bar where rainbow syrups glow in clear dispensers",
+       "props": [
+        "honolulu_shave_ice",
+        "bag",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "plate_lunch",
+     "ko": "해변 공원 플레이트 런치 — 반얀 나무 아래 피크닉 탁자에서 점심",
+     "src": [
+      "https://en.wikipedia.org/wiki/Plate_lunch",
+      "https://en.wikipedia.org/wiki/Ala_Moana_Beach_Park",
+      "https://en.wikipedia.org/wiki/Poke_(dish)"
+     ],
+     "base": "street_park",
+     "times": [
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "active",
+      "resort",
+      "dongtan"
+     ],
+     "en": "eating a plate lunch of two scoops of rice, macaroni salad and an entrée at a picnic table under the banyan trees of the beach park between Waikiki and downtown",
+     "worlds": {
+      "fantasy": {
+       "en": "a grassy shore park of a myth-world island under huge spreading banyan trees, carved wooden tables by the lagoon",
+       "props": [
+        "honolulu_plate_lunch",
+        "honolulu_poke",
+        "drink_glass"
+       ]
+      },
+      "steampunk": {
+       "en": "a grassy seaside park of a gaslamp harbour city under huge spreading banyan trees, painted wooden picnic tables and a bandstand by the water",
+       "props": [
+        "honolulu_plate_lunch",
+        "honolulu_poke",
+        "drink_glass"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a seaside park two centuries on, huge banyan trees over smart shaded picnic tables and calm reef-sheltered water",
+       "props": [
+        "honolulu_plate_lunch",
+        "honolulu_poke",
+        "drink_glass"
+       ]
+      }
+     }
+    },
+    {
+     "key": "lei_day",
+     "ko": "레이 데이 — 5월 1일 공원의 꽃 레이 진열 · 음악 사이 거닐기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lei_Day",
+      "https://en.wikipedia.org/wiki/Lei_(garland)"
+     ],
+     "base": "flower_market",
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "seasons": [
+      "spring"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan",
+      "resort"
+     ],
+     "en": "wandering Lei Day in the big park at the east end of Waikiki on the first of May among tables of fresh flower lei and the lei contest displays, music playing",
+     "worlds": {
+      "fantasy": {
+       "en": "a festival lawn of a myth-world island capital heaped with garlands of fresh plumeria, orchids and fern, flower-sellers weaving under the palms",
+       "props": [
+        "honolulu_lei",
+        "flowers",
+        "bag"
+       ]
+      },
+      "steampunk": {
+       "en": "a festival lawn of a gaslamp harbour city lined with striped stalls of fresh flower garlands, a brass band playing under the banyan trees",
+       "props": [
+        "honolulu_lei",
+        "flowers",
+        "bag"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a festival lawn two centuries on lined with stalls of fresh flower garlands, the petals faintly glowing in the soft light",
+       "props": [
+        "honolulu_lei",
+        "flowers",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "hula_show",
+     "ko": "해변 무대 저녁 훌라 공연 — 우쿨렐레 · 기타에 맞춘 긴 드레스 춤 보기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hula",
+      "https://en.wikipedia.org/wiki/Waikiki"
+     ],
+     "base": "stage_open_air",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "everyday",
+      "resort",
+      "evening",
+      "dongtan"
+     ],
+     "en": "watching an evening hula show at a beachside open-air stage, dancers in long flowing dresses swaying to ukulele, guitar and song as the sun goes down",
+     "worlds": {
+      "fantasy": {
+       "en": "an open-air stage of carved koa wood beside the shore at sunset, dancers in long flowing gowns swaying to small lutes and song",
+       "props": [
+        "flowers",
+        "drink_glass",
+        "honolulu_lei"
+       ]
+      },
+      "steampunk": {
+       "en": "an open-air bandstand by the beach of a gaslamp harbour city at dusk, dancers in long flowing dresses swaying to small brass-fitted guitars",
+       "props": [
+        "flowers",
+        "drink_glass",
+        "camera"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a beachside stage two centuries on at dusk, dancers in long flowing dresses swaying to clear-bodied ukuleles under soft drifting light",
+       "props": [
+        "flowers",
+        "drink_glass",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "ukulele_lanai",
+     "ko": "집 라나이 우쿨렐레 — 저녁 바람 부는 베란다에서 코아 나무 우쿨렐레 치기",
+     "src": [
+      "https://en.wikipedia.org/wiki/Ukulele"
+     ],
+     "base": "home_veranda",
+     "times": [
+      "commute_pm",
+      "night_out"
+     ],
+     "outfits": [
+      "homewear",
+      "everyday",
+      "resort",
+      "dongtan"
+     ],
+     "en": "strumming a koa-wood ukulele on a breezy home lanai in the evening, the trade wind moving in the palms",
+     "worlds": {
+      "fantasy": {
+       "en": "a carved wooden veranda of an island house of a myth-world at dusk, palm fronds stirring and spirit lights drifting over the garden",
+       "props": [
+        "ukulele",
+        "drink_glass",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "a white wooden veranda of a gaslamp island house at dusk, rattan chairs, a gaslamp glowing and palm fronds stirring",
+       "props": [
+        "ukulele",
+        "drink_glass",
+        "book"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a garden balcony of a far-future island home at dusk, smart glass doors open to the breeze and palm fronds stirring",
+       "props": [
+        "ukulele",
+        "drink_glass",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "aloha_friday",
+     "ko": "알로하 프라이데이 — 금요일 다운타운 출근길, 알로하 무늬 옷의 직장인들 사이",
+     "src": [
+      "https://en.wikipedia.org/wiki/Aloha_shirt"
+     ],
+     "base": "street_office",
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "workwear",
+      "everyday",
+      "dongtan"
+     ],
+     "en": "Aloha Friday downtown, heading to work in a bright tropical print among office workers in aloha shirts",
+     "worlds": {
+      "fantasy": {
+       "en": "a stone arcade of a myth-world island capital in the morning, clerks and scribes in bright flower-printed silks hurrying to work",
+       "props": [
+        "cup",
+        "bag",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "a sunny arcaded street of a gaslamp harbour city in the morning, clerks in bright hibiscus-printed silks hurrying to their offices",
+       "props": [
+        "cup",
+        "bag",
+        "watch"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a shaded street of pale garden towers two centuries on in the morning, office workers in bright drifting aloha prints of smart fabric",
+       "props": [
+        "cup",
+        "bag",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "iolani_palace",
+     "ko": "이올라니 궁전 관람 — 코아 나무 큰 계단과 장식 회반죽 방",
+     "src": [
+      "https://en.wikipedia.org/wiki/%CA%BBIolani_Palace"
+     ],
+     "base": "evening_museum",
+     "indoor": true,
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "everyday",
+      "retro",
+      "dongtan"
+     ],
+     "en": "touring 'Iolani Palace, climbing its grand koa-wood staircase through rooms of ornamental plaster",
+     "worlds": {
+      "fantasy": {
+       "en": "the great hall of a coral-stone palace of a myth-world island, a grand staircase of golden koa wood and gilded plaster ceilings",
+       "props": [
+        "ticket",
+        "camera",
+        "book"
+       ]
+      },
+      "steampunk": {
+       "en": "the grand hall of a pale stone palace of a gaslamp island city, a sweeping koa-wood staircase and the warm glow of early electric lamps",
+       "props": [
+        "ticket",
+        "camera",
+        "book"
+       ]
+      },
+      "cyberpunk": {
+       "en": "the preserved palace hall two centuries on, its koa-wood staircase and plaster ceilings kept exactly as they were, softly lit",
+       "props": [
+        "ticket",
+        "camera",
+        "phone"
+       ]
+      }
+     }
+    },
+    {
+     "key": "manoa_falls",
+     "ko": "마노아 폭포 산행 — 비 젖은 열대 우림 길 끝 높은 폭포",
+     "src": [
+      "https://en.wikipedia.org/wiki/Manoa_Falls"
+     ],
+     "base": "travel_trail",
+     "times": [
+      "commute_am",
+      "midday"
+     ],
+     "outfits": [
+      "active",
+      "adventure",
+      "everyday"
+     ],
+     "en": "hiking the muddy rainforest trail up Manoa Valley to the tall ribbon of Manoa Falls",
+     "worlds": {
+      "fantasy": {
+       "en": "a misty rainforest path of a myth-world island valley under giant glossy leaves, ending at a tall silver waterfall",
+       "props": [
+        "water_bottle",
+        "camera",
+        "flowers"
+       ]
+      },
+      "steampunk": {
+       "en": "a misty rainforest path of an island valley under giant glossy leaves, little brass trail markers leading to a tall silver waterfall",
+       "props": [
+        "water_bottle",
+        "camera",
+        "sun_hat"
+       ]
+      },
+      "cyberpunk": {
+       "en": "a rainforest path two centuries on, kept wild under giant glossy leaves, ending at a tall silver waterfall",
+       "props": [
+        "water_bottle",
+        "camera",
         "phone"
        ]
       }
