@@ -9,6 +9,10 @@
 
 
 
+## 2026-11-29 · gpt · 암스테르담 판타지 대표 3번과 일상·직업컷 등록 완료
+- 그림 저장소 — 사용자 선택 3번(GPT 설계 1)과 이를 참고한 일상컷 10장·튤립 감정관 직업컷 90번, 생성 지시문·참고 해시·검수 기록을 main에 반영했다. 12장 모두 최초 생성 결과를 보존했고 시선·손 좌우·장식 반복 등 차이는 qa에 남겼다.
+- data/img.json · data/casual-index.json — 자동 등록 커밋 8d0e574에서 대표 1장·일상 10장·직업 1장 등록을 확인했다. 썸네일 workflow 46233522458과 그림 등록 workflow 46233552839 모두 성공했고 일상컷 묶음 검사를 통과했다.
+
 ## 2026-11-29 · claude · 배 위에선 물속 자세 없음 · 일상컷 몸 줄 · 전경 지평선
 - data/casual-tree-v2.json — 사용자 「고쳐줘」(새 도시 설계 에이전트가 남긴 공용 틀 문제 셋): 장소 특징 aboard(배 · 탈것 위)를 카약 · 래프트 · 바나나보트 · 오리배 · 운하 곤돌라에, 물에 몸 담그기 · 물에 뜨기 · 헤엄 · 물속에 떠 있기 · 의자 거꾸로 앉기 자세에 not_has ['aboard'](암스테르담 운하 배에서 「물에 몸 담그기」 가 뽑혔다). 물 특징(water)은 배 옆 물에 손 담그기 때문에 둔다
 - lib/prompt-spec.js — 일상컷 몸 줄 「following her curvy figure — a slim waist and rounded hips」 → 「following her own figure exactly as in the attached image — her build and proportions unchanged」: 체형이 슬림 글래머 · 늘씬 · 탄탄인 사람에게도 「curvy」 가 붙었다. prompt-spec ?v= 올림
