@@ -32,6 +32,16 @@ def sw(d, w):
     return city(d, "seoul")["worlds"][w]
 
 
+def hw(d, w):
+    """호놀룰루 — 그림 없는 도시, 세 세계 모두 2안이 있다(2026-11-29)"""
+    return city(d, "honolulu")["worlds"][w]
+
+
+def bk(d, w):
+    """방콕 짜뚜짝 — 동양 쪽(Thai) 랜드마크, 2안이 있다"""
+    return [l for l in city(d, "bangkok")["landmarks"] if l["key"] == "chatuchak"][0]["worlds"][w]
+
+
 def lm(d, w=None):
     h = city(d, "seoul")["landmarks"][0]
     return h if w is None else h["worlds"][w]
@@ -92,6 +102,26 @@ cases = {
     "랜드마크 lat 소수 다섯째": lambda d: city(d, "seoul")["landmarks"][1].update(lat=37.57988),
     "랜드마크 latlon_note 빔": lambda d: city(d, "seoul")["landmarks"][1].update(latlon_note=" "),
     "해치 판타지 얼굴이 서울 판타지와 같음": lambda d: lm(d, "fantasy")["look"].__setitem__("face", dict(sw(d, "fantasy")["look"]["face"])),
+    # 우리 2안(2026-11-29) — 1안과 다 달라야 하고, 같은 카드 다른 세계와는 어느 짝이든 다른 사람
+    "2안 헤어스타일이 1안과 같음": lambda d: hw(d, "fantasy")["look"]["alt"]["silhouette"].__setitem__("hair", hw(d, "fantasy")["look"]["silhouette"]["hair"]),
+    "2안 얼굴형이 1안과 같음": lambda d: hw(d, "steampunk")["look"]["alt"]["face"].__setitem__("face_shape", hw(d, "steampunk")["look"]["face"]["face_shape"]),
+    "2안 피부가 1안과 같음": lambda d: hw(d, "cyberpunk")["look"]["alt"]["face"].__setitem__("skin_tone", hw(d, "cyberpunk")["look"]["face"]["skin_tone"]),
+    "2안 의상 꼴이 1안과 같음": lambda d: hw(d, "fantasy").__setitem__("sil_alt", hw(d, "fantasy")["sil"]),
+    "2안 의상 꼴 없음": lambda d: hw(d, "fantasy").pop("sil_alt"),
+    "2안 의상 꼴이 다른 세계 표": lambda d: hw(d, "fantasy").__setitem__("sil_alt", hw(d, "cyberpunk")["sil"]),
+    "2안에 나이": lambda d: hw(d, "fantasy")["look"]["alt"]["face"].__setitem__("age", "early_20s"),
+    "2안 머리색을 비움": lambda d: hw(d, "fantasy")["look"]["alt"]["silhouette"].__setitem__("hair_color", ""),
+    "2안 머리색이 다른 세계 1안과 같음": lambda d: hw(d, "fantasy")["look"]["alt"]["silhouette"].__setitem__("hair_color", hw(d, "steampunk")["look"]["silhouette"]["hair_color"]),
+    "2안 체형이 다른 세계 2안과 같음": lambda d: hw(d, "fantasy")["look"]["alt"]["silhouette"].__setitem__("body", hw(d, "cyberpunk")["look"]["alt"]["silhouette"]["body"]),
+    "2안 눈 크기 부딪침": lambda d: hw(d, "fantasy")["look"]["alt"]["face"].update(eyes="fox", eye_size="large"),
+    "2안 광대가 얼굴형에 안 맞음": lambda d: hw(d, "fantasy")["look"]["alt"]["face"].update(face_shape="round", cheeks="lean"),
+    "2안 화면 짧은 말 없음": lambda d: hw(d, "fantasy")["card_ko"].pop("look_alt"),
+    "동양 쪽 2안에 해 탄 볼": lambda d: bk(d, "fantasy")["look"]["alt"]["face"].__setitem__("mark", "sun_kissed"),
+    "2안 얼굴 다섯 칸 조합이 남과 같음": lambda d: hw(d, "fantasy")["look"]["alt"]["face"].update({k: sw(d, "fantasy")["look"]["face"][k] for k in cd.FACE_KEYS}),
+    "2안 없이 고른 안 2": lambda d: sw(d, "fantasy")["look"].__setitem__("pick", {"fantasy": 2}),
+    "고른 안의 세계가 다름": lambda d: hw(d, "fantasy")["look"].__setitem__("pick", {"steampunk": 2}),
+    "고른 안 값 3": lambda d: hw(d, "fantasy")["look"].__setitem__("pick", {"fantasy": 3}),
+    "2안 없이 sil_alt": lambda d: sw(d, "fantasy").__setitem__("sil_alt", "priestess"),
 }
 for name, mut in cases.items():
     assert broken(mut), "검사기가 못 걸었다: " + name
@@ -101,4 +131,12 @@ assert sum(1 for l in city(doc, "seoul")["landmarks"] if "lat" in l) >= 7, "서�
 # 미정 도시(worlds {})는 그것만으로는 오류가 아니다(알림) — 위 「미정 도시에 랜드마크」 가 랜드마크 규칙으로 걸린 것인지 본다
 assert not broken(lambda d: (city(d, "rio").__setitem__("worlds", {}), city(d, "rio").pop("landmarks", None))), "설계 미정 도시 하나가 오류로 걸린다"   # 2026-11-21 리우에도 랜드마크가 생겨 같이 비운다
 
+# 고른 안 2 는 2안이 있을 때 된다 · 합치기(merged)는 2안 값을 덮고 빈 글은 칸을 지운다
+assert not broken(lambda d: hw(d, "fantasy")["look"].__setitem__("pick", {"fantasy": 2})), "2안이 있는 사람의 고른 안 2 가 걸린다"
+_h = hw(doc, "fantasy")
+_m = cd.merged(_h, 2)
+assert _m["silhouette"]["hair"] == _h["look"]["alt"]["silhouette"]["hair"] and _m["face"]["age"] == _h["look"]["face"]["age"] and _m["sil"] == _h["sil_alt"], "2안 합치기"
+assert cd.merged(_h, 1)["silhouette"] == _h["look"]["silhouette"] and cd.pick_of(_h, "fantasy") == 1, "1안 그대로 · 고른 안 없으면 1"
+_n = sum(1 for _, _, b, _ in cd.people_of(doc) if b["look"].get("alt"))
+assert _n >= 72, "2안 %d명 — 그림 없는 사람 72명" % _n
 print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림" % len(cases))

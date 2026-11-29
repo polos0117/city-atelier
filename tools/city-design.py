@@ -4,6 +4,18 @@
 
     python -I -X utf8 tools/city-design.py check
     python -I -X utf8 tools/city-design.py reface   외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 사람(도시 · 랜드마크 × 세계)만 한 번: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
+    python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]]   우리 2안(2026-11-29) — 인자 없으면 그림 없는 사람 가운데 2안이 없는 사람 모두, 카드(· 세계)를 주면 그 사람에게(그린 사람도 — 다시 그릴 때, 사용자가 부탁할 때만)
+    python -I -X utf8 tools/city-design.py pick <카드> <세계> <1|2>   고른 안 적기(등록 때 — 2안을 골라 올렸으면 2). worlds.<세계>.look.pick = {<세계>: 2}, 1 이면 지운다
+
+우리 2안(2026-11-29 사용자 「A1 추천대로 · A2 삼국지랑 도시는 지금 설계처럼 손설계 식 자유 … A5 1안도 남기는식으로」 · 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장」):
+- 같은 인물의 다른 설계 하나. 1안은 그대로 두고 worlds.<세계>.look.alt = { face, silhouette, why, made } 에 1안과 다른 값만(빈 글 '' 은 「그 칸을 비운다」 — 광대 · 눈 간격 · 눈매 디테일),
+  옷의 꼴은 worlds.<세계>.sil_alt, 화면 짧은 말은 card_ko.look_alt. 고른 안은 look.pick = {<세계>: 2}(없거나 1 이면 1안).
+- 2안은 1안과 얼굴 칸 전부(인상 · 피부 · 얼굴형 · 눈 · 눈 색 · 눈썹 · 코 · 입 · 눈 크기 · 눈꼬리 · 표식 · 광대 · 눈 간격 · 눈매 디테일 — 1안이 비운 칸은 비어도 된다) ·
+  헤어스타일 · 앞머리 · 머리색 · 체형 · 옷의 꼴이 다 다르다. 나이 · 표정 · 세계 · 장면 · 소품 · 색 · 노출은 그대로.
+- 색은 어휘 전체에서(손설계처럼 자유 — 1안과만 다르게), 그 세계 금지 낱말(banned_en · casual_banned_en)이 든 글은 안 고른다. 피부는 그 나라 사람 설계에 쓰인 피부 가운데 1안 아닌 것.
+- 도시 규칙을 2안에도 — 같은 카드 세 세계의 머리색 · 체형 · 얼굴형 · 헤어스타일은 1안 · 2안 어느 짝이든 다르고, 얼굴 칸 셋 이상이 세 세계 모두 다른 것도 어느 짝이든,
+  랜드마크는 같은 세계의 도시 사람 · 다른 랜드마크와 어느 짝이든 얼굴 칸 셋 이상 다르고, 다섯 얼굴 칸 조합은 다른 누구(1안 · 2안)와도 같지 않다. 동양 쪽은 주근깨 · 해 탄 볼 없음, 눈 크기 · 눈꼬리 부딪침 없음, 광대는 얼굴형에 맞게.
+- 정하는 법은 카드 · 세계 열쇠 해시(손으로 쓰지 않는다) — 규칙에 걸리면 다음 씨앗으로 다시.
 
 규칙(docs/superpowers/specs/2026-11-19-city-atelier-design.md 3 · 6절, 계획 Task 2):
 - vocab.worlds 는 정확히 fantasy · steampunk · cyberpunk. world_ko · markers · wear 가 세계마다.
@@ -22,9 +34,11 @@
   symbols[].ko 하나의 머리), 세계마다 card_ko { look(머리 · 몸), motif(무늬) } 각 SHORT_WORLD 자 이하. 화면은 이 칸을 그대로 읽는다.
 - look 값은 소문자 열쇠까지만 본다 — 어휘 대조는 tests/look-spec.cjs(lib/look-spec.js VOCAB_EN · FACE_DESIGN).
 """
+import itertools
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,6 +58,98 @@ NO_FRECKLES = ("Korean", "Japanese", "Chinese", "Thai", "Taiwanese", "Vietnamese
 DIFFER = (("silhouette", "hair_color"), ("silhouette", "body"), ("face", "face_shape"), ("silhouette", "hair"))
 WEAR = ("costume", "bold", "moderate", "low")
 SHORT_SYMBOLS, SHORT_WORLD = 40, 20
+# 우리 2안(2026-11-29) — 1안과 달라야 하는 칸(1안이 비운 칸은 2안도 비어도 된다). 나이는 그대로, 표정은 그대로여도 된다
+ALT_FACE = ("impression", "skin_tone", "face_shape", "eyes", "eye_color", "brows", "nose", "lips", "eye_size", "eye_tilt", "mark", "cheeks", "eye_spacing", "eye_detail")
+ALT_SIL = ("body", "hair", "hair_color", "bangs")
+ALT_CLEAR = ("cheeks", "eye_spacing", "eye_detail")   # 2안에서 비울 수 있는 칸(빈 글 '')
+# 눈 크기 · 눈꼬리가 눈 모양과 부딪치는 짝 — tests/look-spec.cjs CLASH 와 같다
+CLASH = (("eye_size", "small", ("round_large", "almond_wide", "doe", "double_lid")), ("eye_size", "large", ("narrow_upturned", "phoenix", "monolid_long", "fox")),
+         ("eye_tilt", "down", ("narrow_upturned", "phoenix", "cat", "fox")), ("eye_tilt", "up", ("droopy_soft",)))
+
+
+def merged(body, v=1):
+    """세계 몸 → 그 안(1안 · 2안)의 { face, silhouette, sil }. lib/prompt-city.js variantBody 와 같은 합치기 — 2안의 빈 글('')은 그 칸을 지운다"""
+    lk = (body or {}).get("look") or {}
+    out = {"face": dict(lk.get("face") or {}), "silhouette": dict(lk.get("silhouette") or {}), "sil": (body or {}).get("sil")}
+    if v != 2 or not isinstance(lk.get("alt"), dict):
+        return out
+    for g in ("face", "silhouette"):
+        for k, val in ((lk["alt"].get(g) or {}) if isinstance(lk["alt"].get(g), dict) else {}).items():
+            if val in ("", None):
+                out[g].pop(k, None)
+            else:
+                out[g][k] = val
+    out["sil"] = body.get("sil_alt") or body.get("sil")
+    return out
+
+
+def variants(body):
+    """그 사람의 안 — [1안] 또는 [1안, 2안]"""
+    return [merged(body, 1)] + ([merged(body, 2)] if isinstance(((body or {}).get("look") or {}).get("alt"), dict) else [])
+
+
+def pick_of(body, world):
+    """고른 안 — look.pick = {<세계>: 2} 이고 2안이 있으면 2, 아니면 1"""
+    p = ((body or {}).get("look") or {}).get("pick")
+    v = p.get(world) if isinstance(p, dict) else None
+    return 2 if v == 2 and isinstance(((body or {}).get("look") or {}).get("alt"), dict) else 1
+
+
+def alt_errors(wh, w, body, people):
+    """2안 한 사람의 꼴 · 1안과 다름 · 부딪침 · 주근깨 · 옷의 꼴 · 고른 안"""
+    errs = []
+    lk = body.get("look") or {}
+    p = lk.get("pick")
+    if p is not None:
+        if not isinstance(p, dict) or set(p) != {w} or p.get(w) not in (1, 2):
+            errs.append("%s look.pick 은 {%r: 1 | 2} — %r" % (wh, w, p))
+        elif p.get(w) == 2 and not isinstance(lk.get("alt"), dict):
+            errs.append(wh + " look.pick 이 2 인데 2안(look.alt)이 없다")
+    a = lk.get("alt")
+    if a is None:
+        if body.get("sil_alt") or ((body.get("card_ko") or {}).get("look_alt")):
+            errs.append(wh + " sil_alt · card_ko.look_alt 는 2안(look.alt)이 있을 때만")
+        return errs
+    if not isinstance(a, dict) or not isinstance(a.get("face"), dict) or not isinstance(a.get("silhouette"), dict):
+        return errs + [wh + " look.alt 는 { face, silhouette, why } — 1안과 다른 값만"]
+    for g, allowed in (("face", ALT_FACE + ("expr",)), ("silhouette", ALT_SIL)):
+        for f, val in a[g].items():
+            if f not in allowed:
+                errs.append("%s look.alt.%s 의 %r 는 2안이 바꾸는 칸이 아니다(나이는 그대로)" % (wh, g, f))
+            elif val == "" and f not in ALT_CLEAR:
+                errs.append("%s look.alt.%s.%s 는 비울 수 없다" % (wh, g, f))
+            elif val != "" and (not isinstance(val, str) or not KEY.match(val.replace("_", ""))):
+                errs.append("%s look.alt.%s.%s 값은 소문자 열쇠 — %r" % (wh, g, f, val))
+    if not (a.get("why") or "").strip():
+        errs.append(wh + " look.alt.why 가 비었다")
+    one, two = merged(body, 1), merged(body, 2)
+    for g, fields in (("face", ALT_FACE), ("silhouette", ALT_SIL)):
+        for f in fields:
+            v1 = one[g].get(f)
+            if v1 and two[g].get(f) == v1:
+                errs.append("%s 2안 %s.%s 가 1안과 같다(%s) — 2안은 얼굴 · 머리 · 머리색 · 체형이 다 다르다" % (wh, g, f, v1))
+    for f in LOOK["face"]:
+        if not two["face"].get(f):
+            errs.append("%s 2안 face.%s 가 비었다" % (wh, f))
+    for f in LOOK["silhouette"]:
+        if not two["silhouette"].get(f):
+            errs.append("%s 2안 silhouette.%s 가 비었다" % (wh, f))
+    if body.get("sil_alt") not in SIL_KEYS.get(w, ()) or body.get("sil_alt") == body.get("sil"):
+        errs.append("%s sil_alt(2안 옷의 꼴)가 없거나 그 세계 실루엣 표에 없거나 1안과 같다 — %r" % (wh, body.get("sil_alt")))
+    t = ((body.get("card_ko") or {}).get("look_alt") or "").strip()
+    if not t or len(t) > SHORT_WORLD:
+        errs.append("%s card_ko.look_alt(2안 화면 짧은 말)가 비었거나 %d자 넘음" % (wh, SHORT_WORLD))
+    f2 = two["face"]
+    for axis, v, shapes in CLASH:
+        if f2.get(axis) == v and f2.get("eyes") in shapes:
+            errs.append("%s 2안 %s %s 가 눈 모양 %s 와 부딪친다" % (wh, axis, v, f2.get("eyes")))
+    if f2.get("cheeks") and f2["cheeks"] not in CHEEK_OF.get(f2.get("face_shape"), ()):
+        errs.append("%s 2안 광대 %s 가 얼굴형 %s 에 안 맞는다(CHEEK_OF)" % (wh, f2["cheeks"], f2.get("face_shape")))
+    if f2.get("eye_detail") == "heavy_lids" and f2.get("eyes") in ("doe", "round_large", "sleepy"):
+        errs.append(wh + " 2안 무거운 눈꺼풀이 큰 눈 · 반쯤 감긴 눈과 겹친다")
+    if people in NO_FRECKLES and f2.get("mark") in ("freckles", "sun_kissed"):
+        errs.append("%s 2안 동양 쪽(%s) 사람에 주근깨 · 해 탄 볼" % (wh, people))
+    return errs
 
 
 def banned_in(text, banned):
@@ -178,13 +284,21 @@ def check(doc):
                 hit = banned_in(t, ban)
                 if hit:
                     errs.append("%s 글에 그 세계 금지 낱말 %s" % (wh, hit))
-        for grp, f in DIFFER:
-            vals = [(((ws.get(w) or {}).get("look") or {}).get(grp) or {}).get(f) for w in WORLDS]
-            if len(set(vals)) < len(vals):
-                errs.append("%s 세 세계가 다른 사람이 아니다 — look.%s.%s %r" % (here, grp, f, vals))
-        far = [f for f in FACE_KEYS if len({(((ws.get(w) or {}).get("look") or {}).get("face") or {}).get(f) for w in WORLDS}) == len(WORLDS)]
-        if len(far) < FACE_DIFF_MIN:
-            errs.append("%s 세 세계 얼굴 칸 가운데 세계마다 다른 것이 %d개뿐(%d개 이상) — %s" % (here, len(far), FACE_DIFF_MIN, "·".join(far) or "없음"))
+            errs.extend(alt_errors(wh, w, body, people))
+        # 세 세계는 다른 사람 — 2안이 있으면 1안 · 2안 어느 짝으로 골라도(2026-11-29)
+        V = [variants(ws.get(w)) if isinstance(ws.get(w), dict) else [merged({}, 1)] for w in WORLDS]
+        for combo in itertools.product(*[list(enumerate(x, 1)) for x in V]):
+            tag = "" if all(n == 1 for n, _ in combo) else " (%s)" % " · ".join("%s %d안" % (w, n) for w, (n, _) in zip(WORLDS, combo))
+            looks = [x for _, x in combo]
+            for grp, f in DIFFER:
+                vals = [(l.get(grp) or {}).get(f) for l in looks]
+                if len(set(vals)) < len(vals):
+                    e = "%s 세 세계가 다른 사람이 아니다%s — look.%s.%s %r" % (here, tag, grp, f, vals)
+                    if e not in errs:
+                        errs.append(e)
+            far = [f for f in FACE_KEYS if len({(l.get("face") or {}).get(f) for l in looks}) == len(WORLDS)]
+            if len(far) < FACE_DIFF_MIN:
+                errs.append("%s 세 세계 얼굴 칸 가운데 세계마다 다른 것이 %d개뿐(%d개 이상)%s — %s" % (here, len(far), FACE_DIFF_MIN, tag, "·".join(far) or "없음"))
 
     cities = doc.get("cities") or []
     keys = [c.get("key") for c in cities]
@@ -277,15 +391,37 @@ def check(doc):
                 continue
             worlds_check(lh, lw, (c.get("people") or {}).get("en") or "")
             for w in WORLDS:
-                mine = (((lw.get(w) or {}).get("look") or {}).get("face") or {})
-                for other, ow in [(here, ws)] + [("랜드마크 %r" % o.get("key"), o.get("worlds") or {}) for o in lms if o is not l and o.get("key") in seen_lm]:
-                    theirs = (((ow.get(w) or {}).get("look") or {}).get("face") or {})
-                    diff = [f for f in FACE_KEYS if mine.get(f) != theirs.get(f)]
-                    if len(diff) < FACE_DIFF_MIN:
-                        errs.append("%s %s 얼굴이 %s 과 칸 %d개만 다르다(%d개 이상)" % (lh, w, other, len(diff), FACE_DIFF_MIN))
+                for n1, mv in enumerate(variants(lw.get(w) or {}), 1):
+                    mine = mv["face"]
+                    for other, ow in [(here, ws)] + [("랜드마크 %r" % o.get("key"), o.get("worlds") or {}) for o in lms if o is not l and o.get("key") in seen_lm]:
+                        for n2, tv in enumerate(variants(ow.get(w) or {}), 1):
+                            diff = [f for f in FACE_KEYS if mine.get(f) != tv["face"].get(f)]
+                            if len(diff) < FACE_DIFF_MIN:
+                                tag = "" if n1 == n2 == 1 else " (%d안 · %d안)" % (n1, n2)
+                                errs.append("%s %s 얼굴이 %s 과 칸 %d개만 다르다(%d개 이상)%s" % (lh, w, other, len(diff), FACE_DIFF_MIN, tag))
+    # 2안의 다섯 얼굴 칸 조합은 다른 누구(1안 · 2안)와도 같지 않다(외형 문구 늘리기와 같은 규칙)
+    combos = {}
+    for key, w, body, _ in people_of(doc):
+        for n, v in enumerate(variants(body), 1):
+            combos.setdefault(tuple(v["face"].get(k) for k in FACE_KEYS), []).append((key, w, n))
+    for who in combos.values():
+        if len(who) > 1 and any(n == 2 for _, _, n in who):
+            errs.append("2안 얼굴 다섯 칸 조합이 남과 같다 — %s" % ", ".join("%s %s %d안" % x for x in who))
     if undecided:
         warns.append("설계 미정(worlds {}) 도시 %d곳" % undecided)
     return errs, warns
+
+
+def people_of(doc):
+    """(카드 열쇠, 세계, 세계 몸, 나라 사람) — 도시 · 랜드마크 모두"""
+    out = []
+    for c in doc.get("cities") or []:
+        for card in [c] + (c.get("landmarks") or []):
+            key = c["key"] if card is c else c["key"] + "-" + card["key"]
+            for w, body in (card.get("worlds") or {}).items():
+                if isinstance(body, dict):
+                    out.append((key, w, body, (c.get("people") or {}).get("en") or ""))
+    return out
 
 
 # ── 외형 문구 늘리기(2026-11-29) ─────────────────────────────────────────────────────
@@ -385,6 +521,180 @@ def reface():
     print("외형 문구 늘리기 — 그림 없는 사람 %d명 · %s" % (nwho, " ".join("%s %d" % x for x in sorted(cnt.items(), key=lambda x: -x[1]))))
 
 
+# ── 우리 2안(2026-11-29) ─────────────────────────────────────────────────────────────
+# 사용자 「A1 추천대로 · A2 삼국지랑 도시는 지금 설계처럼 손설계 식 자유 · A3 추천대로 · A4 추천대로 · A5 1안도 남기는식으로」 —
+# 같은 인물의 다른 설계 하나를 카드 · 세계 열쇠 해시로 짓는다(손으로 쓰지 않는다). 받는 사람은 그림 없는 사람(A4), 그린 사람은 부탁할 때만(alt <카드> [<세계>]).
+# 1안은 건드리지 않는다 — look.alt(1안과 다른 값만) · sil_alt · card_ko.look_alt 만 더한다. 규칙은 위 alt_errors · check 가 그대로 본다.
+ALT_DATE = "2026-11-29"
+HAIR_FAM_KO = {"updo": "올림머리", "braid": "땋은 머리", "tied": "묶은 머리", "twin": "양갈래", "very_long": "긴 머리", "short": "짧은 머리", "shape": "개성 머리", "half": "반묶음"}
+BODY_KO = {"petite": "작은 체구", "slender": "가는 몸", "lanky": "길쭉한 몸", "athletic": "탄탄한 몸", "curvy": "굴곡진 몸", "tall_statuesque": "큰 키",
+           "broad_strong": "넓은 어깨", "hourglass": "모래시계", "voluptuous": "풍만한 몸", "busty_slender": "가는 글래머", "curvy_athletic": "탄탄한 곡선",
+           "tall_curvy": "큰 키 곡선", "strong_curvy": "강한 곡선", "petite_curvy": "작은 곡선", "pear_curvy": "서양배 곡선", "willowy_curvy": "버들 곡선",
+           "lean_toned": "날씬한 몸", "petite_voluptuous": "작은 글래머"}
+COLOR_KO = ((r"pink|peach|rose|cherry", "분홍"), (r"violet|purple|lilac|lavender|plum|magenta|indigo", "보라"), (r"teal|aqua|verdigris", "청록"),
+            (r"green|mint|jade|emerald|chartreuse", "초록"), (r"navy|blue|azure|cyan|sky", "파랑"), (r"red|crimson|wine|burgundy|blood|copper|auburn|ruby", "붉은"),
+            (r"orange|terracotta|rust", "주황"), (r"black|jet|ink|soot", "검은"), (r"grey|gray|steel|iron|lead|stone", "잿빛"),
+            (r"white|silver|platinum|pearl|salt|ice|prism|clear", "은빛"), (r"brown|chestnut|cedar|bronze|caramel", "갈색"), (r"gold|blonde|yellow|honey|brass|cream", "금빛"))
+SKIN_ORDER = ("porcelain", "fair", "warm_beige", "olive", "golden_tan", "bronze", "deep_brown")
+SOFT_FACE = ("round", "baby_face", "heart", "oval")
+
+
+def vocab():
+    """어휘 — lib/prompt-spec.js · lib/look-spec.js 를 node 로 읽는다(설계표 값 = VOCAB_EN · FACE_DESIGN 열쇠, 글은 금지 낱말 거르기에)"""
+    js = ("const vm=require('vm'),fs=require('fs'),path=require('path');const R=process.argv[1];const c={window:{}};vm.createContext(c);"
+          "for(const f of ['lib/prompt-spec.js','lib/look-spec.js'])vm.runInContext(fs.readFileSync(path.join(R,f),'utf8'),c);"
+          "const T=c.window.AtelierSpec,FD={};for(const k of ['impression','skin_tone','eye_size','eye_tilt','mark','cheeks','eye_spacing','eye_detail','bangs'])FD[k]=T.FACE_DESIGN[k];"
+          "process.stdout.write(JSON.stringify({en:T.VOCAB_EN,fd:FD,fam:T.WORLD_FREE.hairFamilies.map(f=>({key:f.key,keys:f.keys}))}))")
+    out = subprocess.run(["node", "-e", js, ROOT], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    return json.loads(out)
+
+
+def color_ko(text):
+    for rx, ko in COLOR_KO:
+        if re.search(r"\b(?:%s)" % rx, text or ""):
+            return ko
+    return ""
+
+
+def _alt_one(doc, V, key, w, body, ppl, salt):
+    """한 사람의 2안 후보 — (alt, sil_alt, look_alt). 고를 것이 없으면 None"""
+    H = lambda tag: hkey("%s|%s|alt%d|%s" % (key, w, salt, tag))
+    one = merged(body, 1)
+    f1, s1 = one["face"], one["silhouette"]
+    mk = ((doc.get("vocab") or {}).get("markers") or {}).get(w) or {}
+    ban = (mk.get("banned_en") or []) + (mk.get("casual_banned_en") or [])
+    card_key = key.split("-")[0]
+    city = [c for c in doc["cities"] if c["key"] == card_key][0]
+    card = city if key == card_key else [l for l in city.get("landmarks") or [] if city["key"] + "-" + l["key"] == key][0]
+    others = [v for ow, ob in (card.get("worlds") or {}).items() if ow != w for v in variants(ob)]
+    taken = lambda g, f: {(o.get(g) or {}).get(f) for o in others}
+
+    def choose(tag, opts, prefer=None):
+        opts = sorted(set(o for o in opts if o))
+        if prefer:
+            pre = [o for o in opts if prefer(o)]
+            opts = pre or opts
+        return opts[H(tag) % len(opts)] if opts else None
+
+    def ok_text(axis, k):
+        return not banned_in(V["en"].get(axis, {}).get(k) or V["fd"].get(axis, {}).get(k) or "", ban)
+
+    en, fd = V["en"], V["fd"]
+    fam_of = lambda h: next((f["key"] for f in V["fam"] if h in f["keys"]), "")
+    sil = {}
+    sil["body"] = choose("body", [k for k in en["body"] if k != s1.get("body") and k not in taken("silhouette", "body") and ok_text("body", k)])
+    sil["hair"] = choose("hair", [k for k in en["hair"] if k != s1.get("hair") and k not in taken("silhouette", "hair") and ok_text("hair", k)],
+                         prefer=lambda k: fam_of(k) != fam_of(s1.get("hair")))
+    sil["hair_color"] = choose("hcol", [k for k in en["hair_color"] if k != s1.get("hair_color") and k not in taken("silhouette", "hair_color") and ok_text("hair_color", k)])
+    sil["bangs"] = choose("bangs", [k for k in fd["bangs"] if k != s1.get("bangs")])
+    face = {}
+    face["face_shape"] = choose("shape", [k for k in en["face_shape"] if k != f1.get("face_shape") and k not in taken("face", "face_shape")])
+    for axis in ("eyes", "brows", "nose", "lips", "eye_color"):
+        face[axis] = choose(axis, [k for k in en[axis] if k != f1.get(axis) and ok_text(axis, k)], prefer=lambda k, a=axis: k not in taken("face", a))
+    face["impression"] = choose("imp", [k for k in fd["impression"] if k != f1.get("impression")])
+    used = sorted({b["look"]["face"].get("skin_tone") for _, _, b, p in people_of(doc) if p == ppl} - {f1.get("skin_tone"), None})
+    if not used:
+        i = SKIN_ORDER.index(f1["skin_tone"]) if f1.get("skin_tone") in SKIN_ORDER else 2
+        used = [SKIN_ORDER[j] for j in (i - 1, i + 1) if 0 <= j < len(SKIN_ORDER)]
+    face["skin_tone"] = choose("skin", used)
+    ey = face["eyes"]
+    face["eye_size"] = choose("size", [k for k in fd["eye_size"] if k != f1.get("eye_size") and not any(a == "eye_size" and v == k and ey in sh for a, v, sh in CLASH)])
+    face["eye_tilt"] = choose("tilt", [k for k in fd["eye_tilt"] if k != f1.get("eye_tilt") and not any(a == "eye_tilt" and v == k and ey in sh for a, v, sh in CLASH)])
+    face["mark"] = choose("mark", [k for k in fd["mark"] if k != f1.get("mark") and not (ppl in NO_FRECKLES and k in ("freckles", "sun_kissed"))])
+    if None in face.values() or None in sil.values():
+        return None
+    # 광대 · 눈 간격 · 눈매 디테일 — 외형 문구 늘리기(reface)와 같은 규칙. 1안에 있던 칸은 다른 값이거나 비운다('')
+    imp = face["impression"]
+    ck = [k for k in CHEEK_OF.get(face["face_shape"], []) if k != f1.get("cheeks")]
+    face["cheeks"] = ck[H("ck") % len(ck)] if ck and (f1.get("cheeks") or H("v9") % 100 < 65) else ""
+    sp = "wide" if imp in SOFT_IMP else "close" if imp in SHARP_IMP else ["close", "wide"][H("sp2") % 2]
+    face["eye_spacing"] = sp if sp != f1.get("eye_spacing") and (f1.get("eye_spacing") or H("sp") % 100 < 40) else ""
+    det = "aegyo_sal" if imp in SOFT_IMP else "heavy_lids" if imp in LIDS_IMP else "long_lashes"
+    if det == "heavy_lids" and ey in ("doe", "round_large", "sleepy"):
+        det = "long_lashes"
+    if det == f1.get("eye_detail"):
+        alt_d = [d for d in ("long_lashes", "aegyo_sal", "heavy_lids") if d != det and not (d == "heavy_lids" and ey in ("doe", "round_large", "sleepy"))]
+        det = alt_d[H("dt2") % len(alt_d)]
+    face["eye_detail"] = det if (f1.get("eye_detail") or H("dt") % 100 < 55) else ""
+    for k in ALT_CLEAR:   # 1안도 비웠고 2안도 비면 적지 않는다
+        if face[k] == "" and not f1.get(k):
+            del face[k]
+    sil_alt = choose("sil", [k for k in SIL_KEYS.get(w, ()) if k != body.get("sil")], prefer=lambda k: SIL_USE.get((w, k), 0) <= min(SIL_USE.get((w, x), 0) for x in SIL_KEYS.get(w, ()) if x != body.get("sil")))
+    ko = (color_ko(en["hair_color"].get(sil["hair_color"])) + " " + HAIR_FAM_KO.get(fam_of(sil["hair"]), "머리")).strip() + " · " + BODY_KO.get(sil["body"], sil["body"])
+    note = ", ".join("%s %s→%s" % (k, (s1 if k in sil else f1).get(k) or "-", v or "-") for k, v in list(sil.items()) + list(face.items())) + ", sil %s→%s" % (body.get("sil"), sil_alt)
+    alt = {"face": face, "silhouette": sil,
+           "why": "우리 2안(%s, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 %d): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. %s" % (ALT_DATE, salt, note),
+           "made": ALT_DATE}
+    return alt, sil_alt, ko[:SHORT_WORLD]
+
+
+SIL_USE = {}
+
+
+def alt_make(only_key=None, only_world=None):
+    """2안을 지어 설계표에 적는다. only_key 가 없으면 그림 없는 사람 가운데 2안 없는 사람 모두"""
+    doc = load()
+    assert not check(doc)[0], "검사기가 먼저 통과해야 한다 — python -I -X utf8 tools/city-design.py check"
+    V = vocab()
+    drawn = drawn_set()
+    SIL_USE.clear()
+    for _, w, b, _ in people_of(doc):
+        for s in (b.get("sil"), b.get("sil_alt")):
+            if s:
+                SIL_USE[(w, s)] = SIL_USE.get((w, s), 0) + 1
+    if only_key:
+        todo = [p for p in people_of(doc) if p[0] == only_key and (not only_world or p[1] == only_world)]
+        if not todo:
+            raise SystemExit("그런 카드 · 세계가 없다: %s %s" % (only_key, only_world or ""))
+    else:
+        todo = [p for p in people_of(doc) if (p[0], p[1]) not in drawn]
+    made, kept = [], []
+    for key, w, body, ppl in todo:
+        if isinstance(body["look"].get("alt"), dict):
+            kept.append("%s %s" % (key, w))
+            continue
+        for salt in range(400):
+            got = _alt_one(doc, V, key, w, body, ppl, salt)
+            if not got:
+                continue
+            body["look"]["alt"], body["sil_alt"], ck = got
+            body.setdefault("card_ko", {})["look_alt"] = ck
+            if not check(doc)[0]:
+                SIL_USE[(w, body["sil_alt"])] = SIL_USE.get((w, body["sil_alt"]), 0) + 1
+                made.append("%s %s(씨앗 %d)" % (key, w, salt))
+                break
+            del body["look"]["alt"], body["sil_alt"], body["card_ko"]["look_alt"]
+        else:
+            raise SystemExit("%s %s — 규칙을 다 지키는 2안을 못 찾았다(씨앗 400)" % (key, w))
+    errs = check(doc)[0]
+    assert not errs, "2안을 넣은 뒤 검사기가 걸린다:\n" + "\n".join(errs)
+    with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+        fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    print("우리 2안 — 새로 %d명%s" % (len(made), (" · 이미 있음 %d명" % len(kept)) if kept else ""))
+    for m in made:
+        print("  " + m)
+
+
+def pick_set(key, world, n):
+    """고른 안 적기 — 등록 때(2안을 골라 올렸으면 2). 1 이면 look.pick 을 지운다"""
+    doc = load()
+    hit = [b for k, w, b, _ in people_of(doc) if k == key and w == world]
+    if not hit:
+        raise SystemExit("그런 카드 · 세계가 없다: %s %s" % (key, world))
+    lk = hit[0]["look"]
+    if n == 2 and not isinstance(lk.get("alt"), dict):
+        raise SystemExit("%s %s 에 2안이 없다 — 먼저 alt %s %s" % (key, world, key, world))
+    if n == 2:
+        lk["pick"] = {world: 2}
+    else:
+        lk.pop("pick", None)
+    errs = check(doc)[0]
+    assert not errs, "\n".join(errs)
+    with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+        fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    print("%s %s — %d안" % (key, world, n))
+
+
 def load():
     with open(os.path.join(ROOT, "data", "city-design.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -393,6 +703,12 @@ def load():
 def main(argv):
     if len(argv) >= 2 and argv[1] == "reface":
         reface()
+        return 0
+    if len(argv) >= 2 and argv[1] == "alt":
+        alt_make(argv[2] if len(argv) > 2 else None, argv[3] if len(argv) > 3 else None)
+        return 0
+    if len(argv) == 5 and argv[1] == "pick" and argv[4] in ("1", "2"):
+        pick_set(argv[2], argv[3], int(argv[4]))
         return 0
     if len(argv) < 2 or argv[1] != "check":
         print(__doc__)

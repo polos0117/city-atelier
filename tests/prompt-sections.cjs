@@ -15,8 +15,8 @@ for (const style of LIVE) {
   assert(P.worldSectionsOn(S, style), style + ' 는 칸 꼴');
   const styleNo = P.splitNo(P.shortStyle(S, style));
   const sv = S.styles[style].versions.find(v => v.v === S.styles[style].current);   /* 판 몫 얼굴 비율(worldFace)이 있으면 그 글 */
-  for (const key of P.cards(D)) for (const w of P.worldsOf(D, key)) {
-    const t = P.build(D, S, key, w, { style }), B = t.split('\n\n'), id = key + ' ' + w + ' ' + style, lines = t.split('\n');
+  for (const key of P.cards(D)) for (const w of P.worldsOf(D, key)) for (const v of P.altOf(D, key, w) ? [1, 2] : [1]) {   /* 우리 2안(2026-11-29)도 같은 칸 꼴 */
+    const t = P.build(D, S, key, w, { style, variant: v }), B = t.split('\n\n'), id = key + ' ' + w + ' ' + style + (v === 2 ? ' 2안' : ''), lines = t.split('\n');
     assert.equal(B.length, 6, id + ' 머리말 + 다섯 칸');
     assert(B[0].startsWith('A full-body vertical 2:3 (1024×1536) character card image of an adult ' + P.card(D, key).people + ' woman — the personification of ') && !/ Age: /.test(B[0]), id + ' 머리말(나이는 2칸 · 그 나라 사람)');
     assert(B[1].includes(T.WORLD_SHORT.beauty) && B[1].indexOf(T.WORLD_SHORT.beauty) > B[1].indexOf(styleNo.text), id + ' 1칸 — 화풍 뒤 미형 · 다른 얼굴 줄');

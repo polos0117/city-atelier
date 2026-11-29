@@ -346,6 +346,15 @@ const settle = p => p.waitForFunction(() => { const k = document.querySelector('
       assert(await p.evaluate(() => document.getAnimations().some(a => a.animationName === 'th-flick')), '전광판 이름 켜짐');
       assert.deepEqual(o.errors, []); checks += 2; await o.ctx.close(); }
 
+    /* 우리 2안(2026-11-29) — 설계표가 그 세계에서 2안을 골랐으면(look.pick) 도시 무대 짧은 말도 2안 것(card_ko.look_alt), 안 고른 세계는 그대로. 실제 파일은 안 고치고 가로챈 사본으로 */
+    { const DP = JSON.parse(JSON.stringify(D)), hw = DP.cities.find(c => c.key === 'honolulu').worlds; hw.fantasy.look.pick = { fantasy: 2 };
+      const o = await open('/index.html?city=honolulu&w=fantasy', { fulfill: [{ url: /\/data\/city-design\.json/, body: JSON.stringify(DP), contentType: 'application/json' }] }), p = o.page;
+      await p.waitForSelector('.th-cast');
+      const tf = await p.locator('.th-role[data-world="fantasy"]').textContent(), ts = await p.locator('.th-role[data-world="steampunk"]').textContent();
+      assert(tf.includes(hw.fantasy.card_ko.look_alt) && !tf.includes(hw.fantasy.card_ko.look), '고른 2안 — 짧은 말도 2안');
+      assert(ts.includes(hw.steampunk.card_ko.look) && !ts.includes(hw.steampunk.card_ko.look_alt), '안 고른 세계는 1안 짧은 말');
+      assert.deepEqual(o.errors, []); checks += 2; await o.ctx.close(); }
+
     console.log('PASS globe-screen: 여섯 판 · SVG 지구본 곧바로 · 끌기/앞뒤/이름 따라감 · 앞면=d3=GlobeMath · 뒷면 안 눌림 · 날짜변경선 · 세계 바꿈 중 끌기/두 번 누르기 · ' +
       'WebGL 없음/glb 404/CDN 막힘 · 설계 전 막힘 · 도시 무대 글=설계표 · 한 장 · 움직임 끔 (' + checks + ')');
   } finally { await br.close(); await noGL.close(); srv.close(); }

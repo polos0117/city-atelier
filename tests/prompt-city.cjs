@@ -106,7 +106,8 @@ for (const city of DESIGNED) for (const style of LIVE) for (const w of D.vocab.w
   assert(/^(?:World marks on her|Her world, carried on her|WORLD MARKS, carried on her clothes, body, props and light): /m.test(t), id + ' (a) 표지를 사람에게 싣는 줄');
   /* (b) 서울 motif · (c) 머리색 낱말 · 장면 · 손에 드는 것 · 그 세계의 서울 */
   assert(t.includes(sw.motif.en.replace(/\.$/, '')), id + ' (b) motif');
-  assert(t.includes(T.VOCAB_EN.hair_color[sw.look.silhouette.hair_color]), id + ' (c) 머리색 ' + sw.look.silhouette.hair_color);
+  const pk = P.lookOf(P.card(D, city.key), w).silhouette.hair_color;   /* 고른 안(look.pick — 2026-11-29)의 머리색 */
+  assert(t.includes(T.VOCAB_EN.hair_color[pk]), id + ' (c) 머리색 ' + pk);
   assert(t.includes(sw.scenes[0].en) && t.includes(sw.hold.en) && t.includes(sw.en), id + ' 첫 장면 · hold · 세계 글');
   /* (d) 금지 낱말 — 금지 줄 밖에 없다 */
   for (const b of mk.banned_en) assert(!word(b, 'i').test(body), id + ' (d) 금지 낱말 「' + b + '」');
@@ -247,22 +248,50 @@ assert(same(P.cards(D).filter(k => !k.includes('-')), D.cities.map(c => c.key)) 
 const rec = P.record(D, S, 'seoul', 'steampunk', {});
 assert(rec.atelier === 'city' && rec.styleUndecided === false && rec.file === 'seoul_steampunk_' + S.default + '_f.webp' && rec.prompt === P.build(D, S, 'seoul', 'steampunk', {}), '기록');
 /* GPT 설계 주문 — 칸 채우기(2026-11-20 삼국지에서 옮김): 주문 = 안내 + 우리 설계 지시문(칸 표시), 원소 말 없음 · 칸만 바꾼 글은 통과 · 칸 밖 · 두 장 같음은 걸림 */
-const FACE_TOK = ['IMPRESSION', 'SKIN TONE', 'FACE SHAPE', 'EYE SHAPE', 'EYE COLOUR', 'BROWS', 'NOSE', 'LIPS'];
-for (const card of ['seoul', 'seoul-haechi']) for (const w of D.vocab.worlds) {
+const FACE_TOK = ['IMPRESSION', 'SKIN TONE', 'FACE SHAPE', 'CHEEKS', 'EYE SHAPE', 'EYE SPACING', 'EYE DETAIL', 'EYE COLOUR', 'BROWS', 'NOSE', 'LIPS'];   /* 2026-11-29 B8 — 광대 · 눈 간격 · 눈매 디테일 */
+let nearN = 0;
+const ALT_CARD = P.cards(D).find(k => P.worldsOf(D, k).every(w => P.altOf(D, k, w)));   /* 우리 2안이 있는 카드 하나(2026-11-29) */
+assert(ALT_CARD, '2안이 있는 카드');
+for (const card of ['seoul', 'seoul-haechi', ALT_CARD]) for (const w of D.vocab.worlds) {
   const f = P.buildWorldFree(D, S, card, w, {}), tpl = P.worldFillTemplate(D, S, card, w, {}), id = card + ' ' + w + ' 칸 채우기';
   assert(f.endsWith(tpl) && !/\b(?:element|atomic|mecha)\b/i.test(f) && f.includes('Must differ — costume silhouette'), id + ' 주문');
   assert(['[HAIRSTYLE: …]', '[HAIR COLOUR: …]', '[COSTUME SILHOUETTE: …]', 'Design idea: …', 'Stance and hands: …', 'Setting detail: …'].concat(FACE_TOK.map(k => '[' + k + ': …]')).every(x => tpl.includes(x)), id + ' 칸');
   const B = f.split('\n\n'), lst = h => B.find(x => x.startsWith(h)).split(/: 1\) /)[1].split(/; \d+\) /).map(x => x.replace(/\.$/, ''));
   const face = Object.fromEntries(B.find(x => x.startsWith('Must differ — her face')).split(' | ').map(x => { const m = x.match(/([A-Z ]+) — (.*)$/); return [m[1].trim(), m[2].replace(/\.$/, '').split(/; \d+\) |^1\) /).filter(Boolean)]; }));
+  /* 피부 · 눈 색은 고르거나 우리 것 그대로(B9) — 설계 1 은 우리 것, 설계 2 는 목록 첫째 */
+  const keep = Object.fromEntries(B.find(x => x.startsWith('May keep or change — skin tone')).split(' | ').map(x => { const m = x.match(/([A-Z ]+) \(ours: ([^)]*)\) — (.*)$/); return [m[1].trim(), [m[2], m[3].replace(/\.$/, '').split(/; \d+\) |^1\) /).filter(Boolean)[0]]]; }));
+  Object.assign(face, keep);
+  assert(same(Object.keys(face).sort(), FACE_TOK.slice().sort()), id + ' 얼굴 칸 열하나의 목록 ' + Object.keys(face));
   const sil = lst('Must differ — costume'), body = tpl.includes('[BUILD: …]') ? lst('Must differ — build') : null, hcol = lst('Must differ — hair colour');   /* 머리색 · 체형도 우리 것 뺀 목록(2026-11-20) */
-  const lk = c => P.lookOf(P.card(D, card), w).silhouette[c], en = (a, k) => T.VOCAB_EN[a][k];
-  assert(!hcol.includes(en('hair_color', lk('hair_color')).replace(/\.$/, '')) && (!body || !body.includes(en('body', lk('body')))), id + ' 머리색 · 체형 목록에 우리 것 없음');
-  const mk = n => 'SUMMARY: test\n' + tpl.replace('[HAIRSTYLE: …]', n ? 'a sleek high ponytail' : 'a soft low chignon').replace('[COSTUME SILHOUETTE: …]', sil[n]).replace('[BUILD: …]', body ? body[n] : '').replace('[HAIR COLOUR: …]', hcol[n])
-    .replace(/\[([A-Z ]+): …\]/g, (_, k) => face[k][n]).replace('Design idea: …', 'Design idea: a hem cut in the stepped outline of the city wall.').replace('Stance and hands: …', 'Stance and hands: one hand raised.').replace('Setting detail: …\n', '');
-  const ok = P.worldFillErrors(D, S, card, w, mk(0), {}, mk(1)); assert(ok.length === 0, id + ' 칸만 채움 → 통과 ' + ok.slice(0, 3));   /* vm 쪽 배열이라 deepEqual 대신 길이 */
+  const en = (a, k) => T.VOCAB_EN[a][k];
+  for (const v of P.altOf(D, card, w) ? [1, 2] : [1]) {   /* 1안 · 2안 둘 다 목록에 없다(B6 · B7 · B9) */
+    const lk = c => P.lookOf(P.card(D, card), w, v).silhouette[c], silv = P.silOf(P.card(D, card, v), w, {});
+    assert(!hcol.includes(en('hair_color', lk('hair_color')).replace(/\.$/, '')) && (!body || !body.includes(en('body', lk('body')))) && !sil.includes(silv.en.replace(/\.$/, '')), id + ' 머리색 · 체형 · 실루엣 목록에 우리 ' + v + '안 것 없음');
+    const fo = P.lookOf(P.card(D, card), w, v).face;
+    assert(!face['FACE SHAPE'].includes(en('face_shape', fo.face_shape)) && !face['EYE SHAPE'].includes(en('eyes', fo.eyes)) && !face.IMPRESSION.includes(T.FACE_DESIGN.impression[fo.impression].replace(/\.$/, '')), id + ' 얼굴 목록에 우리 ' + v + '안 것 없음');
+  }
+  /* 설계 n(0 · 1)의 얼굴 칸 — 다른 세계 우리 설계와 넷 이상 겹치지 않게(B6) 목록에서 off 칸씩 비껴 고른다. 광대 · 눈 간격 · 눈매 디테일은 목록 끝(「보통」) */
+  const V9 = ['CHEEKS', 'EYE SPACING', 'EYE DETAIL'], pickF = (k, n, off) => V9.includes(k) ? face[k][face[k].length - 1] : keep[k] ? face[k][n] : face[k][(n + off) % face[k].length];
+  const mk = (n, off = 0) => 'SUMMARY: test\n' + tpl.replace('[HAIRSTYLE: …]', n ? 'a sleek high ponytail' : 'a soft low chignon').replace('[COSTUME SILHOUETTE: …]', sil[n]).replace('[BUILD: …]', body ? body[n] : '').replace('[HAIR COLOUR: …]', hcol[n])
+    .replace(/\[([A-Z ]+): …\]/g, (_, k) => pickF(k, n, off)).replace('Design idea: …', 'Design idea: a hem cut in the stepped outline of the city wall.').replace('Stance and hands: …', 'Stance and hands: one hand raised.').replace('Setting detail: …\n', '');
+  let off = 0; while (off < 6 && P.worldFillErrors(D, S, card, w, mk(0, off), {}, mk(1, off)).length) off += 2;
+  const ok = P.worldFillErrors(D, S, card, w, mk(0, off), {}, mk(1, off)); assert(ok.length === 0, id + ' 칸만 채움 → 통과 ' + ok.slice(0, 3));   /* vm 쪽 배열이라 deepEqual 대신 길이 */
+  /* 다른 세계 우리 설계의 얼굴 넷을 그대로 → 걸림(B6 — 넷 이상 같음) */
+  { const ow = D.vocab.worlds.find(x => x !== w), of = P.lookOf(P.card(D, card), ow, 1).face, at = {}, txt = (k, v) => (k === 'impression' || k === 'skin_tone' ? T.FACE_DESIGN[k][v] : T.VOCAB_EN[k][v]).replace(/\.$/, '');
+    for (const [k, lab] of [['impression', 'IMPRESSION'], ['face_shape', 'FACE SHAPE'], ['eyes', 'EYE SHAPE'], ['brows', 'BROWS'], ['nose', 'NOSE'], ['lips', 'LIPS']]) if (face[lab].includes(txt(k, of[k]))) at[lab] = txt(k, of[k]);
+    if (Object.keys(at).length >= 4) { const near = mk(0, off).split('\n').map(l => /^Face — /.test(l) ? l.replace(/^(Face — [^:]*: )(.*)$/, (m, h, b) => h + b.split('; ').map((x, i) => at[FACE_TOK[i]] || x.replace(/\.$/, '')).join('; ') + '.') : l).join('\n');
+      assert(P.worldFillErrors(D, S, card, w, near, {}).some(e => e.startsWith(T.WORLD_FREE.msg.near_ours.split('(')[0])), id + ' 다른 세계 우리 얼굴 넷 → 걸림'); nearN++; } }
+  /* 2안이 있으면 — 2안 머리 글 · 우리 얼굴을 그대로 쓴 설계는 걸린다(B6) */
+  if (P.altOf(D, card, w)) {
+    const l2 = P.lookOf(P.card(D, card), w, 2), h2 = en('hair', l2.silhouette.hair);
+    assert(P.worldFillErrors(D, S, card, w, mk(0).replace('a soft low chignon', h2), {}).some(e => e.startsWith(T.WORLD_FREE.msg.hair_same)), id + ' 2안 헤어스타일 → 걸림');
+    const f2 = mk(0).replace(face['FACE SHAPE'][0], en('face_shape', l2.face.face_shape));
+    assert(P.worldFillErrors(D, S, card, w, f2, {}).some(e => e.startsWith(T.WORLD_FREE.msg.face_off + 'FACE SHAPE')), id + ' 2안 얼굴형 → 걸림');
+  }
   const bad = P.worldFillErrors(D, S, card, w, mk(0).replace('\nComposition:', '\nComposition: wide'), {}, mk(0));
   assert(bad.some(e => e.startsWith(T.WORLD_FREE.msg.line_changed)) && bad.includes(T.WORLD_FREE.msg.two_hair) && bad.includes(T.WORLD_FREE.msg.two_sil) && bad.includes(T.WORLD_FREE.msg.two_hcol) && (!body || bad.includes(T.WORLD_FREE.msg.two_body)), id + ' 칸 밖 · 두 장 같음 → 걸림 ' + bad.slice(0, 3));
 }
+assert(nearN > 0, '얼굴 넷 겹침 검사를 한 번은 봤다');
 /* 랜드마크 카드(2026-11-20) — 열쇠 <도시>-<랜드마크> 를 card 한 곳에서 푼다 */
 const LK = P.card(D, 'seoul-haechi');
 assert(LK && LK.tier === 'landmark' && LK.parent === 'seoul' && LK.people === 'Korean', '랜드마크 카드');
@@ -285,6 +314,31 @@ for (const w of T.WORLDS.map(x => x.key)) { const t = PC.build({ design: D, styl
   assert(t.includes(sf.palette.en) && !t.includes('Seoul red (dancheong red)'), '해치 판타지 — 서울 판타지 palette 를 물려받음');
   const s0 = LIFE.cities.seoul.scenes[0], r = cas('fantasy', { place: P.lifeKey('seoul', s0.key), time: (s0.times || [])[0], season: (s0.seasons || ['autumn'])[0] }, S['default'], 'seoul-haechi').text;
   assert(r.split('\n').some(l => l.startsWith('World: ') && l.includes(sf.own_vocab.casual_world.en)), '해치 판타지 일상컷 World 줄 — 서울 own_vocab'); }
+
+/* 우리 2안(2026-11-29 사용자 「A5 1안도 남기는식으로」) — 1안은 2안 칸이 없을 때와 글자 하나까지 같고, 고른 안(look.pick)이 기본, 명시한 안(variant · look.variant)이 이긴다 */
+{
+  const bodyOf = (DD, key, w) => { const [ck, lk] = key.split('-'), c = DD.cities.find(x => x.key === ck); return (lk ? c.landmarks.find(l => l.key === lk) : c).worlds[w]; };
+  for (const w of D.vocab.worlds) {
+    const k = ALT_CARD, b = bodyOf(D, k, w), D0 = JSON.parse(JSON.stringify(D)), b0 = bodyOf(D0, k, w);
+    delete b0.look.alt; delete b0.sil_alt; delete b0.card_ko.look_alt;
+    const t1 = P.build(D, S, k, w, {}), t2 = P.build(D, S, k, w, { variant: 2 });
+    assert(t1 === P.build(D0, S, k, w, {}) && t1 === P.build(D, S, k, w, { variant: 1 }) && t1 !== t2, k + ' ' + w + ' 1안은 2안 칸이 없을 때와 같다');
+    assert(P.build(D0, S, k, w, { variant: 2 }) === t1 && P.variantOf(D0, k, w, { variant: 2 }) === 1, k + ' ' + w + ' 2안이 없으면 늘 1안');
+    const l2 = P.lookOf(P.card(D, k), w, 2);
+    assert(l2.face.face_shape === b.look.alt.face.face_shape && l2.silhouette.hair_color === b.look.alt.silhouette.hair_color && l2.face.age === b.look.face.age && !l2.alt, k + ' ' + w + ' 2안 합치기(나이는 1안 그대로)');
+    for (const f of ['cheeks', 'eye_spacing', 'eye_detail']) if (b.look.alt.face[f] === '') assert(!(f in l2.face), k + ' ' + w + ' 2안의 빈 칸은 지운다 ' + f);
+    assert(t2.includes(T.VOCAB_EN.hair_color[b.look.alt.silhouette.hair_color]) && t2.includes(T.SILHOUETTES[w].find(x => x.key === b.sil_alt).en) && P.silOf(P.card(D, k, 2), w, {}).key === b.sil_alt, k + ' ' + w + ' 2안 지시문 — 머리색 · 옷의 꼴');
+    assert(P.build(D, S, k, w, { look: { variant: 2 } }) === t2, k + ' ' + w + ' look.variant(생성기)도 같은 길');
+    const D2 = JSON.parse(JSON.stringify(D)); bodyOf(D2, k, w).look.pick = { [w]: 2 };
+    assert(P.build(D2, S, k, w, {}) === t2 && P.build(D2, S, k, w, { variant: 1 }) === t1 && P.variantOf(D2, k, w) === 2, k + ' ' + w + ' 고른 안(look.pick)이 기본 · 명시한 안이 이긴다');
+    assert(P.lookOf(P.card(D2, k), w).silhouette.hair === b.look.alt.silhouette.hair, k + ' ' + w + ' lookOf 도 고른 안(계획기 · 생성기)');
+    const r1 = P.record(D, S, k, w, {}), r2 = P.record(D, S, k, w, { variant: 2 });
+    assert(r1.variant === 1 && r2.variant === 2 && r2.prompt === t2 && r2.design.silhouette.body === b.look.alt.silhouette.body && r1.file === r2.file, k + ' ' + w + ' 기록 — 어느 안 · 같은 파일 이름');
+    assert(!('variant' in P.record(D, S, 'seoul', w, {})), '2안 없는 사람 기록엔 variant 가 없다');
+    /* 2안도 낱말 상한 · 금지 낱말 */
+    for (const style of LIVE) { const t = P.build(D, S, k, w, { style, variant: 2 }), wc = t.split(/\s+/).length; assert(wc < 1152, k + ' ' + w + ' 2안 낱말 ' + wc); }
+  }
+}
 
 /* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 지시문에 드러내는 노출 글이 없고, 배경 아이들 · 덮인 옷 줄이 실린다. 상황 노출도 안 실린다 */
 for (const style of LIVE) for (const w of D.vocab.worlds) {

@@ -10,6 +10,19 @@
 
 
 
+## 2026-11-29 · claude · 우리 2안 · 세계컷 6장
+- tools/city-design.py — 우리 2안(사용자 「A1 추천대로 · A2 삼국지랑 도시는 지금 설계처럼 손설계 식 자유 · A3 · A4 추천대로 · A5 1안도 남기는식으로」): alt 명령(그림 없는 사람 중 2안 없는 사람 · alt <카드> [<세계>] 는 그 사람 — 그린 사람은 부탁할 때만)이 카드 · 세계 열쇠 해시로 같은 인물의 다른 설계를 짓는다 — 얼굴 칸 전부 · 헤어스타일 · 앞머리 · 머리색(어휘 전체) · 체형 · 의상 꼴이 1안과 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. pick <카드> <세계> <1|2> 는 고른 안(look.pick). 검사기가 2안 꼴 · 1안과 다름 · 같은 카드 세 세계 어느 짝이든 다른 사람(DIFFER · FACE_DIFF_MIN) · 랜드마크 얼굴 어느 짝이든 · 다섯 얼굴 칸 조합이 남과 같지 않음 · 주근깨 · 눈 부딪침 · 광대 · sil_alt · look_alt · pick 을 본다(merged · variants 는 prompt-city variantBody 와 같은 합치기)
+- data/city-design.json — 그림 없는 72명(뉴올리언스 · 밴쿠버 · 쿠스코 · 호놀룰루 세 세계 + 그림 없는 랜드마크 스무 곳 세 세계)에 worlds.<세계>.look.alt(1안과 다른 값만, 빈 글은 칸 지움) · sil_alt · card_ko.look_alt. 1안 값은 글자 하나 안 바뀌었다(2안 칸을 빼면 옛 표와 같다)
+- lib/prompt-city.js — 「그 세계의 그 사람」 을 읽는 한 곳 variantBody(card(D, key, variant) · worldOf · lookOf(c, w, v) — 비우면 look.pick, opts.variant · look.variant 가 이긴다). 지시문 · 기록(2안 있는 사람은 record.variant) · 짧은 판 · 칸 꼴이 다 이 길. GPT 칸 채우기(B6~B9): 머리 · 머리색 · 체형 · 실루엣 · 얼굴 목록에서 1안 · 2안 것을 다 빼고, 얼굴 칸에 광대 · 눈 간격 · 눈매 디테일(「보통」 한 줄 포함 — 두 설계끼리 같아도 됨), 피부 · 눈 색은 우리 것 그대로도 됨, 헤어스타일은 그 카드 모든 세계 우리 설계와 다르게, 우리 어느 안 · 다른 설계와 얼굴 칸 넷 이상 같으면 걸림, 머리 갈래는 1안 · 2안 갈래를 다 뺀다. 그린 사람 1안 지시문(살아 있는 화풍 셋 × 294명)은 글자 하나 안 바뀜
+- lib/prompt-spec.js — WORLD_FREE.fill 글(hair · hcol · body · sil · face 「우리 것을 뺐다」, keep(피부 · 눈 색) · neutral(v9 「보통」) 새 칸, two 줄), 검사 말 two_near · near_ours
+- tools/prompt-pack.cjs — 세계컷 여섯 장: 2안 있는 세계는 <세계>-prompt2.txt · <세계>-ui2.json(저장값 look.variant 2) 더, <세계>-free.txt 는 1안 지시문 위 칸. INDEX.md 에 「세계컷 여섯 장」 표(1 · 2 = 1안 · 3 · 4 = 2안 · 5 = GPT 1 · 6 = GPT 2 · generation.design ours1 · ours2 · gpt1 · gpt2)와 고른 뒤 pick 길
+- tools/world-fill-check.cjs — 새 규칙 설명 · --variant(기본 1, 주문과 같은 바탕)
+- lib/studio.js · lib/words.js — 생성기 설계 단계에 「우리 설계 안」 고르개(2안 있는 사람만 — 비우면 설계표가 고른 안), 실루엣 · 설계 목록 · why 도 그 안
+- lib/city-view.js · lib/dex-view.js — 도시 무대 짧은 말이 고른 안(2안이면 card_ko.look_alt), dex-view 는 같은 city-view 모듈을 읽게 ?v 만
+- IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md · AGENTS.md — 세계컷 네 장 → 여섯 장(1 · 2 우리 1안, 3 · 4 우리 2안, 5 GPT 1, 6 GPT 2), 기록 generation.design ours1 · ours2 · gpt1 · gpt2(옛 ours · gpt_free 그대로), 2안을 고르면 pick 으로 설계표에, 선택 시트 6열, GPT 주문 새 규칙
+- tests/city-design.py · tests/look-spec.cjs · tests/prompt-city.cjs · tests/prompt-sections.cjs · tests/prompt-pack-screen.cjs · tests/screen.cjs · tests/globe-screen.cjs — 2안 규칙 · 어휘 · 1안 그대로 · 고른 안 · 명시한 안 · 2안 지시문(낱말 상한 1152 아래) · 칸 채우기 새 규칙 · 묶음 여섯 장 · 생성기 안 고르개 · 도시 무대 짧은 말
+- prompt.html · index.html · styles.html — ?v=alt2
+
 ## 2026-11-29 · claude · 외형 문구 늘리기(core v9) — 새 값 · 광대 · 눈 간격 · 눈매 디테일
 - lib/look-spec.js · lib/prompt-spec.js — 삼국지 공방(dd2ff49)과 같이, 사용자 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」. 어휘 새 열쇠(눈 fox · doe · sleepy · double_lid, 눈썹 straight_short · thick_arched · faint, 코 snub · pointed_tip, 입 m_lip · downturned · cat_mouth, 얼굴형 baby_face, 표식 sun_kissed · mole_cheek)와 FACE_DESIGN 새 칸 cheeks · eye_spacing · eye_detail(param 셋). 글은 core v9 블록
 - lib/prompt-city.js — 얼굴 줄에 광대(얼굴형 뒤) · 눈 간격 · 눈매 디테일(눈 뒤). 긴 판 · 칸 꼴 · 짧은 판이 다 이 줄을 쓴다. 비면 그대로라 그린 사람 222명 지시문은 글자 하나 안 바뀐다

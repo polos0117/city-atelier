@@ -63,6 +63,26 @@ const server = http.createServer((q, s) => {
       assert.equal(await page.evaluate(() => window.AtelierStudio.state().casualN || 1), s.cut ? s.cut.n : rec.storage.casualN || 1, s.slot + ' 일상 번호');
       await ctx.close(); n++;
     }
+    /* 우리 2안(2026-11-29) — 2안이 있는 카드는 세계마다 <세계>-prompt.txt(1안) · <세계>-prompt2.txt(2안), 2안 저장값(look.variant 2)을 생성기에 넣어도 같은 지시문 */
+    const ak = K.cardOf('honolulu'), adir = path.join(tmp, 'alt');
+    fs.mkdirSync(adir); fs.writeFileSync(path.join(adir, 'settings.json'), JSON.stringify(K.initSettings(ak, [])));
+    { const log2 = console.log; console.log = () => {}; try { assert.equal(K.build(adir), 0, 'honolulu build'); } finally { console.log = log2; } }
+    const alist = K.slots(ak, []);
+    assert.equal(alist.length, ak.worlds.length * 2, '세계마다 1안 · 2안');
+    assert(fs.readFileSync(path.join(adir, 'INDEX.md'), 'utf8').includes('| fantasy | 3 | 우리 2안 | fantasy-prompt2.txt | ours2 |'), 'INDEX 여섯 장 표');
+    for (const s of alist) {
+      const rec = JSON.parse(fs.readFileSync(path.join(adir, K.fileOf(s, 'ui')), 'utf8'));
+      assert.equal(fs.readFileSync(path.join(adir, K.fileOf(s, 'prompt')), 'utf8'), rec.prompt);
+      assert.equal(rec.variant, s.variant, s.slot + ' 기록의 안');
+      const ctx = await br.newContext({ viewport: { width: 344, height: 882 } });
+      await ctx.addInitScript(v => { if (!sessionStorage.getItem('__seeded')) { localStorage.setItem('city_studio_v1', v); sessionStorage.setItem('__seeded', '1'); } }, JSON.stringify(rec.storage));
+      await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+      const page = await ctx.newPage();
+      await page.goto(BASE + '/prompt.html?card=honolulu&o=world&world=' + s.world);
+      await page.waitForFunction(() => window.AtelierStudio && window.AtelierStudio.prompt && window.AtelierStudio.prompt().length > 0);
+      assert.equal(await page.evaluate(() => window.AtelierStudio.prompt()), rec.prompt, 'honolulu ' + s.slot + ' 화면과 묶음 지시문이 다르다(2안)');
+      await ctx.close(); n++;
+    }
     /* 틀린 칸은 아무것도 안 쓴다 — 옛 세계 mecha 칸도 */
     const bad = path.join(tmp, 'bad');
     fs.mkdirSync(bad);

@@ -31,7 +31,7 @@ if (fs.existsSync(GAME)) {
 /* 3. 설계표의 look — 설계한 도시(worlds 가 빈 {} 가 아닌)는 세계마다 그 사람의 외형 전부(face 여섯 + silhouette 셋 + why), 값은 전부 어휘에 있다.
    세 세계가 완전히 다른 사람이라 공통 칸이 없다(설계 6절) — 세계끼리 다른지는 tools/city-design.py 가 본다 */
 const D = JSON.parse(fs.readFileSync('data/city-design.json', 'utf8'));
-let nLook = 0, nWorld = 0;
+let nLook = 0, nWorld = 0, nAlt = 0;
 const checkBox = (where, grp, box, full) => {
   const keys = grp === 'face' ? Object.keys(S.FACE_PARAM) : Object.keys(S.SIL_PARAM);
   /* 얼굴 설계 칸(2026-11-01)은 lib/prompt-spec.js FACE_DESIGN 어휘 — 표정은 EXPRESSION_DETAIL */
@@ -51,8 +51,17 @@ for (const c of D.cities) for (const card of [c].concat(c.landmarks || [])) for 
   checkBox(where, 'face', lk.face, true); checkBox(where, 'silhouette', lk.silhouette, true);
   for (const [a, v, shapes] of CLASH) assert(!(lk.face[a] === v && shapes.includes(lk.face.eyes)), where + ' ' + a + ' ' + v + ' 가 눈 모양 ' + lk.face.eyes + ' 와 부딪친다');
   nWorld++;
+  /* 우리 2안(2026-11-29) — look.alt 의 값도 같은 어휘(빈 글은 그 칸을 지운다 — 광대 · 눈 간격 · 눈매 디테일만), 합친 2안도 다 차 있고 눈이 안 부딪친다 */
+  if (lk.alt) {
+    const m = g => { const r = Object.assign({}, lk[g]); for (const [k, v] of Object.entries(lk.alt[g] || {})) { if (v === '') { assert(['cheeks', 'eye_spacing', 'eye_detail'].includes(k), where + ' 2안 ' + k + ' 는 비울 수 없다'); delete r[k]; } else r[k] = v; } return r; };
+    const f2 = m('face'), s2 = m('silhouette');
+    checkBox(where + ' 2안', 'face', f2, true); checkBox(where + ' 2안', 'silhouette', s2, true);
+    for (const [a, v, shapes] of CLASH) assert(!(f2[a] === v && shapes.includes(f2.eyes)), where + ' 2안 ' + a + ' ' + v + ' 가 눈 모양 ' + f2.eyes + ' 와 부딪친다');
+    nAlt++;
+  }
 }
+assert(nAlt >= 72, '2안 ' + nAlt + '명 — 그림 없는 사람 72명(2026-11-29)');
 assert(nWorld >= 3, '설계한 도시 × 세계 ' + nWorld + ' — 서울 셋은 있어야 한다');
 /* 화면 이름(LOOK_KO)은 설계 칸과 같은 열쇠 */
 assert(same(Object.keys(S.LOOK_KO.face), Object.keys(S.FACE_PARAM)) && same(Object.keys(S.LOOK_KO.sil), Object.keys(S.SIL_PARAM)), 'LOOK_KO 열쇠');
-console.log('PASS 외형 표: 선택지 ' + S.PARAM_DEFS.length + ' · 어휘 ' + Object.keys(S.VOCAB_EN).length + ' 묶음 · 노출 · 설계표 look ' + nLook + '칸(도시 × 세계 ' + nWorld + ') 어휘에 다 있음');
+console.log('PASS 외형 표: 선택지 ' + S.PARAM_DEFS.length + ' · 어휘 ' + Object.keys(S.VOCAB_EN).length + ' 묶음 · 노출 · 설계표 look ' + nLook + '칸(도시 × 세계 ' + nWorld + ' · 2안 ' + nAlt + ') 어휘에 다 있음');

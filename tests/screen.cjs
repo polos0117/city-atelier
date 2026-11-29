@@ -72,7 +72,20 @@ const lineOf = (txt, head) => (String(txt).split('\n').find(l => l.startsWith(he
         await gp.click('[data-open="city"]');
         const ck = await gp.$$eval('#panel [data-city]', bs => bs.map(b => b.dataset.city)); assert.equal(ck[ck.indexOf('seoul') + 1], 'seoul-haechi', '서울 바로 아래 해치');
         assert.match(await gp.locator('#panel [data-city="seoul-haechi"]').innerText(), /서울 › 해치/, '랜드마크 줄 글');
-        assert.deepEqual(gv.errors, [], '생성기 화풍 콘솔'); checks += 11; await gv.ctx.close();
+        /* 우리 2안(2026-11-29) — 2안이 있는 사람은 설계 단계에 안 고르개(비우면 설계표가 고른 안), 고르면 화면 지시문 = 조립기의 그 안 */
+        await gp.goto(srv.base + '/prompt.html?card=honolulu&o=world&world=fantasy'); await gp.waitForSelector('.hchip');
+        const h1 = P.build(D, S, 'honolulu', 'fantasy', { style: DEF }), h2 = P.build(D, S, 'honolulu', 'fantasy', { style: DEF, variant: 2 });
+        assert.equal(await promptOf(gp), h1, '2안 있는 사람 — 기본은 설계표가 고른 안(1안)');
+        /* 설계 칩이 보이게 — 설계 줄 값을 저장값에 넣고 다시 연다(칩은 거친 단계 · 값이 있는 단계만) */
+        const seedLook = k => gp.evaluate(k => { const v = JSON.parse(localStorage.getItem('city_studio_v1') || '{}'); v.looks = Object.assign(v.looks || {}, { [k]: { params: {}, faceDesignOn: true, silhouetteOn: true, exposure: 'bold' } }); localStorage.setItem('city_studio_v1', JSON.stringify(v)); }, k);
+        await seedLook('honolulu|fantasy'); await gp.reload(); await gp.waitForSelector('.hchip');
+        await gp.locator('[data-open="design"]').first().click(); await gp.waitForSelector('#panel select[data-variant]');
+        await gp.selectOption('#panel select[data-variant]', '2'); assert.equal(await promptOf(gp), h2, '2안을 고르면 2안 지시문');
+        assert((await gp.locator('#panel .design-list').first().textContent()).includes(T.VOCAB_EN.hair_color[P.lookOf(P.card(D, 'honolulu'), 'fantasy', 2).silhouette.hair_color]), '설계 목록도 2안');
+        await gp.selectOption('#panel select[data-variant]', ''); assert.equal(await promptOf(gp), h1, '비우면 다시 고른 안');
+        await gp.goto(srv.base + '/prompt.html?card=seoul&o=world&world=fantasy'); await gp.waitForSelector('.hchip'); await seedLook('seoul|fantasy'); await gp.reload(); await gp.waitForSelector('.hchip'); await gp.locator('[data-open="design"]').first().click(); await gp.waitForSelector('#panel [data-lookcheck]');
+        assert.equal(await gp.locator('#panel select[data-variant]').count(), 0, '2안 없는 사람은 안 고르개가 없다');
+        assert.deepEqual(gv.errors, [], '생성기 화풍 콘솔'); checks += 16; await gv.ctx.close();
       }
 
       /* 도시 판 — 처음 오면 도시부터. 열 곳, 설계 미정은 누를 수 없다(2026-11-21 리우까지 열 곳이 다 설계돼 실제 표엔 미정이 없다 — 미정 칸은 아래에서 설계표를 가로채 리우를 {} 로 되돌려 본다) */
