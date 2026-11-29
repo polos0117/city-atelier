@@ -10,6 +10,9 @@
 
 
 
+## 2026-11-29 · claude · 도감 장면 풀이 — 사건 컷은 사건 이름
+- tools/casual-detail.cjs — 포켓몬공방에서 고친 같은 글로 맞춤(사용자 「사건이 있는 컷에 바닥에 앉기 같은 자세 설명이 들어가 있어 … 헷갈릴거 같아」): 사건 컷이면 하는 일 = 사건 이름, 시선 · 몸 방향 · 순간은 안 싣는다. 이 공방 표엔 사건(events)이 아직 없어 보이는 것은 그대로다.
+
 ## 2026-11-29 · claude · 등록 워크플로가 고른 안(look.pick)을 적는다
 - tools/city-design.py — picks [--check] [--repos <폴더>,…]: 그림 저장소 세계 그림 기록(records/<카드>/<세계>.<화풍>-ui.json)의 generation.design(ours2 → 2안, ours1 · gpt1 · gpt2 → 1안, 옛 ours · gpt_free 만 있는 기록은 안 셈 · 묶음 기록 variant)을 세계마다 가장 늦게 올린 것으로 look.pick 에. 2안 없는 사람에게 2안 기록이 오면 건너뛰고 알린다(사용자 「워크플로에서 자동으로 고치게해줘. gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」)
 - .github/workflows/register-images.yml — 「고른 안」 단계(picks --repos img-repo,img-repo-2 · 설계표 검사가 깨지면 설계표만 git checkout · continue-on-error), 되커밋에 data/city-design.json
