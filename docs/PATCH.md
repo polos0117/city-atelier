@@ -9,6 +9,9 @@
 
 
 
+## 2026-11-29 · claude · 이름 표 — 새 도시 열 곳 몫
+- tests/prompt-city.cjs — NAMES 에 암스테르담 · 부다페스트 · 세비야 · 하노이 · 오사카 · 자이푸르 · 뉴올리언스 · 밴쿠버 · 쿠스코 · 호놀룰루의 사람 · 상호 · 사원 · 정치 이름(설계 에이전트 보고, 흔한 낱말은 뺀 것으로 적어 둠). 도시 설계는 따로 들어온다
+
 ## 2026-11-29 · claude · 생성기 낱말 — 새 옷 특징 · 카메라 사유
 - lib/words.js — 2026-11-27 에 더한 옷 특징(allure · undies · heels · legwear · 그 앞의 underlayer)과 카메라 프레이밍 사유(why.frame)의 한글 낱말이 빠져 있었다(studio.feature.* · studio.why.frame — 새 도시 설계 에이전트가 screen 검사 「생성기 콘솔」 실패로 찾았다). words.js ?v= 올림
 
