@@ -6,7 +6,8 @@
    3. 옷 결 — 소재 +5 · 핏 +3 · 무늬 축(line color · 민무늬 무게 — 묶음에서 민무늬가 가장 많다 · 무늬 옷엔 축째 없음 · styleText 에 안 실림 · patternText)
    4. 옷 색 — 메탈릭 · 네온 · 더스티 · 딥 다크(구체 색이 있는 공방은 여섯씩, hue 는 hues 안)
    5. 인물 · 세계 사건(2026-11-30 — 이 공방은 그 여성의 도시 문화): 도시마다 도시 사건 다섯 이상(가운데 값 이상) · 새 줄은 꼴이 다 차고(주변 반응 world 까지) 그 도시 생활 장면에서만,
-      다른 도시 카드엔 안 걸림 · 계획기 묶음마다 도시 사건 꼭 한 장(2026-11-30 오후 「인물 사건은 필수로」 — 오전엔 한 장까지) · 같은 카드 세 세계가 서로 다른 도시 사건 · 묶음 규칙(check) 그대로 */
+      다른 도시 카드엔 안 걸림 · 계획기 묶음마다 도시 사건 꼭 한 장(2026-11-30 오후 「인물 사건은 필수로」 — 오전엔 한 장까지) · 같은 카드 세 세계가 서로 다른 도시 사건 · 묶음 규칙(check) 그대로
+   6. 개인 사건 늘리기(2026-11-30): 도시마다 도시 사건 여덟 이상 · 새 줄 도시마다 셋 · 종류 고루 · 사는 세계 모두에서 고를 수 있음 · 카드 × 세계 후보 여섯 이상 · 열쇠 겹침 0 */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), assert = require('node:assert/strict');
 const ROOT = path.resolve(__dirname, '..'), J = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -153,4 +154,32 @@ const out = {};
   out.city = cityEv.length + '(새 ' + fresh.length + ' · 도시마다 ' + sorted[0] + ' ~ ' + sorted[sorted.length - 1] + ' · 가운데 ' + med + ') · 묶음 ' + sets + ' 중 도시 사건 ' + withCity + '(한 장씩 · 새 ' + freshUsed + ')';
 }
 
-console.log('PASS 일상컷 확장: 사건 ' + out.events + '(종류 ' + out.kinds + ' — ' + out.byKind + ') · 틀 ' + out.tp + ' · 갈래 ' + out.branches + '(옷 ' + out.items + ' — ' + NEW_FAMS.map(k => k + ' ' + out[k]).join(' · ') + ') · 소재 ' + out.material + ' · 핏 ' + out.fit + ' · 무늬(400컷) ' + out.pattern + ' · 색 묶음 ' + out.colors + ' · 도시 사건 ' + out.city);
+/* 6. 개인 사건 늘리기(2026-11-30 사용자 「… 개인 사건부터 더 늘려줘.」) — 도시마다 도시 사건 다섯 → 여덟 이상. 묶음의 인물 사건은 그대로 한 장(TYPE_EVENT_MAX 1).
+   새 줄(5ae4b00 에 없던 도시 사건)은 도시마다 셋 이상 · 그 도시 카드가 사는 세계 모두(worlds 가 있으면 그 세계)에서 고를 수 있고(charEventCands) · 종류가 고루 ·
+   같은 도시의 글이 겹치지 않는다. 카드 98장(도시 + 랜드마크) × 세계 모두 고를 인물 사건 여섯 이상. 사건 열쇠는 표 전체에서 하나씩 */
+{
+  const { execFileSync } = require('node:child_process');
+  const C = require('../tools/casual-plan.cjs'), D = J('data/city-design.json'), CITIES = D.cities.map(c => c.key);
+  const keys = tree2.events.map(r => r.key);
+  assert.equal(new Set(keys).size, keys.length, '사건 열쇠 겹침 — ' + keys.filter((k, i) => keys.indexOf(k) !== i));
+  const cityEv = tree2.events.filter(r => r.types), per = Object.fromEntries(CITIES.map(k => [k, cityEv.filter(r => r.types.includes(k))]));
+  for (const k of CITIES) assert(per[k].length >= 8, k + ' 도시 사건 ' + per[k].length + ' (여덟 이상)');
+  let old = null; try { old = new Set(JSON.parse(execFileSync('git', ['show', '5ae4b00:data/casual-tree-v2.json'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 << 20 })).events.map(r => r.key)); } catch (e) { old = null; }
+  const fresh = cityEv.filter(r => !old || !old.has(r.key)), byKind = {};
+  if (old) { assert(fresh.length >= 135, '새 도시 사건 ' + fresh.length); for (const k of CITIES) assert(fresh.filter(r => r.types[0] === k).length >= 3, k + ' 새 도시 사건 셋 이상'); }
+  for (const r of fresh) byKind[r.kind] = (byKind[r.kind] || 0) + 1;
+  assert(Object.keys(byKind).length >= 10 && Math.max(...Object.values(byKind)) <= fresh.length * 0.25, '새 줄 종류가 고루 — ' + JSON.stringify(byKind));
+  for (const k of CITIES) { const en = per[k].map(r => r.en), ko = per[k].map(r => r.ko); assert(new Set(en).size === en.length && new Set(ko).size === ko.length, k + ' 같은 글 사건'); }
+  let cards = 0, minCands = Infinity;
+  for (const c of D.cities) for (const key of [c.key, ...(c.landmarks || []).map(l => c.key + '-' + l.key)]) {
+    const card = C.cardOf(key);
+    for (const wd of card.worlds) {
+      const cs = C.charEventCands({ ...card, world: wd }); cards++; minCands = Math.min(minCands, cs.length);
+      assert(cs.length >= 6, key + ' ' + wd + ' 고를 인물 사건 ' + cs.length + ' (여섯 이상)');
+      if (key === c.key) for (const r of fresh.filter(r => r.types[0] === c.key && (!r.worlds || r.worlds.includes(wd)))) assert(cs.includes(r.key), r.key + ' 는 ' + wd + ' 에서 고를 수 있다(장소 · 넓은 컷 · 금지 낱말)');
+    }
+  }
+  out.personal = '도시마다 ' + Math.min(...CITIES.map(k => per[k].length)) + ' 이상(새 ' + fresh.length + ' — ' + Object.keys(byKind).length + '종류) · 카드 × 세계 ' + cards + ' 모두 후보 ' + minCands + ' 이상';
+}
+
+console.log('PASS 일상컷 확장: 사건 ' + out.events + '(종류 ' + out.kinds + ' — ' + out.byKind + ') · 틀 ' + out.tp + ' · 갈래 ' + out.branches + '(옷 ' + out.items + ' — ' + NEW_FAMS.map(k => k + ' ' + out[k]).join(' · ') + ') · 소재 ' + out.material + ' · 핏 ' + out.fit + ' · 무늬(400컷) ' + out.pattern + ' · 색 묶음 ' + out.colors + ' · 도시 사건 ' + out.city + ' · 개인 사건 ' + out.personal);

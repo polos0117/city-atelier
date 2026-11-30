@@ -26718,6 +26718,61 @@
    ]
   },
   {
+   "key": "c_seoul_perfect_score",
+   "kind": "celebration",
+   "ko": "노래방에서 막 뜬 백 점",
+   "en": "she has just held the last high note and the room has burst into a fanfare for a perfect score — she is still gripping the microphone over her head, mouth wide, the tambourine flying out of her other hand",
+   "world": "her friends on the bench leap up shaking tambourines",
+   "exprs": [
+    "laughing_open",
+    "proud",
+    "playful"
+   ],
+   "types": [
+    "seoul"
+   ],
+   "places": [
+    "seoul_noraebang"
+   ]
+  },
+  {
+   "key": "c_seoul_pancake_flip",
+   "kind": "craft_fail",
+   "ko": "빈대떡 한 장 뒤집어 보라더니 반쯤 철판 밖으로",
+   "en": "the pancake stall auntie has let her flip one mung-bean pancake herself and it has just landed half off the sizzling griddle — she is frozen with the spatula raised, wincing",
+   "world": "the auntie laughs and slides it back with her own spatula",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "seoul"
+   ],
+   "places": [
+    "seoul_market_stall"
+   ]
+  },
+  {
+   "key": "c_seoul_tiny_bow",
+   "kind": "encounter",
+   "ko": "꼬마 한복 아가씨의 공손한 인사",
+   "en": "a little girl in her own tiny hanbok has just tugged at her sleeve and bowed to her like a princess — she is bowing back with her skirt held out, trying not to laugh",
+   "world": "the girl's parents beam from a few steps behind",
+   "exprs": [
+    "soft_smile",
+    "gentle",
+    "amused"
+   ],
+   "types": [
+    "seoul"
+   ],
+   "places": [
+    "seoul_hanbok_palace",
+    "seoul_hanok_yard"
+   ]
+  },
+  {
    "key": "c_tokyo_scramble_go",
    "kind": "rush",
    "ko": "신호가 바뀐 교차로의 사람 물결",
@@ -26811,6 +26866,60 @@
    ],
    "places": [
     "tokyo_jimbocho"
+   ]
+  },
+  {
+   "key": "c_tokyo_spot_guarded",
+   "kind": "seasonal",
+   "ko": "새벽부터 맡아 둔 꽃놀이 자리에 친구들 도착",
+   "en": "her friends have finally arrived at the blossom-viewing spot she has guarded alone since dawn — she is up on her knees in the middle of the big empty mat, waving both arms over her head",
+   "world": "her friends hurry toward her under the trees, holding up boxed lunches",
+   "exprs": [
+    "relieved",
+    "laughing",
+    "proud"
+   ],
+   "types": [
+    "tokyo"
+   ],
+   "places": [
+    "tokyo_sumida_hanami"
+   ]
+  },
+  {
+   "key": "c_tokyo_seared_tuna",
+   "kind": "encounter",
+   "ko": "눈앞에서 불에 그을려 건넨 참치 꼬치",
+   "en": "the stall keeper has just seared a skewer of fatty tuna over the flame and handed it straight to her — she has taken the first bite and closed her eyes, cheeks full, one hand pressed to her heart",
+   "world": "the stall keeper folds his arms and nods, already searing the next one",
+   "exprs": [
+    "soft_smile",
+    "surprised",
+    "gentle"
+   ],
+   "types": [
+    "tokyo"
+   ],
+   "places": [
+    "tokyo_tsukiji_outer"
+   ]
+  },
+  {
+   "key": "c_tokyo_last_stool",
+   "kind": "challenge",
+   "ko": "일곱 자리 술집의 마지막 한 자리 비집고 앉기",
+   "en": "the tiny bar has only seven stools and she has just squeezed onto the last one — knees tucked, elbows in, her bag hugged to her chest, the bartender already sliding a glass toward her",
+   "world": "the six regulars shuffle their stools an inch to make room",
+   "exprs": [
+    "amused",
+    "flustered",
+    "playful"
+   ],
+   "types": [
+    "tokyo"
+   ],
+   "places": [
+    "tokyo_golden_gai"
    ]
   },
   {
@@ -26916,6 +27025,60 @@
    ]
   },
   {
+   "key": "c_newyork_stray_sock",
+   "kind": "mishap",
+   "ko": "빨래 더미에 붙어 나온 남의 빨간 양말",
+   "en": "she has just pulled her warm washing out of the drum and a stranger's single bright red sock is clinging to the front of her sweater — she is holding it up between two fingers, eyebrows raised",
+   "world": "the man at the next folding table recognises his sock and sheepishly holds out a hand",
+   "exprs": [
+    "amused",
+    "unimpressed",
+    "laughing"
+   ],
+   "types": [
+    "newyork"
+   ],
+   "places": [
+    "newyork_laundromat"
+   ]
+  },
+  {
+   "key": "c_newyork_places_call",
+   "kind": "rush",
+   "ko": "「자리로!」 소리에 구두 한 짝 신으며 립스틱",
+   "en": "the stage manager has just called places down the corridor — she is hopping on one foot into her second shoe while dabbing on lipstick in the bulb-ringed mirror",
+   "world": "the other performers pour out of the dressing room behind her",
+   "exprs": [
+    "determined",
+    "flustered",
+    "focused"
+   ],
+   "types": [
+    "newyork"
+   ],
+   "places": [
+    "newyork_theatre_backstage"
+   ]
+  },
+  {
+   "key": "c_newyork_stair_toast",
+   "kind": "romance",
+   "ko": "골목 건너 비상계단에서 건배를 청한 이웃",
+   "en": "the neighbour on the iron stair across the narrow gap has just raised his glass of iced tea to her — she is lifting her own glass back, chin on her knee, pink in the hot night air",
+   "world": "a cat on the landing above turns to watch the two of them",
+   "exprs": [
+    "flustered",
+    "soft_smile",
+    "half_smile"
+   ],
+   "types": [
+    "newyork"
+   ],
+   "places": [
+    "newyork_fire_stair_night"
+   ]
+  },
+  {
    "key": "c_rome_coin_toss",
    "kind": "challenge",
    "ko": "분수에 등 돌리고 동전 던지기",
@@ -27010,6 +27173,60 @@
    ]
   },
   {
+   "key": "c_rome_second_helping",
+   "kind": "encounter",
+   "ko": "안 시켰는데 또 수북이 얹어 준 파스타",
+   "en": "the owner's grandmother has just piled a second, uninvited helping of pasta onto her plate — she is holding up both hands in protest, laughing, the fork still in one of them",
+   "world": "the next table nods knowingly — nobody ever refuses",
+   "exprs": [
+    "laughing",
+    "flustered",
+    "gentle"
+   ],
+   "types": [
+    "rome"
+   ],
+   "places": [
+    "rome_trattoria_night"
+   ]
+  },
+  {
+   "key": "c_rome_gold_hush",
+   "kind": "stillness",
+   "ko": "지붕들이 금빛으로 물들자 조용해진 옥상",
+   "en": "the sunset has just turned every dome on the skyline to gold and the whole rooftop terrace has gone quiet — she is standing at the railing with her drink forgotten in her hand, lips parted",
+   "world": "the other guests lower their glasses and stare out too",
+   "exprs": [
+    "wistful",
+    "calm",
+    "surprised"
+   ],
+   "types": [
+    "rome"
+   ],
+   "places": [
+    "rome_rooftop_aperitivo"
+   ]
+  },
+  {
+   "key": "c_rome_haggle_heart",
+   "kind": "challenge",
+   "ko": "값을 깎자 가슴을 움켜쥐는 시장 상인",
+   "en": "she has just named her price for a crate of artichokes and the vendor has clutched his heart and staggered back as if wounded — she is holding her ground, arms folded, fighting a grin",
+   "world": "the vendors at the next stalls chime in, taking sides",
+   "exprs": [
+    "knowing_smirk",
+    "determined",
+    "amused"
+   ],
+   "types": [
+    "rome"
+   ],
+   "places": [
+    "rome_campo_market"
+   ]
+  },
+  {
    "key": "c_paris_pigeon_baguette",
    "kind": "encounter",
    "ko": "바게트를 끼고 걷다 날아오른 비둘기 떼",
@@ -27099,6 +27316,61 @@
    ],
    "places": [
     "paris_flower_market"
+   ]
+  },
+  {
+   "key": "c_paris_cork_arc",
+   "kind": "celebration",
+   "ko": "피크닉 병마개가 펑 하고 날아간 순간",
+   "en": "the cork has just shot out of the bottle with a pop and is sailing over the picnic blanket — she is holding the foaming bottle out at arm's length, shrieking with laughter",
+   "world": "the picnickers on the next blanket cheer and hold out their cups",
+   "exprs": [
+    "laughing_open",
+    "surprised",
+    "playful"
+   ],
+   "types": [
+    "paris"
+   ],
+   "places": [
+    "paris_champ_picnic",
+    "paris_river_beach"
+   ]
+  },
+  {
+   "key": "c_paris_paper_plane",
+   "kind": "romance",
+   "ko": "건너편 창에서 날아든 쪽지 종이비행기",
+   "en": "a paper plane has just sailed in through her dormer window from the window across the narrow street — she has caught it and is unfolding the note on the sill, biting back a smile",
+   "world": "across the street a curtain twitches shut",
+   "exprs": [
+    "flustered",
+    "soft_smile",
+    "curious"
+   ],
+   "types": [
+    "paris"
+   ],
+   "places": [
+    "paris_garret_room"
+   ]
+  },
+  {
+   "key": "c_paris_bridge_wave",
+   "kind": "encounter",
+   "ko": "다리 위 사람들이 유람선에 손 흔들기",
+   "en": "the boat is sliding under a stone bridge and everyone leaning on the parapet is waving down — she has twisted round on the deck, waving back with both arms",
+   "world": "people along the bridge wave their hats and scarves down at the boat",
+   "exprs": [
+    "laughing",
+    "soft_smile",
+    "playful"
+   ],
+   "types": [
+    "paris"
+   ],
+   "places": [
+    "paris_seine_cruise"
    ]
   },
   {
@@ -27198,6 +27470,66 @@
    ]
   },
   {
+   "key": "c_london_basket_lift",
+   "kind": "discovery",
+   "ko": "끓는 기름에서 막 건진 황금빛 생선튀김",
+   "en": "the fryer has just lifted a basket of golden battered fish out of the bubbling oil right in front of her — she is leaning over the counter, wide-eyed, already reaching for the salt",
+   "world": "the queue behind her leans in to look",
+   "exprs": [
+    "curious",
+    "surprised",
+    "soft_smile"
+   ],
+   "types": [
+    "london"
+   ],
+   "places": [
+    "london_fish_chips"
+   ]
+  },
+  {
+   "key": "c_london_busker_song",
+   "kind": "encounter",
+   "ko": "굴 속 거리 악사가 시작한 내 노래",
+   "en": "the busker at the foot of the tunnel has just struck up her favourite song as she passes — she has stopped mid-stride and turned back, dropping a coin into his open case",
+   "world": "commuters stream around her on both sides",
+   "exprs": [
+    "soft_smile",
+    "nostalgic",
+    "surprised"
+   ],
+   "types": [
+    "london"
+   ],
+   "places": [
+    "london_tube_commute"
+   ]
+  },
+  {
+   "key": "c_london_sparkler_name",
+   "kind": "seasonal",
+   "ko": "불꽃놀이 밤 현관 계단에서 불꽃막대로 이름 쓰기",
+   "en": "on bonfire night she is standing on the front steps writing her name in the air with a fizzing sparkler, the glowing letters trailing behind her hand",
+   "world": "the neighbourhood children on the next steps write their own names beside hers",
+   "exprs": [
+    "playful",
+    "laughing",
+    "soft_smile"
+   ],
+   "types": [
+    "london"
+   ],
+   "places": [
+    "london_terrace_step"
+   ],
+   "times": [
+    "",
+    "commute_pm",
+    "night_out",
+    "past_midnight"
+   ]
+  },
+  {
    "key": "c_beijing_square_dance",
    "kind": "festival",
    "ko": "공원 광장춤 줄에 끼어들기",
@@ -27291,6 +27623,61 @@
    ],
    "places": [
     "beijing_tanghulu_lane"
+   ]
+  },
+  {
+   "key": "c_beijing_mask_paint",
+   "kind": "encounter",
+   "ko": "분장사가 반쪽 얼굴에 그려 준 경극 검보",
+   "en": "the opera make-up artist has just painted half her face in a bold red-and-white mask and handed her the mirror — she is turning her head from side to side, delighted",
+   "world": "the actors at the dressing tables turn to admire it",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "curious"
+   ],
+   "types": [
+    "beijing"
+   ],
+   "places": [
+    "beijing_opera_backstage"
+   ]
+  },
+  {
+   "key": "c_beijing_lost_slice",
+   "kind": "mishap",
+   "ko": "끓는 냄비 속으로 놓쳐 버린 얇은 양고기",
+   "en": "she has just let go of a paper-thin slice of mutton in the boiling broth and it has vanished — she is fishing around the bubbling ring of the pot with her chopsticks, peering in",
+   "world": "her friends dive in with their own chopsticks to help the rescue",
+   "exprs": [
+    "flustered",
+    "focused",
+    "laughing"
+   ],
+   "types": [
+    "beijing"
+   ],
+   "places": [
+    "beijing_mutton_hotpot"
+   ]
+  },
+  {
+   "key": "c_beijing_whistle_flock",
+   "kind": "discovery",
+   "ko": "안마당 위로 휘파람 소리 내며 도는 비둘기 떼",
+   "en": "the old neighbour has just released his pigeons and the flock is wheeling over the courtyard with whistles on their tails — she has tipped her head right back, one hand shading her eyes, listening",
+   "world": "the old man on the wall below smiles up at his birds",
+   "exprs": [
+    "curious",
+    "soft_smile",
+    "calm"
+   ],
+   "types": [
+    "beijing"
+   ],
+   "places": [
+    "beijing_siheyuan_courtyard",
+    "beijing_hutong_pedicab"
    ]
   },
   {
@@ -27389,6 +27776,60 @@
    ]
   },
   {
+   "key": "c_istanbul_no_room",
+   "kind": "challenge",
+   "ko": "서른 접시 아침상에 찻잔 둘 자리가 없다",
+   "en": "the waiter has just set down the last of thirty tiny breakfast dishes and there is no room left on the table — she is holding her tea glass up in the air, looking for one free inch",
+   "world": "the waiter squeezes in one more plate of honeycomb anyway",
+   "exprs": [
+    "amused",
+    "laughing",
+    "curious"
+   ],
+   "types": [
+    "istanbul"
+   ],
+   "places": [
+    "istanbul_kahvalti"
+   ]
+  },
+  {
+   "key": "c_istanbul_foam_cloud",
+   "kind": "encounter",
+   "ko": "목욕탕 때밀이가 부풀려 덮어 준 비누 거품 구름",
+   "en": "the bath attendant has just squeezed a huge cloud of soap foam out of a cloth bag over her — she is buried in bubbles up to the chin on the warm marble, laughing",
+   "world": "the women on the marble slab beside her laugh along",
+   "exprs": [
+    "laughing",
+    "surprised",
+    "calm"
+   ],
+   "types": [
+    "istanbul"
+   ],
+   "places": [
+    "istanbul_hammam"
+   ]
+  },
+  {
+   "key": "c_istanbul_same_lamp",
+   "kind": "breakdown",
+   "ko": "지붕 시장 미로에서 세 번째 같은 등불 가게",
+   "en": "she has lost her way in the covered lanes for the third time and has just come out in front of the same lamp shop again — she is standing with her map upside down, staring",
+   "world": "the lamp seller recognises her and waves",
+   "exprs": [
+    "mildly_annoyed",
+    "laughing",
+    "flustered"
+   ],
+   "types": [
+    "istanbul"
+   ],
+   "places": [
+    "istanbul_grand_bazaar"
+   ]
+  },
+  {
    "key": "c_cairo_felucca_tack",
    "kind": "challenge",
    "ko": "돛배가 방향을 틀며 넘어오는 돛",
@@ -27484,6 +27925,61 @@
    ],
    "places": [
     "cairo_koshary_shop"
+   ]
+  },
+  {
+   "key": "c_cairo_dice_throw",
+   "kind": "challenge",
+   "ko": "찻집 할아버지가 청한 주사위 놀이 한 판",
+   "en": "the old man at the café has just slapped down his last piece and challenged her to roll — she is shaking the dice in her cupped hands with her eyes squeezed shut",
+   "world": "the regulars crowd around the board and hold their breath",
+   "exprs": [
+    "determined",
+    "playful",
+    "focused"
+   ],
+   "types": [
+    "cairo"
+   ],
+   "places": [
+    "cairo_ahwa_tea"
+   ]
+  },
+  {
+   "key": "c_cairo_sand_veil",
+   "kind": "weather",
+   "ko": "모래 둔덕을 훑고 가는 뜨거운 사막 바람",
+   "en": "a warm desert gust has just swept a veil of sand across the dune — she is turning her face away with her scarf drawn over her nose, hair streaming sideways",
+   "world": "the camel man beside her pulls his own headcloth tight",
+   "exprs": [
+    "determined",
+    "surprised",
+    "mildly_annoyed"
+   ],
+   "types": [
+    "cairo"
+   ],
+   "places": [
+    "cairo_giza_sunset"
+   ]
+  },
+  {
+   "key": "c_cairo_party_boat",
+   "kind": "festival",
+   "ko": "음악을 쏟으며 다가온 꽃등 배",
+   "en": "a gaudy, lantern-strung party boat has just drawn up to the riverside wall with music blaring — its passengers are waving her aboard and she is laughing, one foot already lifted",
+   "world": "the passengers on deck clap to the beat and beckon",
+   "exprs": [
+    "laughing",
+    "playful",
+    "surprised"
+   ],
+   "types": [
+    "cairo"
+   ],
+   "places": [
+    "cairo_corniche_walk",
+    "cairo_felucca_sunset"
    ]
   },
   {
@@ -27586,6 +28082,60 @@
    ]
   },
   {
+   "key": "c_rio_goal_roar",
+   "kind": "celebration",
+   "ko": "골이 터지자 동네 술집 전체가 들고 일어난 순간",
+   "en": "a goal has just been shouted out from the match the whole corner bar is following and the place has erupted — she has leapt off her stool with both fists in the air, hugging a stranger",
+   "world": "everyone at the counter jumps up roaring",
+   "exprs": [
+    "laughing_open",
+    "proud",
+    "surprised"
+   ],
+   "types": [
+    "rio"
+   ],
+   "places": [
+    "rio_botequim"
+   ]
+  },
+  {
+   "key": "c_rio_skate_wobble",
+   "kind": "mishap",
+   "ko": "처음 신은 롤러스케이트에 팔 휘젓기",
+   "en": "she has just pushed off on borrowed roller skates for the first time and is windmilling both arms, knees bent, about to sit down hard on the seaside road",
+   "world": "a kid on a bike swerves around her, grinning",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "rio"
+   ],
+   "places": [
+    "rio_sunday_beach_road"
+   ]
+  },
+  {
+   "key": "c_rio_palm_lookup",
+   "kind": "discovery",
+   "ko": "끝없이 늘어선 야자 기둥을 올려다보기",
+   "en": "she has just stopped dead in the long avenue of royal palms and tipped her head all the way back — the smooth grey trunks run up and up into the sky and she is turning slowly on the spot",
+   "world": "other strollers stop to look up too",
+   "exprs": [
+    "curious",
+    "surprised",
+    "calm"
+   ],
+   "types": [
+    "rio"
+   ],
+   "places": [
+    "rio_botanical_palms"
+   ]
+  },
+  {
    "key": "c_busan_octopus_grab",
    "kind": "mishap",
    "ko": "함지박에서 기어 나와 손목을 감은 낙지",
@@ -27682,6 +28232,61 @@
    ]
   },
   {
+   "key": "c_busan_noodle_endless",
+   "kind": "challenge",
+   "ko": "끝없이 딸려 나오는 차가운 밀면 한 젓가락",
+   "en": "she has just tried to slurp her icy wheat noodles in one go and they keep on coming — chopsticks raised high, cheeks puffed, the noodles still trailing down into the bowl",
+   "world": "the server at the next table watches, impressed",
+   "exprs": [
+    "determined",
+    "laughing",
+    "playful"
+   ],
+   "types": [
+    "busan"
+   ],
+   "places": [
+    "busan_milmyeon_lunch"
+   ]
+  },
+  {
+   "key": "c_busan_last_stamp",
+   "kind": "celebration",
+   "ko": "산비탈 골목 지도의 마지막 도장",
+   "en": "she has climbed the last steep stair of the hillside lanes and has just thumped the final stamp onto her map — she is holding it up against the painted houses, triumphant",
+   "world": "the old lady at the corner shop claps for her",
+   "exprs": [
+    "proud",
+    "laughing",
+    "relieved"
+   ],
+   "types": [
+    "busan"
+   ],
+   "places": [
+    "busan_gamcheon_alley",
+    "busan_huinnyeoul_walk"
+   ]
+  },
+  {
+   "key": "c_busan_back_scrub",
+   "kind": "encounter",
+   "ko": "목욕탕 할머니가 등 밀어 주겠다며 걷어붙인 소매",
+   "en": "a grandmother in the hot spring bath has just offered to scrub her back and is already pulling on the rough scrub mitt — she is sitting wrapped in her towel, half startled and half touched",
+   "world": "the women in the bath nod approvingly",
+   "exprs": [
+    "surprised",
+    "gentle",
+    "flustered"
+   ],
+   "types": [
+    "busan"
+   ],
+   "places": [
+    "busan_dongnae_spa"
+   ]
+  },
+  {
    "key": "c_bangkok_water_ambush",
    "kind": "festival",
    "ko": "물 축제의 물바가지 기습",
@@ -27771,6 +28376,60 @@
    ],
    "places": [
     "bangkok_canal_boat",
+    "bangkok_express_boat"
+   ]
+  },
+  {
+   "key": "c_bangkok_corner_swing",
+   "kind": "rush",
+   "ko": "골목을 휙 꺾는 삼륜 택시 뒷자리",
+   "en": "the driver has just swung the three-wheeled taxi around a corner at full tilt — she is clutching the roof bar with both hands, laughing, her hair whipping across her face",
+   "world": "the driver glances back over his shoulder with a big grin",
+   "exprs": [
+    "laughing_open",
+    "surprised",
+    "playful"
+   ],
+   "types": [
+    "bangkok"
+   ],
+   "places": [
+    "bangkok_tuktuk_ride"
+   ]
+  },
+  {
+   "key": "c_bangkok_garland_slip",
+   "kind": "craft_fail",
+   "ko": "처음 꿴 재스민 꽃줄에서 쏟아진 꽃망울",
+   "en": "the flower seller has let her try threading a jasmine garland and the thread has just slipped out the far end — a little rain of white buds is scattering across her lap",
+   "world": "the seller laughs and holds up her own perfect garland",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "bangkok"
+   ],
+   "places": [
+    "bangkok_flower_market"
+   ]
+  },
+  {
+   "key": "c_bangkok_ticket_rattle",
+   "kind": "encounter",
+   "ko": "귓가에서 찰캉찰캉 울린 배 차장의 쇠 표통",
+   "en": "the boat conductor has just rattled her long metal ticket tube right beside her ear — she has jumped and is fumbling coins out of her purse, laughing",
+   "world": "the conductor waits with her hand out, grinning",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "flustered"
+   ],
+   "types": [
+    "bangkok"
+   ],
+   "places": [
     "bangkok_express_boat"
    ]
   },
@@ -27872,6 +28531,60 @@
    ]
   },
   {
+   "key": "c_barcelona_ham_slice",
+   "kind": "encounter",
+   "ko": "칼끝에 얹어 내민 얇은 햄 한 장",
+   "en": "the ham carver has just held out a translucent slice on the tip of his long knife — she is leaning in to take it with her fingertips, eyes wide at how thin it is",
+   "world": "the carver taps his heart, already slicing the next",
+   "exprs": [
+    "curious",
+    "soft_smile",
+    "surprised"
+   ],
+   "types": [
+    "barcelona"
+   ],
+   "places": [
+    "barcelona_boqueria"
+   ]
+  },
+  {
+   "key": "c_barcelona_heart_tile",
+   "kind": "discovery",
+   "ko": "구불구불 모자이크 벤치에서 찾은 하트 조각",
+   "en": "she has just found one tiny heart-shaped piece among the thousands of broken tiles on the curving mosaic bench — she is pointing at it with one finger, mouth open",
+   "world": "the friend beside her leans in to look",
+   "exprs": [
+    "surprised",
+    "soft_smile",
+    "curious"
+   ],
+   "types": [
+    "barcelona"
+   ],
+   "places": [
+    "barcelona_park_terrace"
+   ]
+  },
+  {
+   "key": "c_barcelona_siesta_square",
+   "kind": "stillness",
+   "ko": "낮잠 시간 아무도 없는 작은 돌 광장",
+   "en": "she has turned a corner into a tiny stone square at siesta hour and found it completely empty — only a dripping fountain and shuttered windows — she has stopped in the middle, listening",
+   "world": "a cat on a doorstep opens one eye at her",
+   "exprs": [
+    "calm",
+    "wistful",
+    "curious"
+   ],
+   "types": [
+    "barcelona"
+   ],
+   "places": [
+    "barcelona_gothic_lanes"
+   ]
+  },
+  {
    "key": "c_sydney_ibis_snatch",
    "kind": "encounter",
    "ko": "바비큐 소시지를 채 간 따오기",
@@ -27963,6 +28676,61 @@
    "places": [
     "sydney_terrace_balcony",
     "sydney_flat_white"
+   ]
+  },
+  {
+   "key": "c_sydney_milk_fern",
+   "kind": "discovery",
+   "ko": "커피 거품에 그려 준 고사리 잎",
+   "en": "the barista has just slid her coffee across the counter with a perfect fern drawn in the milk foam — she is holding the cup up at eye level, admiring it before the first sip",
+   "world": "the barista leans on the counter, pleased with himself",
+   "exprs": [
+    "soft_smile",
+    "curious",
+    "gentle"
+   ],
+   "types": [
+    "sydney"
+   ],
+   "places": [
+    "sydney_flat_white"
+   ]
+  },
+  {
+   "key": "c_sydney_whale_spout",
+   "kind": "encounter",
+   "ko": "벼랑 너머 바다에서 솟은 고래 물기둥",
+   "en": "a whale has just blown a tall spout out past the cliffs — she has spun round on the coastal path, pointing out to sea and shouting",
+   "world": "walkers on the clifftop path stop and point too",
+   "exprs": [
+    "surprised",
+    "laughing_open",
+    "curious"
+   ],
+   "types": [
+    "sydney"
+   ],
+   "places": [
+    "sydney_coastal_walk",
+    "sydney_manly_ferry"
+   ]
+  },
+  {
+   "key": "c_sydney_shadow_vine",
+   "kind": "festival",
+   "ko": "빛 그림에 비친 내 그림자가 꽃 덩굴로",
+   "en": "her own shadow has just been caught by the light projection on the wall and has burst into a giant flowering vine — she is raising her arms to make it bloom bigger",
+   "world": "the crowd around her laughs and tries it with their own shadows",
+   "exprs": [
+    "laughing",
+    "playful",
+    "surprised"
+   ],
+   "types": [
+    "sydney"
+   ],
+   "places": [
+    "sydney_vivid_lights"
    ]
   },
   {
@@ -28061,6 +28829,60 @@
    "places": [
     "mexicocity_tianguis",
     "mexicocity_coyoacan"
+   ]
+  },
+  {
+   "key": "c_mexicocity_tamal_roll",
+   "kind": "discovery",
+   "ko": "빵 속에 통째로 끼워 준 타말",
+   "en": "the vendor has just tucked a whole steaming tamal inside a bread roll for her — she is holding up the doubled-up sandwich in both hands, staring at it in delight",
+   "world": "the commuters queuing behind her grin and order the same",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "curious"
+   ],
+   "types": [
+    "mexicocity"
+   ],
+   "places": [
+    "mexicocity_tamales"
+   ]
+  },
+  {
+   "key": "c_mexicocity_boat_spin",
+   "kind": "mishap",
+   "ko": "노가 엇갈려 제자리에서 빙빙 도는 보트",
+   "en": "her two oars keep pulling opposite ways and the little rowboat has started spinning in a slow circle in the middle of the lake — she is gripping the oars, laughing helplessly",
+   "world": "the family in the next boat laughs and points",
+   "exprs": [
+    "laughing",
+    "flustered",
+    "mildly_annoyed"
+   ],
+   "types": [
+    "mexicocity"
+   ],
+   "places": [
+    "mexicocity_chapultepec"
+   ]
+  },
+  {
+   "key": "c_mexicocity_first_pulque",
+   "kind": "challenge",
+   "ko": "처음 받아 든 걸쭉한 하얀 풀케",
+   "en": "the barkeep has just handed her a tall glass of thick white pulque and she is taking her first brave sip, eyes squeezed shut, the green glass held at arm's length",
+   "world": "the regulars along the bar wait for her verdict",
+   "exprs": [
+    "determined",
+    "flustered",
+    "curious"
+   ],
+   "types": [
+    "mexicocity"
+   ],
+   "places": [
+    "mexicocity_pulqueria"
    ]
   },
   {
@@ -28166,6 +28988,60 @@
    ]
   },
   {
+   "key": "c_daejeon_water_rocket",
+   "kind": "discovery",
+   "ko": "잔디밭에서 날아오른 물 로켓",
+   "en": "a student's homemade water rocket has just whooshed up off the lawn trailing a spray of water — she has ducked with her lunch in her lap, turning to watch it arc overhead",
+   "world": "the students on the grass cheer as it climbs",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "curious"
+   ],
+   "types": [
+    "daejeon"
+   ],
+   "places": [
+    "daejeon_science_campus"
+   ]
+  },
+  {
+   "key": "c_daejeon_spicy_hit",
+   "kind": "challenge",
+   "ko": "두부두루치기 매운맛에 손부채",
+   "en": "the spicy red sauce of the braised tofu has just hit her — she is fanning her mouth with one hand, eyes watering, still determined to finish the bite",
+   "world": "the owner slides over a jug of cold water, grinning",
+   "exprs": [
+    "determined",
+    "flustered",
+    "laughing"
+   ],
+   "types": [
+    "daejeon"
+   ],
+   "places": [
+    "daejeon_tofu_duruchigi"
+   ]
+  },
+  {
+   "key": "c_daejeon_extra_handful",
+   "kind": "encounter",
+   "ko": "시장 할머니가 봉지에 더 넣어 준 떡 한 줌",
+   "en": "the old lady at the market stall has just slipped an extra handful of rice cakes into her bag with a wink — she is trying to refuse, laughing, as the bag gets heavier",
+   "world": "the lady waves her off as if to say it is nothing",
+   "exprs": [
+    "laughing",
+    "gentle",
+    "flustered"
+   ],
+   "types": [
+    "daejeon"
+   ],
+   "places": [
+    "daejeon_jungang_market"
+   ]
+  },
+  {
    "key": "c_venice_high_water",
    "kind": "weather",
    "ko": "광장에 차오른 물 — 높은 발판으로 뛰기",
@@ -28252,6 +29128,60 @@
    ],
    "places": [
     "venice_rialto_market"
+   ]
+  },
+  {
+   "key": "c_venice_bump_steady",
+   "kind": "romance",
+   "ko": "수상 버스가 부두에 쿵 — 낯선 이가 잡아 준 팔꿈치",
+   "en": "the water bus has just bumped against the floating landing and she has stumbled — a stranger's hand has caught her elbow, only his sleeve in the frame, and she is looking up with pink cheeks",
+   "world": "the deckhand throws the rope over the post without looking up",
+   "exprs": [
+    "flustered",
+    "surprised",
+    "soft_smile"
+   ],
+   "types": [
+    "venice"
+   ],
+   "places": [
+    "venice_vaporetto"
+   ]
+  },
+  {
+   "key": "c_venice_colour_vanish",
+   "kind": "prank",
+   "ko": "옷 색이 꼭 같은 집 앞에서 사라지는 척",
+   "en": "she has found a house painted exactly the colour of her dress and is pressed flat against its wall, pretending to vanish into it, one eye open to check",
+   "world": "a lady at the window above laughs and shakes out her rug",
+   "exprs": [
+    "mischievous",
+    "playful",
+    "laughing"
+   ],
+   "types": [
+    "venice"
+   ],
+   "places": [
+    "venice_burano"
+   ]
+  },
+  {
+   "key": "c_venice_mistaken_art",
+   "kind": "encounter",
+   "ko": "설치 작품 앞에 너무 오래 서 있다 작품으로 오해받기",
+   "en": "she has stood still so long in front of a strange installation that a visitor has just bent down to read the label at her feet — she is trying very hard not to move or laugh",
+   "world": "the visitor squints from the label to her and back",
+   "exprs": [
+    "mischievous",
+    "amused",
+    "serious"
+   ],
+   "types": [
+    "venice"
+   ],
+   "places": [
+    "venice_biennale"
    ]
   },
   {
@@ -28344,6 +29274,60 @@
    ],
    "places": [
     "prague_crystal_shop"
+   ]
+  },
+  {
+   "key": "c_prague_board_pop",
+   "kind": "challenge",
+   "ko": "발밑까지 굴러온 스케이트보드를 탁 차올려 잡기",
+   "en": "a skater's board has just shot away down the slope and rolled to her feet — she has stamped on its tail and popped it up into her hand like a pro",
+   "world": "the skaters on the ramp whoop and bang their boards",
+   "exprs": [
+    "confident",
+    "smug",
+    "surprised"
+   ],
+   "types": [
+    "prague"
+   ],
+   "places": [
+    "prague_letna_skate"
+   ]
+  },
+  {
+   "key": "c_prague_orange_roll",
+   "kind": "mishap",
+   "ko": "트램이 덜컹하자 복도로 굴러간 오렌지들",
+   "en": "the tram has just jolted round a bend and the oranges from her shopping bag are rolling down the aisle — she is clinging to a strap with one hand and grabbing after them with the other",
+   "world": "the passengers chase the rolling oranges under the seats",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "prague"
+   ],
+   "places": [
+    "prague_tram_ride"
+   ]
+  },
+  {
+   "key": "c_prague_long_stair",
+   "kind": "rush",
+   "ko": "끝없이 긴 내려가는 계단 아래로 들어오는 열차 소리",
+   "en": "she can hear the train pulling in far below and is hurrying down the endless, steep moving stairway, one hand on the rail and her coat flying",
+   "world": "the riders standing on the other side lean aside to let her pass",
+   "exprs": [
+    "determined",
+    "flustered",
+    "focused"
+   ],
+   "types": [
+    "prague"
+   ],
+   "places": [
+    "prague_metro_ride"
    ]
   },
   {
@@ -28442,6 +29426,60 @@
    ]
   },
   {
+   "key": "c_dubai_three_hats",
+   "kind": "festival",
+   "ko": "나라관마다 써 본 모자를 한꺼번에 셋",
+   "en": "she has tried on a hat at every pavilion of the night fair and is now wearing three at once, stacked, laughing as the top one wobbles",
+   "world": "the stall keeper holds out a fourth",
+   "exprs": [
+    "laughing",
+    "playful",
+    "proud"
+   ],
+   "types": [
+    "dubai"
+   ],
+   "places": [
+    "dubai_global_village"
+   ]
+  },
+  {
+   "key": "c_dubai_tower_draught",
+   "kind": "weather",
+   "ko": "바람탑 아래로 내려오는 시원한 바람",
+   "en": "she has just stepped under the old wind tower and a cool draught pouring down from it has lifted her hair and scarf in the hot afternoon — she has closed her eyes, arms out",
+   "world": "an old man resting beneath the tower nods as if to say \"see?\"",
+   "exprs": [
+    "relieved",
+    "calm",
+    "soft_smile"
+   ],
+   "types": [
+    "dubai"
+   ],
+   "places": [
+    "dubai_windtower_lanes"
+   ]
+  },
+  {
+   "key": "c_dubai_hot_sand",
+   "kind": "mishap",
+   "ko": "불처럼 뜨거운 모래 위를 까치발로 뛰기",
+   "en": "the sand has turned out to be scorching and she is hopping toward the water on tiptoe, sandals in one hand, yelping at each step",
+   "world": "a child hops past her doing exactly the same",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "dubai"
+   ],
+   "places": [
+    "dubai_jumeirah_beach"
+   ]
+  },
+  {
    "key": "c_hongkong_cart_chase",
    "kind": "rush",
    "ko": "멀어지는 딤섬 수레 부르기",
@@ -28531,6 +29569,60 @@
    ],
    "places": [
     "hongkong_harbour_ferry"
+   ]
+  },
+  {
+   "key": "c_hongkong_riddle_solved",
+   "kind": "celebration",
+   "ko": "등불에 달린 수수께끼를 풀어 낸 순간",
+   "en": "she has just solved the riddle written on a lantern tag and is waving the paper slip over her head, the glowing lanterns all around her",
+   "world": "the volunteer at the prize table claps and holds out a mooncake",
+   "exprs": [
+    "proud",
+    "laughing",
+    "playful"
+   ],
+   "types": [
+    "hongkong"
+   ],
+   "places": [
+    "hongkong_lantern_fair"
+   ]
+  },
+  {
+   "key": "c_hongkong_wrong_way",
+   "kind": "breakdown",
+   "ko": "방향이 바뀌어 거꾸로 도는 긴 언덕 에스컬레이터",
+   "en": "the long outdoor moving stairway has just switched direction for the morning and is now running the wrong way — she is standing at the bottom, then starting to trudge up the steps beside it",
+   "world": "a delivery man with a trolley shrugs at her in sympathy",
+   "exprs": [
+    "mildly_annoyed",
+    "exhausted",
+    "amused"
+   ],
+   "types": [
+    "hongkong"
+   ],
+   "places": [
+    "hongkong_hillside_escalator"
+   ]
+  },
+  {
+   "key": "c_hongkong_glider_low",
+   "kind": "discovery",
+   "ko": "능선 바로 위를 낮게 스쳐 간 패러글라이더",
+   "en": "a paraglider has just swept low over the grassy ridge right above her head — she has ducked and is waving up at it, the sea glittering far below",
+   "world": "other hikers on the trail wave their hats",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "curious"
+   ],
+   "types": [
+    "hongkong"
+   ],
+   "places": [
+    "hongkong_ridge_hike"
    ]
   },
   {
@@ -28634,6 +29726,60 @@
    ]
   },
   {
+   "key": "c_sanfrancisco_burrito_heft",
+   "kind": "challenge",
+   "ko": "팔뚝만 한 은박지 부리토 첫입",
+   "en": "the cook has just handed over a foil-wrapped burrito as long as her forearm — she is cradling it in both arms like a baby, trying to work out where to take the first bite",
+   "world": "the cook behind the counter laughs and wraps the next one",
+   "exprs": [
+    "amused",
+    "determined",
+    "surprised"
+   ],
+   "types": [
+    "sanfrancisco"
+   ],
+   "places": [
+    "sanfrancisco_mission_burrito"
+   ]
+  },
+  {
+   "key": "c_sanfrancisco_mural_drip",
+   "kind": "craft_fail",
+   "ko": "벽화가가 쥐여 준 붓으로 꽃잎 칠하다 흘러내림",
+   "en": "the muralist on the ladder has just handed her a brush to fill in one little petal and a fat drip of paint is running down the wall from it — she is chasing it upward with the brush",
+   "world": "the muralist peers down, laughing",
+   "exprs": [
+    "flustered",
+    "focused",
+    "laughing"
+   ],
+   "types": [
+    "sanfrancisco"
+   ],
+   "places": [
+    "sanfrancisco_mural_alley"
+   ]
+  },
+  {
+   "key": "c_sanfrancisco_mist_on",
+   "kind": "weather",
+   "ko": "열대 온실 안개 분사가 머리 위에서 켜지기",
+   "en": "the misting sprays in the tropical room have just switched on over her head — she is laughing with both hands raised, tiny droplets beading on her hair and shoulders",
+   "world": "the gardener looks over apologetically",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "playful"
+   ],
+   "types": [
+    "sanfrancisco"
+   ],
+   "places": [
+    "sanfrancisco_conservatory"
+   ]
+  },
+  {
    "key": "c_vienna_first_waltz",
    "kind": "festival",
    "ko": "무도회 첫 왈츠가 시작된 순간",
@@ -28726,6 +29872,60 @@
    ],
    "places": [
     "vienna_heuriger"
+   ]
+  },
+  {
+   "key": "c_vienna_waiter_smile",
+   "kind": "encounter",
+   "ko": "무뚝뚝한 웨이터가 처음 보인 엷은 미소",
+   "en": "the famously grumpy waiter has just set down her coffee and glass of water on a little silver tray — and, for once, given her the faintest smile — she is staring after him in disbelief",
+   "world": "the old regular behind his newspaper raises an eyebrow",
+   "exprs": [
+    "surprised",
+    "amused",
+    "soft_smile"
+   ],
+   "types": [
+    "vienna"
+   ],
+   "places": [
+    "vienna_kaffeehaus"
+   ]
+  },
+  {
+   "key": "c_vienna_maze_end",
+   "kind": "breakdown",
+   "ko": "궁전 정원 생울타리 미로의 또 막다른 길",
+   "en": "she has turned into yet another dead end in the clipped hedge maze of the palace garden — she is standing with her hands on her hips, peering over the top on tiptoe",
+   "world": "voices of other lost visitors laugh somewhere on the other side",
+   "exprs": [
+    "mildly_annoyed",
+    "laughing",
+    "determined"
+   ],
+   "types": [
+    "vienna"
+   ],
+   "places": [
+    "vienna_palace_garden"
+   ]
+  },
+  {
+   "key": "c_vienna_seat_offered",
+   "kind": "romance",
+   "ko": "트램에서 살짝 고개 숙여 자리를 내준 신사",
+   "en": "a gentleman on the tram has just stood and offered her his seat with a little bow — only his arm and coat sleeve in the frame — she is taking it with pink cheeks, hand at her collar",
+   "world": "the old lady opposite gives her a knowing look",
+   "exprs": [
+    "flustered",
+    "soft_smile",
+    "surprised"
+   ],
+   "types": [
+    "vienna"
+   ],
+   "places": [
+    "vienna_ring_tram"
    ]
   },
   {
@@ -28825,6 +30025,60 @@
    ]
   },
   {
+   "key": "c_edinburgh_one_oclock",
+   "kind": "mishap",
+   "ko": "성에서 울린 한 시 신호에 날아간 샌드위치",
+   "en": "the castle's one o'clock time signal has just boomed out over the gardens and she has jumped, her sandwich flying out of her hand",
+   "world": "the locals on the lawn calmly check their watches",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "laughing"
+   ],
+   "types": [
+    "edinburgh"
+   ],
+   "places": [
+    "edinburgh_gardens_lunch"
+   ]
+  },
+  {
+   "key": "c_edinburgh_haggis_verdict",
+   "kind": "challenge",
+   "ko": "처음 맛보는 해기스 — 식탁 모두가 기다리는 한마디",
+   "en": "she has just taken her very first forkful of haggis and the whole table is leaning in for her verdict — she is chewing slowly, eyebrows rising",
+   "world": "her friends around the table wait with their glasses half raised",
+   "exprs": [
+    "curious",
+    "serious",
+    "surprised"
+   ],
+   "types": [
+    "edinburgh"
+   ],
+   "places": [
+    "edinburgh_pub_haggis"
+   ]
+  },
+  {
+   "key": "c_edinburgh_brolly_flip",
+   "kind": "breakdown",
+   "ko": "좁은 돌계단 골목 바람에 뒤집힌 우산",
+   "en": "a gust funnelling up the narrow stone close has just turned her umbrella inside out — she is clinging to the twisted frame with both hands, hair everywhere",
+   "world": "a passing local holds up his own umbrella, broken exactly the same way",
+   "exprs": [
+    "mildly_annoyed",
+    "laughing",
+    "flustered"
+   ],
+   "types": [
+    "edinburgh"
+   ],
+   "places": [
+    "edinburgh_close_stairs"
+   ]
+  },
+  {
    "key": "c_kyoto_stone_hop",
    "kind": "challenge",
    "ko": "강의 징검돌을 건너뛰는 순간",
@@ -28916,6 +30170,60 @@
    ],
    "places": [
     "kyoto_tea_house"
+   ]
+  },
+  {
+   "key": "c_kyoto_egg_octopus",
+   "kind": "discovery",
+   "ko": "머리에 메추리알을 품은 꼬마 문어 꼬치",
+   "en": "the stall keeper has just handed her a tiny glazed octopus on a stick with a quail egg tucked inside its head — she is holding it up at eye level, not sure whether to laugh or eat it",
+   "world": "the stall keeper nods at her to try it",
+   "exprs": [
+    "curious",
+    "amused",
+    "surprised"
+   ],
+   "types": [
+    "kyoto"
+   ],
+   "places": [
+    "kyoto_covered_market"
+   ]
+  },
+  {
+   "key": "c_kyoto_cup_stack",
+   "kind": "challenge",
+   "ko": "못 고른 찻잔 여섯 개를 겹쳐 들고 비틀",
+   "en": "she could not choose between the handmade teacups and is now balancing a stack of six of them, wobbling, tongue between her teeth",
+   "world": "the potter behind the stall reaches out both hands, ready to catch",
+   "exprs": [
+    "focused",
+    "flustered",
+    "determined"
+   ],
+   "types": [
+    "kyoto"
+   ],
+   "places": [
+    "kyoto_pottery_fair"
+   ]
+  },
+  {
+   "key": "c_kyoto_deck_shower",
+   "kind": "weather",
+   "ko": "강변 마루에 갑자기 내린 여름 저녁 소나기",
+   "en": "a sudden summer evening shower has just started drumming on the riverside platform's canopy — she is pulling her cushion in from the edge, laughing, rain bouncing off the rail",
+   "world": "the waiters hurry out with paper umbrellas",
+   "exprs": [
+    "laughing",
+    "surprised",
+    "playful"
+   ],
+   "types": [
+    "kyoto"
+   ],
+   "places": [
+    "kyoto_kawayuka"
    ]
   },
   {
@@ -29014,6 +30322,60 @@
    ]
   },
   {
+   "key": "c_capetown_koesister",
+   "kind": "encounter",
+   "ko": "분홍 집 아주머니가 창으로 건넨 꿀 도넛",
+   "en": "an auntie has just leaned out of a pink house and handed her a warm, spiced, syrup-soaked doughnut on a napkin — she is taking it with both hands, already licking syrup off a thumb",
+   "world": "the auntie's children peek out from behind her",
+   "exprs": [
+    "soft_smile",
+    "surprised",
+    "gentle"
+   ],
+   "types": [
+    "capetown"
+   ],
+   "places": [
+    "capetown_bokaap"
+   ]
+  },
+  {
+   "key": "c_capetown_moon_rise",
+   "kind": "stillness",
+   "ko": "보름달이 떠오르자 조용해진 산꼭대기",
+   "en": "the full moon has just lifted over the mountains and every hiker on the summit has fallen silent — she is sitting hugging her knees, her face lit silver",
+   "world": "the hikers around her lower their torches",
+   "exprs": [
+    "calm",
+    "wistful",
+    "soft_smile"
+   ],
+   "types": [
+    "capetown"
+   ],
+   "places": [
+    "capetown_lionshead_moon"
+   ]
+  },
+  {
+   "key": "c_capetown_puffed_top",
+   "kind": "craft_fail",
+   "ko": "오븐을 열자 그릇 밖으로 부풀어 넘친 달걀 덮개",
+   "en": "she has just opened the oven and the egg topping of the spiced mince bake has puffed up and spilled over the dish — she is holding the oven door with a cloth, staring",
+   "world": "her grandmother peers over her shoulder, laughing",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "laughing"
+   ],
+   "types": [
+    "capetown"
+   ],
+   "places": [
+    "capetown_bobotie_kitchen"
+   ]
+  },
+  {
    "key": "c_moscow_chess_win",
    "kind": "challenge",
    "ko": "공원 체스에서 이긴 한 수",
@@ -29103,6 +30465,60 @@
     "moscow_river_cruise"
    ],
    "cseason": "winter"
+  },
+  {
+   "key": "c_moscow_first_lump",
+   "kind": "craft_fail",
+   "ko": "「첫 팬케이크는 덩어리」 — 처음 뒤집은 블린",
+   "en": "she has just flipped her very first thin pancake and it has landed in a crumpled lump — exactly as the old saying promises — she is holding up the pan, laughing in defeat",
+   "world": "the cook beside her shrugs: the first one always is",
+   "exprs": [
+    "laughing",
+    "flustered",
+    "amused"
+   ],
+   "types": [
+    "moscow"
+   ],
+   "places": [
+    "moscow_blini_cafe"
+   ]
+  },
+  {
+   "key": "c_moscow_empty_hall",
+   "kind": "stillness",
+   "ko": "열차가 떠나고 샹들리에 아래 혼자 남은 승강장",
+   "en": "the crowd has just poured into the train and it has gone — she is alone for one minute on the platform under the great chandeliers, turning slowly, looking up",
+   "world": "far down the hall the next crowd is already coming down the stairs",
+   "exprs": [
+    "calm",
+    "wistful",
+    "curious"
+   ],
+   "types": [
+    "moscow"
+   ],
+   "places": [
+    "moscow_metro_palace"
+   ]
+  },
+  {
+   "key": "c_moscow_bouquet_reach",
+   "kind": "celebration",
+   "ko": "커튼콜에 던진 꽃다발이 무대까지 닿은 순간",
+   "en": "she has just tossed her bouquet toward the stage at the curtain call and it has actually landed at the ballerina's feet — she is clapping hard, beaming",
+   "world": "the people around her in the stalls cheer her throw",
+   "exprs": [
+    "proud",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "moscow"
+   ],
+   "places": [
+    "moscow_ballet_night"
+   ]
   },
   {
    "key": "c_buenosaires_tango_nod",
@@ -29203,6 +30619,60 @@
    ]
   },
   {
+   "key": "c_buenosaires_gramophone",
+   "kind": "discovery",
+   "ko": "골동품 축음기를 감자 흘러나온 탱고",
+   "en": "she has just wound the handle of an antique gramophone at the stall and it has crackled into an old tango — she is bending close to the horn, eyes shining",
+   "world": "the stall keeper offers his hand for a dance step",
+   "exprs": [
+    "soft_smile",
+    "nostalgic",
+    "surprised"
+   ],
+   "types": [
+    "buenosaires"
+   ],
+   "places": [
+    "buenosaires_santelmo_fair"
+   ]
+  },
+  {
+   "key": "c_buenosaires_balcony_box",
+   "kind": "stillness",
+   "ko": "옛 극장 서점의 객석 칸에서 혼자 읽는 책",
+   "en": "she has curled up alone in an old velvet theatre box above the bookshop shelves with a book open on her knees — the whole gilded hall quiet beneath her",
+   "world": "a bookseller far below glances up and smiles",
+   "exprs": [
+    "calm",
+    "pensive",
+    "soft_smile"
+   ],
+   "types": [
+    "buenosaires"
+   ],
+   "places": [
+    "buenosaires_theatre_bookshop"
+   ]
+  },
+  {
+   "key": "c_buenosaires_bridge_turn",
+   "kind": "rush",
+   "ko": "돌아가기 시작한 흰 회전 보행교로 뛰기",
+   "en": "the white footbridge has just begun to swing open to let a boat through and she is running for it, coat flying, one hand stretched out",
+   "world": "the people already on the far side laugh and beckon her on",
+   "exprs": [
+    "determined",
+    "laughing",
+    "flustered"
+   ],
+   "types": [
+    "buenosaires"
+   ],
+   "places": [
+    "buenosaires_docks_bridge"
+   ]
+  },
+  {
    "key": "c_havana_seawall_spray",
    "kind": "weather",
    "ko": "방파제를 넘어 솟은 파도",
@@ -29291,6 +30761,61 @@
    ],
    "places": [
     "havana_rumba_courtyard"
+   ]
+  },
+  {
+   "key": "c_havana_arcade_shelter",
+   "kind": "weather",
+   "ko": "열대 소나기에 회랑 아래 낯선 이들과 다닥다닥",
+   "en": "a sudden tropical downpour has just driven everyone in the lane under the arcades — she is squeezed in among strangers, laughing, shaking water from her hair",
+   "world": "a man with a guitar starts strumming to pass the time",
+   "exprs": [
+    "laughing",
+    "surprised",
+    "soft_smile"
+   ],
+   "types": [
+    "havana"
+   ],
+   "places": [
+    "havana_oldhavana_lane",
+    "havana_plaza_cafe"
+   ]
+  },
+  {
+   "key": "c_havana_reader_pause",
+   "kind": "stillness",
+   "ko": "낭독자가 소설의 고비에서 멈추자 손을 멈춘 공방",
+   "en": "the reader on the platform has just paused at the most exciting line of the novel and every roller in the workshop has stopped — she is frozen too, leaning forward",
+   "world": "the whole room of workers waits in silence for the next line",
+   "exprs": [
+    "curious",
+    "serious",
+    "surprised"
+   ],
+   "types": [
+    "havana"
+   ],
+   "places": [
+    "havana_cigar_workshop"
+   ]
+  },
+  {
+   "key": "c_havana_shell_feet",
+   "kind": "encounter",
+   "ko": "꼬마가 모래에 묻고 조개로 꾸며 준 내 발",
+   "en": "a little boy has just buried her feet in the sand and is decorating the mound with shells — she is sitting very still, trying not to wiggle her toes",
+   "world": "his mother calls an apology from her towel, laughing",
+   "exprs": [
+    "gentle",
+    "amused",
+    "soft_smile"
+   ],
+   "types": [
+    "havana"
+   ],
+   "places": [
+    "havana_eastern_beaches"
    ]
   },
   {
@@ -29389,6 +30914,60 @@
    ],
    "places": [
     "marrakech_ourika_falls"
+   ]
+  },
+  {
+   "key": "c_marrakech_bottom_orange",
+   "kind": "prank",
+   "ko": "오렌지 피라미드 맨 아래 한 알 빼는 척",
+   "en": "she is pretending to pull the bottom orange out of the stall's perfect pyramid — and the juice man has thrown up both hands in mock horror",
+   "world": "the juice sellers at the next carts laugh",
+   "exprs": [
+    "mischievous",
+    "playful",
+    "laughing"
+   ],
+   "types": [
+    "marrakech"
+   ],
+   "places": [
+    "marrakech_orange_juice"
+   ]
+  },
+  {
+   "key": "c_marrakech_autograph",
+   "kind": "encounter",
+   "ko": "레드카펫에서 영화배우로 오해받아 사인 부탁",
+   "en": "a stranger at the festival has just mistaken her for a film star and is holding out a programme and pen for her autograph — she is signing it, trying to keep a straight face",
+   "world": "the people nearby crane their necks to see who she is",
+   "exprs": [
+    "amused",
+    "flustered",
+    "confident"
+   ],
+   "types": [
+    "marrakech"
+   ],
+   "places": [
+    "marrakech_film_festival"
+   ]
+  },
+  {
+   "key": "c_marrakech_cactus_snag",
+   "kind": "mishap",
+   "ko": "키 큰 선인장에 걸린 긴 스카프",
+   "en": "her long scarf has just snagged on a towering cactus — she is standing very still, unpicking it thorn by thorn",
+   "world": "a gardener hurries over with careful fingers",
+   "exprs": [
+    "focused",
+    "mildly_annoyed",
+    "amused"
+   ],
+   "types": [
+    "marrakech"
+   ],
+   "places": [
+    "marrakech_cobalt_garden"
    ]
   },
   {
@@ -29492,6 +31071,60 @@
    ]
   },
   {
+   "key": "c_reykjavik_knot_fail",
+   "kind": "craft_fail",
+   "ko": "꽈배기 도넛 첫 매듭이 엉뚱한 꼴로",
+   "en": "she has just twisted her first knot-shaped doughnut and it has come out a hopeless tangle — she is holding it up to the light, head tilted",
+   "world": "her host laughs and shows her own neat knot",
+   "exprs": [
+    "amused",
+    "flustered",
+    "laughing"
+   ],
+   "types": [
+    "reykjavik"
+   ],
+   "places": [
+    "reykjavik_kaffi"
+   ]
+  },
+  {
+   "key": "c_reykjavik_waffle_door",
+   "kind": "festival",
+   "ko": "문화의 밤 — 집집이 문을 열고 건네는 와플",
+   "en": "a family has just leaned out of their front door and handed her a waffle heaped with jam and cream — she is holding it in both hands, laughing",
+   "world": "neighbours along the street hand out waffles from their own doorways",
+   "exprs": [
+    "laughing",
+    "soft_smile",
+    "surprised"
+   ],
+   "types": [
+    "reykjavik"
+   ],
+   "places": [
+    "reykjavik_culturenight"
+   ]
+  },
+  {
+   "key": "c_reykjavik_tide_turn",
+   "kind": "rush",
+   "ko": "물이 들기 전에 서둘러 건너는 썰물 길",
+   "en": "the tide has just turned and she is hurrying back across the wet stones to shore before the sea closes the causeway, boots in her hand",
+   "world": "the last walkers ahead of her wave her on",
+   "exprs": [
+    "determined",
+    "laughing",
+    "flustered"
+   ],
+   "types": [
+    "reykjavik"
+   ],
+   "places": [
+    "reykjavik_tidewalk"
+   ]
+  },
+  {
    "key": "c_taipei_sky_lantern",
    "kind": "festival",
    "ko": "옛 기찻길에서 띄우는 천등",
@@ -29589,6 +31222,60 @@
    ]
   },
   {
+   "key": "c_taipei_cart_tune",
+   "kind": "rush",
+   "ko": "동네에 울린 쓰레기 수레 노래에 봉투 들고 뛰기",
+   "en": "the rubbish collector's cart has just come round the corner playing its tinkling tune and she is running out with a bag in each hand, slippers flapping",
+   "world": "the neighbours pour out of every door doing the same",
+   "exprs": [
+    "determined",
+    "laughing",
+    "flustered"
+   ],
+   "types": [
+    "taipei"
+   ],
+   "places": [
+    "taipei_breakfast_shop"
+   ]
+  },
+  {
+   "key": "c_taipei_sniff_cup",
+   "kind": "discovery",
+   "ko": "긴 향 맡는 잔에서 피어오른 우롱 향",
+   "en": "the tea master has just tipped the oolong out of the tall sniffing cup and handed her the empty cup — she is holding it under her nose with both hands, eyes widening at the scent",
+   "world": "the tea master nods, pouring the next round",
+   "exprs": [
+    "curious",
+    "surprised",
+    "calm"
+   ],
+   "types": [
+    "taipei"
+   ],
+   "places": [
+    "taipei_maokong_teahouse"
+   ]
+  },
+  {
+   "key": "c_taipei_hidden_drink",
+   "kind": "prank",
+   "ko": "「먹고 마시기 금지」 칸에서 등 뒤로 숨긴 음료",
+   "en": "she has just remembered the no-food-or-drink rule inside the carriage and is hiding her milk tea behind her back, looking innocent",
+   "world": "the commuter opposite raises an eyebrow but says nothing",
+   "exprs": [
+    "mischievous",
+    "flustered",
+    "playful"
+   ],
+   "types": [
+    "taipei"
+   ],
+   "places": [
+    "taipei_metro_rush"
+   ]
+  },
+  {
    "key": "c_lisbon_tram_squeeze",
    "kind": "rush",
    "ko": "좁은 골목을 비집고 지나는 노란 전차",
@@ -29682,6 +31369,61 @@
    ],
    "places": [
     "lisbon_sardines"
+   ]
+  },
+  {
+   "key": "c_lisbon_blue_tile",
+   "kind": "discovery",
+   "ko": "벼룩시장에서 찾은 옛 파란 타일 한 장",
+   "en": "she has just pulled one old hand-painted blue-and-white tile out of a crate at the flea market — she is holding it up to the light, brushing the dust from its painted ship",
+   "world": "the old seller watches her closely, getting ready to name his price",
+   "exprs": [
+    "curious",
+    "soft_smile",
+    "surprised"
+   ],
+   "types": [
+    "lisbon"
+   ],
+   "places": [
+    "lisbon_flea_market"
+   ]
+  },
+  {
+   "key": "c_lisbon_basil_verse",
+   "kind": "romance",
+   "ko": "종이 카네이션과 사랑의 시가 꽂힌 바질 화분",
+   "en": "someone has just handed her a little pot of basil with a paper carnation and a tiny love verse tucked in it — she is reading the verse with pink cheeks, only the giver's hand still in frame",
+   "world": "the friends at the next table nudge each other",
+   "exprs": [
+    "flustered",
+    "soft_smile",
+    "surprised"
+   ],
+   "types": [
+    "lisbon"
+   ],
+   "places": [
+    "lisbon_bairro_alto",
+    "lisbon_miradouro"
+   ]
+  },
+  {
+   "key": "c_lisbon_dolphin_wake",
+   "kind": "encounter",
+   "ko": "나룻배 옆에 떠오른 돌고래",
+   "en": "a pair of dolphins has just surfaced alongside the ferry — she has rushed to the rail, leaning over and pointing",
+   "world": "passengers hurry across the deck to see",
+   "exprs": [
+    "surprised",
+    "laughing_open",
+    "curious"
+   ],
+   "types": [
+    "lisbon"
+   ],
+   "places": [
+    "lisbon_river_ferry"
    ]
   },
   {
@@ -29783,6 +31525,60 @@
    "cseason": "summer"
   },
   {
+   "key": "c_berlin_door_nod",
+   "kind": "celebration",
+   "ko": "무뚝뚝한 문지기가 말없이 고개 끄덕인 순간",
+   "en": "the stern doorman has just looked her up and down in silence and given the smallest nod — she is stepping past him, keeping a straight face and failing",
+   "world": "the queue behind her groans",
+   "exprs": [
+    "smug",
+    "relieved",
+    "proud"
+   ],
+   "types": [
+    "berlin"
+   ],
+   "places": [
+    "berlin_technonight"
+   ]
+  },
+  {
+   "key": "c_berlin_bench_open",
+   "kind": "challenge",
+   "ko": "벤치 모서리에 병뚜껑 따기",
+   "en": "she has just popped the cap off her bottle on the edge of the bench like a local — the cap is still spinning on the pavement and she is staring at it, amazed at herself",
+   "world": "the old man on the bench beside her nods approvingly",
+   "exprs": [
+    "proud",
+    "surprised",
+    "smug"
+   ],
+   "types": [
+    "berlin"
+   ],
+   "places": [
+    "berlin_spaeti"
+   ]
+  },
+  {
+   "key": "c_berlin_lone_clap",
+   "kind": "mishap",
+   "ko": "악장 사이에 혼자 쳐 버린 박수",
+   "en": "she has just clapped alone in the silent pause between movements — she is freezing with her hands still together, cheeks burning",
+   "world": "a few heads in the terraced seats turn to look at her",
+   "exprs": [
+    "flustered",
+    "surprised",
+    "laughing"
+   ],
+   "types": [
+    "berlin"
+   ],
+   "places": [
+    "berlin_philharmonie"
+   ]
+  },
+  {
    "key": "c_gyeongju_pavilion_lights",
    "kind": "discovery",
    "ko": "연못 누각에 불이 켜진 순간",
@@ -29879,6 +31675,62 @@
    ],
    "places": [
     "gyeongju_museum_gold"
+   ]
+  },
+  {
+   "key": "c_gyeongju_sea_squirt",
+   "kind": "challenge",
+   "ko": "처음 먹어 보는 붉은 멍게 한 점",
+   "en": "the auntie at the harbour restaurant has just put a slice of bright orange sea squirt in front of her and she is lifting it to her mouth, nose wrinkled, bracing herself",
+   "world": "the auntie folds her arms and waits for her face",
+   "exprs": [
+    "determined",
+    "flustered",
+    "curious"
+   ],
+   "types": [
+    "gyeongju"
+   ],
+   "places": [
+    "gyeongju_harbour_seafood"
+   ]
+  },
+  {
+   "key": "c_gyeongju_first_star",
+   "kind": "discovery",
+   "ko": "병 모양 별 탑 위 첫 별",
+   "en": "she has just spotted the first star of the evening right above the old bottle-shaped stone tower — she is pointing up at it, mouth open, her other hand pulling at her friend's sleeve",
+   "world": "the friend beside her looks up and gasps",
+   "exprs": [
+    "surprised",
+    "soft_smile",
+    "curious"
+   ],
+   "types": [
+    "gyeongju"
+   ],
+   "places": [
+    "gyeongju_star_tower_evening",
+    "gyeongju_mound_park"
+   ]
+  },
+  {
+   "key": "c_gyeongju_persimmon_gift",
+   "kind": "encounter",
+   "ko": "기와집 할아버지가 나무에서 따 준 감",
+   "en": "the old man at the tiled house has just reached up into his tree and handed her a ripe persimmon — she is holding it in both palms like treasure, bowing her thanks",
+   "world": "the old man's wife waves from the porch",
+   "exprs": [
+    "gentle",
+    "soft_smile",
+    "surprised"
+   ],
+   "types": [
+    "gyeongju"
+   ],
+   "places": [
+    "gyeongju_hill_village",
+    "gyeongju_hanok_village"
    ]
   },
   {
@@ -29989,6 +31841,60 @@
    ]
   },
   {
+   "key": "c_lasvegas_feather_fan",
+   "kind": "encounter",
+   "ko": "무대에서 내려온 무용수가 깃털 부채로 쓸어 준 얼굴",
+   "en": "a dancer down from the stage has just swept a giant feather fan across her face — she is sneezing and laughing at once, feathers on her nose",
+   "world": "the people at her table whoop and clap",
+   "exprs": [
+    "laughing",
+    "surprised",
+    "flustered"
+   ],
+   "types": [
+    "lasvegas"
+   ],
+   "places": [
+    "lasvegas_revue_night"
+   ]
+  },
+  {
+   "key": "c_lasvegas_giant_letter",
+   "kind": "discovery",
+   "ko": "내 키보다 큰 옛 별 간판 아래 같은 자세로 서기",
+   "en": "she has just found an enormous old signboard shaped like a great curling star taller than her — she is standing beneath it with her arms spread, the same shape",
+   "world": "the guide with the lamp laughs and raises it higher for her",
+   "exprs": [
+    "playful",
+    "surprised",
+    "laughing"
+   ],
+   "types": [
+    "lasvegas"
+   ],
+   "places": [
+    "lasvegas_sign_boneyard"
+   ]
+  },
+  {
+   "key": "c_lasvegas_spin_splash",
+   "kind": "craft_fail",
+   "ko": "돌림판 물감 그림이 사방으로 튄 순간",
+   "en": "an artist has let her try a spinning paint wheel and the paint has just sprayed out in every direction — she is holding the card at arm's length, freckled with colour",
+   "world": "the artist laughs and hands her a rag",
+   "exprs": [
+    "laughing",
+    "surprised",
+    "flustered"
+   ],
+   "types": [
+    "lasvegas"
+   ],
+   "places": [
+    "lasvegas_first_friday"
+   ]
+  },
+  {
    "key": "c_amsterdam_bell_stream",
    "kind": "rush",
    "ko": "방울 울리며 몰려온 자전거 떼",
@@ -30080,6 +31986,60 @@
     "amsterdam_orange_holiday"
    ],
    "cseason": "spring"
+  },
+  {
+   "key": "c_amsterdam_sit_level",
+   "kind": "mishap",
+   "ko": "얼음판에 털썩 — 손에 든 꼬마 팬케이크 접시는 그대로",
+   "en": "she has just sat down hard on the ice — but the little plate of tiny sugared pancakes is still perfectly level in her hand",
+   "world": "the skaters gliding past applaud the save",
+   "exprs": [
+    "laughing",
+    "proud",
+    "surprised"
+   ],
+   "types": [
+    "amsterdam"
+   ],
+   "places": [
+    "amsterdam_museum_rink"
+   ]
+  },
+  {
+   "key": "c_amsterdam_tulip_stripe",
+   "kind": "seasonal",
+   "ko": "허리까지 닿는 빨간 튤립 줄 사이를 걷기",
+   "en": "the tulip fields have just opened and she is walking down the path between an endless stripe of red and a stripe of yellow, arms out to brush the flowers",
+   "world": "other visitors along the path stop to take it all in",
+   "exprs": [
+    "soft_smile",
+    "calm",
+    "surprised"
+   ],
+   "types": [
+    "amsterdam"
+   ],
+   "places": [
+    "amsterdam_tulip_fields"
+   ]
+  },
+  {
+   "key": "c_amsterdam_heron_stare",
+   "kind": "encounter",
+   "ko": "집배 지붕에 내려앉아 아침상을 노려보는 왜가리",
+   "en": "a tall grey heron has just landed on the roof of her houseboat and is staring down at her breakfast with one yellow eye — she is holding her plate to her chest, staring back",
+   "world": "the neighbour on the next boat laughs and shakes his head",
+   "exprs": [
+    "amused",
+    "mildly_annoyed",
+    "surprised"
+   ],
+   "types": [
+    "amsterdam"
+   ],
+   "places": [
+    "amsterdam_houseboat"
+   ]
   },
   {
    "key": "c_budapest_bath_chess",
@@ -30179,6 +32139,60 @@
    ]
   },
   {
+   "key": "c_budapest_wave_start",
+   "kind": "discovery",
+   "ko": "물결 풀이 출렁이기 시작한 순간",
+   "en": "the wave pool has just started rolling and she is bobbing up on the first swell, laughing, hair streaming, under the great glass roof",
+   "world": "the swimmers around her cheer and ride the next one",
+   "exprs": [
+    "laughing",
+    "surprised",
+    "playful"
+   ],
+   "types": [
+    "budapest"
+   ],
+   "places": [
+    "budapest_nouveaubath"
+   ]
+  },
+  {
+   "key": "c_budapest_backward_hands",
+   "kind": "romance",
+   "ko": "뒤로 미끄러지며 두 손 잡아 준 낯선 이",
+   "en": "a skater gliding backwards has just taken both her hands to steady her on the ice — only his gloves and sleeves in the frame — she is wobbling forward, looking down, cheeks pink",
+   "world": "a child skating past giggles at them",
+   "exprs": [
+    "flustered",
+    "soft_smile",
+    "surprised"
+   ],
+   "types": [
+    "budapest"
+   ],
+   "places": [
+    "budapest_icerink"
+   ]
+  },
+  {
+   "key": "c_budapest_lapped",
+   "kind": "rush",
+   "ko": "섬 달리기 길에서 한 무리에게 따라잡히기",
+   "en": "a whole running club has just swept past her on the island path and she is sprinting to keep up with them, ponytail flying, grinning",
+   "world": "the runners call out encouragement as they pass",
+   "exprs": [
+    "determined",
+    "laughing",
+    "exhausted"
+   ],
+   "types": [
+    "budapest"
+   ],
+   "places": [
+    "budapest_islandrun"
+   ]
+  },
+  {
    "key": "c_seville_orange_bonk",
    "kind": "mishap",
    "ko": "머리 위로 떨어진 오렌지",
@@ -30271,6 +32285,60 @@
    ]
   },
   {
+   "key": "c_seville_shutter_heat",
+   "kind": "weather",
+   "ko": "덧창을 여는 순간 덮쳐 온 한낮 열기",
+   "en": "she has just opened the shutter for a second and a blast of afternoon heat has hit her in the face — she is slamming it shut again, cheeks puffed",
+   "world": "the grandmother at the kitchen table laughs into her cold soup",
+   "exprs": [
+    "surprised",
+    "mildly_annoyed",
+    "laughing"
+   ],
+   "types": [
+    "seville"
+   ],
+   "places": [
+    "seville_gazpacho_lunch"
+   ]
+  },
+  {
+   "key": "c_seville_name_tile",
+   "kind": "discovery",
+   "ko": "도자기 가게에서 찾은 내 이름 타일",
+   "en": "she has just found a painted tile with her own name on it among the hundreds stacked in the pottery shop — she is holding it up beside her face, beaming",
+   "world": "the potter behind the counter laughs and claps",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "proud"
+   ],
+   "types": [
+    "seville"
+   ],
+   "places": [
+    "seville_triana_pottery"
+   ]
+  },
+  {
+   "key": "c_seville_oar_splash",
+   "kind": "mishap",
+   "ko": "노를 잘못 넣어 앞사람에게 물벼락",
+   "en": "her oar has just caught the water at the wrong angle and thrown a sheet of river onto the rower in front — she is clapping a hand over her mouth",
+   "world": "the coach on the riverbank throws up his arms and shouts",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "seville"
+   ],
+   "places": [
+    "seville_river_rowing"
+   ]
+  },
+  {
    "key": "c_hanoi_train_lane",
    "kind": "rush",
    "ko": "골목을 스쳐 지나가는 기차",
@@ -30359,6 +32427,61 @@
    ],
    "places": [
     "hanoi_bia_hoi"
+   ]
+  },
+  {
+   "key": "c_hanoi_spoon_stands",
+   "kind": "discovery",
+   "ko": "달걀 크림이 너무 진해 숟가락이 꼿꼿이",
+   "en": "the egg cream on her coffee is so thick that the spoon she has just let go of is standing upright in it — she is staring at it, then laughing",
+   "world": "the café owner nods proudly from the counter",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "curious"
+   ],
+   "types": [
+    "hanoi"
+   ],
+   "places": [
+    "hanoi_egg_coffee"
+   ]
+  },
+  {
+   "key": "c_hanoi_low_stool",
+   "kind": "challenge",
+   "ko": "무릎이 턱에 닿는 작은 의자에서 국물 그릇 들기",
+   "en": "she is perched on a stool so low that her knees are up by her chin and is lifting the full bowl of broth to sip it without spilling, elbows out",
+   "world": "the old man at the next stool grins and does the same",
+   "exprs": [
+    "focused",
+    "amused",
+    "determined"
+   ],
+   "types": [
+    "hanoi"
+   ],
+   "places": [
+    "hanoi_pho_dawn",
+    "hanoi_bia_hoi"
+   ]
+  },
+  {
+   "key": "c_hanoi_green_rice",
+   "kind": "seasonal",
+   "ko": "가을 첫 풋쌀을 연잎에 싸 건네받기",
+   "en": "the vendor has just handed her a lotus-leaf parcel of the season's first green rice — she is unwrapping it and breathing in the sweet scent",
+   "world": "the vendor ties up the next parcel with straw",
+   "exprs": [
+    "soft_smile",
+    "nostalgic",
+    "calm"
+   ],
+   "types": [
+    "hanoi"
+   ],
+   "places": [
+    "hanoi_com_autumn"
    ]
   },
   {
@@ -30454,6 +32577,64 @@
    "cseason": "autumn"
   },
   {
+   "key": "c_osaka_candy_auntie",
+   "kind": "encounter",
+   "ko": "상점가 아주머니가 주머니에서 꺼내 준 사탕",
+   "en": "the auntie at the arcade shop has just fished a sweet out of her apron pocket and pressed it into her hand — she is holding it up, laughing, as the auntie pats her arm",
+   "world": "the auntie next door hands her a second one",
+   "exprs": [
+    "laughing",
+    "gentle",
+    "surprised"
+   ],
+   "types": [
+    "osaka"
+   ],
+   "places": [
+    "osaka_tenjinbashi_arcade"
+   ]
+  },
+  {
+   "key": "c_osaka_shoulder_pads",
+   "kind": "prank",
+   "ko": "어깨가 하늘까지 솟은 구제 재킷 입고 포즈",
+   "en": "she has just tried on a ridiculous vintage jacket with enormous shoulder pads and is striking a dramatic pose in the shop mirror",
+   "world": "the shop keeper gives her a slow thumbs-up",
+   "exprs": [
+    "mischievous",
+    "confident",
+    "laughing"
+   ],
+   "types": [
+    "osaka"
+   ],
+   "places": [
+    "osaka_amemura_vintage"
+   ]
+  },
+  {
+   "key": "c_osaka_wrong_side",
+   "kind": "mishap",
+   "ko": "남들 다 서는 쪽을 몰라 계단 반대편에 선 순간",
+   "en": "she has just stepped onto the moving stairway on the wrong side and realised the whole line behind her is standing on the other — she is shuffling across, red-faced",
+   "world": "the commuters behind her pretend not to notice",
+   "exprs": [
+    "flustered",
+    "surprised",
+    "amused"
+   ],
+   "types": [
+    "osaka"
+   ],
+   "places": [
+    "osaka_midosuji_rush"
+   ],
+   "worlds": [
+    "steampunk",
+    "cyberpunk"
+   ]
+  },
+  {
    "key": "c_jaipur_kite_cut",
    "kind": "challenge",
    "ko": "연싸움에서 상대 연줄을 끊은 순간",
@@ -30540,6 +32721,60 @@
    ],
    "places": [
     "jaipur_observatory_noon"
+   ]
+  },
+  {
+   "key": "c_jaipur_hero_whistle",
+   "kind": "celebration",
+   "ko": "주인공이 나오자 극장 전체가 휘파람",
+   "en": "the hero has just made his entrance on the big screen and the whole hall has erupted in whistles and cheers — she has two fingers in her mouth, whistling along",
+   "world": "the audience around her throws handfuls of paper confetti",
+   "exprs": [
+    "laughing_open",
+    "playful",
+    "surprised"
+   ],
+   "types": [
+    "jaipur"
+   ],
+   "places": [
+    "jaipur_cinema_night"
+   ]
+  },
+  {
+   "key": "c_jaipur_stone_spill",
+   "kind": "discovery",
+   "ko": "종이 봉지에서 흰 천 위로 쏟아진 반짝이는 원석",
+   "en": "the gem dealer has just tipped a twist of paper and a little heap of sparkling stones has spilled out onto the white cloth — she is bent over it, eyes wide",
+   "world": "the dealer slides a loupe toward her",
+   "exprs": [
+    "curious",
+    "surprised",
+    "soft_smile"
+   ],
+   "types": [
+    "jaipur"
+   ],
+   "places": [
+    "jaipur_gem_bazaar"
+   ]
+  },
+  {
+   "key": "c_jaipur_vase_catch",
+   "kind": "mishap",
+   "ko": "꽃병을 들자 안에 들어 있던 작은 병이 쏙",
+   "en": "she has just lifted a blue painted vase and a smaller one nested inside has slid out — she has caught it one-handed an inch above the floor",
+   "world": "the shop keeper lets out a huge breath of relief",
+   "exprs": [
+    "surprised",
+    "relieved",
+    "flustered"
+   ],
+   "types": [
+    "jaipur"
+   ],
+   "places": [
+    "jaipur_blue_pottery"
    ]
   },
   {
@@ -30635,6 +32870,61 @@
    ]
   },
   {
+   "key": "c_neworleans_poboy_burst",
+   "kind": "mishap",
+   "ko": "꽉 찬 샌드위치 뒤로 쏟아지는 새우튀김",
+   "en": "she has just taken a big bite of the overstuffed sandwich and fried shrimp are tumbling out of the back end — she is bent forward over the paper, trying to catch them",
+   "world": "the cook behind the counter laughs and hands her more napkins",
+   "exprs": [
+    "laughing",
+    "flustered",
+    "surprised"
+   ],
+   "types": [
+    "neworleans"
+   ],
+   "places": [
+    "neworleans_poboy_lunch"
+   ]
+  },
+  {
+   "key": "c_neworleans_tree_beads",
+   "kind": "challenge",
+   "ko": "참나무 가지에 걸린 구슬 목걸이에 손 뻗기",
+   "en": "she has spotted a string of carnival beads caught high in the oak branches and is jumping for it, fingertips just brushing the lowest strand",
+   "world": "the friend beside her laces his hands to give her a boost",
+   "exprs": [
+    "determined",
+    "laughing",
+    "playful"
+   ],
+   "types": [
+    "neworleans"
+   ],
+   "places": [
+    "neworleans_garden_district",
+    "neworleans_oak_park"
+   ]
+  },
+  {
+   "key": "c_neworleans_back_step",
+   "kind": "rush",
+   "ko": "출발하는 초록 전차 뒷발판에 뛰어오르기",
+   "en": "the green streetcar has just started off and she is running alongside, hopping up onto the back step with one hand on the pole",
+   "world": "the conductor leans out, laughing, and waves her in",
+   "exprs": [
+    "determined",
+    "laughing",
+    "relieved"
+   ],
+   "types": [
+    "neworleans"
+   ],
+   "places": [
+    "neworleans_streetcar_ride"
+   ]
+  },
+  {
    "key": "c_vancouver_bridge_sway",
    "kind": "challenge",
    "ko": "흔들리는 협곡 출렁다리",
@@ -30722,6 +33012,60 @@
    ],
    "places": [
     "vancouver_night_ski"
+   ]
+  },
+  {
+   "key": "c_vancouver_drum_rain",
+   "kind": "weather",
+   "ko": "카페 창을 두드리기 시작한 굵은 빗줄기",
+   "en": "the soft drizzle outside has just turned into a drumming downpour against the café window — she has looked up from her cup and is wrapping both hands round it, smiling at the rain",
+   "world": "the people at the window tables pull their chairs a little closer in",
+   "exprs": [
+    "soft_smile",
+    "calm",
+    "surprised"
+   ],
+   "types": [
+    "vancouver"
+   ],
+   "places": [
+    "vancouver_rain_cafe"
+   ]
+  },
+  {
+   "key": "c_vancouver_far_end",
+   "kind": "challenge",
+   "ko": "끝이 안 보이는 긴 바닷물 수영장 끝 벽 찍기",
+   "en": "she has just touched the far wall at the end of the very long saltwater pool and is gasping, one arm flung up in victory",
+   "world": "the lifeguard on the high chair gives her a nod",
+   "exprs": [
+    "exhausted",
+    "proud",
+    "relieved"
+   ],
+   "types": [
+    "vancouver"
+   ],
+   "places": [
+    "vancouver_kits_pool"
+   ]
+  },
+  {
+   "key": "c_vancouver_front_seat",
+   "kind": "prank",
+   "ko": "기사 없는 열차 맨 앞자리에서 운전하는 척",
+   "en": "she has got the very front seat of the driverless train and is pretending to steer, hands on an invisible wheel, leaning into the curve",
+   "world": "a little boy beside her joins in, steering too",
+   "exprs": [
+    "playful",
+    "mischievous",
+    "laughing"
+   ],
+   "types": [
+    "vancouver"
+   ],
+   "places": [
+    "vancouver_skytrain"
    ]
   },
   {
@@ -30818,6 +33162,60 @@
    ]
   },
   {
+   "key": "c_cusco_stone_count",
+   "kind": "discovery",
+   "ko": "모서리 열두 개 돌을 손끝으로 세어 보기",
+   "en": "she is counting the corners of the great twelve-cornered stone with her fingertip, lips moving — she has just reached twelve and is turning round to tell someone",
+   "world": "a local passing by smiles and holds up twelve fingers",
+   "exprs": [
+    "curious",
+    "proud",
+    "surprised"
+   ],
+   "types": [
+    "cusco"
+   ],
+   "places": [
+    "cusco_stone_lane"
+   ]
+  },
+  {
+   "key": "c_cusco_aisle_show",
+   "kind": "festival",
+   "ko": "골짜기 열차 통로에서 시작된 승무원 패션쇼",
+   "en": "the train crew have just started a fashion show of alpaca shawls down the narrow aisle — she is clapping from her seat as one of them twirls past",
+   "world": "the passengers cheer and whistle for each look",
+   "exprs": [
+    "laughing",
+    "playful",
+    "surprised"
+   ],
+   "types": [
+    "cusco"
+   ],
+   "places": [
+    "cusco_valley_train"
+   ]
+  },
+  {
+   "key": "c_cusco_lamb_arms",
+   "kind": "encounter",
+   "ko": "꼬마가 품에 안겨 준 새끼 양",
+   "en": "a little girl in a bright woven shawl has just placed a baby lamb in her arms — she is holding it awkwardly, laughing, as it nibbles her hair",
+   "world": "the girl's mother laughs from the arcade steps",
+   "exprs": [
+    "laughing",
+    "gentle",
+    "surprised"
+   ],
+   "types": [
+    "cusco"
+   ],
+   "places": [
+    "cusco_plaza_arcades"
+   ]
+  },
+  {
    "key": "c_honolulu_lei_given",
    "kind": "encounter",
    "ko": "목에 걸어 주는 꽃 목걸이",
@@ -30908,6 +33306,61 @@
    ],
    "places": [
     "honolulu_ukulele_lanai"
+   ]
+  },
+  {
+   "key": "c_honolulu_same_shirt",
+   "kind": "encounter",
+   "ko": "금요일 출근길, 동료와 똑같은 꽃무늬 옷",
+   "en": "she has just met her coworker at the door wearing exactly the same flower-print shirt — both of them are pointing at each other, laughing",
+   "world": "the clerks passing by stop and grin",
+   "exprs": [
+    "laughing",
+    "surprised",
+    "amused"
+   ],
+   "types": [
+    "honolulu"
+   ],
+   "places": [
+    "honolulu_aloha_friday"
+   ]
+  },
+  {
+   "key": "c_honolulu_sun_shower",
+   "kind": "weather",
+   "ko": "햇빛 속 지나가는 비와 무지개",
+   "en": "a light shower has just drifted over the beach while the sun is still shining and a rainbow has arched over the water — she is standing with her face up to the warm drops, arms open",
+   "world": "the people on the sand barely look up — it happens every day",
+   "exprs": [
+    "soft_smile",
+    "laughing",
+    "calm"
+   ],
+   "types": [
+    "honolulu"
+   ],
+   "places": [
+    "honolulu_waikiki_sand",
+    "honolulu_plate_lunch"
+   ]
+  },
+  {
+   "key": "c_honolulu_shoe_covers",
+   "kind": "mishap",
+   "ko": "천 덧신을 신고 반질반질한 마루에서 미끄러짐",
+   "en": "she has just slipped the cloth covers over her shoes for the palace tour and is sliding on the polished wooden floor, arms out like a skater",
+   "world": "the docent raises a finger to her lips, smiling",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "playful"
+   ],
+   "types": [
+    "honolulu"
+   ],
+   "places": [
+    "honolulu_iolani_palace"
    ]
   },
   {
