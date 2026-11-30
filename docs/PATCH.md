@@ -7,6 +7,13 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-11-30 · claude · 일상컷 인물 · 세계 사건
+- 사용자 「지금 다른 세션에서 사건을 추가했더니, 좀 더 재밌는 장면들이 많이 나오던데, 이걸 다듬고 더 추가하는것도 좋을거 같아」 → 1 ~ 5의 마지막 걸음 — 그 사람 · 그 세계에서 나오는 사건. 이 공방은 그 여성의 도시 문화(삼국지 장수 · 원소 · 포켓몬 타입 대신).
+- data/casual-tree-v2.json — 도시 사건(types) 101 → 225(+124): 둘인 서른네 도시 +3 · 셋인 열한 도시 +2 = 마흔다섯 도시 모두 다섯(가운데 값). 그 도시 생활 장면(places)에서 보이는 먹거리 · 탈것 · 축제 · 풍습 순간 — 원인과 그 사람의 반응 · 주변 반응(world)이 한 장에, 세 세계 모두 되는 글(세계 · 일상컷 금지 낱말 없음, 명소 건물은 안 그림), 계절 · 날씨 사건은 그 도시 표(cseason · cweather), 밤 사건은 times. 소품 · 옷 조건 없음.
+- tools/casual-plan.cjs — 도시 사건은 묶음에 한 장까지(TYPE_EVENT_MAX 2 → 1 — 「인물 사건은 한 묶음 한 컷, 여럿이 맞으면 묶음마다 돌려」, 실제 계획은 이미 늘 한 장이었다. 이미 그린 컷은 evMost 로 그대로). 돌려 쓰기는 그대로(같은 카드 다른 세계 · 묶음이 쓴 사건은 다른 후보가 있으면 안 고름 · 그림 저장소 쓴 횟수).
+- tests/casual-expand.cjs — 5절: 도시마다 다섯 이상 · 가운데 값 이상, 새 줄 꼴(c_<도시>_… · 종류 · 표정 · 주변 반응 · 보이는 순간 · 장소는 그 도시 장면 · 소품 · 옷 조건 없음), 다른 도시 카드엔 안 걸림, 계획기 도시 열다섯 × 세 세계 — 묶음 규칙 · 도시 사건 한 장까지 · 세 세계 서로 다름 · 묶음 비율. tests/casual-events.cjs — 「한 장까지」.
+- IMAGE_RULES.md · AGENTS.md — 인물 · 세계 사건 한 줄 · 검사 줄. 세계컷 · GPT 칸 채우기 · 전경 지시문 11124 그대로(prompt-snapshot diff 0).
+
 ## 2026-11-30 · claude · 가드 — 일상컷 문구는 GPT 도 고칠 수 있게(칸 단위)
 - 사용자 「응 일상컷 문구는 고칠 수 있게 풀어줘」.
 - tools/guard-check.cjs — lib/prompt-spec.js · lib/look-spec.js 를 파일 통째에서 칸 단위로(SECTIONED): 칸 = 맨 위 이름 칸(`  var NAME =` · `    NAME:`, 바로 위 주석이 붙음) · core:vN 블록. 지키는 칸 = 이름 칸 − 일상컷 칸(open — CASUAL · FREE_DESIGN · OUTFIT_FREE · CASUAL_FIXED · ASPECT_* · CROP_EDGE · CLOSE_* · CASUAL_HAND_WORDS · LENS_GUIDES · LOCAL_AXES · ADVANCED_* · ADV_* · SCENE_AXIS_GUIDES · 내보내기), 새 이름 칸은 저절로 지킴. GPT 커밋이 바꾼 지키는 칸만 그 커밋 앞 글로(지금 칸이 그 커밋 글 그대로면 바꿔 끼우고, 뒤에서 같은 칸을 또 고쳤으면 칸 안 git merge-file, 지운 칸은 제자리에 다시) — 같은 커밋의 일상컷 칸은 남는다, 엉키면 그 칸은 두고 빨강. 칸을 못 찾는 파일 · 통째 지움은 파일 통째. data/city-design.json · data/style.json 은 그대로 통째. 로컬 검사 · 가드 커밋 메시지에 바뀐 칸 이름(「lib/look-spec.js(VOCAB_EN)」 · 둔 일상컷 칸). [allow-text] · 한 시간마다 · 되돌린 sha 기억은 그대로.

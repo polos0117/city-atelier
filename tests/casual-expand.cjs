@@ -4,7 +4,9 @@
    1. 사건 종류 열다섯(새 여섯) · 공통 사건 52 · 틀 스물 · 옷 특징 조건(outfit · not_outfit — 공용 모듈 eventOutfitOk)
    2. 새 갈래 여섯(15 ~ 17벌 — 시대 · 장소에서 닿는다 · 옷 특징 기본값 · 새 옷은 start_median) · 얇은 갈래 +5
    3. 옷 결 — 소재 +5 · 핏 +3 · 무늬 축(line color · 민무늬 무게 — 묶음에서 민무늬가 가장 많다 · 무늬 옷엔 축째 없음 · styleText 에 안 실림 · patternText)
-   4. 옷 색 — 메탈릭 · 네온 · 더스티 · 딥 다크(구체 색이 있는 공방은 여섯씩, hue 는 hues 안) */
+   4. 옷 색 — 메탈릭 · 네온 · 더스티 · 딥 다크(구체 색이 있는 공방은 여섯씩, hue 는 hues 안)
+   5. 인물 · 세계 사건(2026-11-30 — 이 공방은 그 여성의 도시 문화): 도시마다 도시 사건 다섯 이상(가운데 값 이상) · 새 줄은 꼴이 다 차고(주변 반응 world 까지) 그 도시 생활 장면에서만,
+      다른 도시 카드엔 안 걸림 · 계획기 묶음마다 도시 사건 한 장까지 · 같은 카드 세 세계가 서로 다른 도시 사건 · 묶음 규칙(check) 그대로 */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), assert = require('node:assert/strict');
 const ROOT = path.resolve(__dirname, '..'), J = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -108,4 +110,47 @@ const out = {};
   out.colors = list.length;
 }
 
-console.log('PASS 일상컷 확장: 사건 ' + out.events + '(종류 ' + out.kinds + ' — ' + out.byKind + ') · 틀 ' + out.tp + ' · 갈래 ' + out.branches + '(옷 ' + out.items + ' — ' + NEW_FAMS.map(k => k + ' ' + out[k]).join(' · ') + ') · 소재 ' + out.material + ' · 핏 ' + out.fit + ' · 무늬(400컷) ' + out.pattern + ' · 색 묶음 ' + out.colors);
+/* 5. 인물 · 세계 사건 — 도시 사건(types: [도시]) */
+{
+  const { execFileSync } = require('node:child_process');
+  const C = require('../tools/casual-plan.cjs'), D = J('data/city-design.json'), LIFE = J('data/city-life.json'), CITIES = D.cities.map(c => c.key);
+  const cityEv = tree2.events.filter(r => r.types), per = CITIES.map(k => cityEv.filter(r => r.types.includes(k)).length), sorted = [...per].sort((a, b) => a - b), med = sorted[Math.floor(sorted.length / 2)];
+  CITIES.forEach((k, i) => assert(per[i] >= 5 && per[i] >= med, k + ' 도시 사건 ' + per[i] + ' (다섯 이상 · 가운데 값 ' + med + ' 이상)'));
+  /* 새 줄(이 일 앞 커밋 7ff5b50 에 없던 도시 사건) — 저장소 내력이 없으면 도시 사건 모두를 본다 */
+  let old = null; try { old = new Set(JSON.parse(execFileSync('git', ['show', '7ff5b50:data/casual-tree-v2.json'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 << 20 })).events.map(r => r.key)); } catch (e) { old = null; }
+  const fresh = cityEv.filter(r => !old || !old.has(r.key)), kinds = tree2.event_kinds.map(k => k.key), exprs = Object.keys(tree2.expressions);
+  if (old) assert(fresh.length >= 120, '새 도시 사건 ' + fresh.length);
+  for (const r of fresh) {
+    const city = r.types[0], scenes = new Set(LIFE.cities[city].scenes.map(x => city + '_' + x.key)), w = '새 도시 사건 ' + r.key;
+    assert(r.key === 'c_' + city + '_' + r.key.slice(city.length + 3) && r.types.length === 1, w + ' 열쇠 c_<도시>_…');
+    assert(kinds.includes(r.kind) && r.exprs.length >= 2 && r.exprs.every(e => exprs.includes(e)), w + ' 종류 · 표정');
+    assert(HAN.test(r.ko) && !HAN.test(r.en) && r.world && !HAN.test(r.world), w + ' 글 · 주변 반응(world — 그림에서 보이는 반응)');
+    assert(/\b(just|is|are|has|have)\b/.test(r.en) && /\bshe\b|\bher\b/.test(r.en), w + ' 보이는 순간 — 지금 일어나는 원인과 그 사람의 반응');
+    assert(r.places.length && r.places.every(p => scenes.has(p)), w + ' 장소는 그 도시 생활 장면');
+    assert(!r.prop && !r.outfit && !r.not_outfit && !r.needs && !r.ofams, w + ' 소품 · 옷 조건 없음(장면이 정한다)');
+  }
+  /* 계획기 — 도시 열다섯 × 세 세계(씨앗 고정) */
+  const TEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], RUN = ['seoul', 'cairo', 'reykjavik', 'busan', 'havana', 'jaipur', 'prague', 'honolulu', 'vienna', 'osaka', 'cusco', 'dubai', 'lisbon', 'sydney', 'beijing'];
+  let sets = 0, withCity = 0, freshUsed = 0;
+  for (const key of RUN) {
+    const card = C.cardOf(key), done = [], seenEv = [];
+    for (const wd of card.worlds) {
+      card.world = wd;
+      const cuts = C.plan(card, TEN, [], { seed: 5 + card.worlds.indexOf(wd), others: done }).cuts, id = key + ' ' + wd + ' ';
+      assert.deepEqual(C.check(cuts, card, [], done), [], id + '묶음 규칙');
+      const ty = cuts.filter(c => c.event && C.evRow(c.event).types);
+      assert(ty.length <= C.TYPE_EVENT_MAX && C.TYPE_EVENT_MAX === 1, id + '도시 사건은 묶음에 한 장까지 — ' + ty.map(c => c.event));
+      for (const c of ty) { assert(C.evRow(c.event).types.includes(key), id + '다른 도시 사건 ' + c.event); seenEv.push(c.event); if (fresh.some(r => r.key === c.event)) freshUsed++; }
+      sets++; if (ty.length) withCity++;
+      done.push(...cuts);
+    }
+    assert.equal(new Set(seenEv).size, seenEv.length, key + ' 세 세계가 같은 도시 사건 — ' + seenEv);
+  }
+  assert(withCity / sets >= 0.6 && freshUsed >= 10, '도시 사건 묶음 ' + withCity + ' / ' + sets + ' · 새 사건 ' + freshUsed);
+  /* 다른 도시 카드엔 안 걸림 — 새 줄 모두 */
+  const other = C.eventSubject(C.cardOf('seoul')), other2 = C.eventSubject(C.cardOf('paris'));
+  for (const r of fresh) { const sub = r.types[0] === 'seoul' ? other2 : other; assert(!r.places.some(p => C2.eventOk(t, { era: 'now', place: p, frame: 'environmental', ofam: 'everyday', weather: '', time: '' }, r, sub)), r.key + ' 다른 도시에 걸림'); }
+  out.city = cityEv.length + '(새 ' + fresh.length + ' · 도시마다 ' + sorted[0] + ' ~ ' + sorted[sorted.length - 1] + ' · 가운데 ' + med + ') · 묶음 ' + sets + ' 중 도시 사건 ' + withCity + '(한 장씩 · 새 ' + freshUsed + ')';
+}
+
+console.log('PASS 일상컷 확장: 사건 ' + out.events + '(종류 ' + out.kinds + ' — ' + out.byKind + ') · 틀 ' + out.tp + ' · 갈래 ' + out.branches + '(옷 ' + out.items + ' — ' + NEW_FAMS.map(k => k + ' ' + out[k]).join(' · ') + ') · 소재 ' + out.material + ' · 핏 ' + out.fit + ' · 무늬(400컷) ' + out.pattern + ' · 색 묶음 ' + out.colors + ' · 도시 사건 ' + out.city);

@@ -654,12 +654,13 @@ function momentize(cuts, old = [], ra = Math.random, usage = null, world = '') {
    세계 묶음 열 장이 다 찰 때만: 장면 컷 EVENT_MIN ~ EVENT_N 장(씨앗으로)에 사건 하나씩(cut.event — 표 events · 틀 사건 「<틀>.<소품>」), 자유 설계 두 칸에 사건 종류 하나씩(cut.evkind — 표 event_kinds) = 열 장 중 4 ~ 6장.
      - 풀이 · 조건 · 넓은 구도는 공용 모듈(C2.eventRowOf · eventOk · EVENT_FRAMES). 이 공방 칸: 그 세계 금지 낱말이 든 사건(글은 세계 소품 낱말로 채운 것 — P.eventOf)은 안 고르고, eras 가 붙은 사건은
        순간처럼 금지 낱말이 없는 세계에서만, worlds 는 그 세계에서만, 틀 사건은 세계 소품 사전에 그 세계 글이 있는 소품만. cweather · cseason(정규식)은 그 도시 생활 장면표에 그런 날씨 · 계절이 있을 때만.
-     - 도시 사건(types)은 그 도시 카드에게만(subject.types = [도시 열쇠, 나라] — 랜드마크 카드는 부모 도시) · 묶음에 두 장까지, 첫 장만 조금 먼저.
+     - 도시 사건(types)은 그 도시 카드에게만(subject.types = [도시 열쇠, 나라] — 랜드마크 카드는 부모 도시) · 묶음에 한 장까지(2026-11-30 인물 · 세계 사건 — 「인물 사건은 한 묶음에 한 컷, 여럿이 맞으면 묶음마다 돌려」. 전엔 두 장까지였지만 실제로는 늘 한 장이었다), 첫 장만 조금 먼저.
+       도시마다 다섯 이상(2026-11-30 — 생활 장면에서 보이는 그 도시의 먹거리 · 탈것 · 축제 · 풍습 순간), 같은 카드 다른 세계 · 묶음이 쓴 것은 다른 후보가 있으면 안 고른다(seen) — 세 세계가 서로 다른 도시 사건.
      - 필수 노출 갈래 컷 먼저(REQ_EVENT_MAX 장까지), 그다음 이미 넓은 컷. 좁은 컷은 프레이밍을 넓혀 본다(공용 모듈 repair · 화면비 다시) — 묶음 규칙(check)에 새 걸림이 생기면 그 프레이밍은 안 쓴다.
      - 한 묶음 안에서 종류 · 사건(틀은 틀 하나로)이 안 겹치고, 그림 저장소 기록(usage)이 덜 쓴 사건 · 종류부터, 같은 카드 다른 세계 · 묶음이 쓴 사건은 다른 후보가 있으면 안 고른다.
      - 상황 노출 · 게임 코스프레 · 자유 설계 · 놀이터 · 동물 돌봄 · 캐릭터만의 컷엔 안 얹는다. 표정은 사건의 exprs 가운데 묶음이 안 쓴 것(없으면 빈 칸), 움직임 축 mostly active.
      - 시간대 · 계절 · 날씨(lifeAmbience)가 사건과 안 맞으면 뒤에 맞춘다(eventAmbience): 사건의 times 안으로, cseason 이면 그 계절, cweather 면 바깥에선 그 날씨, 그 밖엔 날씨 사건 · 센 날씨(EV_WEATHER_HEAVY)는 비운다 */
-const EVENT_N = 4, EVENT_MIN = 2, REQ_EVENT_MAX = 2, TYPE_EVENT_MAX = 2, EVENT_FRAMES = C2.EVENT_FRAMES || ['environmental', 'full_body', 'three_quarter'];
+const EVENT_N = 4, EVENT_MIN = 2, REQ_EVENT_MAX = 2, TYPE_EVENT_MAX = 1, EVENT_FRAMES = C2.EVENT_FRAMES || ['environmental', 'full_body', 'three_quarter'];
 const EVENT_KINDS = (tree2.event_kinds || []).map(k => k.key);
 const EV_WEATHER_HEAVY = /storm|typhoon|thunder|downpour|monsoon|jangma|tsuyu|hail|gale|noreaster|buster|bora|pampero|sudestada|shamal|khamsin|dust|east_coast_low|southeaster|high_water|flooded|long_rain|steady_rain/;
 const evRow = k => (k && C2.eventRowOf ? C2.eventRowOf(T2, k) : null);
