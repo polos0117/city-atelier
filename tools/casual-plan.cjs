@@ -67,6 +67,8 @@ const EXPR_CASUAL = ['calm', 'soft_smile', 'gentle', 'amused', 'pensive', 'wistf
   'wink', 'sensual', 'serious', 'curious', 'lip_bite', 'heavy_lidded', 'knowing_smirk'];   /* 같은 날 사용자 「윙크, 관능, 진지, 호기심 정도는 일상컷에 넣어줘」 */
 /* 입술 깨물기 · 나른한 눈 · 비웃는 미소(2026-11-27 사용자 「도발적이고 뇌쇄적인 포즈나 의상」 → 「1~4다 넣어주고」)는 도발적인 옷(옷 특징 allure — 란제리 · 수영복 · 목욕 · 저녁 · 화보 · 드레이프 · 역할극)에서만 */
 const EXPR_ALLURE = ['lip_bite', 'heavy_lidded', 'knowing_smirk'];
+/* 사건 컷에서 안 쓰는 표정 — 눈을 질끈 감은 웃음 (2026-11-30 사용자 「소리내어 웃는 · 눈 감김 이 표정 다시 들어갔네? 표정 기괴해서 뺐던거 같은데」 — 눈을 질끈 감은 웃음은 사건 컷에서도 뺀다) */
+const EXPR_EVENT_SKIP = ['laughing'];
 const EXPR_SKIP = Object.keys(tree2.expressions || {}).filter(k => !EXPR_CASUAL.includes(k));
 const EXPRS = EXPR_CASUAL.filter(k => (tree2.expressions || {})[k]);
 /* 시대는 하나(now — 그 세계의 하루). 원소의 시대 무게 · 몫(지금 현실 · 현장 · 나라 안 · 무대)은 걷었다 */
@@ -798,7 +800,7 @@ function eventize(cuts, card, old = [], others = [], ra = Math.random, usage = n
       if (cand !== c) { for (const k of Object.keys(c)) if (!(k in cand)) delete c[k]; Object.assign(c, cand); }
       c.event = r.key; hereKinds.push(r.kind); hereEv.push(evFamily(r.key)); if (isReq(c)) reqEv++; if (r.types) typeEv++; if (CLOSE_EVENT_FRAMES.includes(c.frame)) closeEv++;
       /* 표정 — 사건의 exprs 가운데 이 묶음이 아직 안 쓴 것(다 썼으면 비운다 — 사건 글이 표정을 정한다) */
-      const usedEx = [...old, ...cuts].filter(x => x !== c).map(x => x.expr).filter(Boolean), ex = (r.exprs || []).filter(v => (tree2.expressions || {})[v] && !usedEx.includes(v));
+      const usedEx = [...old, ...cuts].filter(x => x !== c).map(x => x.expr).filter(Boolean), ex = (r.exprs || []).filter(v => (tree2.expressions || {})[v] && !EXPR_EVENT_SKIP.includes(v) && !usedEx.includes(v));
       c.expr = ex.length ? ex[Math.floor(ra() * ex.length)] : '';
       c.axes = { ...(c.axes || FIXED_AXES), action_level: 'mostly active' };
       picked.push({ n: c.n, event: r.key, kind: r.kind, ...(r.types ? { char: true } : {}) });
