@@ -23,7 +23,7 @@ const CITIES = D.cities.map(c => c.key), row = k => C.evRow(k);
 {
   const places = new Set(C2.allPlaces(T2).map(p => p.key)), groups = new Set(C2.allPlaces(T2).map(p => p.group)), feats = new Set(Object.values(T2.v2.places).flat());
   const exprs = Object.keys(tree2.expressions), weathers = [''].concat(tree2.weather.map(w => w.key)), times = [''].concat(LIFE.times.map(x => x.key)), frames = Object.keys(tree2.frames), eras = tree.eras.map(e => e.key);
-  assert.equal(kinds.length, 9, '종류 아홉(포켓몬공방과 같다)'); assert.equal(new Set(kinds).size, kinds.length, '종류 열쇠가 겹친다');
+  assert.equal(kinds.length, 15, '사건 종류 열다섯 — 아홉 + 2026-11-29 여섯(설렘 · 장난 · 손재주 실패 · 고장 · 계절 행사 · 일하다 생긴 일, 네 공방 같다)'); assert.equal(new Set(kinds).size, kinds.length, '종류 열쇠가 겹친다');
   assert.equal(new Set([...EV, ...TP].map(r => r.key)).size, EV.length + TP.length, '사건 · 틀 열쇠가 겹친다');
   for (const k of KD) assert(k.ko && HAN.test(k.ko) && k.en && !HAN.test(k.en), '종류 ' + k.key + ' 이름');
   for (const r of [...EV, ...TP]) {
@@ -173,6 +173,9 @@ for (const { card, w, res } of samples) {
     const t = C.record(card, w, c).prompt, tl = P.buildCasual(D, longS, card.key, c, opts(w, longS)), id = `${card.key} ${w} ${c.n}번 `;
     const neg = t.split('\n\n').filter(b => /^Avoid: /.test(b))[0] || '', body = t.replace(neg, '');
     for (const b of mk.banned_en) assert(!new RegExp('\\b' + b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + 's?\\b', 'i').test(body), id + '금지 낱말 「' + b + '」');
+    /* 무늬(2026-11-29 「1~5 다 해줘」 4) — 옷 색 줄(「 — in … ; the outfit colour」)에 「with <무늬>」 */
+    { const o = c.ostyle && tree2.outfit_style.axes.pattern.options.find(y => y.key === c.ostyle.pattern), m = t.match(/ — in ([^;\n]*); the outfit colour reads clearly/);
+      if (m && o && o.en && c.color !== 'pattern') assert(m[1].endsWith(' with ' + o.en) || m[1].endsWith(' and ' + o.en), id + '옷 색 줄에 무늬 — ' + m[1]); }
     if (c.event) {
       const r = P.eventOf(T2, c, PROPS, w);
       for (const p of [t, tl]) {
@@ -202,6 +205,7 @@ let same = 0;
   if (!old) console.log('  (건너뜀) 저장소 내력에 a21ec4d 가 없어 옛 조립기와 견주지 못했다');
   else for (const { card, w, res } of samples) for (const c0 of res.cuts) {
     const c = { ...c0 }; delete c.event; delete c.evkind;
+    if (c.ostyle) { c.ostyle = { ...c.ostyle }; delete c.ostyle.pattern; } if (['metallic', 'neon', 'dusty', 'deep'].includes(c.color)) delete c.color;   /* 무늬 · 새 색 묶음(2026-11-29)은 옛 조립기에 없다 — 빼고 견준다 */
     for (const st of [S, longS]) { assert.equal(P.buildCasual(D, st, card.key, c, opts(w, st)), old.buildCasual(D, st, card.key, c, opts(w, st)), `${card.key} ${w} ${c.n}번 사건 없는 글이 옛 조립기와 다르다`); same++; }
     if (!c0.event && !c0.evkind) { const r1 = P.casualRecord(D, S, card.key, c, opts(w), c.n), r0 = old.casualRecord(D, S, card.key, c, opts(w), c.n); delete r1.date; delete r0.date; assert.equal(JSON.stringify(r1), JSON.stringify(r0), '기록도 같다'); }
   }

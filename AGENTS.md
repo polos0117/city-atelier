@@ -91,6 +91,7 @@ node tests/prompt-sections.cjs       # 지시문 칸 꼴
 node tests/prompt-short-look.cjs     # 짧은 판의 도시 칸
 node tests/casual-plan.cjs           # 일상컷 계획기(서울 세 세계 × 씨앗)
 node tests/casual-events.cjs         # 일상컷 사건(표 · 도시 사건 · 세계 낱말 · 계획 4 ~ 6장 · 지시문 · 사건 없는 글 = 옛 조립기)
+node tests/casual-expand.cjs         # 일상컷 확장(2026-11-29 「1~5 다 해줘」 — 네 공방 같은 검사) — 사건 종류 15 · 공통 사건 52 · 틀 20 · 옷 특징 조건 · 새 갈래 여섯 · 얇은 갈래 +5 · 소재 +5 · 핏 +3 · 무늬 축 · 옷 색 열둘
 node tests/image-claim.cjs           # 그림 잠금
 node tests/img-shards.cjs            # 그림 저장소 목록 세 곳이 같은지
 node tests/globe-math.cjs            # 지구본 순수 함수(좌표 약속 · 앞면 · 조명 안의 도시 · 날짜변경선)
