@@ -4,6 +4,8 @@
 
     python -I -X utf8 tools/city-design.py check
     python -I -X utf8 tools/city-design.py reface   외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 사람(도시 · 랜드마크 × 세계 — 어느 화풍 판에도 그림 없는, 1안을 고치므로)만 한 번: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
+    python -I -X utf8 tools/city-design.py detail [<카드> [<세계>]]   의상 디테일 1안(2026-11-29) — 그림이 하나도 없는 사람(어느 판에도) 가운데 outfit_detail 이 없는 사람 모두(2안 짓기 전에)
+    python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]] [--redo]   --redo 는 받을 사람의 2안을 다 빼고 다시 짓는다(2026-11-29 세계컷 확장 — 고른 안이 2인 사람은 건너뜀)
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]]   우리 2안(2026-11-29) — 인자 없으면 그림 없는 사람(기본 화풍 새 판에 그림 없는 — 옛 판에서 그린 사람도) 가운데 2안이 없는 사람 모두, 카드(· 세계)를 주면 그 사람에게(그린 사람도 — 다시 그릴 때, 사용자가 부탁할 때만)
     python -I -X utf8 tools/city-design.py pick <카드> <세계> <1|2>   고른 안 적기(등록 때 — 2안을 골라 올렸으면 2). worlds.<세계>.look.pick = {<세계>: 2}, 1 이면 지운다
     python -I -X utf8 tools/city-design.py picks [--check] [--repos <그림 저장소 폴더>,…]   그림 저장소 기록(generation.design ours1 · ours2 · gpt1 · gpt2)에서 세계마다 고른 안을 look.pick 에 — 그림 등록 워크플로가 돌린다(GPT 세션은 설계표를 손대지 않는다)
@@ -80,7 +82,8 @@ LENGTH_KEYS = ("chin", "shoulder", "mid_back", "waist")
 PARTING_BANGS = {"none": PARTING_KEYS, "side_locks": PARTING_KEYS, "side_swept": ("off_center", "deep_side"), "one_eye": ("deep_side", "off_center"),
                  "asymmetric": ("off_center", "deep_side"), "swept_back": ("none", "center")}
 # 헤어스타일이 가르마를 정하는 것 — 한쪽으로 넘긴 머리는 옆 가르마만, 통째로 넘긴 머리는 가르마 없음만
-PARTING_HAIR = {"side_swept": ("off_center", "deep_side"), "undercut_sweep": ("deep_side", "off_center"), "asymmetric_bob": ("deep_side", "off_center"), "slicked_back": ("none",)}
+PARTING_HAIR = {"side_swept": ("off_center", "deep_side"), "undercut_sweep": ("deep_side", "off_center"), "asymmetric_bob": ("deep_side", "off_center"), "slicked_back": ("none",),
+                "side_shaved_braid": ("deep_side", "off_center")}   # 한쪽을 민 머리(core v11)는 옆 가르마만
 # 헤어스타일 글의 길이 낱말 — 하나라도 있으면 길이를 안 붙인다(「over one shoulder」 는 길이가 아니라서 shoulder 홀로는 안 센다)
 LENGTH_WORDS = re.compile(r"\b(?:long|short|crop|cropped|bob|lob|pixie|(?:chin|cheek|shoulder|floor)-length|mid-back|waist|floor|knees?)\b", re.I)
 # 길이 없는 헤어스타일(length_free) → 말이 되는 길이. () = 길이를 안 붙인다(올림머리 · 번 · 뿔 머리 — 푼 길이가 안 보인다). 새 길이 없는 열쇠가 생기면 여기 적는다(check 알림)
@@ -88,6 +91,7 @@ LENGTH_FIT = {
     "voluminous": ("shoulder", "mid_back", "waist"), "twin_tails": ("shoulder", "mid_back", "waist"), "wolf_cut": ("chin", "shoulder"), "shag_layers": ("chin", "shoulder"),
     "spiky_wild": ("chin", "shoulder"), "side_braid": ("mid_back", "waist"), "side_ponytail": ("mid_back", "waist"), "low_ponytail": ("shoulder", "mid_back", "waist"),
     "drill_curls": ("shoulder", "mid_back", "waist"), "lion_mane": ("shoulder", "mid_back", "waist"), "triple_tails": ("shoulder", "mid_back"),
+    "high_ponytail": ("shoulder", "mid_back", "waist"), "french_braid": ("mid_back", "waist"),   # core v11(2026-11-29) — 새 열둘 가운데 길이 낱말이 없는 둘
     "updo_bun": (), "double_buns": (), "chignon": (), "messy_bun": (), "twin_loops": (), "cloud_updo": (), "tilted_bun": (), "slicked_back": (), "horn_locks": (),
 }
 _LENGTH_FREE = []
@@ -124,6 +128,46 @@ def hair_errors(wh, body):
         elif pt and pt not in partings:
             errs.append("%s%s 가르마 %s 가 앞머리 %s · 헤어스타일 %s 와 안 맞는다 — 가르마가 보이는 앞머리에 맞는 것만(%s)" % (wh, tag, pt, s.get("bangs"), s.get("hair"), " · ".join(partings) or "가르마 없음"))
     return errs
+# ── 의상 디테일(2026-11-29 사용자 「실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자」) ── 표는 lib/prompt-spec.js OUTFIT_DETAILS(세계마다 부위 여덟 × 여섯)
+# worlds.<세계>.outfit_detail(1안) · outfit_detail_alt(2안, 2안이 있을 때만 — 2안이 있으면 반드시) = [열쇠, 열쇠]: 그 세계 표에 있고 · 부위가 다르고 · 그 안의 실루엣이 not_with 에 없고 ·
+# 글에 그 세계 금지 낱말이 없다. 2안의 둘은 1안의 것과 하나도 겹치지 않는다. 살을 더 드러내는 것(skin)은 조립기가 노출 bold 일 때만 싣는다(검사는 그대로 둔다)
+DETAIL_N = 2
+
+
+def detail_rows(w):
+    return {r["key"]: r for r in (vocab().get("det") or {}).get(w) or []}
+
+
+def detail_errors(wh, w, body, ban):
+    errs, rows = [], detail_rows(w)
+    has_alt = isinstance(((body or {}).get("look") or {}).get("alt"), dict)
+    if "outfit_detail_alt" in body and not has_alt:
+        errs.append(wh + " outfit_detail_alt 는 2안(look.alt)이 있을 때만")
+    if has_alt and "outfit_detail_alt" not in body:
+        errs.append(wh + " 2안에 의상 디테일(outfit_detail_alt)이 없다 — python -I -X utf8 tools/city-design.py alt --redo")
+    for f, sil, tag in (("outfit_detail", body.get("sil"), ""), ("outfit_detail_alt", body.get("sil_alt") or body.get("sil"), " 2안")):
+        if f not in body:
+            continue
+        ks = body[f]
+        if not isinstance(ks, list) or len(ks) != DETAIL_N or len(set(ks)) != DETAIL_N:
+            errs.append("%s%s %s 는 서로 다른 열쇠 %d개 — %r" % (wh, tag, f, DETAIL_N, ks))
+            continue
+        bad = [k for k in ks if k not in rows]
+        if bad:
+            errs.append("%s%s %s %s 는 %s 의상 디테일 표에 없다" % (wh, tag, f, bad, w))
+            continue
+        if rows[ks[0]]["part"] == rows[ks[1]]["part"]:
+            errs.append("%s%s 의상 디테일 둘이 같은 부위(%s)" % (wh, tag, rows[ks[0]]["part"]))
+        for k in ks:
+            if sil in (rows[k].get("not_with") or []):
+                errs.append("%s%s 의상 디테일 %s 가 실루엣 %s 와 부딪친다(not_with)" % (wh, tag, k, sil))
+            if banned_in(rows[k]["en"], ban):
+                errs.append("%s%s 의상 디테일 %s 글에 그 세계 금지 낱말" % (wh, tag, k))
+    if isinstance(body.get("outfit_detail"), list) and isinstance(body.get("outfit_detail_alt"), list) and set(body["outfit_detail"]) & set(body["outfit_detail_alt"]):
+        errs.append("%s 2안 의상 디테일이 1안과 겹친다 — %s" % (wh, sorted(set(body["outfit_detail"]) & set(body["outfit_detail_alt"]))))
+    return errs
+
+
 # 눈 크기 · 눈꼬리가 눈 모양과 부딪치는 짝 — tests/look-spec.cjs CLASH 와 같다
 CLASH = (("eye_size", "small", ("round_large", "almond_wide", "doe", "double_lid")), ("eye_size", "large", ("narrow_upturned", "phoenix", "monolid_long", "fox")),
          ("eye_tilt", "down", ("narrow_upturned", "phoenix", "cat", "fox")), ("eye_tilt", "up", ("droopy_soft",)))
@@ -348,6 +392,7 @@ def check(doc):
                     errs.append("%s 글에 그 세계 금지 낱말 %s" % (wh, hit))
             errs.extend(alt_errors(wh, w, body, people))
             errs.extend(hair_errors(wh, body))
+            errs.extend(detail_errors(wh, w, body, ban))
         # 세 세계는 다른 사람 — 2안이 있으면 1안 · 2안 어느 짝으로 골라도(2026-11-29)
         V = [variants(ws.get(w)) if isinstance(ws.get(w), dict) else [merged({}, 1)] for w in WORLDS]
         for combo in itertools.product(*[list(enumerate(x, 1)) for x in V]):
@@ -606,7 +651,10 @@ HAIR_FAM_KO = {"updo": "올림머리", "braid": "땋은 머리", "tied": "묶은
 BODY_KO = {"petite": "작은 체구", "slender": "가는 몸", "lanky": "길쭉한 몸", "athletic": "탄탄한 몸", "curvy": "굴곡진 몸", "tall_statuesque": "큰 키",
            "broad_strong": "넓은 어깨", "hourglass": "모래시계", "voluptuous": "풍만한 몸", "busty_slender": "가는 글래머", "curvy_athletic": "탄탄한 곡선",
            "tall_curvy": "큰 키 곡선", "strong_curvy": "강한 곡선", "petite_curvy": "작은 곡선", "pear_curvy": "서양배 곡선", "willowy_curvy": "버들 곡선",
-           "lean_toned": "날씬한 몸", "petite_voluptuous": "작은 글래머"}
+           "lean_toned": "날씬한 몸", "petite_voluptuous": "작은 글래머",
+           # core v11(2026-11-29) 체형 여섯
+           "athletic_hourglass": "탄탄한 모래시계", "soft_plush": "말랑한 곡선", "long_legged_curvy": "긴 다리 곡선", "muscular_curvy": "근육 곡선",
+           "wasp_waist": "개미허리", "top_heavy_slim": "윗몸 글래머"}
 COLOR_KO = ((r"pink|peach|rose|cherry", "분홍"), (r"violet|purple|lilac|lavender|plum|magenta|indigo", "보라"), (r"teal|aqua|verdigris", "청록"),
             (r"green|mint|jade|emerald|chartreuse", "초록"), (r"navy|blue|azure|cyan|sky", "파랑"), (r"red|crimson|wine|burgundy|blood|copper|auburn|ruby", "붉은"),
             (r"orange|terracotta|rust", "주황"), (r"black|jet|ink|soot", "검은"), (r"grey|gray|steel|iron|lead|stone", "잿빛"),
@@ -620,7 +668,7 @@ def vocab():
     js = ("const vm=require('vm'),fs=require('fs'),path=require('path');const R=process.argv[1];const c={window:{}};vm.createContext(c);"
           "for(const f of ['lib/prompt-spec.js','lib/look-spec.js'])vm.runInContext(fs.readFileSync(path.join(R,f),'utf8'),c);"
           "const T=c.window.AtelierSpec,FD={};for(const k of ['impression','skin_tone','eye_size','eye_tilt','mark','cheeks','eye_spacing','eye_detail','bangs','parting','hair_length'])FD[k]=T.FACE_DESIGN[k];"
-          "process.stdout.write(JSON.stringify({en:T.VOCAB_EN,fd:FD,fam:T.WORLD_FREE.hairFamilies.map(f=>({key:f.key,keys:f.keys}))}))")
+          "process.stdout.write(JSON.stringify({en:T.VOCAB_EN,fd:FD,fam:T.WORLD_FREE.hairFamilies.map(f=>({key:f.key,keys:f.keys})),det:T.OUTFIT_DETAILS,parts:T.OUTFIT_PARTS.map(p=>p.key)}))")
     if not _VOCAB:   # 한 번만 읽는다(check 가 가르마 · 길이에 여러 번 부른다)
         _VOCAB.append(json.loads(subprocess.run(["node", "-e", js, ROOT], capture_output=True, text=True, encoding="utf-8", check=True).stdout))
     return _VOCAB[0]
@@ -707,16 +755,48 @@ def _alt_one(doc, V, key, w, body, ppl, salt):
         if face[k] == "" and not f1.get(k):
             del face[k]
     sil_alt = choose("sil", [k for k in SIL_KEYS.get(w, ()) if k != body.get("sil")], prefer=lambda k: SIL_USE.get((w, k), 0) <= min(SIL_USE.get((w, x), 0) for x in SIL_KEYS.get(w, ()) if x != body.get("sil")))
+    dts = pick_details(w, sil_alt, set(body.get("outfit_detail") or []), ban, "%s|%s|alt%d" % (key, w, salt))
+    if not dts:
+        return None
     ko = (color_ko(en["hair_color"].get(sil["hair_color"])) + " " + HAIR_FAM_KO.get(fam_of(sil["hair"]), "머리")).strip() + " · " + BODY_KO.get(sil["body"], sil["body"])
     note = ", ".join("%s %s→%s" % (k, (s1 if k in sil else f1).get(k) or "-", v or "-") for k, v in list(sil.items()) + list(face.items()) if k not in ALT_HAIR) + ", sil %s→%s" % (body.get("sil"), sil_alt)
-    note += "".join(", %s %s" % (k, sil[k] or "지움") for k in ALT_HAIR if k in sil)
+    note += "".join(", %s %s" % (k, sil[k] or "지움") for k in ALT_HAIR if k in sil) + ", 의상 디테일 %s" % " · ".join(dts)
     alt = {"face": face, "silhouette": sil,
            "why": "우리 2안(%s, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 %d): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. %s" % (ALT_DATE, salt, note),
            "made": ALT_DATE}
-    return alt, sil_alt, ko[:SHORT_WORLD]
+    return alt, sil_alt, ko[:SHORT_WORLD], dts
 
 
 SIL_USE = {}
+DETAIL_USE = {}   # 의상 디테일 값 수({(세계, 열쇠): 수}) · 부위 수({(세계, "part:" 부위): 수}) — 적게 쓰인 것 먼저
+
+
+def pick_details(w, sil, avoid, ban, seed):
+    """의상 디테일 둘 — 그 실루엣과 안 부딪치고 · avoid(1안 것)에 없고 · 금지 낱말 없는 것 가운데 부위가 다른 둘. 적게 쓰인 부위 · 값 먼저(같으면 해시). 못 고르면 None"""
+    rows = [r for r in detail_rows(w).values() if r["key"] not in avoid and sil not in (r.get("not_with") or []) and not banned_in(r["en"], ban)]
+    out = []
+    for n in range(DETAIL_N):
+        cand = [r for r in rows if r["part"] not in {x["part"] for x in out} and not (r.get("skin") and any(x.get("skin") for x in out))]   # 살을 더 드러내는 것은 둘 가운데 하나까지
+        if not cand:
+            return None
+        r = min(cand, key=lambda r: (DETAIL_USE.get((w, "part:" + r["part"]), 0), DETAIL_USE.get((w, r["key"]), 0), hkey("%s|det%d|%s" % (seed, n, r["key"]))))
+        out.append(r)
+    return [r["key"] for r in out]
+
+
+def detail_count(w, keys, d=1):
+    for k in keys or []:
+        DETAIL_USE[(w, k)] = DETAIL_USE.get((w, k), 0) + d
+        part = detail_rows(w)[k]["part"]
+        DETAIL_USE[(w, "part:" + part)] = DETAIL_USE.get((w, "part:" + part), 0) + d
+
+
+def detail_use_init(doc):
+    DETAIL_USE.clear()
+    for _, w, b, _ in people_of(doc):
+        for f in ("outfit_detail", "outfit_detail_alt"):
+            if isinstance(b.get(f), list):
+                detail_count(w, b[f])
 HAIR_USE = {}   # 가르마 · 머리 길이 값 수({(칸, 값): 수}) — 적게 쓰인 값 먼저
 
 
@@ -739,34 +819,52 @@ def balanced(use, f, opts, seed):
 WORD_CAP = 1150   # 세계 그림 지시문 낱말 상한 — tests/prompt-sections.cjs 와 같다
 
 
-def over_cap(doc, who):
-    """2안 지시문(lib/prompt-city.js build, variant 2)이 살아 있는 화풍 어느 것에서든 WORD_CAP 낱말 이상인 (카드, 세계) — node 한 번"""
+def over_cap(doc, who, variant=2):
+    """그 안(기본 2안) 지시문(lib/prompt-city.js build)이 살아 있는 화풍 어느 것에서든 WORD_CAP 낱말 이상인 (카드, 세계) — node 한 번"""
     import tempfile
     if not who:
         return []
-    js = ("const vm=require('vm'),fs=require('fs'),path=require('path');const [R,F,Wh,CAP]=process.argv.slice(1);const c={window:{}};vm.createContext(c);"
+    js = ("const vm=require('vm'),fs=require('fs'),path=require('path');const [R,F,Wh,CAP,V]=process.argv.slice(1);const c={window:{}};vm.createContext(c);"
           "for(const f of ['lib/prompt-spec.js','lib/look-spec.js','lib/prompt-city.js'])vm.runInContext(fs.readFileSync(path.join(R,f),'utf8'),c);"
           "const P=c.window.AtelierPrompt,D=JSON.parse(fs.readFileSync(F,'utf8')),S=JSON.parse(fs.readFileSync(path.join(R,'data/style.json'),'utf8'));"
           "const L=Object.keys(S.styles).filter(k=>!S.styles[k].retired);"
-          "process.stdout.write(JSON.stringify(JSON.parse(Wh).filter(([k,w])=>L.some(st=>P.build(D,S,k,w,{style:st,variant:2}).split(/\\s+/).length>=+CAP))))")
+          "process.stdout.write(JSON.stringify(JSON.parse(Wh).filter(([k,w])=>L.some(st=>P.build(D,S,k,w,{style:st,variant:+V}).split(/\\s+/).length>=+CAP))))")
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as fo:
         json.dump(doc, fo, ensure_ascii=False)
         tmp = fo.name
     try:
-        out = subprocess.run(["node", "-e", js, ROOT, tmp, json.dumps([list(x) for x in who]), str(WORD_CAP)], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+        out = subprocess.run(["node", "-e", js, ROOT, tmp, json.dumps([list(x) for x in who]), str(WORD_CAP), str(variant)], capture_output=True, text=True, encoding="utf-8", check=True).stdout
     finally:
         os.unlink(tmp)
     return [tuple(x) for x in json.loads(out)]
 
 
-def alt_make(only_key=None, only_world=None):
+def strip_alt(body):
+    """2안을 통째로 뺀다(look.alt · sil_alt · card_ko.look_alt · outfit_detail_alt) — look.pick 은 건드리지 않는다"""
+    body["look"].pop("alt", None)
+    for f in ("sil_alt", "outfit_detail_alt"):
+        body.pop(f, None)
+    (body.get("card_ko") or {}).pop("look_alt", None)
+
+
+def alt_make(only_key=None, only_world=None, redo=False):
     """2안을 지어 설계표에 적는다. only_key 가 없으면 그림 없는 사람 가운데 2안 없는 사람 모두 —
     「그림 없는」 = 기본 화풍(새 판)에 그림이 없는(drawn_set, 2026-11-29): 옛 판에서 그린 사람도 받는다. 2안만 적으니 1안 지시문은 글자 하나 안 바뀐다"""
     doc = load()
-    assert not check(doc)[0], "검사기가 먼저 통과해야 한다 — python -I -X utf8 tools/city-design.py check"
-    V = vocab()
     drawn = drawn_set()
+    picked = []
+    if redo:   # 다시 짓기(2026-11-29 세계컷 확장 — 실루엣 · 체형 · 헤어 · 의상 디테일이 늘어 2안을 새 목록으로): 받을 사람의 2안을 먼저 다 뺀다. 고른 안(look.pick = 2)이 있는 사람은 건너뛴다
+        for key, w, body, _ in people_of(doc):
+            if (only_key and key != only_key) or (only_world and w != only_world) or (not only_key and (key, w) in drawn):
+                continue
+            if pick_of(body, w) == 2:
+                picked.append("%s %s" % (key, w))
+                continue
+            strip_alt(body)
+    assert not check(doc)[0], "검사기가 먼저 통과해야 한다 — python -I -X utf8 tools/city-design.py check\n" + "\n".join(check(doc)[0][:5])
+    V = vocab()
     SIL_USE.clear()
+    detail_use_init(doc)
     hair_use_init(doc)
     for _, w, b, _ in people_of(doc):
         for s in (b.get("sil"), b.get("sil_alt")):
@@ -785,15 +883,16 @@ def alt_make(only_key=None, only_world=None):
             got = _alt_one(doc, V, key, w, body, ppl, salt)
             if not got:
                 continue
-            body["look"]["alt"], body["sil_alt"], ck = got
+            body["look"]["alt"], body["sil_alt"], ck, body["outfit_detail_alt"] = got
             body.setdefault("card_ko", {})["look_alt"] = ck
             if not check(doc)[0] and not (cap and over_cap(doc, [(key, w)])):
                 SIL_USE[(w, body["sil_alt"])] = SIL_USE.get((w, body["sil_alt"]), 0) + 1
+                detail_count(w, body["outfit_detail_alt"])
                 for f in ALT_HAIR:
                     if body["look"]["alt"]["silhouette"].get(f):
                         HAIR_USE[(f, body["look"]["alt"]["silhouette"][f])] = HAIR_USE.get((f, body["look"]["alt"]["silhouette"][f]), 0) + 1
                 return salt
-            del body["look"]["alt"], body["sil_alt"], body["card_ko"]["look_alt"]
+            strip_alt(body)
         raise SystemExit("%s %s — 규칙을 다 지키는 2안을 못 찾았다(씨앗 400)" % (key, w))
 
     for key, w, body, ppl in todo:
@@ -809,7 +908,8 @@ def alt_make(only_key=None, only_world=None):
             v = body["look"]["alt"]["silhouette"].get(f)
             if v:
                 HAIR_USE[(f, v)] -= 1
-        del body["look"]["alt"], body["sil_alt"], body["card_ko"]["look_alt"]
+        detail_count(w, body.get("outfit_detail_alt"), -1)
+        strip_alt(body)
         salts[(key, w)] = (find(key, w, body, ppl, salt + 1, cap=True), body, ppl)
         print("  낱말 상한 — %s %s 씨앗 %d → %d" % (key, w, salt, salts[(key, w)][0]))
     made = ["%s %s(씨앗 %d)" % (k, w, v[0]) for (k, w), v in salts.items()]
@@ -817,7 +917,50 @@ def alt_make(only_key=None, only_world=None):
     assert not errs, "2안을 넣은 뒤 검사기가 걸린다:\n" + "\n".join(errs)
     with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
         fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
-    print("우리 2안 — 새로 %d명%s" % (len(made), (" · 이미 있음 %d명" % len(kept)) if kept else ""))
+    print("우리 2안%s — 새로 %d명%s%s" % (" 다시 짓기" if redo else "", len(made), (" · 이미 있음 %d명" % len(kept)) if kept else "", (" · 고른 안이 2라 건너뜀 %d명: %s" % (len(picked), ", ".join(picked))) if picked else " · 고른 안(look.pick) 있는 사람 없음"))
+    for m in made:
+        print("  " + m)
+
+
+DETAIL_DATE = "2026-11-29"
+
+
+def detail_make(only_key=None, only_world=None):
+    """의상 디테일 1안(2026-11-29) — 그림이 하나도 없는 사람(어느 화풍 판에도 — 1안을 고치므로) 가운데 outfit_detail 이 없는 사람 모두, 카드(· 세계)를 주면 그 사람에게(사용자가 부탁할 때만).
+    1안 지시문 낱말이 상한(WORD_CAP)에 닿으면 다음 씨앗. 2안은 alt(--redo)가 짓는다(1안 디테일과 겹치지 않게 — 그래서 이것을 먼저 돌린다)"""
+    doc = load()
+    assert not check(doc)[0], "검사기가 먼저 통과해야 한다 — python -I -X utf8 tools/city-design.py check"
+    detail_use_init(doc)
+    lock = drawn_set(any_edition=True)
+    todo = [p for p in people_of(doc) if (p[0] == only_key and (not only_world or p[1] == only_world)) if only_key] if only_key else [p for p in people_of(doc) if (p[0], p[1]) not in lock]
+    if only_key and not todo:
+        raise SystemExit("그런 카드 · 세계가 없다: %s %s" % (only_key, only_world or ""))
+    mk = (doc.get("vocab") or {}).get("markers") or {}
+    made = []
+    for key, w, body, _ in sorted(todo, key=lambda p: (p[0], p[1])):
+        if "outfit_detail" in body:
+            continue
+        ban = (mk.get(w) or {}).get("banned_en") or []
+        avoid = set(body.get("outfit_detail_alt") or [])
+        for salt in range(0, 60):
+            dts = pick_details(w, body.get("sil"), avoid, ban, "%s|%s|one%d" % (key, w, salt))
+            if not dts:
+                raise SystemExit("%s %s — 의상 디테일을 못 골랐다" % (key, w))
+            body["outfit_detail"] = dts
+            if not check(doc)[0] and not over_cap(doc, [(key, w)], 1):
+                break
+            del body["outfit_detail"]
+            avoid |= set(dts)   # 다음 씨앗은 다른 디테일로(낱말이 짧은 쪽을 찾을 때까지)
+        else:
+            raise SystemExit("%s %s — 낱말 상한 안의 의상 디테일이 없다" % (key, w))
+        detail_count(w, dts)
+        body["look"]["why"] = (body["look"].get("why") or "") + " · %s 의상 디테일(그림 전 1안) — %s" % (DETAIL_DATE, " · ".join(dts))
+        made.append("%s %s %s" % (key, w, " · ".join(dts)))
+    errs = check(doc)[0]
+    assert not errs, "의상 디테일을 넣은 뒤 검사기가 걸린다:\n" + "\n".join(errs)
+    with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+        fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    print("의상 디테일 1안 — %d명(그림 없는 사람 %d명 가운데)" % (len(made), len(todo)))
     for m in made:
         print("  " + m)
 
@@ -978,7 +1121,12 @@ def main(argv):
         reface()
         return 0
     if len(argv) >= 2 and argv[1] == "alt":
-        alt_make(argv[2] if len(argv) > 2 else None, argv[3] if len(argv) > 3 else None)
+        pos = [a for a in argv[2:] if not a.startswith("--")]
+        alt_make(pos[0] if pos else None, pos[1] if len(pos) > 1 else None, "--redo" in argv[2:])
+        return 0
+    if len(argv) >= 2 and argv[1] == "detail":
+        pos = [a for a in argv[2:] if not a.startswith("--")]
+        detail_make(pos[0] if pos else None, pos[1] if len(pos) > 1 else None)
         return 0
     if len(argv) >= 2 and argv[1] == "hair":
         pos = [a for a in argv[2:] if not a.startswith("--")]

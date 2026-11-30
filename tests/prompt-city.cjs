@@ -264,7 +264,7 @@ assert(ALT_CARD, '2안이 있는 카드');
 for (const card of ['seoul', 'seoul-haechi', ALT_CARD]) for (const w of D.vocab.worlds) {
   const f = P.buildWorldFree(D, S, card, w, {}), tpl = P.worldFillTemplate(D, S, card, w, {}), id = card + ' ' + w + ' 칸 채우기';
   assert(f.endsWith(tpl) && !/\b(?:element|atomic|mecha)\b/i.test(f) && f.includes('Must differ — costume silhouette'), id + ' 주문');
-  assert(['[HAIRSTYLE: …]', '[HAIR COLOUR: …]', '[COSTUME SILHOUETTE: …]', 'Design idea: …', 'Stance and hands: …', 'Setting detail: …'].concat(FACE_TOK.map(k => '[' + k + ': …]')).every(x => tpl.includes(x)), id + ' 칸');
+  assert(['[HAIRSTYLE: …]', '[HAIR COLOUR: …]', '[COSTUME SILHOUETTE: …]', '[COSTUME DETAILS: …]', 'Design idea: …', 'Stance and hands: …', 'Setting detail: …'].concat(FACE_TOK.map(k => '[' + k + ': …]')).every(x => tpl.includes(x)), id + ' 칸');
   const B = f.split('\n\n'), lst = h => B.find(x => x.startsWith(h)).split(/: 1\) /)[1].split(/; \d+\) /).map(x => x.replace(/\.$/, ''));
   const face = Object.fromEntries(B.find(x => x.startsWith('Must differ — her face')).split(' | ').map(x => { const m = x.match(/([A-Z ]+) — (.*)$/); return [m[1].trim(), m[2].replace(/\.$/, '').split(/; \d+\) |^1\) /).filter(Boolean)]; }));
   /* 피부 · 눈 색은 고르거나 우리 것 그대로(B9) — 설계 1 은 우리 것, 설계 2 는 목록 첫째 */
@@ -281,7 +281,11 @@ for (const card of ['seoul', 'seoul-haechi', ALT_CARD]) for (const w of D.vocab.
   }
   /* 설계 n(0 · 1)의 얼굴 칸 — 다른 세계 우리 설계와 넷 이상 겹치지 않게(B6) 목록에서 off 칸씩 비껴 고른다. 광대 · 눈 간격 · 눈매 디테일은 목록 끝(「보통」) */
   const V9 = ['CHEEKS', 'EYE SPACING', 'EYE DETAIL'], pickF = (k, n, off) => V9.includes(k) ? face[k][face[k].length - 1] : keep[k] ? face[k][n] : face[k][(n + off) % face[k].length];
-  const mk = (n, off = 0) => 'SUMMARY: test\n' + tpl.replace('[HAIRSTYLE: …]', n ? 'a sleek high ponytail' : 'a soft low chignon').replace('[COSTUME SILHOUETTE: …]', sil[n]).replace('[BUILD: …]', body ? body[n] : '').replace('[HAIR COLOUR: …]', hcol[n])
+  /* 의상 디테일(2026-11-29) — 우리 두 안 것을 뺀 목록에서, 고른 실루엣과 안 부딪치고 부위가 다른 둘(설계 0 · 1 은 다른 짝) */
+  const oursD = [1, 2].flatMap(v => (P.variantBody(P.card(D, card).city.worlds[w], w, v) || {}).outfit_detail || []);
+  const dPick = n => { const sr = T.SILHOUETTES[w].find(x => x.en.replace(/\.$/, '') === sil[n]), rows = T.OUTFIT_DETAILS[w].filter(r => !oursD.includes(r.key) && !(r.not_with || []).includes(sr.key)), a = rows[n * 3], b = rows.find(r => r.part !== a.part && r !== rows[n * 3 + 1]);
+    return a.en + '; ' + b.en; };
+  const mk = (n, off = 0) => 'SUMMARY: test\n' + tpl.replace('[HAIRSTYLE: …]', n ? 'a sleek high ponytail' : 'a soft low chignon').replace('[COSTUME SILHOUETTE: …]', sil[n]).replace('[COSTUME DETAILS: …]', dPick(n)).replace('[BUILD: …]', body ? body[n] : '').replace('[HAIR COLOUR: …]', hcol[n])
     .replace(/\[([A-Z ]+): …\]/g, (_, k) => pickF(k, n, off)).replace('Design idea: …', 'Design idea: a hem cut in the stepped outline of the city wall.').replace('Stance and hands: …', 'Stance and hands: one hand raised.').replace('Setting detail: …\n', '');
   let off = 0; while (off < 6 && P.worldFillErrors(D, S, card, w, mk(0, off), {}, mk(1, off)).length) off += 2;
   const ok = P.worldFillErrors(D, S, card, w, mk(0, off), {}, mk(1, off)); assert(ok.length === 0, id + ' 칸만 채움 → 통과 ' + ok.slice(0, 3));   /* vm 쪽 배열이라 deepEqual 대신 길이 */
@@ -375,6 +379,42 @@ for (const w of T.WORLDS.map(x => x.key)) { const t = PC.build({ design: D, styl
   assert(nH >= 80, '가르마 · 머리 길이가 실린 안 ' + nH);
   assert(P.hairPhrase({ hair: 'bob', bangs: 'straight' }, {}) === 'a bob with blunt straight bangs' && P.hairPhrase({ hair: 'chignon' }, {}) === 'an elegant low chignon', '빈 칸은 아무것도 안 더한다');
   assert(/state its length, and its parting when the bangs leave the parting visible/.test(T.WORLD_FREE.fill.hair) && P.buildWorldFree(D, S, 'seoul', 'fantasy', {}).includes('state its length'), 'GPT 주문 — 길이 · 가르마를 헤어스타일 글에');
+}
+
+/* 의상 디테일 칸(2026-11-29 사용자 「실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자」) — 실루엣 줄 바로 뒤 「Costume details: <하나>; <둘>.」, 비면 줄이 없다(그린 사람 1안 그대로),
+   고른 실루엣과 부딪치는 것 · 노출이 bold 가 아닐 때 살을 더 드러내는 것은 빠진다. 표는 세계마다 부위 여덟 × 여섯. GPT 칸 채우기는 [COSTUME DETAILS: …] — 목록 밖 · 같은 부위 · 부딪침 · 두 설계 같음은 걸린다 */
+{
+  for (const w of D.vocab.worlds) { const R = T.OUTFIT_DETAILS[w], parts = T.OUTFIT_PARTS.map(p => p.key);
+    assert(R.length === 48 && new Set(R.map(r => r.key)).size === 48 && parts.every(p => R.filter(r => r.part === p).length === 6), w + ' 디테일 표 — 부위 여덟 × 여섯');
+    for (const r of R) { assert(r.ko && r.en && !/[가-힣]/.test(r.en) && (r.not_with || []).every(k => T.SILHOUETTES[w].some(x => x.key === k)), w + ' ' + r.key + ' 꼴');
+      assert(!(D.vocab.markers[w].banned_en || []).some(b => word(b, 'i').test(r.en)), w + ' ' + r.key + ' 금지 낱말'); } }
+  assert(T.SILHOUETTES.fantasy.length === 27 && T.SILHOUETTES.steampunk.length === 27 && T.SILHOUETTES.cyberpunk.length === 27, '실루엣 세계마다 스물일곱(2026-11-29 여덟 더함)');
+  let nD = 0, nNo = 0;
+  for (const k of P.cards(D)) for (const w of P.worldsOf(D, k)) for (const v of P.altOf(D, k, w) ? [1, 2] : [1]) {
+    const b = P.variantBody(P.card(D, k).city.worlds[w], w, v), t = P.build(D, S, k, w, { variant: v }), id = k + ' ' + w + ' ' + v + '안 의상 디테일';
+    if (!b.outfit_detail) { assert(!/^Costume details: /m.test(t), id + ' — 없으면 줄도 없다'); nNo++; continue; }
+    const rows = b.outfit_detail.map(x => P.detailRow(w, x)), L = t.split('\n'), si = L.findIndex(l => /^Silhouette: /.test(l));
+    assert(L[si + 1] === 'Costume details: ' + rows.map(r => r.en).join('; ') + '.', id + ' — 실루엣 줄 바로 뒤 ' + L[si + 1]);
+    const low = P.build(D, S, k, w, { variant: v, look: { exposure: 'low' } });
+    for (const r of rows) assert(low.includes(r.en) === !r.skin, id + ' 노출 low 면 살 드러내는 것만 빠진다 ' + r.key);
+    const clash = T.SILHOUETTES[w].find(x => (rows[0].not_with || []).includes(x.key));
+    if (clash) assert(!P.build(D, S, k, w, { variant: v, shot: { frame: clash.key } }).includes(rows[0].en), id + ' 고른 실루엣과 부딪치면 빠진다');
+    nD++;
+  }
+  assert(nD >= 294 + 72 && nNo >= 222, '의상 디테일 ' + nD + ' 안(2안 모두 + 그림 없는 1안) · 없는 안 ' + nNo + '(그린 사람 1안)');
+  /* GPT 칸 — 목록 밖(우리 것) · 같은 부위 · 실루엣과 부딪침 · 두 설계 같음 */
+  const k = ALT_CARD, w = 'fantasy', tpl = P.worldFillTemplate(D, S, k, w, {}), f = P.buildWorldFree(D, S, k, w, {});
+  assert(tpl.includes('Costume details: [COSTUME DETAILS: …].') && f.includes('Must differ — costume details') && f.includes('SLEEVES — 1) '), 'GPT 주문 — 의상 디테일 칸 · 부위별 목록');
+  const ours2 = P.variantBody(P.card(D, k).city.worlds[w], w, 2).outfit_detail.map(x => P.detailRow(w, x).en);
+  const base = 'SUMMARY: x\n' + tpl.replace(/\[[A-Z ]+: …\]/g, 'x').replace('Design idea: …', 'Design idea: y.'), msg = T.WORLD_FREE.msg;
+  const withD = d => base.replace('Costume details: x.', 'Costume details: ' + d + '.');
+  assert(P.worldFillErrors(D, S, k, w, withD(ours2.join('; ')), {}).some(e => e.startsWith(msg.detail_off)), '우리 2안 디테일 → 걸림');
+  const sl = T.OUTFIT_DETAILS[w].filter(r => r.part === 'sleeves' && !ours2.includes(r.en));
+  assert(P.worldFillErrors(D, S, k, w, withD(sl[0].en + '; ' + sl[1].en), {}).some(e => e.startsWith(msg.detail_part)), '같은 부위 둘 → 걸림');
+  assert(P.worldFillErrors(D, S, k, w, withD(sl[0].en), {}).includes(msg.detail_empty), '하나뿐 → 걸림');
+  const tr = T.OUTFIT_DETAILS[w].find(r => r.key === 'trailing_sleeves'), fp = T.SILHOUETTES[w].find(x => x.key === 'full_plate'), hem = T.OUTFIT_DETAILS[w].find(r => r.key === 'tassel_hem');
+  if (!ours2.includes(tr.en)) assert(P.worldFillErrors(D, S, k, w, withD(tr.en + '; ' + hem.en).replace('Silhouette: x.', 'Silhouette: ' + fp.en.replace(/\.$/, '') + '.'), {}).some(e => e.startsWith(msg.detail_clash)) || !tpl.includes('Silhouette: [COSTUME SILHOUETTE: …]'), '판금 기사형 + 끌리는 소매 → 걸림');
+  assert(P.worldFillErrors(D, S, k, w, withD(hem.en + '; ' + sl[2].en), {}, withD(sl[2].en + '; ' + hem.en)).includes(msg.two_detail), '두 설계의 디테일이 같다(차례만 다름) → 걸림');
 }
 
 /* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 지시문에 드러내는 노출 글이 없고, 배경 아이들 · 덮인 옷 줄이 실린다. 상황 노출도 안 실린다 */

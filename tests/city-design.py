@@ -122,6 +122,15 @@ cases = {
     "고른 안의 세계가 다름": lambda d: hw(d, "fantasy")["look"].__setitem__("pick", {"steampunk": 2}),
     "고른 안 값 3": lambda d: hw(d, "fantasy")["look"].__setitem__("pick", {"fantasy": 3}),
     "2안 없이 sil_alt": lambda d: (sw(d, "fantasy")["look"].pop("alt"), sw(d, "fantasy")["card_ko"].pop("look_alt"), sw(d, "fantasy").__setitem__("sil_alt", "priestess")),
+    # 의상 디테일(2026-11-29) — 둘 · 표 안 · 부위가 다름 · 실루엣과 안 부딪침 · 2안은 1안과 안 겹침 · 2안이 있으면 반드시
+    "2안 의상 디테일 없음": lambda d: hw(d, "fantasy").pop("outfit_detail_alt"),
+    "2안 없이 의상 디테일 2안": lambda d: (sw(d, "fantasy")["look"].pop("alt"), sw(d, "fantasy").pop("sil_alt"), sw(d, "fantasy")["card_ko"].pop("look_alt")),
+    "의상 디테일 하나": lambda d: hw(d, "fantasy").__setitem__("outfit_detail_alt", hw(d, "fantasy")["outfit_detail_alt"][:1]),
+    "의상 디테일 같은 열쇠 둘": lambda d: hw(d, "fantasy").__setitem__("outfit_detail_alt", [hw(d, "fantasy")["outfit_detail_alt"][0]] * 2),
+    "의상 디테일 표에 없음": lambda d: hw(d, "fantasy").__setitem__("outfit_detail_alt", ["trailing_sleeves", "glow_soles"]),
+    "의상 디테일 같은 부위": lambda d: hw(d, "fantasy").__setitem__("outfit_detail_alt", ["laced_cuffs", "gauze_oversleeves"]),
+    "의상 디테일이 실루엣과 부딪침": lambda d: (hw(d, "fantasy").__setitem__("sil_alt", "full_plate") if hw(d, "fantasy")["sil"] != "full_plate" else hw(d, "fantasy").__setitem__("sil_alt", "dark_spiked"), hw(d, "fantasy").__setitem__("outfit_detail_alt", ["laced_cuffs", "tassel_hem"])),
+    "2안 의상 디테일이 1안과 겹침": lambda d: (hw(d, "fantasy").__setitem__("outfit_detail", ["jewel_gorget", "tassel_hem"]), hw(d, "fantasy").__setitem__("outfit_detail_alt", ["jewel_gorget", "pouch_belt"])),
 }
 
 
@@ -177,4 +186,10 @@ _nl = sum(1 for _, _, b, _ in cd.people_of(doc) for v in cd.variants(b) if v["si
 assert _np >= 60 and _nl >= 36, "가르마 %d · 머리 길이 %d(그림 없는 사람 1안 · 2안, 2026-11-29)" % (_np, _nl)
 _c = who(doc, lambda s, b: (b["look"].get("alt") or {}).get("silhouette", {}).get("parting") == "" and b["look"]["silhouette"].get("parting"))
 assert "parting" not in cd.merged(_c, 2)["silhouette"] and cd.merged(_c, 1)["silhouette"]["parting"], "2안의 빈 가르마는 1안 값을 지운다"
+# 의상 디테일 — 2안 모두 · 그림이 하나도 없는 사람의 1안만(그린 사람 1안은 그대로 — 2026-11-29), 새 헤어스타일 길이(core v11)
+_drawn = cd.drawn_set(any_edition=True)
+assert all(isinstance(b.get("outfit_detail_alt"), list) for _, _, b, _ in cd.people_of(doc)), "2안 모두 의상 디테일"
+assert not [(k, w) for k, w, b, _ in cd.people_of(doc) if (k, w) in _drawn and "outfit_detail" in b], "그린 사람 1안에 의상 디테일이 없다"
+assert all("outfit_detail" in b for k, w, b, _ in cd.people_of(doc) if (k, w) not in _drawn), "그림 없는 사람 1안 의상 디테일"
+assert {"high_ponytail", "french_braid"} <= _lf and not {"braided_pigtails", "wavy_bob", "bob_tails", "blunt_long"} & _lf and cd.hair_opts({"hair": "side_shaved_braid", "bangs": "none"})[1] == ("off_center", "deep_side"), "core v11 헤어스타일 길이 · 가르마"
 print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림" % len(cases))

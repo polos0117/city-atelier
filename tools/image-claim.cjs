@@ -44,6 +44,15 @@ function missing(key) {
   }
   return out;
 }
+/* 전경(_vista) — 몫(missing)에 들지 않는다. 그리고 옛 판에 그대로 둔다(사용자 2026-11-30 「전경은 옛 판 그대로 둬」): 기본 화풍 새 판(kr_drawn_rim_dewy_r2)으로 다시 그리지 않는다 —
+   그 도시 그 세계에 어느 화풍 판이든 전경이 있으면 찬 것. 아무 판에도 없을 때만 기본 화풍 이름으로 빈 자리를 낸다(전경은 도시에만 — 랜드마크 카드에는 없다).
+   화면(lib/city-view.js vistaOf)은 고른 화풍에 전경이 없으면 다른 판 것을 깐다 — 그대로 */
+function vistaGap(city) {
+  const D = read('data/city-design.json'), st = read('data/style.json')['default'];
+  if (city.includes('-') || city.includes('_')) return [];
+  const bs = (((read('data/img.json').img || {})[city] || {}).byStyle) || {};
+  return P.worldsOf(D, city).filter(w => !Object.values(bs).some(x => ((((x || {}).byForm || {})[w]) || {}).vista)).map(w => `${city}_${w}_${st}_vista.webp`);
+}
 /* 일상컷 — 모자란 장수만큼 비어 있는 가장 작은 번호(1·2·4 가 있으면 3·5) */
 function casualGap(key, st, files, want) {
   const taken = new Set(files.map(f => Number((/_casual(\d+)\.webp$/.exec(f) || [])[1])).filter(n => n && n < 90)), out = [];
@@ -137,5 +146,5 @@ function main(argv) {
   console.log(JSON.stringify({ key: o.key, status: last(c).status, commit: sha, missing: last(c).missing }, null, 1));
   return 0;
 }
-module.exports = { missing, order, claims, nextOf, used, casualGap, DAILY_MAX, EXECUTION_MAX, CASUAL_N };
+module.exports = { missing, vistaGap, order, claims, nextOf, used, casualGap, DAILY_MAX, EXECUTION_MAX, CASUAL_N };
 if (require.main === module) { try { process.exit(main(process.argv.slice(2))); } catch (e) { console.error(e.message); process.exit(1); } }

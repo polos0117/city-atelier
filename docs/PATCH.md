@@ -7,8 +7,17 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
-
-
+## 2026-11-29 · claude · 세계컷 확장 — 실루엣 · 체형 · 헤어 · 의상 디테일
+- lib/look-spec.js · tools/port-look-spec.cjs — core v11 체형 여섯(athletic_hourglass · soft_plush · long_legged_curvy · muscular_curvy · wasp_waist · top_heavy_slim) · 헤어스타일 열둘(high_ponytail · braided_pigtails · french_braid · bubble_ponytail · bun_tails · butterfly_layers · blunt_long · crimped_waves · bob_tails · wavy_bob · half_up_buns · side_shaved_braid)을 VOCAB_EN 에(core 글 그대로), core v11 블록(prompt-spec.js · look-spec.js — sync.cjs --check 같음)
+- lib/prompt-spec.js — 실루엣 세계마다 열아홉 → 스물일곱(판타지 witch_hat · desert_nomad · valkyrie · orbit_mage · harlequin · monk_fighter · petal_fae · gladiatrix / 스팀펑크 diving_suit · rail_conductor · velocipede · aerial_acrobat · boiler_pack · clockwork_ballerina · hussar_pelisse · orrery_cape / 사이버펑크 pressure_suit · panel_cloak · shield_arm · glass_shell · ribbon_thrusters · drone_wings · blade_legs · tactical_heavy), 의상 디테일 표 OUTFIT_PARTS(부위 여덟) · OUTFIT_DETAILS(세계마다 48 — not_with · skin), 머리 갈래에 새 헤어스타일, GPT 주문 detail 줄 · 두 설계 다름에 디테일 · 검사 말 다섯
+- lib/prompt-city.js — 의상 디테일: variantBody 가 2안 outfit_detail_alt 를 끼우고, 실루엣 줄 뒤 「Costume details: <하나>; <둘>.」(긴 판 · 짧은 판 · 칸 꼴 — 비면 줄 없음, 고른 실루엣과 부딪치는 것 · 노출 bold 아닐 때 skin 은 빠짐). GPT 칸 채우기 [COSTUME DETAILS: …] — 부위별 목록(우리 두 안 것 뺌) · 검사(목록 밖 · 하나뿐 · 같은 부위 · 실루엣과 부딪침 · 두 설계 같음)
+- tools/city-design.py — 검사기: outfit_detail · outfit_detail_alt(둘 · 표 안 · 부위 다름 · not_with · 금지 낱말 · 2안은 1안과 안 겹침 · 2안이 있으면 반드시), alt --redo(받을 사람의 2안을 다 빼고 다시 — 고른 안이 2면 건너뜀) · 2안에 디테일(적게 쓰인 부위 · 값 먼저, 살 드러내는 것은 하나까지), detail(그림 없는 사람 1안 — 낱말 상한이면 다음 짝), over_cap 이 안을 받음, 새 체형 이름 · LENGTH_FIT(high_ponytail · french_braid) · PARTING_HAIR(side_shaved_braid)
+- data/city-design.json — 2안 294명 모두 다시 지음(고른 안 있는 사람 없음 — 확인), 새 실루엣 여덟이 세계마다 7~8명, 새 체형 93 · 새 헤어스타일 58(2안), 2안 의상 디테일 294 · 그림이 하나도 없는 72명의 1안 의상 디테일. 그린 222명 1안은 그대로(지시문 세계 × 화풍 넷 × 노출 셋 글자 하나 안 바뀜)
+- lib/studio.js · lib/words.js — 설계 줄에 그 안의 의상 디테일(부위 — 한국어)
+- tools/image-claim.cjs · tools/vista-prompt.cjs — 사용자 2026-11-30 「전경은 옛 판 그대로 둬」: vistaGap(어느 판에든 전경이 있으면 찬 것 — 새 판 _kr_drawn_rim_dewy_r2_vista 빈 자리를 안 냄), 전경 지시문 도구는 찬 세계를 건너뜀(--redraw)
+- tests/prompt-city.cjs · tests/city-design.py · tests/image-claim.cjs · tests/screen.cjs — 의상 디테일(줄 자리 · 노출 · 부딪침 · GPT 칸) · 검사기 망가뜨린 여덟 · 전경 옛 판 · 설계 줄
+- prompt.html · index.html · styles.html — ?v=worldx
+- AGENTS.md · IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md · docs/superpowers/specs/2026-11-19-city-atelier-design.md — 세계컷 확장 · 의상 디테일 · 전경은 옛 판 그대로
 
 ## 2026-11-29 · claude · 기본 화풍 새 판 · 그린 사람에게도 2안
 - data/style.json — 사용자 「처음 이미지 그릴 때보다 설계 규칙도 많이 바꼈지? 그러면 새로 받는게 좋을 거 같아. 2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자. B는 화풍 버전을 올리면 이전 이미지는 화풍 셀렉트에 따라서, 어차피 옮겨가서 비워도 괜찮을거 같아」: 새 기본 kr_drawn_rim_dewy_r2(「… · 2판」) = kr_drawn_rim_dewy 줄을 글자 하나 안 바꾸고 옮긴 것(판 · 칸 그대로, edition 칸에 내력). 옛 판은 이름 그대로 살아 있고 그림(세계 그림 222 · 일상컷)도 그 열쇠에 그대로. 새 그림이 가는 화풍은 이것 하나(등록부 · 기록 모두 kr_drawn_rim_dewy 뿐 — api 길 없음)

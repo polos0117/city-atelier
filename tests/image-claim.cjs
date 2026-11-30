@@ -49,6 +49,17 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'image-claim-'));
   assert.equal(K.missing('seoul_fantasy').length, 11, '전경만 있는 세계 = 빈 자리 열하나');
   assert.equal(K.missing('seoul_steampunk').length, 10, '세계 그림 + 전경 = 일상 열 장만');
   assert(!K.missing('seoul').some(f => /vista/.test(f)), '전경은 빈 자리로 안 센다');
+  /* 전경은 옛 판 그대로(사용자 2026-11-30 「전경은 옛 판 그대로 둬」) — 옛 판(kr_drawn_rim_dewy)에만 전경이 있어도 찬 것: 새 판(_kr_drawn_rim_dewy_r2_vista) 빈 자리를 내지 않는다.
+     어느 판에도 없을 때만 기본 화풍 이름으로 낸다 · 랜드마크 카드는 전경이 없다 · 전경 지시문 도구도 찬 세계는 건너뛴다 */
+  fs.writeFileSync(path.join(emptyRoot, 'data', 'img.json'), JSON.stringify({ img: { seoul: { byStyle: { kr_drawn_rim_dewy: { byForm: {
+    fantasy: { f: 'seoul_fantasy_kr_drawn_rim_dewy_f.webp', vista: 'seoul_fantasy_kr_drawn_rim_dewy_vista.webp' }, steampunk: { vista: 'seoul_steampunk_kr_drawn_rim_dewy_vista.webp' } } } } } } }));
+  assert.equal(st, 'kr_drawn_rim_dewy_r2', '기본 화풍 새 판');
+  assert.deepEqual(K.vistaGap('seoul'), [`seoul_cyberpunk_${st}_vista.webp`], '옛 판 전경이 있는 세계는 찬 것 — 사이버펑크만 빈 자리');
+  assert(!K.vistaGap('seoul').some(f => /_(fantasy|steampunk)_kr_drawn_rim_dewy_r2_vista/.test(f)) && !K.missing('seoul').some(f => /vista/.test(f)), '새 판 전경 빈 자리를 내지 않는다');
+  assert.deepEqual(K.vistaGap('seoul-haechi'), [], '랜드마크 카드엔 전경이 없다');
+  assert.equal(K.missing('seoul_fantasy').length, 11, '옛 판 세계 그림은 새 판 몫을 채우지 않는다(세계컷부터 다시) — 전경만 옛 판 그대로');
+  { const r = cp.spawnSync(process.execPath, [path.join(__dirname, '..', 'tools', 'vista-prompt.cjs'), 'seoul'], { encoding: 'utf8', env: Object.assign({}, process.env) });
+    assert(r.status === 0 && /이미 있다/.test(r.stderr), '전경 지시문 도구 — 찬 세계는 건너뛴다(같은 가짜 등록부) ' + r.stderr.slice(0, 120)); }
   delete process.env.CITY_DATA_ROOT;
 }
 /* 설계 미정 도시는 빈 자리 · 몫이 없다(건너뛴다) — 2026-11-21 리우까지 열 곳이 다 설계돼, 설계표 사본에서 리우의 worlds 를 {} 로 비워 본다(저장소 자료는 안 건드림) */

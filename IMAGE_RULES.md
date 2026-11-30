@@ -89,6 +89,8 @@
 
 **전경**(2026-11-24 — 사용자 「랜드마크는 계속 추가할건데 미리 그려놓으면 추가할 때마다 다시 그려야 되지 않나?」 → 전경은 분위기만, 명소 자리는 자료): 도시 × 세계 × 화풍마다 한 장, 도시 무대(`lib/city-view.js`)의 배경. 지시문은 `node tools/vista-prompt.cjs <도시> [세계]`(조립 `lib/prompt-city.js` `buildVista` — 장소는 설계표 `worlds.<세계>.en`, 화풍 줄은 `data/style.json` 판의 `vista` 칸, Avoid 는 그 세계 금지 낱말에서 옷 낱말을 뺀 것). 기준 그림 없이 `images/generations` 한 장. 등록은 세계 몫의 `vista` 칸(`data/img.json` `img.<도시>.byStyle.<화풍>.byForm.<세계>.vista`) — 열한 장 몫 · 잠금 · 진행에 안 센다. 명소 자리는 그림에 박지 않는다 — 설계표 `landmarks[].lat · lon`(근거 `latlon_src`)이 화면의 작은 지도를 그린다. 기록은 `records/<도시>/<세계>-vista.<화풍>-api.json`(지시문 · 모델 · 크기 · 품질 · 원본 sha256). 서울 셋이 첫 시험(2026-11-24).
 
+**전경은 옛 판 그대로**(사용자 2026-11-30 「전경은 옛 판 그대로 둬」): 기본 화풍 새 판으로 전경을 다시 그리지 않는다 — 어느 판에든 그 도시 그 세계 전경이 있으면 찬 것이고(`tools/image-claim.cjs` `vistaGap` · `tools/vista-prompt.cjs` 가 찬 세계를 건너뜀, 꼭 다시면 `--redraw`), 새 판 이름(`_kr_drawn_rim_dewy_r2_vista`)은 아무 판에도 없을 때만 쓴다. 화면은 새 판에 없으면 옛 판 전경을 깐다.
+
 **기록**: 생성기의 "기록 내보내기" 가 주는 JSON 을 그림 저장소의 `records/<도시>/<세계>.<화풍>-ui.json` 에 둔다(일상컷은 `<세계>-casualN.<화풍>-ui.json` — `ref` 칸이 참고 그림 파일 이름). 화풍은 늘 붙인다. 원본 PNG 의 sha256 과 만들 때 쓴 크기 · 품질 · 사용량은 올릴 때 `generation` 칸으로 더한다.
 
 ## 4. 등록 — 올리면 자동이다

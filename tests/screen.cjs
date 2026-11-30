@@ -82,6 +82,8 @@ const lineOf = (txt, head) => (String(txt).split('\n').find(l => l.startsWith(he
         await gp.locator('[data-open="design"]').first().click(); await gp.waitForSelector('#panel select[data-variant]');
         await gp.selectOption('#panel select[data-variant]', '2'); assert.equal(await promptOf(gp), h2, '2안을 고르면 2안 지시문');
         assert((await gp.locator('#panel .design-list').first().textContent()).includes(T.VOCAB_EN.hair_color[P.lookOf(P.card(D, 'honolulu'), 'fantasy', 2).silhouette.hair_color]), '설계 목록도 2안');
+        { const d2 = D.cities.find(c => c.key === 'honolulu').worlds.fantasy.outfit_detail_alt.map(k => T.OUTFIT_DETAILS.fantasy.find(r => r.key === k).ko);   /* 의상 디테일(2026-11-29) — 2안 둘이 한국어로 */
+          const panel = await gp.locator('#panel').textContent(); assert(panel.includes('의상 디테일') && d2.every(x => panel.includes(x)), '설계 줄 — 2안 의상 디테일'); }
         await gp.selectOption('#panel select[data-variant]', ''); assert.equal(await promptOf(gp), h1, '비우면 다시 고른 안');
         await gp.goto(srv.base + '/prompt.html?card=seoul&o=world&world=fantasy'); await gp.waitForSelector('.hchip'); await seedLook('seoul|fantasy'); await gp.reload(); await gp.waitForSelector('.hchip'); await gp.locator('[data-open="design"]').first().click(); await gp.waitForSelector('#panel [data-lookcheck]');
         assert.equal(await gp.locator('#panel select[data-variant]').count(), 1, '옛 판에서 그린 서울도 2안이 있다 — 안 고르개(2026-11-29 기본 화풍 새 판)');

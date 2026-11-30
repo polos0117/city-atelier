@@ -35,6 +35,19 @@ const EXTRA = {
     windswept_long: 'very long hair streaming sideways in the wind',
     triple_tails: 'three high ponytails fanning out',
     horn_locks: 'two stiff locks rising from her head like horns',
+    /* 2026-11-29 화풍공방 core v11 — 헤어스타일 열둘(사용자 「가장 눈에 띄는 변화는 … 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」). 글은 core 블록이 덮는다 */
+    high_ponytail: 'a high, swinging ponytail tied at the crown',
+    braided_pigtails: 'two long braided pigtails',
+    french_braid: 'a single French braid running down the back',
+    bubble_ponytail: 'a long bubble ponytail tied off into rounded sections',
+    bun_tails: 'two buns high on the head with long tails falling from them',
+    butterfly_layers: 'long butterfly-layered hair with feathered face-framing layers',
+    blunt_long: 'long blunt-cut straight hair with a sharp, even hemline',
+    crimped_waves: 'long crimped hair in tight zigzag waves',
+    bob_tails: 'a chin-length bob with two long, thin locks falling in front of the shoulders',
+    wavy_bob: 'a tousled, wavy bob',
+    half_up_buns: 'long hair worn down with two small half-up buns',
+    side_shaved_braid: 'long hair with one side shaved and a tight braid running along the shaved edge',
   },
   hair_color: {
     /* 자연색 · 밝은 색(2026-11-25 — 삼국지 · core 어휘 그대로) */
@@ -92,7 +105,8 @@ const EXTRA = {
     /* 2026-11-12 화풍공방 core v6 — 삼국지에서 만든 두 체형(사용자 「공통으로 다 넣어주면 돼」). 글은 core 블록이 덮는다 */
     lean_toned: 'lean and toned — a slim, firm waist with softly defined vertical abs and lightly sculpted arms and shoulders, a full bust',
     petite_voluptuous: 'petite and short in stature yet voluptuous — a very full, heavy bust, a narrow waist and generously rounded hips on a small, compact frame, with realistic thighs and legs',
-    /* 2026-11-16 삼국지 공방에서 옮김(도시 2026-11-20 원소 표에서) — 굴곡 다섯 */ tall_curvy: 'tall and statuesque with long legs and a full, curvaceous figure — full bust and hips, narrow waist', strong_curvy: 'strong and broad-shouldered with firm muscle, yet full-busted with wide rounded hips and a defined waist', petite_curvy: 'petite and compact yet curvaceous — full bust and rounded hips on a small frame', pear_curvy: 'pear-shaped and curvaceous — slimmer shoulders over a narrow waist, full rounded hips and thick thighs, a full bust', willowy_curvy: 'willowy and long-limbed with soft curves — a full bust, rounded hips and a slender waist'
+    /* 2026-11-16 삼국지 공방에서 옮김(도시 2026-11-20 원소 표에서) — 굴곡 다섯 */ tall_curvy: 'tall and statuesque with long legs and a full, curvaceous figure — full bust and hips, narrow waist', strong_curvy: 'strong and broad-shouldered with firm muscle, yet full-busted with wide rounded hips and a defined waist', petite_curvy: 'petite and compact yet curvaceous — full bust and rounded hips on a small frame', pear_curvy: 'pear-shaped and curvaceous — slimmer shoulders over a narrow waist, full rounded hips and thick thighs, a full bust', willowy_curvy: 'willowy and long-limbed with soft curves — a full bust, rounded hips and a slender waist',
+    /* 2026-11-29 화풍공방 core v11 — 체형 여섯 */ athletic_hourglass: 'athletic hourglass — toned shoulders and arms, a full bust, a sharply narrow waist and strong, rounded hips', soft_plush: 'softly plush and curvy — a full bust, a soft, gently rounded tummy, wide soft hips and full thighs', long_legged_curvy: 'long-legged and curvy — a compact torso over very long legs, a full bust and rounded hips', muscular_curvy: 'muscular and curvy — visibly muscled shoulders, arms and thighs with defined abs, a full bust and wide hips', wasp_waist: 'wasp-waisted — a full bust, an extremely narrow waist and dramatically wide, rounded hips and thighs', top_heavy_slim: 'slim and top-heavy — a very full, heavy bust and broad chest over slim hips and slender legs',
   }
 };
 const KO = {   // 설계표의 얼굴·실루엣 열쇠 → 화면 이름(lib/words.js 의 look.* 와 같다 — 검사가 맞춰 본다)
