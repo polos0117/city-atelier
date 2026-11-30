@@ -4,7 +4,7 @@
 원소 공방(`element-atelier`)의 같은 문서에서 와서 도시 꼴로 다시 썼다(2026-11-19 계획 Task 5, 2026-11-20 그림 저장소 · 화풍 · 시험 그림에서 정한 것을 반영 — Task 10). 원소 공방의 화풍 시험 · 얼굴 설계 · 체형 · 실루엣 사연 같은 지난 기록은 가져오지 않았다 — 이 공방의 것이 아니다.
 
 생성 전, 올리기 전, 이름을 붙이기 전, 멈춘 작업을 다시 잇기 전에 읽는다. 등록은 올리면 자동이다 — 4절.
-**사람이 지켜보지 않는 GPT 세션은 [docs/IMAGE_AUTOMATION.md](docs/IMAGE_AUTOMATION.md) 를 같이 읽는다**(잠금 · 지시문 묶음 · 일상컷 계획기 · 검수).
+**사람이 지켜보지 않는 GPT 세션은 [docs/IMAGE_AUTOMATION.md](docs/IMAGE_AUTOMATION.md) 를 같이 읽는다**(잠금 · 지시문 묶음 · 일상컷 계획기 · 검수). GPT 세션은 글 원본 · 설계표(`data/city-design.json` · `data/style.json` · `lib/prompt-spec.js` · `lib/look-spec.js`)를 손대지 않는다 — 고치면 가드 워크플로가 되돌린다(`AGENTS.md` 11절 · push 전 `node tools/guard-check.cjs`).
 
 > 그림 저장소는 둘이다 — `polos0117/city-atelier-img`(0 번, 2026-11-20 — 약 1 GB 로 찼다, **닫힘: 이미 있는 이름의 교체만**) · `polos0117/city-atelier-img-2`(1 번, 2026-11-28 열림 — **새 그림은 여기**, 사용자 「도시공방 이미지 저장소 바꿔줘. 2번으로」). 기록 · 잠금 · 배경 · 화풍 비교 · 지구본 모형은 첫 저장소 그대로. 기본 화풍은 `kr_drawn_rim_dewy_r2`(`data/style.json`, 모델 `gpt-image-2.6-sunburst` — 2026-11-29 `kr_drawn_rim_dewy` 의 2판, 아래 1절 「기본 화풍 새 판」).
 

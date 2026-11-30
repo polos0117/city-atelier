@@ -7,6 +7,15 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-11-30 · claude · 설계 확장 스킬 · 1안 대조 도구 · GPT 막기
+- 사용자 「gpt 에 작업을 맡길 때나 지금 같은 반복적인 작업을 할 때, 우리 공방에 skill 을 만들어서 넣어놓으면 더 작업에 수월한게 있을까?」 → 「추천대로 1, 2랑 GPT 막기 먼저 만들어줘」 — 「gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」.
+- .claude/skills/design-expand/SKILL.md — 설계 넓히기 스킬(새 값 · 칸 · 실루엣 · 체형 · 헤어 · 얼굴 낱말 · 2안 다시): core 먼저(일곱 공방) → 이 공방 표 · 한국어 이름 · 고르는 규칙 · 검사기 → 찍기 → 누가 바뀌어도 되나(1안 · 2안 · 명령) → 1안 지키기 → 바꾼 만큼 검사 → ?v= · PATCH · AGENTS · 커밋 · push, 오늘 밟은 함정(도시 안 DIFFER · 낱말 상한 1150/1152 · NO_FRECKLES · 전경은 옛 판 · 빈 칸은 글을 안 더함 · 헤어 · 의상 디테일).
+- tools/prompt-snapshot.cjs — 1안 대조 도구(save · diff): 카드 × 세계 × 화풍 × 안 × 노출의 세계 그림 9408 · 일상컷(계획기 씨앗 고정 열 장) 11760 · GPT 칸 채우기 주문 1176 · 전경 540 = 22884 지시문의 sha256 + 글 표본 · 그린 사람(any · now). diff 는 그린 / 안 그린 × 안 × 갈래로 세고 --drawn · --undrawn · --variant · --kind · --style · --expect-none. 전부 약 63초 · 4.6 MB, --kinds world,gpt 약 3초.
+- tools/casual-plan.cjs — 설계표 사본 CITY_DESIGN_FILE(검사용 — 대조 도구와 같이, 삼국지 SAM_DESIGN_FILE 꼴).
+- tools/guard-check.cjs · .github/workflows/guard.yml — 글 원본 가드: data/city-design.json · data/style.json · lib/prompt-spec.js · lib/look-spec.js 를 작성자가 Claude · github-actions[bot] 가 아닌 커밋이 바꾸면 그 커밋 앞으로 되돌려 github-actions 로 커밋 · push(push · 한 시간마다 — 머리 커밋 [skip actions] 도 뒤받침으로 잡는다, 되돌린 커밋은 가드 커밋 메시지 sha 로 알아 두 번 안 한다, 가드 파일을 더한 커밋 앞은 안 본다). [allow-text] 면 건너뜀. 로컬 검사 node tools/guard-check.cjs [<base>].
+- tests/prompt-snapshot.cjs · tests/guard.cjs(새) — 두 번 찍으면 같음 · 사본에서 한 사람 값 하나 → 그 사람만 · 그린 사람 1안이면 --expect-none 1 · 일상컷 길 / 임시 저장소에서 GPT 되돌림 · Claude · 일상컷 자료 · [allow-text] 그대로 · 다시 돌려도 같음 · 뒤 Claude 커밋과 섞임 · 잇단 GPT 커밋.
+- AGENTS.md(11 · 12절 · 검사 줄) · docs/IMAGE_AUTOMATION.md(0-0) · IMAGE_RULES.md — 「GPT 세션이 손대면 안 되는 파일」 · 스킬 · 대조 도구.
+
 ## 2026-11-29 · claude · 일상컷 확장 — 사건 다듬기 · 사건 · 갈래 · 색 · 무늬 · 옷 결
 - 사용자 「일상컷 쪽에는 어떤걸 더 추가하는게 좋을까? 지금 다른 세션에서 사건을 추가했더니, 좀 더 재밌는 장면들이 많이 나오던데, 이걸 다듬고 더 추가하는것도 좋을거 같아. 그리고 갈래나 의상, 색상등을 더 늘릴 수 있음 좋을것 같아.」 → (제안 1 ~ 5) → 「1~5 다 해줘.」 — 포켓몬 · 원소 · 삼국지 · 도시 네 공방 같은 글(공통 몫은 한 번 써서 같은 손으로 넣었다).
 - data/casual-tree-v2.json — 사건 178 → 230: 종류 9 → 15(설렘 · 로맨스 — 상대는 손 · 어깨만 · 장난 · 몰래 · 요리 · 손재주 실패 · 고장 · 길 잃음 · 계절 행사 — 종교 의식 없이 · 일하다 생긴 일 — 일터 k_work 만), 공통 사건 +52(옛 종류 20 · 새 종류 32, 한 장면에서 보이는 순간 · 오늘의 기계 없이), 틀 12 → 20(얼굴 숨기기 · 몰래 맛보기 · 부서짐 · 손재주 실패 · 수줍게 건네기 · 계절 선물 포장 · 일하다 보여 주기 · 갑자기 안 됨).

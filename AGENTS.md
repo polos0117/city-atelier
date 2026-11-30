@@ -76,6 +76,17 @@ GitHub 저장소 만들기 · push 는 사용자가 「올려줘」 한 뒤에�
 ### 10. 폴드 덮개 344×882 터치가 먼저
 누르는 자리 44px, 가로 넘침 0, 콘솔 오류 0.
 
+### 11. GPT 세션이 손대면 안 되는 파일
+지시문의 글 원본 · 설계표는 Claude 세션만 고친다(사용자 2026-11-30 「gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」 → 「GPT 막기 먼저 만들어줘」):
+`data/city-design.json` · `data/style.json` · `lib/prompt-spec.js` · `lib/look-spec.js`(목록은 `tools/guard-check.cjs` PROTECTED 한 곳).
+- 작성자가 Claude · github-actions[bot] 가 아닌 커밋이 이 파일을 바꾸면 가드 워크플로(`.github/workflows/guard.yml` — push · 한 시간마다)가 그 커밋 앞으로 되돌려 「가드: GPT 세션이 바꾼 글 원본을 되돌림 — …」 커밋을 올린다.
+- GPT 세션은 push 전에 `node tools/guard-check.cjs`(base 기본 `origin/main`)로 손댄 것이 없는지 본다. 글이 틀렸으면 고치지 말고 사용자에게 「Claude 세션에 맡겨 달라」고 한다. 고른 안(`look.pick`)은 등록 워크플로가 적는다.
+- 일상컷 코드 · 자료(`lib/prompt-city.js` · `tools/casual-plan.cjs` · `data/casual-*.json` · `data/city-life.json` · `data/world-props.json` · 자세 · 갈래 줄)와 그림 등록(`data/img.json`)은 GPT 세션도 고친다.
+- 사용자가 손으로 글 원본을 고칠 때는 커밋 메시지에 `[allow-text]` — 가드가 건너뛴다.
+
+### 12. 설계 넓히기 · 1안 대조
+새 설계 값 · 칸 · 실루엣 · 체형 · 헤어 · 얼굴 낱말 · 2안 다시 짓기는 스킬 `.claude/skills/design-expand/SKILL.md` 의 차례대로(2026-11-30). 데이터를 만지기 전후로 `node tools/prompt-snapshot.cjs save` 하고 `diff <앞> <뒤> --drawn --variant 1 --expect-none` 이 통과해야 한다(그린 사람 1안 글자 그대로).
+
 ## 검사
 
 ```bash
@@ -95,6 +106,8 @@ node tests/casual-expand.cjs         # 일상컷 확장(2026-11-29 「1~5 다 �
 node tests/image-claim.cjs           # 그림 잠금
 node tests/img-shards.cjs            # 그림 저장소 목록 세 곳이 같은지
 node tests/globe-math.cjs            # 지구본 순수 함수(좌표 약속 · 앞면 · 조명 안의 도시 · 날짜변경선)
+node tests/prompt-snapshot.cjs       # 1안 대조 도구(두 번 찍으면 같음 · 설계표 사본 CITY_DESIGN_FILE 에서 한 사람 값 하나 → 그 사람만 · --drawn --variant 1 --expect-none) — 쓰기는 node tools/prompt-snapshot.cjs save|diff
+node tests/guard.cjs                 # 글 원본 가드(임시 git 저장소 — GPT 커밋 되돌림 · Claude · 일상컷 자료 · [allow-text] 그대로 · 다시 돌려도 같음)
 # 브라우저 (NODE_PATH · ESM_DIR · CHROMIUM_PATH)
 node tests/theme.cjs                 # 공간 여섯 · 세계 따라감 · 밝기 기억 · 움직임 끔
 node tests/globe-screen.cjs          # 지구본 탭 · 도시 무대 · 한 장(CDN 모듈은 처음 한 번 받아 ESM_DIR 옆 cdn-cache 에)

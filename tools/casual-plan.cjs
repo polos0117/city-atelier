@@ -35,7 +35,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const ctx = { window: {}, console }; vm.createContext(ctx);
 for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-city.js']) vm.runInContext(read(f), ctx);
 const T = ctx.window.AtelierSpec, CT = ctx.window.AtelierCasualTree, C2 = ctx.window.AtelierCasualTreeV2, P = ctx.window.AtelierPrompt;
-const D = JSON.parse(read('data/city-design.json')), S = JSON.parse(read('data/style.json'));
+const D = JSON.parse(process.env.CITY_DESIGN_FILE ? fs.readFileSync(process.env.CITY_DESIGN_FILE, 'utf8') : read('data/city-design.json')), S = JSON.parse(read('data/style.json'));   /* CITY_DESIGN_FILE — 검사용 설계표 사본(2026-11-30, tools/prompt-snapshot.cjs 와 같이) */
 const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));
 const LIFE = JSON.parse(read('data/city-life.json')), PROPS = JSON.parse(read('data/world-props.json'));   /* 생활 장면표 · 세계 소품 사전(Task 4) */
 const T2 = C2.make(P.lifeTree(tree2, tree, LIFE), tree), STYLE = S['default'];
