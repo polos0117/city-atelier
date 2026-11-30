@@ -5,7 +5,10 @@
    - 계획기(tools/casual-plan.cjs eventize): 세계 묶음 열한 장(2026-11-30, 전엔 열 장)이면 인물 사건(도시 사건) 꼭 한 장 + 공통 사건 장면 컷 2 ~ 4장(넓은 컷 · 상황 노출 · 순간 · 코스프레 · 자유 설계와 안 겹침) + 자유 설계 두 칸 사건 종류 = 5 ~ 7장(전엔 4 ~ 6장,
      종류 안 겹침 · 필수 노출 갈래 둘까지 · 도시 사건 꼭 한 장(2026-11-30 오전 한 장까지 → 오후 필수 — 없으면 묶음 검사가 잡는다) · 그 도시에만 · 표정은 사건 exprs · 날씨는 사건에 맞게, 묶음 검사(check)가 틀린 사건 칸을 잡는다, 묶음이 덜 찬 계획엔 사건 없음, 쓴 횟수(sceneUsage)
    - 지시문(lib/prompt-city.js): 사건 컷엔 EVENT · ACTION · 사건 GAZE 줄, 자세 · 손 · 소품 · 다리 · 시선 · 돌아보기 줄 없음, 환경 컷은 삼분의 일, 주변 반응, 표정은 분명하게(짧은 꼴 · 긴 꼴),
-     자유 설계 칸은 사건 종류 주문, 사건이 없는 컷은 사건을 넣기 전 조립기(커밋 a21ec4d)와 글자 하나까지 같다(저장소 내력이 없으면 그 부분만 건너뜀) */
+     자유 설계 칸은 사건 종류 주문, 사건이 없는 컷은 사건을 넣기 전 조립기(커밋 a21ec4d)와 글자 하나까지 같다(저장소 내력이 없으면 그 부분만 건너뜀)
+   - 거리 섞기 · 코스프레 컷 사건 · 상황 컷 순간(2026-11-30 사용자 「코스프레컷도 다른 필수컷처럼 전신 장면까지같이 포함시켜주고, 1~3번 추천대로 해줘」 · 「상황 노출 컷에도 작은 사건 넣어줘」):
+     줄마다 frames 가 트리 프레이밍의 부분 · detail 없음 · 넓은 컷 셋을 다 받음, 가까운 사건은 가까운 컷에 넓히지 않고 · 묶음에 한 장까지, 사건 둘 이상인 묶음 대부분이 가까운 · 넓은 컷 섞임,
+     코스프레 컷도 사건을 받고(코스튬 줄은 그대로) 옷을 덮는 사건(not_cosplay)은 안 받음, 가까운 사건 컷은 ACTION 줄이 가까운 꼴, 자유 설계 칸 사건 거리 줄, 상황 컷도 순간(부딪치는 순간 없음 · 묶음 한도) */
 'use strict';
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), os = require('node:os'), vm = require('node:vm'), cp = require('node:child_process');
 const R = path.join(__dirname, '..');
@@ -35,7 +38,8 @@ const CITIES = D.cities.map(c => c.key), row = k => C.evRow(k);
     for (const p of r.places || []) assert(p[0] === '@' ? groups.has(p.slice(1)) : places.has(p), w + ' 장소 ' + p);
     for (const x of r.weather || []) assert(weathers.includes(x), w + ' 날씨 ' + x);
     for (const x of r.times || []) assert(times.includes(x), w + ' 시간대(생활 장면표) ' + x);
-    for (const x of r.frames || []) assert(frames.includes(x), w + ' 프레이밍 ' + x);
+    for (const x of r.frames || []) assert(frames.includes(x) && x !== 'detail', w + ' 프레이밍 ' + x);
+    if (r.frames) assert(C.EVENT_FRAMES.every(f => r.frames.includes(f)) && r.frames.some(f => C.CLOSE_EVENT_FRAMES.includes(f)) && (!r.frames.includes('face_close') || r.frames.includes('chest_up')), w + ' frames 는 넓은 컷 셋 + 가까운 컷(얼굴 클로즈업은 가슴 위와 같이) — ' + r.frames);
     for (const x of r.eras || []) assert(eras.includes(x), w + ' 시대 ' + x);
     for (const x of r.worlds || []) assert(WORLDS.includes(x), w + ' 세계 ' + x);
     for (const x of r.ofams || []) assert(tree.required.outfits.includes(x), w + ' ofams ' + x);
@@ -57,6 +61,10 @@ const CITIES = D.cities.map(c => c.key), row = k => C.evRow(k);
   }
   assert.equal(row('nope.cup'), null); assert.equal(row(TP[0].key + '.nope'), null);
   assert.deepEqual([...C.EVENT_FRAMES], ['environmental', 'full_body', 'three_quarter']);
+  /* 거리(2026-11-30) — 가까이도 되는 줄이 셋에서 다섯 사이 */
+  { const all = [...EV, ...TP], n = all.filter(r => r.frames).length; assert(n / all.length >= 0.3 && n / all.length <= 0.5, '가까이도 되는 사건 ' + n + ' / ' + all.length);
+    assert(EV.filter(r => r.types && r.frames).length >= 100 && EV.filter(r => !r.types && r.frames).length >= 30 && TP.some(r => r.frames), '도시 · 공통 · 틀 모두 가까운 줄');
+    assert(EV.filter(r => r.not_cosplay).length >= 20 && ['jacket_drape', 'flour_cloud', 'c_honolulu_lei_given'].every(k => EV.find(r => r.key === k).not_cosplay), '코스튬을 덮는 사건은 not_cosplay'); }
   /* 도시 사건(types) — 마흔다섯 도시마다 둘 이상, 그 도시 생활 장면에서 되고, 다른 도시 카드엔 안 된다 */
   for (const r of EV.filter(x => x.types)) {
     assert(r.types.length === 1 && CITIES.includes(r.types[0]), '사건 ' + r.key + ' 도시 ' + r.types);
@@ -91,7 +99,8 @@ const CITIES = D.cities.map(c => c.key), row = k => C.evRow(k);
 /* 2. 계획기 */
 const TEN = Array.from({ length: C.CASUAL_N }, (_, i) => i + 1), RUNS = [['seoul', [3, 11]], ['paris', [5]], ['reykjavik', [7]], ['tokyo', [2]], ['hanoi', [4]], ['cusco', [6]], ['seoul-haechi', [8]]];   /* 묶음 한 벌 — 2026-11-30 열한 장 */
 const totals = [], planned = [], samples = [];
-let typeN = 0, reqN = 0, tplN = 0, ofN = 0;
+let typeN = 0, reqN = 0, tplN = 0, ofN = 0, multiN = 0, mixN = 0, closeN = 0, cosN = 0, cosEvN = 0, situN = 0, situMoN = 0;
+const cosEvCuts = [], situMoCuts = [];
 for (const [key, seeds] of RUNS) for (const seed of seeds) {
   const card = C.cardOf(key), done = [];
   for (const w of card.worlds) {
@@ -101,12 +110,20 @@ for (const [key, seeds] of RUNS) for (const seed of seeds) {
     const ev = cuts.filter(c => c.event), fk = cuts.filter(c => c.evkind), sub = C.eventSubject(card);
     const common = ev.filter(c => !C.isCharEvent(c));
     assert(common.length >= C.EVENT_MIN - 1 && common.length <= C.EVENT_N, id + '공통 사건 장면 컷 ' + common.length);
-    assert(ev.filter(c => C.EXPOSE_TYPES.includes(C.requiredType(c))).length <= C.REQ_EVENT_MAX, id + '필수 노출 갈래 사건 둘까지');
+    assert(ev.filter(C.isReq).length <= C.REQ_EVENT_MAX, id + '필수 갈래(노출 갈래 · 코스프레) 사건 둘까지');
+    { const cl = ev.filter(C.isCloseEvent); assert(cl.length <= C.CLOSE_EVENT_MAX, id + '가까운 사건 한 장까지 — ' + cl.map(c => c.n + ' ' + c.frame));
+      if (ev.length >= 2) { multiN++; if (cl.length && ev.length > cl.length) mixN++; } closeN += cl.length; }
+    { const cs = cuts.find(C.isCosplay); if (cs) { cosN++; if (cs.event) { cosEvN++; cosEvCuts.push({ card, w, c: cs }); } } }
+    { const si = cuts.find(c => c.situ); if (si) { situN++; if (si.moment) { situMoN++; situMoCuts.push({ card, w, c: si }); } }
+      assert(cuts.filter(c => c.moment).length <= C.MOMENT_MAX, id + '순간은 묶음에 ' + C.MOMENT_MAX + ' 장까지');
+      for (const c of cuts.filter(x => x.moment && x.situ)) assert(C.momentSituOk(c, c.moment) && !(tree2.moments.find(m => m.key === c.moment).not_situ || []).includes(c.situ), id + c.n + '번 상황 ' + c.situ + ' 와 부딪치는 순간 ' + c.moment); }
     assert.equal(ev.filter(c => row(c.event).types).length, 1, id + '인물 사건(도시 사건) 꼭 한 장');
     for (const c of ev) {
       const r = row(c.event), cid = id + c.n + '번 ';
-      assert(C.EVENT_FRAMES.includes(c.frame), cid + '넓은 컷 — ' + c.frame);
-      assert(!c.situ && !c.moment && !c.sfree && !C.isCosplay(c) && !c.evkind, cid + '상황 노출 · 순간 · 자유 설계 · 코스프레와 안 겹친다');
+      assert((r.frames || C.EVENT_FRAMES).includes(c.frame), cid + '사건의 거리 — ' + c.frame + ' / ' + (r.frames || '넓은 컷만'));
+      assert(!C.CLOSE_EVENT_FRAMES.includes(c.frame) || r.frames, cid + '가까운 컷엔 가까이도 되는 사건만');
+      assert(!c.situ && !c.moment && !c.sfree && !c.evkind, cid + '상황 노출 · 순간 · 자유 설계와 안 겹친다');
+      assert(!C.isCosplay(c) || (!r.not_cosplay && C.eventCosOk(c, r)), cid + '코스프레 컷엔 코스튬을 덮는 사건 · 다른 게임 물건 소품이 없다 — ' + c.event);
       assert(C2.eventOk(T2, { ...c, weather: '' }, r, sub) && C.eventFits(card, w, r, c.place), cid + '그 장면에 되는 사건 ' + c.event);
       assert(!r.types || r.types.includes(card.city), cid + '도시 사건은 그 도시만');
       assert(!r.ofams || r.ofams.includes(c.ofam), cid + '갈래 사건은 그 갈래 컷만');
@@ -131,6 +148,8 @@ for (const [key, seeds] of RUNS) for (const seed of seeds) {
 assert(planned.reduce((a, b) => a + b, 0) / planned.length >= 2.5, '공통 사건 장면 컷이 묶음마다 평균 2.5장 이상(전과 같다) — ' + planned);
 assert(totals.every(n => n >= 4 && n <= 7) && totals.filter(n => n >= 5).length >= totals.length - 2, '사건 컷(인물 사건 · 자유 설계 종류 포함)은 열한 장 중 5 ~ 7장 — ' + totals);
 assert(typeN === totals.length && tplN >= 1 && ofN >= 3 && reqN >= planned.length / 2, '도시 사건 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 사건 ' + ofN + ' · 필수 갈래 컷 사건 ' + reqN);
+assert(mixN >= multiN * 0.8, '사건 둘 이상인 묶음 대부분이 가까운 · 넓은 컷 섞임 — ' + mixN + ' / ' + multiN);
+assert(cosEvN >= 3 && situMoN >= 1, '코스프레 컷 사건 ' + cosEvN + ' / ' + cosN + ' · 상황 컷 순간 ' + situMoN + ' / ' + situN);
 /* 같은 씨앗 같은 답 · 덜 찬 묶음엔 사건 없음 · 틀린 사건 칸을 잡는다 */
 {
   const card = C.cardOf('seoul'); card.world = 'fantasy';
@@ -140,7 +159,7 @@ assert(typeN === totals.length && tplN >= 1 && ofN >= 3 && reqN >= planned.lengt
   { const iT = a.findIndex(C.isCharEvent), x = a.map((c, j) => (j === iT ? (({ event, expr, ...y }) => y)(c) : c));
     assert(iT >= 0 && C.check(x, card, []).some(e => /^인물 사건 컷이 없다/.test(e)), '인물 사건이 없는 새 묶음을 잡는다');
     assert(!C.check(x, card, [], [], { size: C.CASUAL_N_OLD }).some(e => /인물 사건/.test(e)), '옛 열 장 묶음 규칙은 인물 사건을 안 본다'); }
-  const iE = a.findIndex(c => c.event), iP = a.findIndex(c => !c.event && !c.sfree && !c.situ && !C.isCosplay(c)), iC = a.findIndex(C.isCosplay), iF = a.findIndex(c => c.evkind);
+  const iE = a.findIndex(c => c.event && !row(c.event).frames), iP = a.findIndex(c => !c.event && !c.sfree && !c.situ && !C.isCosplay(c)), iC = a.findIndex(C.isCosplay), iF = a.findIndex(c => c.evkind);
   const bad = (i, patch, re, why) => { const x = a.map((c, j) => (j === i ? { ...c, ...patch } : c)); assert(C.check(x, card, []).some(e => re.test(e)), why + ' — ' + C.check(x, card, []).join(' | ')); };
   const rE = row(a[iE].event);
   bad(iE, { event: 'no_such_event' }, /표\(events · event_templates\)에 없다/, '없는 사건');
@@ -148,7 +167,11 @@ assert(typeN === totals.length && tplN >= 1 && ofN >= 3 && reqN >= planned.lengt
   bad(iE, { axes: { ...a[iE].axes, action_level: 'mostly posed' } }, /mostly active/, '움직임 축');
   bad(iE, { event: EV.find(r => r.types && r.types[0] === 'paris').key }, /에 안 맞는다/, '다른 도시 사건');
   bad(iE, { frame: 'face_close' }, /에 안 맞는다/, '클로즈업 사건');
-  bad(iC, { event: rE.key }, /얹지 않는다/, '코스프레 컷에 사건');
+  bad(iC, { event: 'jacket_drape' }, /게임 코스프레 컷에 안 얹는다/, '코스프레 컷에 코스튬을 덮는 사건');
+  { const s = a.findIndex(c => c.situ); bad(s, { event: rE.key }, /얹지 않는다/, '상황 노출 컷에 사건'); }
+  { const iCl = a.findIndex(C.isCloseEvent), iX = a.findIndex((c, j) => c.event && j !== iCl && !C.isCloseEvent(c)), k2 = EV.find(r => r.frames && !r.types).key;
+    assert(iCl >= 0 && iX >= 0, '씨앗 21 묶음에 가까운 · 넓은 사건'); bad(iX, { frame: 'chest_up', event: k2 }, /가까운 사건 컷/, '가까운 사건 두 장'); }
+  { const iS = a.findIndex(c => c.situ), mo = tree2.moments.find(m => (m.not_situ || []).includes(a[iS].situ)); bad(iS, { moment: mo.key }, /상황 노출 .* 와 부딪친다/, '상황과 부딪치는 순간'); }
   bad(iP, { evkind: kinds[0] }, /자유 설계 칸에만/, '장면 컷에 사건 종류');
   bad(iF, { evkind: rE.kind }, /사건 종류 .* 가 2 번/, '종류 겹침');
   bad(iP, { event: rE.key }, /사건 .* 가 2 번|에 안 맞는다/, '같은 사건 두 번');
@@ -183,7 +206,8 @@ for (const { card, w, res } of samples) {
     if (c.event) {
       const r = P.eventOf(T2, c, PROPS, w);
       for (const p of [t, tl]) {
-        assert(p.includes(TS.CASUAL.event.line.replace('{event}', r.en)) && p.includes(E.action) && !BODY.test(p), id + 'EVENT · ACTION 줄, 몸 줄 없음 — ' + (p.match(BODY) || [''])[0]);
+        const act = C.CLOSE_EVENT_FRAMES.includes(c.frame) ? E.actionClose : E.action;
+        assert(p.includes(TS.CASUAL.event.line.replace('{event}', r.en)) && p.includes(act) && !p.includes(act === E.action ? E.actionClose : E.action) && !BODY.test(p), id + 'EVENT · ACTION 줄(가까운 컷은 가까운 꼴), 몸 줄 없음 — ' + (p.match(BODY) || [''])[0]);
         const gz = p.match(/^GAZE: .*$/gm) || []; assert(gz.length === 1 && gz[0] === E.gaze, id + '시선 줄은 사건 시선 하나');
         assert(/^Place: /m.test(p) && /^Outfit: /m.test(p) && /^COMPOSITION: /m.test(p) && !/^Small moment: /m.test(p), id + '장소 · 옷 · 구도 줄은 그대로');
         assert(c.frame !== 'environmental' || p.includes(E.wide), id + '환경 컷은 삼분의 일');
@@ -195,12 +219,37 @@ for (const { card, w, res } of samples) {
       evPrompts++;
     } else if (c.evkind) {
       const kd = KD.find(k => k.key === c.evkind);
-      assert(t.includes(TS.FREE_DESIGN.event.replace('{kind}', kd.en)) && t.indexOf('Event (required') < t.indexOf('\nPlace: …'), id + '자유 설계 칸의 사건 종류 주문(설계 줄 앞)');
+      assert(t.includes(TS.FREE_DESIGN.event.replace('{kind}', kd.en) + '\n' + TS.FREE_DESIGN.eventDistance + '\n') && t.indexOf('Event distance') < t.indexOf('\nPlace: …'), id + '자유 설계 칸의 사건 종류 주문 · 거리 줄(설계 줄 앞)');
       freePrompts++;
-    } else assert(!/^EVENT — /m.test(t) && !t.includes(E.action) && !t.includes(E.gaze) && !t.includes(TS.CASUAL.short.exprEvent), id + '사건 없는 컷엔 사건 줄이 없다');
+    } else assert(!/^EVENT — /m.test(t) && !t.includes(E.action) && !t.includes(E.actionClose) && !t.includes(E.gaze) && !t.includes(TS.CASUAL.short.exprEvent) && !t.includes('Event distance'), id + '사건 없는 컷엔 사건 줄이 없다');
   }
 }
 assert(evPrompts >= 6 && freePrompts >= 4, '지시문 본 사건 컷 ' + evPrompts + ' · 자유 설계 ' + freePrompts);
+/* 코스프레 컷의 사건(2026-11-30) — 코스튬 줄(Outfit · 코스프레 OUTPUT · WARDROBE · CHARACTER 끝 · 짧은 꼴 코스튬 줄)은 사건을 뗀 같은 컷과 글자 하나까지 같고, 사건 줄이 붙는다.
+   상황 컷의 순간 — 상황 줄(Outfit 줄의 상황 글)은 순간을 뗀 컷과 같고 Small moment 줄이 붙는다.
+   낱말 수 — 이 공방 일상컷엔 낱말 상한이 없다(1150 · 1152 는 세계 그림). 짧은 꼴(기본 화풍)로 재어 적고, 표본 묶음의 가장 긴 일상컷(긴 줄 · 자유 설계 칸)을 넘지 않는지만 본다 */
+let cosWords = 0, situWords = 0, maxWords = 0, freeWords = 0;
+assert(TS.FREE_DESIGN.eventDistance.split(/\s+/).length <= 20, '자유 설계 칸 거리 줄은 스무 낱말까지(pkm 교훈)');
+assert(!/\b(?:legs?|weight|feet|foot|stance|mid-step)\b/i.test(E.actionClose), '가까운 사건 ACTION 줄엔 다리 · 몸무게 · 발 말이 없다');
+{
+  const COS = Object.values(TS.CASUAL.cosplay || {}).filter(v => typeof v === 'string');
+  for (const { card, w, c } of cosEvCuts) for (const st of [S, longS]) {
+    const c0 = { ...c }; delete c0.event; delete c0.expr;
+    const p1 = P.buildCasual(D, st, card.key, c, opts(w, st)), p0 = P.buildCasual(D, st, card.key, c0, opts(w, st)), id = `${card.key} ${w} ${c.n}번 코스프레 `;
+    const keep = p0.split('\n').filter(l => /^Outfit: /.test(l) || COS.some(v => l.includes(v.slice(0, 60))));
+    assert(keep.length >= 2 && keep.every(l => p1.split('\n').includes(l)), id + '코스튬 줄 그대로 — ' + keep.filter(l => !p1.split('\n').includes(l)));
+    assert(/^EVENT — /m.test(p1) && !/^EVENT — /m.test(p0), id + '사건 줄');
+    if (st === S) cosWords = Math.max(cosWords, p1.split(/\s+/).length);
+  }
+  for (const { card, w, c } of situMoCuts) for (const st of [S, longS]) {
+    const c0 = { ...c }; delete c0.moment;
+    const p1 = P.buildCasual(D, st, card.key, c, opts(w, st)), p0 = P.buildCasual(D, st, card.key, c0, opts(w, st)), o1 = p1.match(/^Outfit: .*$/m)[0], mo = tree2.moments.find(m => m.key === c.moment);
+    assert(o1 === p0.match(/^Outfit: .*$/m)[0] && p1.includes('Small moment: ' + mo.en + '.') && !p0.includes('Small moment: '), `${card.key} ${w} ${c.n}번 상황 컷 순간 줄 — ` + c.moment);
+    if (st === S) situWords = Math.max(situWords, p1.split(/\s+/).length);
+  }
+  for (const { card, w, res } of samples) for (const c of res.cuts) { const n = C.record(card, w, c).prompt.split(/\s+/).length; if (c.evkind) freeWords = Math.max(freeWords, n); else maxWords = Math.max(maxWords, n); }
+  assert(cosWords && situWords && Math.max(cosWords, situWords) <= maxWords * 1.05, '코스프레 + 사건 ' + cosWords + ' · 상황 + 순간 ' + situWords + ' 낱말(표본 가장 긴 컷 ' + maxWords + ')');
+}
 /* 사건이 없는 컷은 사건을 넣기 전 조립기(a21ec4d)와 같은 글 — 짧은 꼴 · 긴 꼴, 사건 칸을 뗀 사건 컷 · 사건 종류를 뗀 자유 설계 칸까지 */
 let same = 0;
 {
@@ -215,4 +264,4 @@ let same = 0;
   }
 }
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(도시 사건 ' + EV.filter(r => r.types).length + ' — 도시 ' + CITIES.length + '곳 둘 이상) · 틀 ' + TP.length + ' · 종류 ' + kinds.length + ' · 묶음 ' + totals.length + '(장면 컷 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') +
-  ' · 도시 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ') · 틀린 칸 잡기 · 쓴 횟수 · 지시문(사건 컷 ' + evPrompts + ' · 자유 설계 ' + freePrompts + ') · 사건 없는 글 = 옛 조립기 ' + same + '장');
+  ' · 도시 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ') · 거리 섞임 ' + mixN + '/' + multiN + ' · 가까운 사건 ' + closeN + ' · 코스프레 컷 사건 ' + cosEvN + '/' + cosN + ' · 상황 컷 순간 ' + situMoN + '/' + situN + ' · 틀린 칸 잡기 · 쓴 횟수 · 지시문(사건 컷 ' + evPrompts + ' · 자유 설계 ' + freePrompts + ' · 낱말 코스프레 + 사건 ' + cosWords + ' · 상황 + 순간 ' + situWords + ' · 자유 설계 칸 ' + freeWords + ' / 가장 긴 장면 컷 ' + maxWords + ') · 사건 없는 글 = 옛 조립기 ' + same + '장');
