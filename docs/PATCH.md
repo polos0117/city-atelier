@@ -7,6 +7,12 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-11-30 · claude · 가드 — 일상컷 문구는 GPT 도 고칠 수 있게(칸 단위)
+- 사용자 「응 일상컷 문구는 고칠 수 있게 풀어줘」.
+- tools/guard-check.cjs — lib/prompt-spec.js · lib/look-spec.js 를 파일 통째에서 칸 단위로(SECTIONED): 칸 = 맨 위 이름 칸(`  var NAME =` · `    NAME:`, 바로 위 주석이 붙음) · core:vN 블록. 지키는 칸 = 이름 칸 − 일상컷 칸(open — CASUAL · FREE_DESIGN · OUTFIT_FREE · CASUAL_FIXED · ASPECT_* · CROP_EDGE · CLOSE_* · CASUAL_HAND_WORDS · LENS_GUIDES · LOCAL_AXES · ADVANCED_* · ADV_* · SCENE_AXIS_GUIDES · 내보내기), 새 이름 칸은 저절로 지킴. GPT 커밋이 바꾼 지키는 칸만 그 커밋 앞 글로(지금 칸이 그 커밋 글 그대로면 바꿔 끼우고, 뒤에서 같은 칸을 또 고쳤으면 칸 안 git merge-file, 지운 칸은 제자리에 다시) — 같은 커밋의 일상컷 칸은 남는다, 엉키면 그 칸은 두고 빨강. 칸을 못 찾는 파일 · 통째 지움은 파일 통째. data/city-design.json · data/style.json 은 그대로 통째. 로컬 검사 · 가드 커밋 메시지에 바뀐 칸 이름(「lib/look-spec.js(VOCAB_EN)」 · 둔 일상컷 칸). [allow-text] · 한 시간마다 · 되돌린 sha 기억은 그대로.
+- tests/guard.cjs — 실제 두 파일 칸 나누기(다시 이으면 그대로 · 지키는 / 일상컷 칸 · core 안 var C 는 칸 아님) · GPT 가 CASUAL 만 → 그대로 · CASUAL + VOCAB_EN 한 커밋 → VOCAB_EN 만 풀림 · CASUAL + FACE_DESIGN + core → 지키는 칸만 · 뒤 Claude 이웃 칸 남음 · 지운 칸 다시 끼움 · 같은 칸 다른 줄 3way · 엉킴 → 빨강(가드 커밋 없음) · 로컬 검사 칸 이름.
+- .github/workflows/guard.yml · AGENTS.md(11절 · 검사 줄) · docs/IMAGE_AUTOMATION.md(0-0) · IMAGE_RULES.md · .claude/skills/design-expand/SKILL.md — 「GPT 세션이 손대면 안 되는 파일」 을 칸 단위로.
+
 ## 2026-11-30 · claude · 설계 확장 스킬 · 1안 대조 도구 · GPT 막기
 - 사용자 「gpt 에 작업을 맡길 때나 지금 같은 반복적인 작업을 할 때, 우리 공방에 skill 을 만들어서 넣어놓으면 더 작업에 수월한게 있을까?」 → 「추천대로 1, 2랑 GPT 막기 먼저 만들어줘」 — 「gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」.
 - .claude/skills/design-expand/SKILL.md — 설계 넓히기 스킬(새 값 · 칸 · 실루엣 · 체형 · 헤어 · 얼굴 낱말 · 2안 다시): core 먼저(일곱 공방) → 이 공방 표 · 한국어 이름 · 고르는 규칙 · 검사기 → 찍기 → 누가 바뀌어도 되나(1안 · 2안 · 명령) → 1안 지키기 → 바꾼 만큼 검사 → ?v= · PATCH · AGENTS · 커밋 · push, 오늘 밟은 함정(도시 안 DIFFER · 낱말 상한 1150/1152 · NO_FRECKLES · 전경은 옛 판 · 빈 칸은 글을 안 더함 · 헤어 · 의상 디테일).

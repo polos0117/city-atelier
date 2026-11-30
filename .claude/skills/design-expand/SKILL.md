@@ -11,7 +11,7 @@ description: 도시 공방 세계컷 설계를 넓힐 때 쓴다 — 새 설계 
 
 ## 0. 먼저
 - `git pull --rebase origin main` — GPT 세션 · 등록 워크플로가 수시로 push 한다(`data/img.json` · `look.pick` 이 바뀌면 그린 사람 · 고른 안이 바뀐다).
-- 커밋은 꼭 Claude 이름으로(7절). 다른 이름으로 글 원본을 고치면 가드 워크플로가 되돌린다(`tools/guard-check.cjs`).
+- 커밋은 꼭 Claude 이름으로(7절). 다른 이름으로 글 원본(세계컷 칸 — 칸 단위)을 고치면 가드 워크플로가 그 칸을 되돌린다(`tools/guard-check.cjs`). prompt-spec 에 새 **일상컷** 칸을 더하면 `SECTIONED` `open` 에도 적는다(새 이름 칸은 저절로 지킨다).
 
 ## 1. 공용 낱말이면 core 먼저(얼굴 · 체형 · 헤어 · FACE_DESIGN 칸)
 `VOCAB_EN` · `FACE_DESIGN` · `EXPRESSION_DETAIL` 은 화풍공방 core 가 원본이다. 이 공방만 쓰는 값(실루엣 · 의상 디테일 · 머리 갈래)은 2절로.
@@ -95,4 +95,4 @@ node tools/prompt-snapshot.cjs diff … --undrawn --show 40     # 바뀐 쪽 셈
 - **의상 디테일** — 부위가 다른 둘, 실루엣과 부딪침(`not_with`) · 세계 금지 낱말(`banned_en`) 없이, 2안은 1안과 안 겹치게, 살 드러내는 것은 하나까지.
 - **2안 다시 짓기 전에** 고른 안을 확인 — `look.pick` 이 2인 사람(`--redo` 가 건너뜀)이 생겼는지 `git pull` 뒤에.
 - **새 기본 화풍 판** — 옛 판 줄을 글자 하나 안 바꾸고 옮기고 열쇠만 새로(`data/style.json`), 옛 판 그림 · 이름은 지우지 않는다. 「그린 사람」 셈이 새 판 기준으로 바뀐다.
-- **GPT 세션은 설계표 · 글 원본을 손대지 않는다** — 고른 안은 등록 워크플로(`picks`), 글을 고쳐야 하면 Claude 세션이 한다(`AGENTS.md` 「GPT 세션이 손대면 안 되는 파일」).
+- **GPT 세션은 설계표 · 세계컷 글 원본을 손대지 않는다**(일상컷 칸은 고친다) — 고른 안은 등록 워크플로(`picks`), 글을 고쳐야 하면 Claude 세션이 한다(`AGENTS.md` 「GPT 세션이 손대면 안 되는 파일」).

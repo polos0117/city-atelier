@@ -7,7 +7,7 @@
 
 ## 0-0. GPT 세션이 손대면 안 되는 파일
 
-`data/city-design.json` · `data/style.json` · `lib/prompt-spec.js` · `lib/look-spec.js` — 지시문 글 원본과 설계표는 Claude 세션만 고친다(사용자 2026-11-30). GPT 세션이 고쳐 push 하면 가드 워크플로(`.github/workflows/guard.yml`)가 그 커밋 앞으로 되돌린다. push 전에 `node tools/guard-check.cjs` 로 확인하고, 글이 틀렸으면 고치지 말고 사용자에게 Claude 세션에 맡겨 달라고 한다. 일상컷 코드 · 자료 · 그림 등록은 그대로 고친다(`AGENTS.md` 11절).
+`data/city-design.json` · `data/style.json`(통째) · `lib/prompt-spec.js` · `lib/look-spec.js`(**세계컷 칸만** — 칸 단위) — 지시문 글 원본과 설계표는 Claude 세션만 고친다(사용자 2026-11-30). 지키는 칸은 세계 줄 · 실루엣 · 의상 디테일 · 설계 어휘(VOCAB_EN · FACE_DESIGN …) · 짧은 판(WORLD_SHORT) · GPT 칸 채우기 주문(WORLD_FREE) · 표정 · core 블록, look-spec 은 이름 칸 모두. **일상컷 칸(`CASUAL` · `FREE_DESIGN` · `OUTFIT_FREE` · 일상컷 축 · 렌즈 · 화면비 …)은 GPT 세션도 고친다**(사용자 2026-11-30 「응 일상컷 문구는 고칠 수 있게 풀어줘」). GPT 세션이 지키는 칸을 고쳐 push 하면 가드 워크플로(`.github/workflows/guard.yml`)가 그 칸만 그 커밋 앞으로 되돌린다(같은 커밋의 일상컷 칸은 남는다). push 전에 `node tools/guard-check.cjs` 로 확인하고(바꾼 칸 이름이 나온다), 세계컷 글이 틀렸으면 고치지 말고 사용자에게 Claude 세션에 맡겨 달라고 한다. 일상컷 코드 · 자료 · 그림 등록은 그대로 고친다(`AGENTS.md` 11절).
 
 ## 0-1. 세계 그림은 여섯 장 뽑고 멈춘다
 
