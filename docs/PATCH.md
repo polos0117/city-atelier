@@ -10,6 +10,16 @@
 
 
 
+## 2026-11-29 · claude · 기본 화풍 새 판 · 그린 사람에게도 2안
+- data/style.json — 사용자 「처음 이미지 그릴 때보다 설계 규칙도 많이 바꼈지? 그러면 새로 받는게 좋을 거 같아. 2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자. B는 화풍 버전을 올리면 이전 이미지는 화풍 셀렉트에 따라서, 어차피 옮겨가서 비워도 괜찮을거 같아」: 새 기본 kr_drawn_rim_dewy_r2(「… · 2판」) = kr_drawn_rim_dewy 줄을 글자 하나 안 바꾸고 옮긴 것(판 · 칸 그대로, edition 칸에 내력). 옛 판은 이름 그대로 살아 있고 그림(세계 그림 222 · 일상컷)도 그 열쇠에 그대로. 새 그림이 가는 화풍은 이것 하나(등록부 · 기록 모두 kr_drawn_rim_dewy 뿐 — api 길 없음)
+- tools/city-design.py — 「그린 사람」 = 기본 화풍(새 판)에 그림이 있는 사람(drawn_set) — 옛 판 그림은 2안을 잠그지 않는다. 1안은 옛 판에서 그린 사람도 그대로(drawn_set(any_edition) — reface · hair 의 1안). hair --only2. alt 가 지은 2안 지시문이 어느 화풍에서든 낱말 상한(WORD_CAP 1150)을 넘으면 다음 씨앗으로(하노이 스팀펑크 0 → 1). picks 는 기본 화풍 기록만 읽는다
+- data/city-design.json — alt(그 뒤 hair 는 바뀐 것 없음)로 옛 판에서 그린 222명에게 2안 — 이제 294명 모두 2안, 세계컷은 누구나 여섯 장. 1안 · 72명의 2안은 그대로(1안 지시문 4410개 — 모든 카드 × 세계 × 화풍의 세계 그림 · 기록 · 일상컷 · 전경 — 글자 하나 안 바뀜, 새 판 지시문 = 옛 판 지시문)
+- lib/city-view.js · lib/dex-view.js — 그림은 고른 화풍(주소 st, 비면 기본) 칸에서만(styleOf · 아무 화풍으로 채우던 것을 뺐다) — 새 판이 비면 비어 보인다. 전경만 받침이라 옛 판 것을 깐다. 옛 판 그림을 바로 열면 그 판의 줄(styleOfPic). 도감 머리에 화풍 고르개(styleChoices — 기본 + 그림 있는 화풍, 「기본 · n장 · 이름」) · 빈 화풍이면 짧은 안내
+- index.html — 고르개 → 주소 st(기본이면 뺀다 · 전역이라 도시 무대 · 한 장도 그 화풍), ?v=redraw(city-view · dex-view · words · room.css — prompt.html · styles.html 도)
+- lib/words.js · lib/room.css — 고르개 글(괄호 덧말 뺀 이름) · 꼴(44px)
+- tests/prompt-city.cjs · tests/city-design.py · tests/look-spec.cjs · tests/register-images.py · tests/prompt-vista.cjs · tests/dex-screen.cjs · tests/globe-screen.cjs · tests/screen.cjs · tests/prompt-pack-screen.cjs — 새 기본 열쇠 · 2판 = 옛 판 · 294명 2안 · 새 판/옛 판 잠금 · 이름 떼기 · 전경 기록은 화풍마다 · 화풍 고르개(새 판 · 옛 판 · 빈 새 판 · 옛 판 한 장) · 가짜 등록부는 기본 화풍 · 서울도 안 고르개 · 서울 묶음 1안 · 2안
+- AGENTS.md · IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md · DESIGN.md — 새 기본 열쇠, 옛 판은 「그린 얼굴 · 2D 붓 칠 · 림 라이트 · 몸 피부 물광 (한국 MMORPG · 화풍공방 확정)」 에, 세계컷부터 → 새 판 세계컷을 고른 뒤에만 일상컷, 누구나 여섯 장, 「그린 사람」 = 새 판
+
 ## 2026-11-29 · claude · 가르마 · 머리 길이 설계
 - lib/prompt-spec.js — 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고 다른 공방도 같이 작업해줘.」: FACE_DESIGN.parting · hair_length · param(가르마 · hair length) — core v10 과 같은 글(sync --check 같음). GPT 칸 채우기 주문(WORLD_FREE.fill.hair)에 「그 글에 길이 · 앞머리가 드러내면 가르마도」 한 마디(새 칸 없음)
 - lib/look-spec.js — core v10 블록(VOCAB_EN 은 그대로)

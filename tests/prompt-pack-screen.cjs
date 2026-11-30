@@ -40,12 +40,12 @@ const server = http.createServer((q, s) => {
     const log = console.log; console.log = () => {};
     try { assert.equal(K.build(dir), 0, key + ' build'); } finally { console.log = log; }
     const list = K.slots(card, plans.map(f => JSON.parse(fs.readFileSync(f, 'utf8'))));
-    assert.equal(list.length, card.worlds.length * 11, '세계마다 세계 그림 + 일상 열 장');
+    assert.equal(list.length, card.worlds.length * 12, '세계마다 세계 그림 1안 · 2안 + 일상 열 장(2026-11-29 — 옛 판에서 그린 서울도 2안)');
     assert.equal(list.filter(s => s.cut && C.isCosplay(s.cut)).length, card.worlds.length, '세계마다 게임 코스프레 한 장');
     assert.equal(list.filter(s => s.cut && s.cut.sfree).length, card.worlds.length * 2, '세계마다 자유 설계 칸 둘(옷 자유 · 갈래 자유)');
     for (const s of list) {
-      const rec = JSON.parse(fs.readFileSync(path.join(dir, s.slot + '-ui.json'), 'utf8'));
-      assert.equal(fs.readFileSync(path.join(dir, s.slot + '-prompt.txt'), 'utf8'), rec.prompt);
+      const rec = JSON.parse(fs.readFileSync(path.join(dir, K.fileOf(s, 'ui')), 'utf8'));
+      assert.equal(fs.readFileSync(path.join(dir, K.fileOf(s, 'prompt')), 'utf8'), rec.prompt);
       assert(rec.atelier === 'city' && rec.file === key + '_' + s.world + '_' + rec.style + '_f' + (s.cut ? '_casual' + s.cut.n : '') + '.webp', s.slot + ' 기록 꼴 ' + rec.file);
       if (s.slot === cs[2]) assert(/, mostly covered, /.test(rec.prompt), '일상 노출 낮추기가 지시문에(Outfit 줄의 「mostly covered」)');
       if (s.slot === cs[1]) assert(rec.prompt.includes('Her right hand rests on the counter'), '일상 직접 입력이 지시문에');

@@ -13,7 +13,9 @@ worlds = reg.world_keys()
 styles = reg.style_names()
 cities = reg.cities()
 assert worlds == ['fantasy', 'steampunk', 'cyberpunk'], worlds
-assert set(styles) >= {'kr_drawn_rim_dewy', 'painterly_concept', 'real_oil'}, styles
+assert set(styles) >= {'kr_drawn_rim_dewy_r2', 'kr_drawn_rim_dewy', 'painterly_concept', 'real_oil'}, styles
+# 새 판 열쇠는 옛 판 열쇠로 끝나지 않고 옛 판 이름은 옛 판으로 — 긴 열쇠부터 떼어낸다(2026-11-29)
+assert reg.split_style('seoul_fantasy_kr_drawn_rim_dewy_r2', styles) == ('seoul_fantasy', 'kr_drawn_rim_dewy_r2') and reg.split_style('seoul_fantasy_kr_drawn_rim_dewy', styles) == ('seoul_fantasy', 'kr_drawn_rim_dewy')
 # 카드 열쇠 = 도시 열 + 설계표의 랜드마크(<도시>-<랜드마크>) — 수를 박지 않는다(2026-11-20 랜드마크 넷을 더하자 「11」 이 깨져 그림 등록이 실패했다)
 _design = json.load(open(os.path.join(ROOT, 'data', 'city-design.json'), encoding='utf-8'))
 _want = [k for c in _design['cities'] for k in [c['key']] + [c['key'] + '-' + l['key'] for l in c.get('landmarks') or []]]

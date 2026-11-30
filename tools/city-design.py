@@ -3,11 +3,11 @@
 """도시 설계표 검사 — 원소 검사기(나라 › 가문 › 주민)를 도시 한 층으로 줄였다.
 
     python -I -X utf8 tools/city-design.py check
-    python -I -X utf8 tools/city-design.py reface   외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 사람(도시 · 랜드마크 × 세계)만 한 번: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
-    python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]]   우리 2안(2026-11-29) — 인자 없으면 그림 없는 사람 가운데 2안이 없는 사람 모두, 카드(· 세계)를 주면 그 사람에게(그린 사람도 — 다시 그릴 때, 사용자가 부탁할 때만)
+    python -I -X utf8 tools/city-design.py reface   외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 사람(도시 · 랜드마크 × 세계 — 어느 화풍 판에도 그림 없는, 1안을 고치므로)만 한 번: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
+    python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]]   우리 2안(2026-11-29) — 인자 없으면 그림 없는 사람(기본 화풍 새 판에 그림 없는 — 옛 판에서 그린 사람도) 가운데 2안이 없는 사람 모두, 카드(· 세계)를 주면 그 사람에게(그린 사람도 — 다시 그릴 때, 사용자가 부탁할 때만)
     python -I -X utf8 tools/city-design.py pick <카드> <세계> <1|2>   고른 안 적기(등록 때 — 2안을 골라 올렸으면 2). worlds.<세계>.look.pick = {<세계>: 2}, 1 이면 지운다
     python -I -X utf8 tools/city-design.py picks [--check] [--repos <그림 저장소 폴더>,…]   그림 저장소 기록(generation.design ours1 · ours2 · gpt1 · gpt2)에서 세계마다 고른 안을 look.pick 에 — 그림 등록 워크플로가 돌린다(GPT 세션은 설계표를 손대지 않는다)
-    python -I -X utf8 tools/city-design.py hair [<카드> [<세계>]]   가르마 · 머리 길이(2026-11-29, core v10) — 인자 없으면 그림 없는 사람 모두의 1안 · 2안에서 빈 칸만, 카드(· 세계)를 주면 그 사람에게(그린 사람도 — 사용자가 부탁할 때만)
+    python -I -X utf8 tools/city-design.py hair [<카드> [<세계>]] [--only2]   가르마 · 머리 길이(2026-11-29, core v10) — 인자 없으면 그림 없는 사람 모두의 1안 · 2안에서 빈 칸만(옛 판에서 그린 사람은 2안만), 카드(· 세계)를 주면 그 사람에게(그린 사람도 — 사용자가 부탁할 때만, --only2 면 2안만)
 
 가르마 · 머리 길이(2026-11-29 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고 다른 공방도 같이 작업해줘.」):
 - silhouette.parting(FACE_DESIGN.parting — center · off_center · deep_side · none)은 앞머리가 가르마를 드러낼 때만(PARTING_BANGS — none · side_swept · one_eye,
@@ -528,16 +528,26 @@ def refine(axis, v, key):
     return v
 
 
-def drawn_set():
-    """그림이 하나라도 있는 (카드 열쇠, 세계) — data/img.json 의 화풍 아무거나 · 세계 칸 아무 그림(세계 그림 · 일상컷 · 전경)"""
+def default_style():
+    with open(os.path.join(ROOT, "data", "style.json"), encoding="utf-8") as f:
+        return json.load(f)["default"]
+
+
+def drawn_set(any_edition=False):
+    """그림이 하나라도 있는 (카드 열쇠, 세계) — data/img.json 세계 칸 아무 그림(세계 그림 · 일상컷 · 전경).
+    기본은 **기본 화풍(새 판)의 그림만**(2026-11-29 기본 화풍 새 판 kr_drawn_rim_dewy_r2 — 사용자 「2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」):
+    옛 판 그림은 더는 설계를 잠그지 않는다 — 2안(alt · hair 의 2안)은 새 판에 그림이 없으면 짓는다.
+    any_edition=True 는 화풍 아무거나 — 1안 잠금(reface · hair 의 1안): 옛 판에서라도 그린 사람의 1안은 그대로 둔다"""
     with open(os.path.join(ROOT, "data", "img.json"), encoding="utf-8") as f:
         img = json.load(f).get("img") or {}
-    return {(k, w) for k, v in img.items() for st in (v.get("byStyle") or {}).values() for w, fw in (st.get("byForm") or {}).items() if fw}
+    want = None if any_edition else default_style()
+    return {(k, w) for k, v in img.items() for sk, st in (v.get("byStyle") or {}).items() if want is None or sk == want
+            for w, fw in (st.get("byForm") or {}).items() if fw}
 
 
 def reface():
     doc = load()
-    drawn = drawn_set()
+    drawn = drawn_set(any_edition=True)   # 1안만 고친다 — 옛 판에서라도 그린 사람은 그대로(2026-11-29)
     people = []   # (카드 열쇠, 세계, 몸, 나라 사람)
     for c in doc["cities"]:
         for card in [c] + (c.get("landmarks") or []):
@@ -726,8 +736,32 @@ def balanced(use, f, opts, seed):
     return v
 
 
+WORD_CAP = 1150   # 세계 그림 지시문 낱말 상한 — tests/prompt-sections.cjs 와 같다
+
+
+def over_cap(doc, who):
+    """2안 지시문(lib/prompt-city.js build, variant 2)이 살아 있는 화풍 어느 것에서든 WORD_CAP 낱말 이상인 (카드, 세계) — node 한 번"""
+    import tempfile
+    if not who:
+        return []
+    js = ("const vm=require('vm'),fs=require('fs'),path=require('path');const [R,F,Wh,CAP]=process.argv.slice(1);const c={window:{}};vm.createContext(c);"
+          "for(const f of ['lib/prompt-spec.js','lib/look-spec.js','lib/prompt-city.js'])vm.runInContext(fs.readFileSync(path.join(R,f),'utf8'),c);"
+          "const P=c.window.AtelierPrompt,D=JSON.parse(fs.readFileSync(F,'utf8')),S=JSON.parse(fs.readFileSync(path.join(R,'data/style.json'),'utf8'));"
+          "const L=Object.keys(S.styles).filter(k=>!S.styles[k].retired);"
+          "process.stdout.write(JSON.stringify(JSON.parse(Wh).filter(([k,w])=>L.some(st=>P.build(D,S,k,w,{style:st,variant:2}).split(/\\s+/).length>=+CAP))))")
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as fo:
+        json.dump(doc, fo, ensure_ascii=False)
+        tmp = fo.name
+    try:
+        out = subprocess.run(["node", "-e", js, ROOT, tmp, json.dumps([list(x) for x in who]), str(WORD_CAP)], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    finally:
+        os.unlink(tmp)
+    return [tuple(x) for x in json.loads(out)]
+
+
 def alt_make(only_key=None, only_world=None):
-    """2안을 지어 설계표에 적는다. only_key 가 없으면 그림 없는 사람 가운데 2안 없는 사람 모두"""
+    """2안을 지어 설계표에 적는다. only_key 가 없으면 그림 없는 사람 가운데 2안 없는 사람 모두 —
+    「그림 없는」 = 기본 화풍(새 판)에 그림이 없는(drawn_set, 2026-11-29): 옛 판에서 그린 사람도 받는다. 2안만 적으니 1안 지시문은 글자 하나 안 바뀐다"""
     doc = load()
     assert not check(doc)[0], "검사기가 먼저 통과해야 한다 — python -I -X utf8 tools/city-design.py check"
     V = vocab()
@@ -744,27 +778,41 @@ def alt_make(only_key=None, only_world=None):
             raise SystemExit("그런 카드 · 세계가 없다: %s %s" % (only_key, only_world or ""))
     else:
         todo = [p for p in people_of(doc) if (p[0], p[1]) not in drawn]
-    made, kept = [], []
-    for key, w, body, ppl in todo:
-        if isinstance(body["look"].get("alt"), dict):
-            kept.append("%s %s" % (key, w))
-            continue
-        for salt in range(400):
+    made, kept, salts = [], [], {}
+
+    def find(key, w, body, ppl, start, cap=False):
+        for salt in range(start, 400):
             got = _alt_one(doc, V, key, w, body, ppl, salt)
             if not got:
                 continue
             body["look"]["alt"], body["sil_alt"], ck = got
             body.setdefault("card_ko", {})["look_alt"] = ck
-            if not check(doc)[0]:
+            if not check(doc)[0] and not (cap and over_cap(doc, [(key, w)])):
                 SIL_USE[(w, body["sil_alt"])] = SIL_USE.get((w, body["sil_alt"]), 0) + 1
                 for f in ALT_HAIR:
                     if body["look"]["alt"]["silhouette"].get(f):
                         HAIR_USE[(f, body["look"]["alt"]["silhouette"][f])] = HAIR_USE.get((f, body["look"]["alt"]["silhouette"][f]), 0) + 1
-                made.append("%s %s(씨앗 %d)" % (key, w, salt))
-                break
+                return salt
             del body["look"]["alt"], body["sil_alt"], body["card_ko"]["look_alt"]
-        else:
-            raise SystemExit("%s %s — 규칙을 다 지키는 2안을 못 찾았다(씨앗 400)" % (key, w))
+        raise SystemExit("%s %s — 규칙을 다 지키는 2안을 못 찾았다(씨앗 400)" % (key, w))
+
+    for key, w, body, ppl in todo:
+        if isinstance(body["look"].get("alt"), dict):
+            kept.append("%s %s" % (key, w))
+            continue
+        salts[(key, w)] = (find(key, w, body, ppl, 0), body, ppl)
+    # 낱말 상한(2026-11-29 — 옛 판에서 그린 222명에게 2안을 지으니 하노이 스팀펑크 2안이 넘었다): 지은 2안 지시문이 어느 화풍에서든 WORD_CAP 을 넘으면 다음 씨앗부터 다시
+    for key, w in over_cap(doc, list(salts)):
+        salt, body, ppl = salts[(key, w)]
+        SIL_USE[(w, body["sil_alt"])] -= 1
+        for f in ALT_HAIR:
+            v = body["look"]["alt"]["silhouette"].get(f)
+            if v:
+                HAIR_USE[(f, v)] -= 1
+        del body["look"]["alt"], body["sil_alt"], body["card_ko"]["look_alt"]
+        salts[(key, w)] = (find(key, w, body, ppl, salt + 1, cap=True), body, ppl)
+        print("  낱말 상한 — %s %s 씨앗 %d → %d" % (key, w, salt, salts[(key, w)][0]))
+    made = ["%s %s(씨앗 %d)" % (k, w, v[0]) for (k, w), v in salts.items()]
     errs = check(doc)[0]
     assert not errs, "2안을 넣은 뒤 검사기가 걸린다:\n" + "\n".join(errs)
     with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
@@ -777,24 +825,29 @@ def alt_make(only_key=None, only_world=None):
 HAIR_DATE = "2026-11-29"
 
 
-def hair_make(only_key=None, only_world=None):
+def hair_make(only_key=None, only_world=None, only2=False):
     """가르마 · 머리 길이 채우기(2026-11-29) — 그림 없는 사람의 1안 · 2안에서 빈 칸만(이미 있는 값 · 2안의 빈 글은 그대로 — 다시 돌려도 같다).
-    카드(· 세계)를 주면 그 사람에게(그린 사람도 — 사용자가 부탁할 때만). 1안을 먼저 정하고 2안은 1안을 합친 뒤의 헤어스타일 · 앞머리로"""
+    「그림 없는」 은 안마다 다르다(2026-11-29 기본 화풍 새 판): 2안은 새 판(기본 화풍)에 그림이 없으면, 1안은 어느 판에도 그림이 없을 때만 — 옛 판에서 그린 사람은 2안만.
+    카드(· 세계)를 주면 그 사람에게(그린 사람도 — 사용자가 부탁할 때만, --only2 면 2안만). 1안을 먼저 정하고 2안은 1안을 합친 뒤의 헤어스타일 · 앞머리로"""
     doc = load()
     assert not check(doc)[0], "검사기가 먼저 통과해야 한다 — python -I -X utf8 tools/city-design.py check"
     if only_key:
         todo = [p for p in people_of(doc) if p[0] == only_key and (not only_world or p[1] == only_world)]
         if not todo:
             raise SystemExit("그런 카드 · 세계가 없다: %s %s" % (only_key, only_world or ""))
+        lock1 = {(p[0], p[1]) for p in todo} if only2 else set()
     else:
         drawn = drawn_set()
         todo = [p for p in people_of(doc) if (p[0], p[1]) not in drawn]
+        lock1 = drawn_set(any_edition=True)   # 옛 판에서 그린 사람 — 1안은 그대로, 2안만
     hair_use_init(doc)
     cnt, nwho = {}, 0
     for key, w, body, _ in sorted(todo, key=lambda p: (p[0], p[1])):
         lk, hit = body["look"], False
         for n in (1, 2):
             if n == 2 and not isinstance(lk.get("alt"), dict):
+                continue
+            if n == 1 and (key, w) in lock1:
                 continue
             box = lk["silhouette"] if n == 1 else lk["alt"].setdefault("silhouette", {})
             s = merged(body, n)["silhouette"]
@@ -866,13 +919,13 @@ def rec_variant(r):
 
 def picks(check=False, repos=None):
     """그림 저장소 기록에서 고른 안 맞추기(2026-11-29 사용자 「워크플로에서 자동으로 고치게해줘. gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」) —
-    세계 그림 기록(records/<카드>/<세계>.<화풍>-ui.json)의 고른 안(rec_variant)을 세계마다 가장 늦게 올린 것으로 look.pick 에. 옛 기록은 안 센다.
+    세계 그림 기록(records/<카드>/<세계>.<화풍>-ui.json — 화풍은 기본 화풍만)의 고른 안(rec_variant)을 세계마다 가장 늦게 올린 것으로 look.pick 에. 옛 기록은 안 센다.
     GPT 세션은 설계표를 손대지 않는다 — 그림 등록 워크플로의 「고른 안」 단계가 --repos img-repo 로 돌린다. 2안이 없는 사람에게 2안 기록이 오면 건너뛰고 알린다"""
     doc = load()
     dirs = [os.path.abspath(r) for r in repos if os.path.isdir(r)] if repos else [os.path.join(os.path.dirname(ROOT), r) for r in IMG_REPOS if os.path.isdir(os.path.join(os.path.dirname(ROOT), r))]
     if not dirs:
         raise SystemExit("그림 저장소(%s)를 코드 저장소 옆에 받아 두거나 --repos 로 준다" % " · ".join(IMG_REPOS))
-    out = []
+    out, st = [], default_style()   # 기본 화풍(새 판) 기록만 — 옛 판 그림의 안은 새 판 설계를 정하지 않는다(2026-11-29)
     for key, w, body, _ in people_of(doc):
         seen = []
         for base in dirs:
@@ -881,7 +934,7 @@ def picks(check=False, repos=None):
                 continue
             for f in sorted(os.listdir(rd)):
                 m = REC_WORLD.match(f)
-                if not m or m.group(1) != w:
+                if not m or m.group(1) != w or m.group(2) != st:
                     continue
                 try:
                     with open(os.path.join(rd, f), encoding="utf-8") as fo:
@@ -928,7 +981,8 @@ def main(argv):
         alt_make(argv[2] if len(argv) > 2 else None, argv[3] if len(argv) > 3 else None)
         return 0
     if len(argv) >= 2 and argv[1] == "hair":
-        hair_make(argv[2] if len(argv) > 2 else None, argv[3] if len(argv) > 3 else None)
+        pos = [a for a in argv[2:] if not a.startswith("--")]
+        hair_make(pos[0] if pos else None, pos[1] if len(pos) > 1 else None, "--only2" in argv[2:])
         return 0
     if len(argv) >= 2 and argv[1] == "picks":
         picks("--check" in argv[2:], argv[argv.index("--repos") + 1].split(",") if "--repos" in argv else None)

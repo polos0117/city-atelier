@@ -69,11 +69,11 @@ assert.deepEqual(JSON.parse(JSON.stringify(PC.vista({ design: D2, styles: S, cit
 /* (h) 그린 글 = 조립기 글(그림 저장소가 옆에 있을 때) */
 const recDir = path.join('..', 'city-atelier-img', 'records', 'seoul');
 let drawn = 0;
-for (const w of D.vocab.worlds) {
-  const f = path.join(recDir, `${w}-vista.${S.default}-api.json`); if (!fs.existsSync(f)) continue;
+for (const st of LIVE) for (const w of D.vocab.worlds) {   /* 화풍마다 — 서울 전경은 옛 판(kr_drawn_rim_dewy)에서 그렸다(2026-11-29 기본은 새 판 kr_drawn_rim_dewy_r2) */
+  const f = path.join(recDir, `${w}-vista.${st}-api.json`); if (!fs.existsSync(f)) continue;
   const r = JSON.parse(fs.readFileSync(f, 'utf8'));
-  assert.equal(r.prompt, P.buildVista(D, S, 'seoul', w), 'seoul/' + w + ' 기록의 지시문 = 지금 조립기');
-  assert.equal(r.file, `seoul_${w}_${S.default}_vista.webp`, 'seoul/' + w + ' 기록의 파일 이름');
+  assert.equal(r.prompt, P.buildVista(D, S, 'seoul', w, { style: st }), 'seoul/' + w + ' ' + st + ' 기록의 지시문 = 지금 조립기');
+  assert.equal(r.file, `seoul_${w}_${st}_vista.webp`, 'seoul/' + w + ' ' + st + ' 기록의 파일 이름');
   drawn++;
 }
 console.log(`PASS 전경 지시문: ${DESIGNED.length}개 도시 × 세계 × 화풍 ${LIVE.length} = ${n}장(가장 긴 것 ${maxWords} 낱말) · 머리 · 장소 · 화풍 · 아래 1/4 · 사람 · 글자 없음 · 3:2 · 날 열쇠 · 이름 · 금지 낱말 · 옷 낱말 · 랜드마크 · mecha · 설계 전`

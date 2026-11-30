@@ -1,8 +1,72 @@
 {
  "version": 1,
- "note": "화풍 기록 — 화풍은 셋만 둔다(사용자 2026-11-20 「기존화풍, 실사유화, 너가 만든 회화적 콘셉아트 3개만 남기고 다른건 지워줘」): 기본 kr_drawn_rim_dewy(2026-11-20 — 삼국지 공방 기본 화풍을 그대로 옮김, 「기본화풍도 아까 테스트했던 화풍으로 바꿔줘. 마지막 기준」), painterly_concept(2026-11-19 — 서울 세 장 시험, 「그림체만 우선 이걸로 가보자」), real_oil(2026-11-20 — 실사 유화, 「우선 key 로 등록」). 지운 화풍 열여덟(mmorpg2d · semireal · game_cgi · game_keyart · cinematic_keyart · kr_mmorpg · kr_promo_hikey · kr_promo_hikey_oil · glossy_kr_game · glossy_kr_semireal · kv_kmmo_lock · kv_kmmo_23d · kv_jp_mobile · kv_jp_paint · jp_paint_anime · kv_anime_gloss · mmorpg_cg · bright_2d_oil)은 원소 공방에서 옮겨 온 임시 · 내린 화풍이었고 그 화풍으로 등록된 그림은 없었다. 모델은 셋 다 gpt-image-2.6-sunburst. 판을 바꾸면 versions 끝에 새 판을 더하고 current 를 옮긴다. 옛 판은 지우지 않는다(그림 기록이 어느 판으로 만들었는지 가리킨다). text 는 세계 그림, casual 은 일상컷에 싣는다. 일상컷은 세계 그림을 참고 그림으로 붙이므로 그 그림의 화풍을 따른다. 전신 2:3·한 명·손 같은 조건은 여기가 아니라 생성기 문장(lib/prompt-spec.js 의 RULES)에 둔다.",
- "default": "kr_drawn_rim_dewy",
+ "note": "기본은 kr_drawn_rim_dewy_r2(2026-11-29 — kr_drawn_rim_dewy 의 2판: 지시문 · 판은 그대로 옮기고 열쇠만 새로, 사용자 「새로 받는게 좋을 거 같아」 — 설계 규칙이 처음 그릴 때보다 많아져 세계컷부터 다시 받는다. 옛 판 그림 222장 · 일상컷은 kr_drawn_rim_dewy 에 그대로, 화풍 고르개로 본다). 화풍 기록 — 화풍은 셋만 둔다(사용자 2026-11-20 「기존화풍, 실사유화, 너가 만든 회화적 콘셉아트 3개만 남기고 다른건 지워줘」): 옛 기본 kr_drawn_rim_dewy(2026-11-20 — 삼국지 공방 기본 화풍을 그대로 옮김, 「기본화풍도 아까 테스트했던 화풍으로 바꿔줘. 마지막 기준」), painterly_concept(2026-11-19 — 서울 세 장 시험, 「그림체만 우선 이걸로 가보자」), real_oil(2026-11-20 — 실사 유화, 「우선 key 로 등록」). 지운 화풍 열여덟(mmorpg2d · semireal · game_cgi · game_keyart · cinematic_keyart · kr_mmorpg · kr_promo_hikey · kr_promo_hikey_oil · glossy_kr_game · glossy_kr_semireal · kv_kmmo_lock · kv_kmmo_23d · kv_jp_mobile · kv_jp_paint · jp_paint_anime · kv_anime_gloss · mmorpg_cg · bright_2d_oil)은 원소 공방에서 옮겨 온 임시 · 내린 화풍이었고 그 화풍으로 등록된 그림은 없었다. 모델은 셋 다 gpt-image-2.6-sunburst. 판을 바꾸면 versions 끝에 새 판을 더하고 current 를 옮긴다. 옛 판은 지우지 않는다(그림 기록이 어느 판으로 만들었는지 가리킨다). text 는 세계 그림, casual 은 일상컷에 싣는다. 일상컷은 세계 그림을 참고 그림으로 붙이므로 그 그림의 화풍을 따른다. 전신 2:3·한 명·손 같은 조건은 여기가 아니라 생성기 문장(lib/prompt-spec.js 의 RULES)에 둔다.",
+ "default": "kr_drawn_rim_dewy_r2",
  "styles": {
+  "kr_drawn_rim_dewy_r2": {
+   "name": "그린 얼굴 · 2D 붓 칠 · 림 라이트 · 몸 피부 물광 (한국 MMORPG · 화풍공방 확정) · 2판",
+   "current": "v2",
+   "versions": [
+    {
+     "v": "v1",
+     "adopted": "2026-11-20",
+     "by": "삼국지 공방에서 옮김 — 사용자 2026-11-20 「기본화풍도 아까 테스트했던 화풍으로 바꿔줘. 마지막 기준」",
+     "why": "회화적 콘셉트 아트(painterly_concept)로 정한 뒤 서울 세 세계(스팀펑크 가스등 판타지 · 사이버펑크 먼 미래 · 판타지) 세계 그림과 일상컷 시험을 삼국지 기본 화풍 그대로 해 보고 이걸로 확정했다. 실사 문구(semi-realistic)는 넣지 않는다. 삼국지 판 몫 칸 worldHead(머리말) · casualLegacy(api25 일상컷 꼴)는 옮기지 않았다 — 세계 그림은 worldFace(얼굴 비율 줄) · worldStyleAfter(「Face — her own:」 다음 줄) · worldLight · avoid, 일상컷은 casual(Style 줄) · casualStyleAfter(다음 줄)를 조립기가 싣는다. 삼국지 쪽 판 기록: 화풍공방(style-atelier) 확정 화풍 kr_drawn_brush_rim = km2-il2-ba3-rg2-x01(방향 kr_mmorpg v2 · 얼굴 illustrated v2 · 채색 brush_anime v3 · 조명 rim_gloss v2 · 이펙트 none) + 피부 마감 dewy_body v1. 문앙으로 1~15차 시험 — 반복 4~5 · 무협 · 판타지 · 메카 안정, 물광은 「피부에 입체감이 더 생겼네」. 화풍공방 시험 지시문과 맞춘다(사용자 2026-11-11 「머리말이랑 얼굴 비율, 일상컷 꼴, Avoid 는 화풍공방 테스트 문구랑 맞춰줘야」): 세계 그림 — 칸 꼴 + 판 몫 머리말(worldHead 「character image」) · 얼굴 비율 줄(worldFace 「in this style」 없이) · 얼굴 줄 뒤 Skin finish(worldStyleAfter) · 5칸 끝 Avoid(avoid), 장면 Light 줄(worldLight). 일상컷 — api25 의 2.5 글 긴 꼴(casualLegacy)에 STYLE 만 화풍 문단, 바로 뒤 SKIN FINISH(casualStyleAfter), 끝에 AVOID. 머리 장식 · 노출은 공방 그대로(사용자 「캐릭터 얼굴이나 화풍에 영향가는게 아니라 상관은 없는데」).",
+     "model": "gpt-image-2.6-sunburst",
+     "source": {
+      "atelier": "style-atelier",
+      "confirmed": "kr_drawn_brush_rim",
+      "id": "km2-il2-ba3-rg2-x01",
+      "skin": "dewy_body@v1"
+     },
+     "text": "Korean MMORPG character artwork. A recognisably drawn face with gently simplified anatomical structure. 2D painting with visible brushwork: layered strokes of colour, soft broken edges, thin coloured linework and a few crisp accents on the face and costume.",
+     "casual": "Korean MMORPG character artwork. A recognisably drawn face with gently simplified anatomical structure. 2D painting with visible brushwork: layered strokes of colour, soft broken edges, thin coloured linework and a few crisp accents on the face and costume.",
+     "worldFace": "her face is never stretched or heavy, but its outline — jaw, cheekbones and chin — follows her own Face line below, not one shared small soft face. Bangs, side locks and headpieces frame the face without lengthening it.",
+     "worldStyleAfter": "Skin finish: dewy, glass-like highlights on the skin of her shoulders, arms, collarbones and legs — a soft, luminous wet-look sheen that follows the body's forms; her face keeps a soft, natural finish.",
+     "casualStyleAfter": "SKIN FINISH: dewy, glass-like highlights on the skin of her shoulders, arms, collarbones and legs — a soft, luminous wet-look sheen that follows the body's forms; her face keeps a soft, natural finish.",
+     "worldLight": "Light: a soft key light with a strong rim light tracing her hair, shoulders and armour; bright, crisp specular highlights on metal and jewellery, and a clean, warm-neutral sheen on her skin.",
+     "casualLight": "",
+     "avoid": [
+      "a blue or bruise-like tint on the skin around the eyes",
+      "glossy or shiny highlights on the face",
+      "sweaty, oily or plastic-looking skin"
+     ]
+    },
+    {
+     "v": "v2",
+     "adopted": "2026-11-20",
+     "by": "사용자 — 「기본화풍 v2로 올려줘」",
+     "why": "v1 의 얼굴 문장 「A recognisably drawn face with gently simplified anatomical structure.」 가 얼굴 구조를 일러스트 쪽으로 직접 당겨서, 붓 칠 느낌은 두고 눈꺼풀 · 코 · 볼 명암을 자연스럽게 그리는 문장으로 그 한 줄만 바꿨다(사용자가 준 의견 — short midface 는 그대로, 실사감은 얼굴을 길게가 아니라 짧은 중안부 안의 입체감). 서울 세 세계 세계 그림 셋 + 일상컷 스물넷으로 시험 — 눈꺼풀 · 콧대 · 볼 명암이 꾸준히 들고 얼굴은 길어지지 않았다. 판타지는 2D 느낌이 남고 사이버펑크는 실사 쪽으로 조금 더 온다. 머리 문구 「Korean MMORPG character artwork」 를 「Painterly character key art with naturalistic facial rendering」 으로 바꾼 시험(세계마다 두 장)은 장마다 흔들림만큼의 차이라 그대로 둔다(사용자 「머리문구는 상관없는거 같기도」). 나머지 칸(worldFace · worldStyleAfter · casualStyleAfter · worldLight · avoid · source)은 v1 그대로.",
+     "model": "gpt-image-2.6-sunburst",
+     "source": {
+      "atelier": "style-atelier",
+      "confirmed": "kr_drawn_brush_rim",
+      "id": "km2-il2-ba3-rg2-x01",
+      "skin": "dewy_body@v1"
+     },
+     "text": "Korean MMORPG character artwork. A painterly face with naturally observed facial anatomy, subtle eyelid structure, and soft, realistic shading across the nose and cheeks. 2D painting with visible brushwork: layered strokes of colour, soft broken edges, thin coloured linework and a few crisp accents on the face and costume.",
+     "casual": "Korean MMORPG character artwork. A painterly face with naturally observed facial anatomy, subtle eyelid structure, and soft, realistic shading across the nose and cheeks. 2D painting with visible brushwork: layered strokes of colour, soft broken edges, thin coloured linework and a few crisp accents on the face and costume.",
+     "worldFace": "her face is never stretched or heavy, but its outline — jaw, cheekbones and chin — follows her own Face line below, not one shared small soft face. Bangs, side locks and headpieces frame the face without lengthening it.",
+     "worldStyleAfter": "Skin finish: dewy, glass-like highlights on the skin of her shoulders, arms, collarbones and legs — a soft, luminous wet-look sheen that follows the body's forms; her face keeps a soft, natural finish.",
+     "casualStyleAfter": "SKIN FINISH: dewy, glass-like highlights on the skin of her shoulders, arms, collarbones and legs — a soft, luminous wet-look sheen that follows the body's forms; her face keeps a soft, natural finish.",
+     "worldLight": "Light: a soft key light with a strong rim light tracing her hair, shoulders and armour; bright, crisp specular highlights on metal and jewellery, and a clean, warm-neutral sheen on her skin.",
+     "casualLight": "",
+     "vista": "painterly environment key art matching Korean MMORPG character artwork — 2D painting with visible brushwork, layered strokes of colour, soft broken edges, a few crisp accents; rich atmospheric perspective and luminous light.",
+     "avoid": [
+      "a blue or bruise-like tint on the skin around the eyes",
+      "glossy or shiny highlights on the face",
+      "sweaty, oily or plastic-looking skin"
+     ]
+    }
+   ],
+   "edition": {
+    "n": 2,
+    "of": "kr_drawn_rim_dewy",
+    "adopted": "2026-11-29",
+    "by": "사용자 2026-11-29 「처음 이미지 그릴 때보다 설계 규칙도 많이 바꼈지? 그러면 새로 받는게 좋을 거 같아 … B는 화풍 버전을 올리면 이전 이미지는 화풍 셀렉트에 따라서, 어차피 옮겨가서 비워도 괜찮을거 같아」",
+    "why": "기본 화풍 새 판 — 지시문 · 판(versions) · 칸은 kr_drawn_rim_dewy 를 글자 하나 안 바꾸고 옮겼다. 화풍 열쇠가 파일 이름 · 등록부(data/img.json byStyle) · 기록에 붙으니 새 열쇠의 목록은 비어서 시작하고, 세계컷부터(1안 · 2안 · GPT 여섯 장) 다시 받는다. 옛 판 그림은 지우지 않고 화풍 고르개의 「그린 얼굴 · 2D 붓 칠 · 림 라이트 · 몸 피부 물광 (한국 MMORPG · 화풍공방 확정)」 에 남는다."
+   }
+  },
   "kr_drawn_rim_dewy": {
    "name": "그린 얼굴 · 2D 붓 칠 · 림 라이트 · 몸 피부 물광 (한국 MMORPG · 화풍공방 확정)",
    "current": "v2",

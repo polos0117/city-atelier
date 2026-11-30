@@ -64,7 +64,7 @@ for (const c of D.cities) for (const card of [c].concat(c.landmarks || [])) for 
 assert(same(S.FACE_DESIGN.parting, { center: 'a centre parting', off_center: 'a slightly off-centre parting', deep_side: 'a deep side parting', none: 'no visible parting' }) &&
   same(S.FACE_DESIGN.hair_length, { chin: 'chin-length', shoulder: 'shoulder-length', mid_back: 'falling to mid-back', waist: 'falling to the waist' }), '가르마 · 머리 길이 어휘(core v10)');
 for (const g of ['parting', 'hair_length']) assert(S.PARAM_DEFS.some(d => d.key === S.FACE_DESIGN.param[g]), g + ' → 생성기 외형 칸 ' + S.FACE_DESIGN.param[g]);
-assert(nAlt >= 72, '2안 ' + nAlt + '명 — 그림 없는 사람 72명(2026-11-29)');
+assert(nAlt >= 294, '2안 ' + nAlt + '명 — 모두(2026-11-29 그림 없는 72명 → 기본 화풍 새 판에 옛 판에서 그린 222명도)');
 assert(nWorld >= 3, '설계한 도시 × 세계 ' + nWorld + ' — 서울 셋은 있어야 한다');
 /* 화면 이름(LOOK_KO)은 설계 칸과 같은 열쇠 */
 assert(same(Object.keys(S.LOOK_KO.face), Object.keys(S.FACE_PARAM)) && same(Object.keys(S.LOOK_KO.sil), Object.keys(S.SIL_PARAM)), 'LOOK_KO 열쇠');

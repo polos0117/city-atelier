@@ -110,6 +110,46 @@ const newSeats = p => p.$$eval('.th-ticket .th-seat .th-new', es => es.map(e => 
       assert.equal(await p.locator('.th-new-mark').count(), 0, '해치를 열면 랜드마크 새가 꺼진다');
       assert.deepEqual(o.errors, [], '랜드마크 새 콘솔'); checks += 6; await o.ctx.close(); }
 
+    /* 화풍 고르개(2026-11-29 기본 화풍 새 판 — 사용자 「화풍 버전을 올리면 이전 이미지는 화풍 셀렉트에 따라서, 어차피 옮겨가서 비워도 괜찮을거 같아」):
+       칸은 고른 화풍 그림만(비우면 기본 = 새 판) · 옛 판은 고르개로 · 주소 st · 옛 판 그림을 바로 열면 그 판의 줄 · 새 판이 비면 짧은 안내 */
+    { const OLD = 'kr_drawn_rim_dewy', G = (w, st) => 'seoul_' + w + '_' + st + '_f.webp';
+      assert(S.styles[OLD] && OLD !== ST, '옛 판이 살아 있다');
+      const oldB = { byForm: Object.fromEntries(WORLDS.map(w => [w, { f: G(w, OLD), ...(w === 'fantasy' ? { casual: { f: [G(w, OLD).replace('.webp', '_casual1.webp'), G(w, OLD).replace('.webp', '_casual2.webp')] } } : {}) }])) };
+      const both = { img: { seoul: { byStyle: { [ST]: { byForm: { fantasy: { f: G('fantasy', ST) } } }, [OLD]: oldB } } }, added: {}, count: 6, where: {} };
+      const onlyOld = { img: { seoul: { byStyle: { [OLD]: oldB } } }, added: {}, count: 5, where: {} };
+      const fx = j => [{ url: /\/data\/img\.json/, body: JSON.stringify(j), contentType: 'application/json' }];
+      const seatsOf = p => p.$$eval('.th-ticket[data-city="seoul"] .th-seat', ss => ss.map(s => ((s.querySelector('img') || {}).src || '').split('/').pop() || (s.classList.contains('is-empty') ? '-' : '?')));
+      const o = await open('/index.html?tab=dex&w=fantasy', { fulfill: fx(both) }), p = o.page; await p.waitForSelector('.th-dex-style select');
+      assert.equal(await p.inputValue('.th-dex-style select'), ST, '고르개 기본 = 새 판');
+      const opts = await p.$$eval('.th-dex-style option', os => os.map(x => ({ v: x.value, t: x.textContent })));
+      assert.deepEqual(opts.map(x => x.v), [ST, OLD], '고를 것 — 기본(새 판) · 그림 있는 옛 판');
+      assert(/^기본 · 1장 · .*2판$/.test(opts[0].t) && /^3장 · /.test(opts[1].t) && !/[A-Z]{3,}/.test(opts.map(x => x.t).join()), '고르개 글 ' + JSON.stringify(opts));
+      assert.deepEqual(await seatsOf(p), [G('fantasy', ST), '-', '-'], '새 판 칸만 — 옛 판 그림으로 채우지 않는다');
+      assert.deepEqual(await p.$$eval('.th-stats b', bs => bs.map(b => b.textContent.replace(/\s/g, ''))).then(x => x.slice(1)), ['1/135', '0'], '위 머리도 고른 화풍');
+      assert.equal(await p.locator('.th-dex-style-empty').count(), 0, '새 판에 그림이 있으면 안내 없음');
+      assert.deepEqual(await smallTargets(p), [], '고르개 44px'); assert(await H.noOverflow(p), '고르개 넘침 없음');
+      await p.selectOption('.th-dex-style select', OLD);
+      await p.waitForFunction(o => new URLSearchParams(location.search).get('st') === o, OLD);
+      assert.deepEqual(await seatsOf(p), WORLDS.map(w => G(w, OLD)), '옛 판을 고르면 옛 판 그림');
+      assert.equal(await p.textContent('.th-ticket[data-city="seoul"] .th-count b'), '2', '일상컷 수도 옛 판');
+      await p.tap('.th-ticket[data-city="seoul"] .th-tk-name'); await p.waitForSelector('.th-role');
+      assert.deepEqual(await p.$$eval('.th-role .th-fig img', is => is.map(i => i.src.split('/').pop())), WORLDS.map(w => G(w, OLD)), '도시 무대도 고른 화풍(전역 st)');
+      await p.tap('.th-back'); await p.waitForSelector('.th-dex-style select');
+      await p.selectOption('.th-dex-style select', ST);
+      await p.waitForFunction(() => !new URLSearchParams(location.search).get('st'));
+      assert.deepEqual(await seatsOf(p), [G('fantasy', ST), '-', '-'], '기본으로 돌아오면 주소에서 st 가 빠지고 새 판');
+      /* 즐겨찾기 · 주소로 옛 판 그림을 바로 열면(st 없이) 그 판의 줄 — 세계 그림 셋 + 일상컷 둘 */
+      await p.goto(srv.base + '/index.html?tab=dex&city=seoul&card=seoul&pic=' + encodeURIComponent(G('fantasy', OLD))); await p.waitForSelector('.th-card');
+      assert(/\/seoul_fantasy_kr_drawn_rim_dewy_f\.webp$/.test(await p.getAttribute('.th-card figure img', 'src')) && (await p.textContent('.th-card-n')).trim() === '1 / 5', '옛 판 한 장 — 옛 판 줄');
+      assert.deepEqual(o.errors, [], '화풍 고르개 콘솔'); checks += 15; await o.ctx.close();
+      const q = await open('/index.html?tab=dex&w=fantasy', { fulfill: fx(onlyOld) }), pq = q.page; await pq.waitForSelector('.th-dex-style-empty');
+      assert.equal(await pq.inputValue('.th-dex-style select'), ST, '새 판이 비어도 기본은 새 판');
+      assert(/^기본 · 0장 · /.test(await pq.textContent('.th-dex-style option[value="' + ST + '"]')), '비어 있는 새 판 0장');
+      assert.deepEqual(await seatsOf(pq), ['-', '-', '-'], '새 판이 비면 칸도 빈다(옛 판으로 채우지 않는다)');
+      assert.match(await pq.textContent('.th-dex-style-empty'), /아직 없다/, '비었다는 짧은 안내');
+      for (const [txt, c] of await H.contrast(pq, '.th-dex-style, .th-dex-style select, .th-dex-style-empty')) assert(c >= 4.5, '고르개 대비 ' + c + ' — ' + txt);
+      assert.deepEqual(q.errors, [], '빈 새 판 콘솔'); checks += 5; await q.ctx.close(); }
+
     /* 가짜 등록부 — 그림 · 일상컷 · 새 그림 점 · 열면 꺼짐 · 새로 고쳐도 · 한 장 */
     { const o = await open('/index.html?tab=dex&w=fantasy&today=' + DAY, { fulfill: fake }), p = o.page; await p.waitForSelector('.th-seat.has-pic'); await p.evaluate(() => document.fonts.ready);
       const seats = await p.$$eval('.th-ticket[data-city="seoul"] .th-seat', ss => ss.map(s => ({ w: s.dataset.world, tag: s.tagName, img: (s.querySelector('img') || {}).src || '', n: (s.querySelector('.th-seat-n') || {}).textContent || '' })));
@@ -162,5 +202,5 @@ const newSeats = p => p.$$eval('.th-ticket .th-seat .th-new', es => es.map(e => 
       assert(await p.$$eval('.th-tk-name b', bs => bs.every(b => b.scrollWidth <= b.clientWidth + 1)), '344 도시 이름이 잘리지 않음');
       await o.ctx.close(); checks += 1; }
   } finally { await br.close(); srv.close(); }
-  console.log('PASS 도감: 여섯 판(10줄 · 색 띠 · 세 칸 · 그림 없음 → 생성기 · 설계 전 · 머리 · 세계 강조 · 44px · 넘침 · 대비 · 콘솔) · 줄 누르기 · 가짜 등록부(그림 · 일상컷 · 새 점 · 열면 꺼짐 · 새로 고침 · 모두 확인 · 날짜) · 1280 — ' + checks + '가지');
+  console.log('PASS 도감: 여섯 판(10줄 · 색 띠 · 세 칸 · 그림 없음 → 생성기 · 설계 전 · 머리 · 세계 강조 · 44px · 넘침 · 대비 · 콘솔) · 줄 누르기 · 가짜 등록부(그림 · 일상컷 · 새 점 · 열면 꺼짐 · 새로 고침 · 모두 확인 · 날짜) · 화풍 고르개(새 판 · 옛 판 · 빈 새 판) · 1280 — ' + checks + '가지');
 })().catch(e => { console.error(e); process.exit(1); });

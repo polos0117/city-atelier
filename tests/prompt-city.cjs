@@ -78,7 +78,15 @@ const NAMES = ['YTN', 'Sungsimdang', 'Kumdori', 'Hanwha', 'Eagles', 'Hana Citize
 assert(same(D.vocab.worlds, ['fantasy', 'steampunk', 'cyberpunk']) && same(T.WORLDS.map(w => w.key), D.vocab.worlds), '세계 열쇠 셋(mecha 없음)');
 assert(same(Object.keys(T.SILHOUETTES), D.vocab.worlds) && same(Object.keys(T.SILHOUETTE_HEAD), D.vocab.worlds) && same(Object.keys(T.WORLD_SHORT.guard), D.vocab.worlds), '실루엣 · 머리 · 가드도 세 세계');
 assert(!/\bmecha\b/i.test(JSON.stringify(T.WORLDS) + JSON.stringify(T.SILHOUETTES) + JSON.stringify(T.EXPOSURE_LAYER)), '표에 mecha 가 남았다');
-assert(!S.undecided && S.default === 'kr_drawn_rim_dewy', '화풍 확정 — 기본 kr_drawn_rim_dewy, undecided 없음');
+assert(!S.undecided && S.default === 'kr_drawn_rim_dewy_r2', '화풍 확정 — 기본 kr_drawn_rim_dewy_r2(2026-11-29 kr_drawn_rim_dewy 의 2판), undecided 없음');
+/* 기본 화풍 새 판(2026-11-29 — 사용자 「새로 받는게 좋을 거 같아」): 옛 판 줄을 글자 하나 안 바꾸고 옮겼다 — 판 · 칸 · 이름(+ · 2판) 그대로, 옛 판은 살아 있다 */
+{ const a = S.styles.kr_drawn_rim_dewy, b = S.styles.kr_drawn_rim_dewy_r2;
+  assert(same(a.versions, b.versions) && a.current === b.current && !a.retired && !b.retired && b.name === a.name + ' · 2판', '2판 = 옛 판 그대로(판 · 칸 · 이름 + · 2판)');
+  assert(b.edition && b.edition.n === 2 && b.edition.of === 'kr_drawn_rim_dewy' && Object.keys(b).filter(k => k !== 'edition' && k !== 'name').every(k => same(a[k], b[k])), '2판 기록(edition) 말고 다른 칸 없음');
+  for (const city of ['seoul', 'seoul-haechi', 'honolulu']) for (const w of D.vocab.worlds) {
+    const o = P.build(D, S, city, w, { style: 'kr_drawn_rim_dewy' }), nw = P.build(D, S, city, w, { style: 'kr_drawn_rim_dewy_r2' });
+    assert.equal(nw, o, city + ' ' + w + ' 2판 지시문 = 옛 판 지시문(글자 하나까지)');
+  } }
 
 const LIVE = Object.keys(S.styles).filter(k => !S.styles[k].retired);
 assert(LIVE.includes(S.default), '기본 화풍이 살아 있다');
@@ -216,7 +224,7 @@ assert(same(PC.build({ design: DU, styles: S, city: undesigned[0].key, world: 'f
    서울 세 세계 시험(scratchpad style1/build.cjs · casual/swap3.py)을 조립기가 그대로 — 세계 그림: STYLE 칸 화풍 글 · 얼굴 비율 줄 = worldFace ·
    「Face — her own:」 다음 줄 = worldStyleAfter · 빛 줄 = worldLight · Avoid 에 삼국지 avoid 셋. 일상컷: Style 줄 = casual 글, 다음 줄 = casualStyleAfter. 실사 문구 없음 */
 {
-  const KR = S.styles.kr_drawn_rim_dewy, kv = KR.versions.find(v => v.v === KR.current);
+  const KR = S.styles[S.default], kv = KR.versions.find(v => v.v === KR.current);   /* 기본 = kr_drawn_rim_dewy_r2(옛 판 그대로) */
   assert(kv.model === 'gpt-image-2.6-sunburst' && !('worldHead' in kv), 'kr — 모델 2.6 · 삼국지 머리말(worldHead) 안 옮김');
   const REAL = /semi-realistic depth|A semi-realistic face|semi-realistic/i;
   for (const w of D.vocab.worlds) {
@@ -230,13 +238,14 @@ assert(same(PC.build({ design: DU, styles: S, city: undesigned[0].key, world: 'f
     const av = L.find(l => /^Avoid: /.test(l));
     for (const a of kv.avoid) assert(av.includes(a), id + ' Avoid 에 「' + a + '」');
     assert(t.includes('adult ' + seoul.people.en + ' woman —') && !REAL.test(t), id + ' 그 나라 사람 머리 · 실사 문구 없음');
-    assert.equal(P.fileName('seoul', w, S.default), 'seoul_' + w + '_kr_drawn_rim_dewy_f.webp', id + ' 파일 이름에 화풍 열쇠');
+    assert.equal(P.fileName('seoul', w, S.default), 'seoul_' + w + '_kr_drawn_rim_dewy_r2_f.webp', id + ' 파일 이름에 화풍 열쇠(새 판)');
+    assert.equal(P.fileName('seoul', w, 'kr_drawn_rim_dewy'), 'seoul_' + w + '_kr_drawn_rim_dewy_f.webp', id + ' 옛 판 파일 이름 그대로');
   }
   for (const w of D.vocab.worlds) {
     const t = cas(w, {}).text, L = t.split('\n'), si = L.findIndex(l => l.startsWith('Style: '));
     assert(L[si] === 'Style: ' + kv.casual && L[si + 1] === kv.casualStyleAfter && L[si + 1].startsWith('SKIN FINISH: '), 'kr 일상컷 ' + w + ' Style 줄 · 다음 줄 SKIN FINISH');
     assert(!REAL.test(t) && !t.includes(T.CASUAL.short.keep), 'kr 일상컷 ' + w + ' 실사 문구 · keep 문장 없음(시험 꼴)');
-    assert.equal(P.casualFile('seoul', w, S.default, 2), 'seoul_' + w + '_kr_drawn_rim_dewy_f_casual2.webp', 'kr 일상컷 파일 이름');
+    assert.equal(P.casualFile('seoul', w, S.default, 2), 'seoul_' + w + '_kr_drawn_rim_dewy_r2_f_casual2.webp', 'kr 일상컷 파일 이름(새 판)');
   }
   /* painterly_concept(칸 없는 화풍)는 예전 글 그대로 — 얼굴 비율 줄은 표 글, Skin finish · SKIN FINISH 없음, 일상 Style 줄 끝에 keep */
   const pt = P.build(D, S, 'seoul', 'steampunk', { style: 'painterly_concept' }), pc = cas('steampunk', {}, 'painterly_concept').text;
@@ -334,7 +343,7 @@ for (const w of T.WORLDS.map(x => x.key)) { const t = PC.build({ design: D, styl
     assert(P.lookOf(P.card(D2, k), w).silhouette.hair === b.look.alt.silhouette.hair, k + ' ' + w + ' lookOf 도 고른 안(계획기 · 생성기)');
     const r1 = P.record(D, S, k, w, {}), r2 = P.record(D, S, k, w, { variant: 2 });
     assert(r1.variant === 1 && r2.variant === 2 && r2.prompt === t2 && r2.design.silhouette.body === b.look.alt.silhouette.body && r1.file === r2.file, k + ' ' + w + ' 기록 — 어느 안 · 같은 파일 이름');
-    assert(!('variant' in P.record(D, S, 'seoul', w, {})), '2안 없는 사람 기록엔 variant 가 없다');
+    assert(!('variant' in P.record(D0, S, k, w, {})), '2안 없는 사람 기록엔 variant 가 없다(사본에서 2안을 뺀 것 — 2026-11-29 부터 모두 2안이 있다)');
     /* 2안도 낱말 상한 · 금지 낱말 */
     for (const style of LIVE) { const t = P.build(D, S, k, w, { style, variant: 2 }), wc = t.split(/\s+/).length; assert(wc < 1152, k + ' ' + w + ' 2안 낱말 ' + wc); }
   }

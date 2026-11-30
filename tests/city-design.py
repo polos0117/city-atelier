@@ -118,10 +118,10 @@ cases = {
     "2안 화면 짧은 말 없음": lambda d: hw(d, "fantasy")["card_ko"].pop("look_alt"),
     "동양 쪽 2안에 해 탄 볼": lambda d: bk(d, "fantasy")["look"]["alt"]["face"].__setitem__("mark", "sun_kissed"),
     "2안 얼굴 다섯 칸 조합이 남과 같음": lambda d: hw(d, "fantasy")["look"]["alt"]["face"].update({k: sw(d, "fantasy")["look"]["face"][k] for k in cd.FACE_KEYS}),
-    "2안 없이 고른 안 2": lambda d: sw(d, "fantasy")["look"].__setitem__("pick", {"fantasy": 2}),
+    "2안 없이 고른 안 2": lambda d: (sw(d, "fantasy")["look"].pop("alt"), sw(d, "fantasy").pop("sil_alt"), sw(d, "fantasy")["card_ko"].pop("look_alt"), sw(d, "fantasy")["look"].__setitem__("pick", {"fantasy": 2})),   # 2026-11-29 부터 서울도 2안이 있다 — 사본에서 2안을 빼고
     "고른 안의 세계가 다름": lambda d: hw(d, "fantasy")["look"].__setitem__("pick", {"steampunk": 2}),
     "고른 안 값 3": lambda d: hw(d, "fantasy")["look"].__setitem__("pick", {"fantasy": 3}),
-    "2안 없이 sil_alt": lambda d: sw(d, "fantasy").__setitem__("sil_alt", "priestess"),
+    "2안 없이 sil_alt": lambda d: (sw(d, "fantasy")["look"].pop("alt"), sw(d, "fantasy")["card_ko"].pop("look_alt"), sw(d, "fantasy").__setitem__("sil_alt", "priestess")),
 }
 
 
@@ -164,7 +164,9 @@ assert [cd.rec_variant(r) for r in ({"generation": {"design": "ours2"}}, {"gener
         {"generation": {"design": "ours"}}, {"variant": 2}, {"variant": 2, "generation": {"design": "gpt1"}}, {})] == [2, 1, 1, None, None, 2, 1, None], "기록 → 고른 안"
 assert cd.REC_WORLD.match("fantasy.kr_drawn_rim_dewy-ui.json") and not cd.REC_WORLD.match("fantasy-casual3.kr_drawn_rim_dewy-ui.json") and not cd.REC_WORLD.match("fantasy-vista.kr_drawn_rim_dewy-api.json"), "세계 그림 기록 이름만"
 _n = sum(1 for _, _, b, _ in cd.people_of(doc) if b["look"].get("alt"))
-assert _n >= 72, "2안 %d명 — 그림 없는 사람 72명" % _n
+assert _n == len(cd.people_of(doc)), "2안 %d명 — 모두(2026-11-29 그림 없는 72명 + 옛 판에서 그린 222명, 기본 화풍 새 판)" % _n
+# 「그린 사람」 = 기본 화풍(새 판) 그림이 있는 사람 — 옛 판 그림은 2안을 잠그지 않고(drawn_set), 1안 잠금(any_edition)만 옛 판까지 본다
+assert cd.default_style() == "kr_drawn_rim_dewy_r2" and cd.drawn_set() <= cd.drawn_set(any_edition=True) and ("seoul", "fantasy") in cd.drawn_set(any_edition=True), "새 판 · 옛 판 잠금"
 # 가르마 · 머리 길이 — 길이 없는 헤어스타일은 어휘 글에서 뽑고(LENGTH_FIT 에 다 있다), 그림 없는 사람은 채워져 있다 · 2안의 빈 글은 칸을 지운다
 _lf = cd.length_free()
 assert "twin_tails" in _lf and "wolf_cut" in _lf and "side_braid" in _lf and not {"long_straight", "bob", "lob", "pixie_cut", "finger_waves", "flipped_shoulder", "mermaid_waves"} & _lf and _lf <= set(cd.LENGTH_FIT), "길이 없는 헤어스타일 %s" % sorted(_lf)

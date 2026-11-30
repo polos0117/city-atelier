@@ -19,7 +19,7 @@
 | `city` 도시 무대 | `?city=<열쇠>&w=`(+ 들어온 탭 `tab`) | 세 세계 세 사람이 한 무대에 | 들어온 탭 |
 | `card` 한 장 | `?city=<열쇠>&card=<열쇠>&pic=<파일>&w=` | 한 사람을 크게(막 틀 안) | 도시 무대 |
 
-- `w` 는 지금 세계(`fantasy` · `steampunk` · `cyberpunk`), `st` 는 화풍, `view` 는 도감 보기(`world` · `casual` · `all`). 이 넷은 전역 — 뒤로 가도 남는다.
+- `w` 는 지금 세계(`fantasy` · `steampunk` · `cyberpunk`), `st` 는 화풍(비면 기본 화풍 — 도감 · 도시 무대 · 한 장은 그 화풍 칸의 그림만, 도감 머리의 화풍 고르개가 바꾼다 · 2026-11-29 기본 화풍 새 판), `view` 는 도감 보기(`world` · `casual` · `all`). 이 넷은 전역 — 뒤로 가도 남는다.
 - 세계 바꾸기는 **주소의 `w` 를 바꿔 쓴다(역사를 늘리지 않는다)**. 탭 · 도시 · 한 장 들어가기는 역사 한 칸.
 - `html` 에 붙는 것: `data-world`(세계) · `data-tone`(`dark` · `light`) · `data-density` · `data-motion`(`on` · `off`)는 `lib/workspace-theme.js` 가, `data-layer` 는 껍데기(`.th`)가.
 - 낡은 열쇠는 `validate` 가 가장 가까운 맞는 층으로(빈 화면 없음).

@@ -226,41 +226,41 @@ const settle = p => p.waitForFunction(() => { const k = document.querySelector('
       await p.tap('.th-mq-prev'); await p.tap('.th-go'); await p.waitForSelector('.th-cast');
       assert.deepEqual(o.errors, [], 'CDN 막힘 콘솔'); checks += 3; await o.ctx.close(); }
 
-    /* 그림이 있으면 — 세계 그림이 그 자리에, 누르면 한 장(세계 넘기기) */
-    { const img = { img: { seoul: { byStyle: { s1: { byForm: { fantasy: { f: 'seoul_fantasy_s1_f.webp' }, cyberpunk: { f: 'seoul_cyberpunk_s1_f.webp', casual: { f: ['seoul_cyberpunk_s1_f_casual2.webp', 'seoul_cyberpunk_s1_f_casual90.webp', 'seoul_cyberpunk_s1_f_casual1.webp'] } } } } } } }, added: {}, count: 5, where: {} };
+    /* 그림이 있으면 — 세계 그림이 그 자리에, 누르면 한 장(세계 넘기기). 가짜 등록부의 화풍은 기본 화풍(2026-11-29 — 도시 무대 · 한 장은 고른 화풍 칸만 본다, 주소 st 가 비면 기본) */
+    { const img = { img: { seoul: { byStyle: { kr_drawn_rim_dewy_r2: { byForm: { fantasy: { f: 'seoul_fantasy_kr_drawn_rim_dewy_r2_f.webp' }, cyberpunk: { f: 'seoul_cyberpunk_kr_drawn_rim_dewy_r2_f.webp', casual: { f: ['seoul_cyberpunk_kr_drawn_rim_dewy_r2_f_casual2.webp', 'seoul_cyberpunk_kr_drawn_rim_dewy_r2_f_casual90.webp', 'seoul_cyberpunk_kr_drawn_rim_dewy_r2_f_casual1.webp'] } } } } } } }, added: {}, count: 5, where: {} };
       const o = await open('/index.html?city=seoul&w=cyberpunk', { fulfill: [{ url: /\/data\/img\.json/, body: JSON.stringify(img), contentType: 'application/json' }] }), p = o.page;
       await p.waitForSelector('.th-cast');
       assert.equal(await p.locator('button.th-fig').count(), 2, '그림 있는 두 세계'); assert.equal(await p.locator('.th-fig.is-empty').count(), 1);
       await H.shot(p, 'city-seoul-cyberpunk-pics');
       await p.tap('.th-role[data-world="cyberpunk"] button.th-fig'); await p.waitForSelector('.th-card');
-      assert.equal(await p.evaluate(() => location.search), '?city=seoul&card=seoul&pic=seoul_cyberpunk_s1_f.webp&w=cyberpunk', '한 장 주소');
+      assert.equal(await p.evaluate(() => location.search), '?city=seoul&card=seoul&pic=seoul_cyberpunk_kr_drawn_rim_dewy_r2_f.webp&w=cyberpunk', '한 장 주소');
       assert.equal(await p.locator('.th-card').getAttribute('data-world'), 'cyberpunk', '한 장의 세계'); assert.match(await p.locator('.th-card figcaption').innerText(), /사이버펑크/, '세계 이름'); assert.match(await p.locator('.th-card').getAttribute('style'), /--w-cyberpunk/, '테 색');
       // 그림 줄 — 그 세계 그림 넷(세계 · 일상 1 · 2 · 직업), 번호 차례 · 90 은 끝
       assert.deepEqual(await p.$$eval('.th-strip button span', s => s.map(x => x.textContent)), ['세계', '1', '2', '직업'], '그림 줄 차례');
       assert.match(await p.textContent('.th-card-n'), /2 \/ 5/, '세는 말 — 판타지 세계 그림 다음');
-      await p.tap('.th-card-nav button:last-child'); assert.match(await p.evaluate(() => location.search), /pic=seoul_cyberpunk_s1_f_casual1\.webp/, '뒤 장 — 일상컷 1');
+      await p.tap('.th-card-nav button:last-child'); assert.match(await p.evaluate(() => location.search), /pic=seoul_cyberpunk_kr_drawn_rim_dewy_r2_f_casual1\.webp/, '뒤 장 — 일상컷 1');
       assert.match(await p.locator('.th-card figcaption').innerText(), /일상컷 1/, '일상컷 이름');
-      await p.tap('.th-strip li:last-child button'); assert.match(await p.evaluate(() => location.search), /pic=seoul_cyberpunk_s1_f_casual90\.webp/, '줄에서 고르기');
-      await p.tap('.th-card-nav button:last-child'); assert.match(await p.evaluate(() => location.search), /pic=seoul_fantasy_s1_f\.webp/, '끝에서 다음 세계로');
-      await p.tap('.th-card-worlds button[style*="cyberpunk"]'); assert.match(await p.evaluate(() => location.search), /pic=seoul_cyberpunk_s1_f\.webp/, '세계 단추');
+      await p.tap('.th-strip li:last-child button'); assert.match(await p.evaluate(() => location.search), /pic=seoul_cyberpunk_kr_drawn_rim_dewy_r2_f_casual90\.webp/, '줄에서 고르기');
+      await p.tap('.th-card-nav button:last-child'); assert.match(await p.evaluate(() => location.search), /pic=seoul_fantasy_kr_drawn_rim_dewy_r2_f\.webp/, '끝에서 다음 세계로');
+      await p.tap('.th-card-worlds button[style*="cyberpunk"]'); assert.match(await p.evaluate(() => location.search), /pic=seoul_cyberpunk_kr_drawn_rim_dewy_r2_f\.webp/, '세계 단추');
       // 크게 보기 — 누르면 화면 가득, 그림을 누르면 두 배 반 · 다시 맞춤, Esc 로 닫는다
       await p.tap('.th-zoom-open'); await p.waitForSelector('.th-zoom');
       const fit = await p.locator('.th-zoom img').evaluate(i => i.getBoundingClientRect().width);
       await p.tap('.th-zoom img'); const big = await p.locator('.th-zoom img').evaluate(i => i.getBoundingClientRect().width);
       assert(big > fit * 1.8, '크게 ' + fit + ' → ' + big); assert.deepEqual(await smallTargets(p), [], '크게 보기 44px');
       await H.shot(p, 'card-zoom-big'); await p.keyboard.press('Escape'); await p.waitForSelector('.th-zoom', { state: 'detached' });
-      assert.match(await p.evaluate(() => location.search), /pic=seoul_cyberpunk_s1_f\.webp/, 'Esc 는 크게 보기만 닫는다');
+      assert.match(await p.evaluate(() => location.search), /pic=seoul_cyberpunk_kr_drawn_rim_dewy_r2_f\.webp/, 'Esc 는 크게 보기만 닫는다');
       // 크게 보기에서 넘기기(맞춤일 때 ← → · 밀기) — 크게 보기는 열린 채 다음 장, 몇째 장 · 즐겨찾기(2026-11-20)
       await p.tap('.th-zoom-open'); await p.waitForSelector('.th-zoom');
       assert.match(await p.textContent('.th-zoom-n'), /2 \/ 5/, '크게 보기 몇째 장');
-      await p.keyboard.press('ArrowRight'); assert.match(await p.evaluate(() => location.search), /pic=seoul_cyberpunk_s1_f_casual1\.webp/, '크게 보기에서 → 다음 장');
+      await p.keyboard.press('ArrowRight'); assert.match(await p.evaluate(() => location.search), /pic=seoul_cyberpunk_kr_drawn_rim_dewy_r2_f_casual1\.webp/, '크게 보기에서 → 다음 장');
       assert.equal(await p.locator('.th-zoom').count(), 1, '넘겨도 크게 보기 그대로');
       await p.evaluate(() => { const b = document.querySelector('.th-zoom-box'), t = (type, x) => b.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target: b, clientX: x, clientY: 300 })], changedTouches: [new Touch({ identifier: 1, target: b, clientX: x, clientY: 300 })] })); t('touchstart', 250); t('touchend', 100); });
-      if (await p.locator('.th-zoom').count()) assert.match(await p.evaluate(() => location.search), /pic=seoul_cyberpunk_s1_f_casual2\.webp/, '크게 보기에서 밀어 다음 장');
+      if (await p.locator('.th-zoom').count()) assert.match(await p.evaluate(() => location.search), /pic=seoul_cyberpunk_kr_drawn_rim_dewy_r2_f_casual2\.webp/, '크게 보기에서 밀어 다음 장');
       if (!(await p.locator('.th-zoom').count())) await p.tap('.th-zoom-open');
       await p.tap('.th-zoom-bar .th-fav'); assert.equal(await p.getAttribute('.th-zoom-bar .th-fav', 'aria-pressed'), 'true', '크게 보기에서 즐겨찾기 담기');
       const fv = await p.evaluate(() => JSON.parse(localStorage.getItem('atelier_favorites_v1') || '[]'));
-      assert(fv.length === 1 && fv[0].a === 'city' && fv[0].key === 'seoul' && /^seoul_cyberpunk_s1_f_casual\d\.webp$/.test(fv[0].file) && /card=seoul&pic=/.test(fv[0].link), '즐겨찾기 칸 ' + JSON.stringify(fv));
+      assert(fv.length === 1 && fv[0].a === 'city' && fv[0].key === 'seoul' && /^seoul_cyberpunk_kr_drawn_rim_dewy_r2_f_casual\d\.webp$/.test(fv[0].file) && /card=seoul&pic=/.test(fv[0].link), '즐겨찾기 칸 ' + JSON.stringify(fv));
       await p.tap('.th-zoom-bar button:last-child'); await p.waitForSelector('.th-zoom', { state: 'detached' });
       assert.equal(await p.getAttribute('.th-card-nav .th-fav', 'aria-pressed'), 'true', '한 장 즐겨찾기 단추도 담김');
       await p.tap('.th-card-nav .th-fav'); assert.equal(await p.getAttribute('.th-card-nav .th-fav', 'aria-pressed'), 'false', '한 장에서 빼기');
@@ -271,14 +271,14 @@ const settle = p => p.waitForFunction(() => { const k = document.querySelector('
 
     /* 일상컷 설명(2026-11-25 — 세 공방에서 옮김, lib/casual-note.js · data/casual-index.json) — 세계 그림엔 없음 · 일상컷 한 장 그림 아래 두 줄(갈래 · 옷 · 색 / 장소 · 하는 일 · 구도) ·
        더 보기 44px(aria-expanded, 펼치면 표정 · 시간대 · 계절 · 날씨 …) · 크게 보기에도 · 캐릭터만의 컷 · 휴대폰 가로 크게 보기(그림만)에선 숨김 */
-    { const img = { img: { seoul: { byStyle: { s1: { byForm: { cyberpunk: { f: 'seoul_cyberpunk_s1_f.webp', casual: { f: ['seoul_cyberpunk_s1_f_casual1.webp', 'seoul_cyberpunk_s1_f_casual90.webp'] } } } } } } }, added: {}, count: 3, where: {} };
-      const base = n => ({ card: 'seoul', name: '서울', world: 'cyberpunk', worldKo: '사이버펑크', n, date: '2026-11-25', style: 's1', path: '', required: null, requiredKo: null, family: null, familyKo: null, item: null, itemKo: null, shade: null, shadeKo: null, cosplay: null, free: null });
+    { const img = { img: { seoul: { byStyle: { kr_drawn_rim_dewy_r2: { byForm: { cyberpunk: { f: 'seoul_cyberpunk_kr_drawn_rim_dewy_r2_f.webp', casual: { f: ['seoul_cyberpunk_kr_drawn_rim_dewy_r2_f_casual1.webp', 'seoul_cyberpunk_kr_drawn_rim_dewy_r2_f_casual90.webp'] } } } } } } }, added: {}, count: 3, where: {} };
+      const base = n => ({ card: 'seoul', name: '서울', world: 'cyberpunk', worldKo: '사이버펑크', n, date: '2026-11-25', style: 'kr_drawn_rim_dewy_r2', path: '', required: null, requiredKo: null, family: null, familyKo: null, item: null, itemKo: null, shade: null, shadeKo: null, cosplay: null, free: null });
       const idx = { version: 1, atelier: 'city', rows: [
         Object.assign(base(1), { required: 'life', requiredKo: '도시 생활', family: 'everyday', familyKo: '평상복', item: 'jeans_tee', itemKo: '청바지 + 티셔츠', shade: 'pastel', shadeKo: '파스텔',
           s: { pl: '한강공원 강변의 밤 돗자리 야식', act: '잔을 든다', fr: '허리 위', ex: '차분함', tm: '저녁 밤', ss: '봄 벚꽃', wt: '지나가는 비', era: '그 세계의 하루', ar: '2:3' } }),
         Object.assign(base(90), { required: 'own', requiredKo: '캐릭터만의 컷', itemKo: '전파탑 관리자', s: { act: '전파탑 관리자 일', fr: '전신', ar: '2:3' } })] };
       for (const vp of [{ width: 344, height: 882 }, { width: 882, height: 344 }]) {
-        const o = await open('/index.html?city=seoul&card=seoul&pic=seoul_cyberpunk_s1_f.webp&w=cyberpunk', { viewport: vp, fulfill: [{ url: /\/data\/img\.json/, body: JSON.stringify(img), contentType: 'application/json' }, { url: /\/data\/casual-index\.json/, body: JSON.stringify(idx), contentType: 'application/json' }] }), p = o.page;
+        const o = await open('/index.html?city=seoul&card=seoul&pic=seoul_cyberpunk_kr_drawn_rim_dewy_r2_f.webp&w=cyberpunk', { viewport: vp, fulfill: [{ url: /\/data\/img\.json/, body: JSON.stringify(img), contentType: 'application/json' }, { url: /\/data\/casual-index\.json/, body: JSON.stringify(idx), contentType: 'application/json' }] }), p = o.page;
         await p.waitForSelector('.th-card'); await p.waitForTimeout(300); assert.equal(await p.locator('.cnote').count(), 0, '세계 그림엔 설명이 없다');
         await p.tap('.th-card-nav button:last-child'); const note = p.locator('.th-card .th-cnote'); await note.waitFor();
         assert.equal((await note.locator('.cnote-l1').textContent()).trim(), '필수 · 도시 생활 — 청바지 + 티셔츠 · 파스텔', '첫 줄');
@@ -303,7 +303,7 @@ const settle = p => p.waitForFunction(() => { const k = document.querySelector('
       } }
 
     /* 랜드마크 줄 — 서울 무대에 해치(세계 그림 + 일상 둘), 한 장, 돌아가기 · 도쿄엔 줄 없음 */
-    { const HF = 'seoul-haechi_fantasy_s1_f', img = { img: { 'seoul-haechi': { byStyle: { s1: { byForm: { fantasy: { f: HF + '.webp', casual: { f: [HF + '_casual2.webp', HF + '_casual1.webp'] } } } } } } }, added: {}, count: 3, where: {} };
+    { const HF = 'seoul-haechi_fantasy_kr_drawn_rim_dewy_r2_f', img = { img: { 'seoul-haechi': { byStyle: { kr_drawn_rim_dewy_r2: { byForm: { fantasy: { f: HF + '.webp', casual: { f: [HF + '_casual2.webp', HF + '_casual1.webp'] } } } } } } }, added: {}, count: 3, where: {} };
       const fl = [{ url: /\/data\/img\.json/, body: JSON.stringify(img), contentType: 'application/json' }];
       const o = await open('/index.html?city=seoul&w=fantasy', { fulfill: fl }), p = o.page;
       await p.waitForSelector('.th-cast'); await calm(p);
@@ -314,10 +314,10 @@ const settle = p => p.waitForFunction(() => { const k = document.querySelector('
       for (const [txt, c] of await H.contrast(p, '.th-mark-name')) assert(c >= 4.5, '랜드마크 대비 ' + c + ' — ' + txt);
       await H.shot(p, 'city-seoul-landmark');
       await p.tap('.th-mark[data-card="seoul-haechi"] button'); await p.waitForSelector('.th-card');
-      assert.equal(await p.evaluate(() => location.search), '?city=seoul&card=seoul-haechi&pic=seoul-haechi_fantasy_s1_f.webp&w=fantasy', '랜드마크 한 장 주소');
+      assert.equal(await p.evaluate(() => location.search), '?city=seoul&card=seoul-haechi&pic=seoul-haechi_fantasy_kr_drawn_rim_dewy_r2_f.webp&w=fantasy', '랜드마크 한 장 주소');
       assert.deepEqual(await p.$$eval('.th-strip button span', s => s.map(x => x.textContent)), ['세계', '1', '2'], '한 장 그림 줄');
       assert.match(await p.locator('.th-card figcaption').innerText(), /해치/, '캡션에 해치'); await H.shot(p, 'card-landmark');
-      await p.tap('.th-strip li:last-child button'); assert.match(await p.evaluate(() => location.search), /pic=seoul-haechi_fantasy_s1_f_casual2\.webp/, '줄에서 일상컷');
+      await p.tap('.th-strip li:last-child button'); assert.match(await p.evaluate(() => location.search), /pic=seoul-haechi_fantasy_kr_drawn_rim_dewy_r2_f_casual2\.webp/, '줄에서 일상컷');
       assert.deepEqual(await smallTargets(p), [], '한 장 44px'); assert(await H.noOverflow(p));
       await p.tap('.th-back'); await p.waitForSelector('.th-cast'); assert.equal(await p.evaluate(() => location.search), '?city=seoul&w=fantasy', '돌아가기 → 서울 무대');
       assert.deepEqual(o.errors, [], '랜드마크 콘솔'); checks += 13; await o.ctx.close(); }
