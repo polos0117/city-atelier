@@ -1,5 +1,5 @@
-/* 일상컷 묶음 계획기(tools/casual-plan.cjs — 2026-11-19 계획 Task 4, 원소 계획기를 도시 꼴로 · 열 장 2026-11-20) — 서울 세 세계 × 씨앗 셋.
-   세계마다 열 장(필수 다섯 — 생활 장면 · 란제리풍 · 수영복 · 역할극 · 게임 코스프레, 보통 셋 — 상황 노출 한 장, 자유 설계 둘 — 옷 자유 · 갈래 자유), 묶음 규칙(check) 통과,
+/* 일상컷 묶음 계획기(tools/casual-plan.cjs — 2026-11-19 계획 Task 4, 원소 계획기를 도시 꼴로 · 열 장 2026-11-20 · 열한 장 2026-11-30) — 서울 세 세계 × 씨앗 셋.
+   세계마다 열한 장(필수 다섯 — 생활 장면 · 란제리풍 · 수영복 · 역할극 · 게임 코스프레, 보통 넷 — 상황 노출 한 장, 인물 사건 꼭 한 장, 자유 설계 둘 — 옷 자유 · 갈래 자유), 묶음 규칙(check) 통과,
    장소는 서울 생활 장면 ∪ 일반 장소(버전1 트리 장소 — 그 세계 금지 낱말이 글에 든 곳은 빼고) · 생활 장면 컷은 생활 장면 · 한 묶음 안 같은 장소 겹침 0 · 같은 자세 추천 겹침 0(세계끼리도),
    코스프레 칸은 게임 · 캐릭터 · 재단(코스프레 장소, 물가는 수영복 재단), 시간 · 계절 · 날씨는 서울 표 안(장소가 받는 것만, 트리 날씨 안 씀),
    기록 꼴 · 지시문(생활 장면은 그 세계 글 · 소품, 일반 장소는 그 장소 글, 판타지 · 스팀펑크 금지 낱말 없음, 코스프레 Outfit 줄),
@@ -15,7 +15,7 @@ const J = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8'));
 const D = J('data/city-design.json'), LIFE = J('data/city-life.json'), PROPS = J('data/world-props.json'), FD = TS.FREE_DESIGN;
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), word = w => new RegExp('\\b' + esc(w) + '\\b', 'i');
 const SCENES = LIFE.cities.seoul.scenes, byKey = (l, k) => (l || []).find(r => r.key === k);
-const TEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const TEN = Array.from({ length: C.CASUAL_N }, (_, i) => i + 1);   /* 묶음 한 벌 — 2026-11-30 열한 장(이름은 그대로) */
 const T1 = J('data/casual-tree.json'), GENERIC = new Set([...T1.places, ...(J('data/casual-tree-v2.json').extra_places || [])].map(p => p.key)), COSP = J('data/game-cosplay.json');   /* 일반 장소 = 버전1 + 버전2 새 장소(2026-11-26 — 계획기 GEN 과 같게) */
 
 let n = 0;
@@ -30,15 +30,17 @@ for (const seed of [3, 11, 29]) {
     card.world = w;
     const id = 'seoul ' + w + ' seed ' + seed;
     const res = C.plan(card, TEN, [], { seed: seed + card.worlds.indexOf(w), others: planned, recent: ['a test place — standing'] });
-    assert.equal(res.cuts.length, 10, id + ' 열 장');
+    assert.equal(res.cuts.length, 11, id + ' 열한 장');
     assert.deepEqual(C.check(res.cuts, card, [], planned), [], id + ' 묶음 규칙');
     const scene = res.cuts.filter(c => !c.sfree), free = res.cuts.filter(c => c.sfree);
-    assert.equal(scene.length, 8, id + ' 장면 컷 여덟');
-    assert.deepEqual(free.map(c => c.n), [9, 10], id + ' 자유 설계 칸은 맨 뒤 번호');
+    assert.equal(scene.length, 9, id + ' 장면 컷 아홉(보통 넷 — 2026-11-30)');
+    assert.deepEqual(free.map(c => c.n), [10, 11], id + ' 자유 설계 칸은 맨 뒤 번호');
+    assert.equal(res.cuts.filter(C.isCharEvent).length, 1, id + ' 인물 사건(도시 사건) 꼭 한 장(2026-11-30)');
     assert(free.some(c => c.ofree) && free.some(c => c.gfree && C.EXPOSE_TYPES.includes(c.gfree) && c.gsitu === 'free'), id + ' 옷 자유 · 갈래 자유');
     /* 필수 다섯 — 생활 장면 컷(서울 생활 장면) · 노출 갈래 셋 · 게임 코스프레 */
     const kinds = res.cuts.map(C.kindOf).sort();
-    assert.deepEqual(kinds, C.KINDS.slice().sort(), id + ' 칸 갈래 열 — ' + kinds);
+    assert.deepEqual(kinds, C.KINDS.slice().sort(), id + ' 칸 갈래 열하나 — ' + kinds);
+    assert.equal(kinds.filter(k => k === 'plain').length, 4, id + ' 보통 넷');
     const lm = scene.filter(c => c.lifeMust);
     assert(lm.length === 1 && C.lifeOf(lm[0].place) && C.lifeOf(lm[0].place).city === 'seoul' && lm[0].n === 1, id + ' 생활 장면 필수 컷은 서울 생활 장면(1번)');
     for (const f of C.EXPOSE_TYPES) assert.equal(scene.filter(c => C.requiredType(c) === f).length, 1, id + ' 노출 갈래 ' + f + ' 한 장');
@@ -60,8 +62,8 @@ for (const seed of [3, 11, 29]) {
     const ls = scene.map(c => C.lifeOf(c.place));
     scene.forEach((c, i) => assert(ls[i] ? ls[i].city === 'seoul' : GENERIC.has(c.place), id + ' 장소 ' + c.place + ' 는 서울 생활 장면 또는 일반 장소'));
     lifeCount[w] = (lifeCount[w] || 0) + ls.filter(Boolean).length;
-    assert.equal(new Set(scene.map(c => c.place)).size, 8, id + ' 같은 장소 겹침 0');
-    assert.equal(new Set(scene.map(c => c.preset)).size, 8, id + ' 같은 자세 추천 겹침 0');
+    assert.equal(new Set(scene.map(c => c.place)).size, 9, id + ' 같은 장소 겹침 0');
+    assert.equal(new Set(scene.map(c => c.preset)).size, 9, id + ' 같은 자세 추천 겹침 0');
     assert(!scene.some(c => planned.some(o => o.preset === c.preset)), id + ' 다른 세계와 같은 자세 추천 0');
     assert(!scene.some(c => planned.some(o => o.place === c.place && o.ofam === c.ofam)), id + ' 다른 세계와 같은 장소 · 같은 옷 계열 0');
     ls.forEach((s, i) => assert(!s || !s.outfits || s.outfits.includes(scene[i].ofam), id + ' 장면 ' + (s && s.key) + ' 의 의상 계열 ' + scene[i].ofam));
@@ -123,7 +125,7 @@ for (const w of card.worlds) assert(lifeCount[w] >= 3, w + ' 생활 장면이 �
   }
   assert.equal(new Set(presets).size, 3, '세 세계 직업컷 자세가 서로 다르다 — ' + presets);
 }
-/* 이미 있는 세 장 위에 일곱 장 — 앞 세 장은 생활 장면 · 란제리풍 · 수영복, 뒤 일곱이 나머지 칸 갈래 */
+/* 이미 있는 세 장 위에 여덟 장 — 앞 세 장은 생활 장면 · 란제리풍 · 수영복, 뒤 여덟이 나머지 칸 갈래 */
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'casual-plan-'));
 try {
   card.world = 'steampunk';
@@ -133,10 +135,11 @@ try {
   const old = C.oldCuts(tmp, card, card.world);
   assert.equal(old.length, 3);
   assert(old.some(c => c.lifeMust), '기록에서 읽은 생활 장면 필수 표시');
-  const more = C.plan(card, [4, 5, 6, 7, 8, 9, 10], old, { seed: 9 });
+  const more = C.plan(card, [4, 5, 6, 7, 8, 9, 10, 11], old, { seed: 9 });
   assert.deepEqual(C.check(more.cuts, card, old), []);
-  assert.deepEqual([...old, ...more.cuts].map(C.kindOf).sort(), C.KINDS.slice().sort(), '있는 컷과 합쳐 열 칸 갈래');
-  assert.equal(new Set([...old, ...more.cuts].filter(c => !c.sfree).map(c => c.place)).size, 8, '장소가 있는 컷과도 다르다');
+  assert.deepEqual([...old, ...more.cuts].map(C.kindOf).sort(), C.KINDS.slice().sort(), '있는 컷과 합쳐 열한 칸 갈래');
+  assert.equal(new Set([...old, ...more.cuts].filter(c => !c.sfree).map(c => c.place)).size, 9, '장소가 있는 컷과도 다르다');
+  assert.equal(more.cuts.filter(C.isCharEvent).length, 1, '있는 컷 위에 짠 묶음에도 인물 사건 한 장');
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 /* 금지 장소 — 판타지 · 스팀펑크는 글에 그 세계 금지 낱말이 든 일반 장소를 풀에서 뺀다 */
 {
@@ -226,14 +229,14 @@ for (const w of ['fantasy', 'steampunk']) {
     }
   }
 }
-/* 도쿄(2026-11-20 설계) — 세 세계가 열 장 · 묶음 규칙 · 생활 장면 필수 컷은 도쿄 장면, 직업컷 세 세계 자세가 서로 다르다 */
+/* 도쿄(2026-11-20 설계) — 세 세계가 열한 장 · 묶음 규칙 · 생활 장면 필수 컷은 도쿄 장면, 직업컷 세 세계 자세가 서로 다르다 */
 {
   const tk = C.cardOf('tokyo'), planned = [];
   assert.deepEqual(tk.worlds, ['fantasy', 'steampunk', 'cyberpunk'], '도쿄 세 세계');
   for (const w of tk.worlds) {
     tk.world = w;
     const res = C.plan(tk, TEN, [], { seed: 7 + tk.worlds.indexOf(w), others: planned });
-    assert.equal(res.cuts.length, 10, 'tokyo ' + w + ' 열 장');
+    assert.equal(res.cuts.length, 11, 'tokyo ' + w + ' 열한 장');
     assert.deepEqual(C.check(res.cuts, tk, [], planned), [], 'tokyo ' + w + ' 묶음 규칙');
     const lm = res.cuts.find(c => c.lifeMust);
     assert(lm && C.lifeOf(lm.place).city === 'tokyo', 'tokyo ' + w + ' 생활 장면 필수 컷은 도쿄 장면');
@@ -241,13 +244,15 @@ for (const w of ['fantasy', 'steampunk']) {
   }
   assert.equal(new Set(tk.worlds.map(w => C.ownRow(tk, w).preset)).size, 3, '도쿄 직업컷 자세가 서로 다르다');
 }
-/* 랜드마크 카드(해치) — 열 장 · 생활 장면은 서울 것 · 90번 없음 · 서울 기록의 장면은 뒤로 밀린다(덜 쓴 장면) */
+/* 랜드마크 카드(해치) — 열한 장 · 생활 장면은 서울 것 · 90번 없음 · 서울 기록의 장면은 뒤로 밀린다(덜 쓴 장면) */
 {
   const HC = C.cardOf('seoul-haechi');
   for (const w of HC.worlds) {
     HC.world = w;
     const res = C.plan(HC, TEN, [], { seed: 7 + HC.worlds.indexOf(w) });
-    assert.equal(res.cuts.length, 10, w + ' 해치 열 장');
+    assert.equal(res.cuts.length, 11, w + ' 해치 열한 장');
+    assert.equal(res.cuts.filter(C.isCharEvent).length, 1, w + ' 해치 인물 사건은 서울 도시 사건 한 장');
+    assert(res.cuts.filter(C.isCharEvent).every(c => C.evRow(c.event).types.includes('seoul')), w + ' 해치 인물 사건은 부모 도시 것');
     assert(res.cuts.filter(c => c.lifeMust).every(c => C.lifeOf(c.place).city === 'seoul'), w + ' 생활 장면은 서울 것');
     assert.equal(C.ownRow(HC, w), null, w + ' 90번 없음');
   }
@@ -268,4 +273,58 @@ for (const w of ['fantasy', 'steampunk']) {
     assert(hits(C.sceneUsage(tmp, 'seoul-haechi')) <= base, '기록 많은 장면은 뒤로 밀린다');
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
-console.log(`PASS 일상컷 묶음 계획기: 서울 ${n} 묶음(세 세계 × 씨앗 셋)이 열 장(필수 다섯 — 생활 장면 · 노출 갈래 셋 · 게임 코스프레, 보통 셋, 자유 설계 둘) · 묶음 규칙 · 상황 노출은 보통 컷 한 장 · 장소 겹침 0(생활 장면 ∪ 일반 장소) · 자세 겹침 0(세계끼리도) · 금지 장소 · 코스프레 게임 · 캐릭터 · 재단 · 시간 · 계절 · 날씨는 서울 표 안 · 장면 글 · 소품 · 옷의 결 · 금지 낱말 0, 직업컷 셋(자세 서로 다르게), 있는 세 장 위에 일곱 장, 같은 씨앗 같은 답, 틀린 칸, 코스프레 고르기, 도쿄 세 세계 열 장 · 직업컷`);
+/* 열한 장 · 인물 사건 필수(2026-11-30 사용자 「인물 사건은 필수로 … 최대 생성 이미지수를 한장씩 더」) — 옛 열 장 묶음은 그대로 통과, 새 묶음은 인물 사건이 없으면 걸림,
+   인물 사건 컷만 다시 짜면 그 칸에 인물 사건, 받을 칸이 없는 다시 짜기(자유 설계만)는 안 본다, 옛 판 기록은 --check --style 로 열 장 묶음 */
+{
+  assert.equal(C.CASUAL_N, 11); assert.equal(C.casualSize(C.STYLE), 11, '기본 화풍 새 판은 열한 장');
+  for (const st of C.OLD_SIZE_STYLES) assert.equal(C.casualSize(st), 10, st + ' 옛 판 열 장');
+  assert.equal(C.KINDS.length, 11); assert.equal(C.KINDS_OLD.length, 10); assert.deepEqual(C.kindsLeft([], 10), C.KINDS_OLD);
+  card.world = 'cyberpunk';
+  const oldSet = C.plan(card, TEN.slice(0, 10), [], { seed: 13, size: 10 }).cuts;
+  assert.equal(oldSet.length, 10, '옛 판 열 장 계획'); assert.deepEqual(oldSet.map(C.kindOf).sort(), C.KINDS_OLD.slice().sort(), '옛 판 칸 갈래');
+  const noEv = oldSet.map(c => (C.isCharEvent(c) ? (({ event, expr, ...x }) => x)(c) : c));   /* 도시 사건이 없던 옛 묶음(사건 표정도 뗀다) */
+  for (const x of [oldSet, noEv]) { assert.deepEqual(C.check(x, card, [], [], { size: 10 }), [], '옛 열 장 묶음은 열 장 규칙으로 통과'); assert.deepEqual(C.check(x, card, []), [], '옛 열 장 묶음은 새 규칙(열한 장)으로도 통과 — 덜 찬 묶음'); }
+  assert.deepEqual(C.kindsLeft(oldSet, 10), [], '다 찬 옛 묶음 — 채울 칸 없음(열한 번째를 안 짠다)');
+  const fresh = C.plan(card, TEN, [], { seed: 13 }).cuts, iCh = fresh.findIndex(C.isCharEvent);
+  assert(iCh >= 0, '새 묶음엔 인물 사건');
+  const strip = fresh.map((c, j) => (j === iCh ? (({ event, ...x }) => ({ ...x, axes: { ...x.axes } }))(c) : c));
+  assert(C.check(strip, card, []).some(e => /^인물 사건 컷이 없다/.test(e)), '새 묶음에 인물 사건이 없으면 걸린다');
+  assert(!C.check(strip.slice(0, 10), card, []).some(e => /인물 사건/.test(e)), '덜 찬 묶음은 안 본다');
+  const two = fresh.map((c, j) => (j !== iCh && !c.sfree && !c.event && C.kindOf(c) === 'plain' && !c.situ ? { ...c, event: fresh[iCh].event } : c));
+  assert(C.check(two, card, []).some(e => /인물 사건\(도시 사건 types\)이 1 장 넘게|사건 .* 가 2 번/.test(e)), '인물 사건 두 장은 걸린다');
+  /* 인물 사건 컷만 다시 짠다(안전 필터 — 그 칸만 다른 씨앗) → 그 칸에 인물 사건 */
+  const n = fresh[iCh].n, rest = fresh.filter((c, j) => j !== iCh).map(c => ({ ...c, old: true }));
+  const re = C.plan(card, [n], rest, { seed: 77 });
+  assert(re.cuts.length === 1 && C.isCharEvent(re.cuts[0]) && re.cuts[0].n === n, '다시 짠 칸에 인물 사건 — ' + JSON.stringify(re.cuts.map(c => c.event)));
+  assert.deepEqual(C.check(re.cuts, card, rest), [], '다시 짠 칸 묶음 규칙');
+  /* 자유 설계 칸만 다시 짜기 — 인물 사건을 받을 칸이 없으니 안 본다(이미 있는 컷에 없어도 멈추지 않는다) */
+  const restNoCh = strip.filter(c => !c.gfree).map(c => ({ ...c, old: true }));
+  const rf = C.plan(card, [fresh.find(c => c.gfree).n], restNoCh, { seed: 5 });
+  assert(rf.cuts.length === 1 && rf.cuts[0].gfree, '자유 설계 칸만 다시');
+  /* 옛 판 기록 — --check --style kr_drawn_rim_dewy 는 열 장 묶음(인물 사건 없어도 통과) */
+  const tmp3 = fs.mkdtempSync(path.join(os.tmpdir(), 'casual-old-'));
+  try {
+    const OLD = 'kr_drawn_rim_dewy';
+    for (const c of noEv) { const r = C.record(card, 'cyberpunk', c), g = {};
+      if (c.sfree) g.free_prompt = 'FREE DESIGN: test\nPlace: a test hall.\nActivity: standing.';
+      if (C.isCosplay(c)) g.cosplay = { game: c.cosplay.game, character: c.cosplay.character, cut: c.cosplay.cut };
+      fs.writeFileSync(path.join(tmp3, `cyberpunk-casual${c.n}.${OLD}-ui.json`), JSON.stringify({ ...r, generation: g })); }
+    const out = require('node:child_process').spawnSync(process.execPath, [path.join(R, 'tools', 'casual-plan.cjs'), 'seoul', '--world', 'cyberpunk', '--check', tmp3, '--style', OLD], { encoding: 'utf8' });
+    assert.equal(out.status, 0, '옛 판 열 장 기록 --check — ' + out.stdout.split('\n').filter(l => / X /.test(l)).join(' | '));
+    assert(/통과 — 10 장\(10 장 묶음 · kr_drawn_rim_dewy\)/.test(out.stdout), out.stdout.slice(-200));
+  } finally { fs.rmSync(tmp3, { recursive: true, force: true }); }
+}
+/* 인물 사건 — 짤 사람(카드 × 사는 세계 294명) 모두 고를 인물 사건이 있다(없으면 plan 이 멈춘다) · 여러 도시 · 세계 표본 묶음에 꼭 한 장 */
+{
+  const lack = [];
+  for (const k of P.cards(D)) for (const w of P.worldsOf(D, k)) { const cd = C.cardOf(k); cd.world = w; cd.g.world = w; if (!C.charEventCands(cd).length) lack.push(k + ' ' + w); }
+  assert.deepEqual(lack, [], '고를 인물 사건이 없는 사람');
+  for (const [k, seed] of [['osaka', 4], ['cusco', 8], ['reykjavik', 2], ['dubai', 6], ['rome-colosseum', 3], ['hanoi', 9]]) {
+    if (!P.card(D, k)) continue;
+    const cd = C.cardOf(k), done = [];
+    for (const w of cd.worlds) { cd.world = w; const r = C.plan(cd, TEN, [], { seed: seed + cd.worlds.indexOf(w), others: done });
+      assert.equal(r.cuts.length, 11, k + ' ' + w + ' 열한 장'); assert.equal(r.cuts.filter(C.isCharEvent).length, 1, k + ' ' + w + ' 인물 사건 한 장');
+      assert.deepEqual(C.check(r.cuts, cd, [], done), [], k + ' ' + w + ' 묶음 규칙'); done.push(...r.cuts); n++; }
+  }
+}
+console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(서울 세 세계 × 씨앗 셋 + 도시 표본)이 열한 장(필수 다섯 — 생활 장면 · 노출 갈래 셋 · 게임 코스프레, 보통 넷, 자유 설계 둘 · 인물 사건 꼭 한 장 — 294명 모두 고를 인물 사건, 옛 열 장 묶음 그대로 통과) · 묶음 규칙 · 상황 노출은 보통 컷 한 장 · 장소 겹침 0(생활 장면 ∪ 일반 장소) · 자세 겹침 0(세계끼리도) · 금지 장소 · 코스프레 게임 · 캐릭터 · 재단 · 시간 · 계절 · 날씨는 서울 표 안 · 장면 글 · 소품 · 옷의 결 · 금지 낱말 0, 직업컷 셋(자세 서로 다르게), 있는 세 장 위에 일곱 장, 같은 씨앗 같은 답, 틀린 칸, 코스프레 고르기, 도쿄 세 세계 열 장 · 직업컷`);

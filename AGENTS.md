@@ -37,7 +37,9 @@
 ### 3. 일상컷은 그 세계의 그 도시의 하루
 판타지 · 스팀펑크 일상컷에 지금 도구(스마트폰 · 플라스틱 · 전광판)가 나오지 않는다. 일상컷 트리 v2(공용 모듈)는 그대로 쓰고 장소 · 시대 표만 이 공방 것. 새 도시를 설계하면 생활 장면표(`data/city-life.json` — 그 도시에 실제로 있는 생활 10~12, 장면마다 src · 받침 base · 세 세계 글 · 소품)와 계절 · 날씨(근거)도 같이 적고 `python -I -X utf8 tools/casual-tree.py check` 로 본다. 소품이 모자라면 세계 소품 사전(`data/world-props.json`)에 세 세계를 함께 더한다.
 
-랜드마크 카드(`cities[].landmarks[]`, 카드 열쇠 `<도시>-<랜드마크>` 예 `seoul-haechi`)는 세 세계 모두 세계 그림 1 + 일상컷 10 — **90번 캐릭터만의 컷은 없다**(그래서 `casual-own.json` 줄도 필요 없다). 일상컷 장면은 부모 도시 것. 파일 `seoul-haechi_<세계>_<화풍>_f[_casualN].webp` · 잠금 `seoul-haechi_<세계>`, 차례는 도시 세 세계 → 그 도시 랜드마크 → 다음 도시. 규칙은 `IMAGE_RULES.md` 2절.
+일상컷 묶음은 세계마다 **열한 장**(2026-11-30 사용자 「인물 사건은 필수로 나오게 하는게 좋을거 같고, … 최대 생성 이미지수를 한장씩 더」 — 필수 다섯 · 보통 넷 · 자유 설계 둘, 인물 사건(그 도시 사건) 꼭 한 장). 옛 판 화풍으로 그린 · 짠 열 장 묶음은 그대로 둔다(채워 넣지 않는다 — `tools/casual-plan.cjs` `casualSize` · `OLD_SIZE_STYLES`, `IMAGE_RULES.md` 2절).
+
+랜드마크 카드(`cities[].landmarks[]`, 카드 열쇠 `<도시>-<랜드마크>` 예 `seoul-haechi`)는 세 세계 모두 세계 그림 1 + 일상컷 11(2026-11-30 — 옛 판 묶음은 10) — **90번 캐릭터만의 컷은 없다**(그래서 `casual-own.json` 줄도 필요 없다). 일상컷 장면은 부모 도시 것. 파일 `seoul-haechi_<세계>_<화풍>_f[_casualN].webp` · 잠금 `seoul-haechi_<세계>`, 차례는 도시 세 세계 → 그 도시 랜드마크 → 다음 도시. 규칙은 `IMAGE_RULES.md` 2절.
 
 ### 3-1. 캐릭터만의 컷 — 새 도시를 설계하면 직업도 같이
 새 도시를 설계하면 **그 자리에서** 캐릭터만의 컷(일상컷 90번)의 직업도 같이 설계해 `data/casual-own.json` 에 적는다(원소 공방 1-1-1 규칙을 옮김). 표에 줄이 없는 카드는 계획기가 이 컷을 건너뛰므로 나중으로 미루면 그 카드만 한 장이 빈다. 직업은 도시의 상징 · 명물 · 별명에서, 세계마다 다른 직업(`mode: per_world`) — 동물 · 상표 · 실존 인물은 피하고, 세 세계 자세가 서로 다르게. 줄마다 장소 글 · 하는 일 · 자세 추천 · 도구 · 노출 단계별 의상 글 셋(bold · moderate · low)을 쓰고 `node tools/casual-plan.cjs <도시> --world all` 로 90번이 짜지는지 본다. 그림 작업 중인 카드의 줄은 바꾸기 전에 사용자에게 묻는다.
@@ -102,9 +104,9 @@ node tests/prompt-city.cjs           # 서울 × 세 세계 × 화풍 지시문(
 node tests/prompt-vista.cjs          # 전경 지시문(설계된 도시 모두 · 금지 낱말은 Avoid 만 · 옷 낱말 뺌 · 그린 서울 기록 = 조립기) — 뽑기는 node tools/vista-prompt.cjs <도시> [세계]
 node tests/prompt-sections.cjs       # 지시문 칸 꼴
 node tests/prompt-short-look.cjs     # 짧은 판의 도시 칸
-node tests/casual-plan.cjs           # 일상컷 계획기(서울 세 세계 × 씨앗)
-node tests/casual-events.cjs         # 일상컷 사건(표 · 도시 사건 · 세계 낱말 · 계획 4 ~ 6장 · 지시문 · 사건 없는 글 = 옛 조립기)
-node tests/casual-expand.cjs         # 일상컷 확장(2026-11-29 「1~5 다 해줘」 — 네 공방 같은 검사) — 사건 종류 15 · 공통 사건 52 · 틀 20 · 옷 특징 조건 · 새 갈래 여섯 · 얇은 갈래 +5 · 소재 +5 · 핏 +3 · 무늬 축 · 옷 색 열둘 · 도시 사건 도시마다 다섯 · 묶음에 한 장 · 세 세계 다른 도시 사건(2026-11-30)
+node tests/casual-plan.cjs           # 일상컷 계획기(서울 세 세계 × 씨앗 · 열한 장 · 인물 사건 꼭 한 장 — 294명 모두 고를 인물 사건 · 옛 열 장 묶음 그대로 통과 · 인물 사건 칸만 다시 짜기)
+node tests/casual-events.cjs         # 일상컷 사건(표 · 도시 사건 · 세계 낱말 · 계획 5 ~ 7장(인물 사건 한 장 + 공통 2 ~ 4 + 자유 설계 종류 둘) · 지시문 · 사건 없는 글 = 옛 조립기)
+node tests/casual-expand.cjs         # 일상컷 확장(2026-11-29 「1~5 다 해줘」 — 네 공방 같은 검사) — 사건 종류 15 · 공통 사건 52 · 틀 20 · 옷 특징 조건 · 새 갈래 여섯 · 얇은 갈래 +5 · 소재 +5 · 핏 +3 · 무늬 축 · 옷 색 열둘 · 도시 사건 도시마다 다섯 · 묶음에 꼭 한 장 · 세 세계 다른 도시 사건(2026-11-30)
 node tests/image-claim.cjs           # 그림 잠금
 node tests/img-shards.cjs            # 그림 저장소 목록 세 곳이 같은지
 node tests/globe-math.cjs            # 지구본 순수 함수(좌표 약속 · 앞면 · 조명 안의 도시 · 날짜변경선)
@@ -117,7 +119,7 @@ node tests/vista-screen.cjs          # 도시 무대 전경(배경 · 작은 지
 node tests/splash-screen.cjs         # 들어갈 때 로딩 화면(lib/splash.js — ESM_DIR 에 pixi.js@8.19.0 사본도): 처음 한 번 · 2초 안에 걷힘 · 건너뛰기 · 움직임 줄이기 · 전경 없음 · PixiJS 막힘 · 느린 그림 · 깊은 주소
 node tests/dex-screen.cjs            # 전체 도감(여섯 판 · 가짜 등록부로 그림 · 새 그림 점, 날짜는 ?today=)
 node tests/screen.cjs                # 화풍 비교 · 생성기 도시 판 · 세계 그림 걸음 · 일상컷 걸음
-node tests/prompt-pack-screen.cjs    # 서울 세계 그림 셋 + 일상 열 장 묶음(폰 344×882)
+node tests/prompt-pack-screen.cjs    # 서울 세계 그림 셋 + 일상 열한 장 묶음(폰 344×882 · 일상 번호 고르개 1 ~ 11)
 # 파이썬 (python -I -X utf8)
 python -I -X utf8 tools/city-design.py check     # 설계표 검사기(우리 2안 — 1안과 다름 · 어느 짝이든 다른 사람 · 고른 안 꼴도 · 가르마 · 머리 길이 맞음)
 python -I -X utf8 tools/city-design.py detail    # 의상 디테일 1안(그림이 하나도 없는 사람 가운데 outfit_detail 없는 사람 — 2026-11-29)

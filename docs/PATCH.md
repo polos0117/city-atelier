@@ -7,6 +7,19 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-11-30 · claude · 일상컷 인물 사건 필수 · 한 장 더
+- 사용자 「인물 사건은 필수로 나오게 하는게 좋을거 같고, 갈래나 의상 등의 늘은거에 비해 일상컷 수가 적으니 최대 생성 이미지수를 한장씩 더 만드는걸로 할까?」 — 이 공방의 인물 사건은 도시 사건(types).
+- tools/casual-plan.cjs — 묶음 열 장 → 열한 장(CASUAL_N 11, KINDS 보통 셋 → 넷 · 자유 설계 10 · 11번). 옛 판 화풍(OLD_SIZE_STYLES — kr_drawn_rim_dewy · painterly_concept · real_oil)은 열 장 그대로(casualSize · KINDS_OLD — 다 찬 옛 묶음은 채워 넣지 않는다, plan · check 의 size). 새 판엔 그날 일상컷 기록 · 계획이 없었다(그림 저장소 origin 확인).
+- tools/casual-plan.cjs — 인물 사건 꼭 한 장: eventize 가 공통 사건보다 먼저 받을 수 있는 첫 컷(rank — 도시 사건 장소 · 필수 노출 갈래 · 넓은 컷, 좁은 컷은 넓혀 봄)에 얹고, 못 얹으면 check 「인물 사건 컷이 없다」(MUST — 열한 장 묶음이 다 찰 때만, 옛 열 장 묶음 · 받을 칸이 없는 다시 짜기는 안 봄)가 그 시도를 버려 다시 짠다. 고를 인물 사건이 없는 사람은 plan 이 이름을 적고 멈춘다(charEventCands — 294명 모두 넷 이상, 덧댄 사건 없음).
+- tools/casual-plan.cjs — 공통 사건 수는 그대로(EVENT_MIN ~ EVENT_N 2 ~ 4 — 이제 인물 사건 말고 센다, check 「공통 사건 컷이 … 장」) → 사건 컷은 열한 장 중 5 ~ 7장(자유 설계 종류 둘 포함 — 전엔 열 장 중 4 ~ 6). 세 세계가 같은 인물 사건을 덜 쓰게 다른 세계가 안 쓴 도시 사건의 장소 먼저(freshEventPlaces — pickPlace · rank), 안 쓴 것이 남았으면 앞 120 시도는 쓴 것으로 때우지 않는다. 사건 난수에 시도 번호를 섞음. 출력 줄에 「인물 사건」. --check --style <화풍>(옛 판 기록은 열 장 묶음), plan.json 에 size.
+- 바꾼 묶음 숫자 — 사건 장면 컷 한도(공통 4 + 인물 1), 인물 사건 0 ~ 1 → 꼭 1. 장소 · 장소 묶음 · 의상 계열 · 평상복 · 프레이밍(두 번까지) · 몸 방향(세 번까지) · 상황 노출(한 장) · 코스프레(한 장) · 순간(두 장까지) · 필수 노출 갈래 사건(두 장까지)은 아홉 장면 컷에서도 그대로 맞아 안 바꿨다.
+- tools/image-claim.cjs — 한 세계 빈 자리 세계 그림 1 + 일상컷 11 = 열둘(casualSize — 옛 판 화풍은 10 그대로).
+- lib/studio.js · prompt.html — 생성기 일상 번호 고르개 1 ~ 9 → 1 ~ 11(CASUAL_NS, 전엔 열 장인데 아홉까지였다) · studio.js ?v=casual8.
+- tools/prompt-snapshot.cjs · tools/register-images.py — 열 장 → 열한 장 글(대조 일상컷은 계획기 CASUAL_N 그대로, 등록기는 말만).
+- tests/casual-plan.cjs · casual-events.cjs · casual-expand.cjs · image-claim.cjs · prompt-pack-screen.cjs · prompt-snapshot.cjs — 열한 장 · 장면 컷 아홉 · 인물 사건 꼭 한 장(도시 표본 · 294명 모두 고를 인물 사건) · 인물 사건 칸만 다시 짜기 · 옛 열 장 묶음(인물 사건 없어도) 통과 · --check --style 옛 판 · 빈 자리 36 · 일상 번호 고르개.
+- AGENTS.md · IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md — 열한 장(보통 넷 · 자유 설계 10 · 11번) · 인물 사건 꼭 한 장 · 옛 판 열 장 그대로 · 빈 자리 열둘 · 사건 5 ~ 7장.
+- 세계컷 · GPT 칸 채우기 · 전경 지시문은 그대로(tools/prompt-snapshot.cjs diff 11124 바뀜 0). 일상컷 지시문 글(조립기)은 안 바뀜 — 계획이 달라진다.
+
 ## 2026-11-30 · claude · 일상컷 인물 · 세계 사건
 - 사용자 「지금 다른 세션에서 사건을 추가했더니, 좀 더 재밌는 장면들이 많이 나오던데, 이걸 다듬고 더 추가하는것도 좋을거 같아」 → 1 ~ 5의 마지막 걸음 — 그 사람 · 그 세계에서 나오는 사건. 이 공방은 그 여성의 도시 문화(삼국지 장수 · 원소 · 포켓몬 타입 대신).
 - data/casual-tree-v2.json — 도시 사건(types) 101 → 225(+124): 둘인 서른네 도시 +3 · 셋인 열한 도시 +2 = 마흔다섯 도시 모두 다섯(가운데 값). 그 도시 생활 장면(places)에서 보이는 먹거리 · 탈것 · 축제 · 풍습 순간 — 원인과 그 사람의 반응 · 주변 반응(world)이 한 장에, 세 세계 모두 되는 글(세계 · 일상컷 금지 낱말 없음, 명소 건물은 안 그림), 계절 · 날씨 사건은 그 도시 표(cseason · cweather), 밤 사건은 times. 소품 · 옷 조건 없음.

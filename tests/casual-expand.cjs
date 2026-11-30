@@ -6,7 +6,7 @@
    3. 옷 결 — 소재 +5 · 핏 +3 · 무늬 축(line color · 민무늬 무게 — 묶음에서 민무늬가 가장 많다 · 무늬 옷엔 축째 없음 · styleText 에 안 실림 · patternText)
    4. 옷 색 — 메탈릭 · 네온 · 더스티 · 딥 다크(구체 색이 있는 공방은 여섯씩, hue 는 hues 안)
    5. 인물 · 세계 사건(2026-11-30 — 이 공방은 그 여성의 도시 문화): 도시마다 도시 사건 다섯 이상(가운데 값 이상) · 새 줄은 꼴이 다 차고(주변 반응 world 까지) 그 도시 생활 장면에서만,
-      다른 도시 카드엔 안 걸림 · 계획기 묶음마다 도시 사건 한 장까지 · 같은 카드 세 세계가 서로 다른 도시 사건 · 묶음 규칙(check) 그대로 */
+      다른 도시 카드엔 안 걸림 · 계획기 묶음마다 도시 사건 꼭 한 장(2026-11-30 오후 「인물 사건은 필수로」 — 오전엔 한 장까지) · 같은 카드 세 세계가 서로 다른 도시 사건 · 묶음 규칙(check) 그대로 */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), assert = require('node:assert/strict');
 const ROOT = path.resolve(__dirname, '..'), J = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -130,7 +130,7 @@ const out = {};
     assert(!r.prop && !r.outfit && !r.not_outfit && !r.needs && !r.ofams, w + ' 소품 · 옷 조건 없음(장면이 정한다)');
   }
   /* 계획기 — 도시 열다섯 × 세 세계(씨앗 고정) */
-  const TEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], RUN = ['seoul', 'cairo', 'reykjavik', 'busan', 'havana', 'jaipur', 'prague', 'honolulu', 'vienna', 'osaka', 'cusco', 'dubai', 'lisbon', 'sydney', 'beijing'];
+  const TEN = Array.from({ length: C.CASUAL_N }, (_, i) => i + 1), RUN = ['seoul', 'cairo', 'reykjavik', 'busan', 'havana', 'jaipur', 'prague', 'honolulu', 'vienna', 'osaka', 'cusco', 'dubai', 'lisbon', 'sydney', 'beijing'];
   let sets = 0, withCity = 0, freshUsed = 0;
   for (const key of RUN) {
     const card = C.cardOf(key), done = [], seenEv = [];
@@ -139,14 +139,14 @@ const out = {};
       const cuts = C.plan(card, TEN, [], { seed: 5 + card.worlds.indexOf(wd), others: done }).cuts, id = key + ' ' + wd + ' ';
       assert.deepEqual(C.check(cuts, card, [], done), [], id + '묶음 규칙');
       const ty = cuts.filter(c => c.event && C.evRow(c.event).types);
-      assert(ty.length <= C.TYPE_EVENT_MAX && C.TYPE_EVENT_MAX === 1, id + '도시 사건은 묶음에 한 장까지 — ' + ty.map(c => c.event));
+      assert(ty.length === 1 && C.TYPE_EVENT_MAX === 1, id + '도시 사건은 묶음에 꼭 한 장 — ' + ty.map(c => c.event));
       for (const c of ty) { assert(C.evRow(c.event).types.includes(key), id + '다른 도시 사건 ' + c.event); seenEv.push(c.event); if (fresh.some(r => r.key === c.event)) freshUsed++; }
       sets++; if (ty.length) withCity++;
       done.push(...cuts);
     }
     assert.equal(new Set(seenEv).size, seenEv.length, key + ' 세 세계가 같은 도시 사건 — ' + seenEv);
   }
-  assert(withCity / sets >= 0.6 && freshUsed >= 10, '도시 사건 묶음 ' + withCity + ' / ' + sets + ' · 새 사건 ' + freshUsed);
+  assert(withCity === sets && freshUsed >= 10, '도시 사건 묶음 ' + withCity + ' / ' + sets + ' · 새 사건 ' + freshUsed);
   /* 다른 도시 카드엔 안 걸림 — 새 줄 모두 */
   const other = C.eventSubject(C.cardOf('seoul')), other2 = C.eventSubject(C.cardOf('paris'));
   for (const r of fresh) { const sub = r.types[0] === 'seoul' ? other2 : other; assert(!r.places.some(p => C2.eventOk(t, { era: 'now', place: p, frame: 'environmental', ofam: 'everyday', weather: '', time: '' }, r, sub)), r.key + ' 다른 도시에 걸림'); }

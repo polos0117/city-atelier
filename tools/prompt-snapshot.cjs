@@ -5,7 +5,7 @@
    node tools/prompt-snapshot.cjs save <out.json> [--styles all|default] [--kinds world,casual,gpt,vista] [--cards seoul,tokyo-…]
      열쇠 = 카드|세계|화풍|안|갈래|… — 값은 sha256, 앞쪽 몇 개(SAMPLE_N)는 글도 같이(texts).
        world  — <카드>|<세계>|<화풍>|v1|world|exp=<노출>   카드(도시 · 랜드마크) × 사는 세계 × 화풍 × 안(1 · 2안이 있으면 2) × 노출(T.EXPOSURE_KEYS — '' 는 exp=none)
-       casual — <카드>|<세계>|<화풍>|v<고른 안>|casual|seed=<씨앗>|n=<번호>   일상컷 계획기(tools/casual-plan.cjs plan — 쓴 횟수 · 코스프레 기록 없이 · 씨앗 고정) 열 장. 카드 × 세계마다 씨앗 하나
+       casual — <카드>|<세계>|<화풍>|v<고른 안>|casual|seed=<씨앗>|n=<번호>   일상컷 계획기(tools/casual-plan.cjs plan — 쓴 횟수 · 코스프레 기록 없이 · 씨앗 고정) 한 묶음(CASUAL_N — 2026-11-30 열한 장). 카드 × 세계마다 씨앗 하나
        gpt    — <카드>|<세계>|<화풍>|g|gpt   GPT 칸 채우기 주문(buildWorldFree — 세계컷 시트 5 · 6, 1안 지시문 위 칸이지만 목록이 1안 · 2안 값을 다 빼서 2안이 바뀌면 같이 바뀐다 — 그래서 안은 g, --variant 1 에 안 든다)
        vista  — <도시>|<세계>|<화풍>|-|vista   전경(도시 열쇠만 — 「전경은 옛 판 그대로」 라 대조만)
      drawn — 「<카드>|<세계>」: { any: 화풍 아무거나 그림 있음(1안 잠금), now: 기본 화풍(새 판)에 그림 있음(2안 잠금) } — data/img.json(tools/city-design.py drawn_set 과 같은 셈)
@@ -63,7 +63,7 @@ function save(file, o) {
   console.log(`${file} — ${Object.keys(hash).length} 지시문(${Object.entries(count).map(([k, n]) => k + ' ' + n).join(' · ')}) · 화풍 ${styles.length} · ${((Date.now() - t0) / 1000).toFixed(1)}초`);
   return 0;
 }
-/* 일상컷 — 계획기 plan(쓴 횟수 · 최근 장면 · 코스프레 기록 없이, 씨앗 고정)으로 열 장을 짜고 prompt-pack 과 같은 장면으로 지시문.
+/* 일상컷 — 계획기 plan(쓴 횟수 · 최근 장면 · 코스프레 기록 없이, 씨앗 고정)으로 한 묶음(열한 장)을 짜고 prompt-pack 과 같은 장면으로 지시문.
    계획기는 같은 설계표(CITY_DESIGN_FILE)를 읽는다. 계획은 화풍과 무관 — 화풍마다 지시문만 다시 */
 function casual(P, D, S, styles, cards, put) {
   const PLAN = require('./casual-plan.cjs'), tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));

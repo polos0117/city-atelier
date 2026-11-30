@@ -49,7 +49,7 @@ for (const who of [undrawn, drawn]) {
 const c1 = path.join(tmp, 'c1.json'), c2 = path.join(tmp, 'c2.json');
 ok(['save', c1, '--styles', 'default', '--kinds', 'casual', '--cards', 'seoul']); ok(['save', c2, '--styles', 'default', '--kinds', 'casual', '--cards', 'seoul']);
 const C1 = J(c1);
-assert.equal(C1.count.casual, 30, '서울 세 세계 × 열 장 — ' + C1.count.casual); n++;
+assert.equal(C1.count.casual, 3 * require('../tools/casual-plan.cjs').CASUAL_N, '서울 세 세계 × 열한 장(2026-11-30) — ' + C1.count.casual); n++;
 assert(Object.values(C1.texts).every(t => !/^ERR /.test(t)) && Object.keys(C1.hash).every(k => /^seoul\|(fantasy|steampunk|cyberpunk)\|[^|]+\|v[12]\|casual\|seed=\d+\|n=\d+$/.test(k)), '일상컷 열쇠 꼴 · 오류 없음'); n++;
 assert.match(ok(['diff', c1, c2, '--expect-none']), /바뀜 0/, '일상컷도 두 번 찍으면 같다'); n++;
 assert.equal(run(['save', path.join(tmp, 'x.json'), '--kinds', 'nope']).status, 1, '없는 갈래는 멈춘다'); n++;

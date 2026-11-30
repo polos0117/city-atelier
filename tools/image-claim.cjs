@@ -19,7 +19,9 @@ const fs = require('node:fs'), path = require('node:path'), cp = require('node:c
 const ROOT = path.join(__dirname, '..');
 const read = f => JSON.parse(fs.readFileSync(path.join(process.env.CITY_DATA_ROOT || ROOT, f), 'utf8'));
 /* 몫 — null 이면 없다. 도시 공방도 원소처럼 없다 */
-const DAILY_MAX = null, EXECUTION_MAX = null, CASUAL_N = 10;   /* 2026-11-20 열 장(사용자 「포켓몬도 11장 까지 만드니까 그렇게 늘려도 되고」) — 필수 다섯(생활 장면 · 란제리풍 · 수영복 · 역할극 · 게임 코스프레) + 보통 셋(그 가운데 상황 노출 한 장) + 자유 설계 칸 둘(계획기 tools/casual-plan.cjs). 전엔 일곱(2026-11-11) */
+/* 2026-11-30 열한 장(사용자 「갈래나 의상 등의 늘은거에 비해 일상컷 수가 적으니 최대 생성 이미지수를 한장씩 더」 — 보통 칸 하나 더). 옛 판 화풍(OLD_SIZE_STYLES — 계획기와 같다)은 열 장 그대로 — 다 찬 옛 묶음을 빈 자리로 내지 않는다 */
+const CASUAL_N_OLD = 10, OLD_SIZE_STYLES = ['kr_drawn_rim_dewy', 'painterly_concept', 'real_oil'], casualSize = st => OLD_SIZE_STYLES.includes(st) ? CASUAL_N_OLD : CASUAL_N;
+const DAILY_MAX = null, EXECUTION_MAX = null, CASUAL_N = 11;   /* 2026-11-20 열 장(사용자 「포켓몬도 11장 까지 만드니까 그렇게 늘려도 되고」) — 필수 다섯(생활 장면 · 란제리풍 · 수영복 · 역할극 · 게임 코스프레) + 보통 셋(그 가운데 상황 노출 한 장) + 자유 설계 칸 둘(계획기 tools/casual-plan.cjs). 전엔 일곱(2026-11-11) */
 
 /* ── 공방마다 다른 것: 그림 저장소 이름 · 차례 · 한 도시의 빈 자리 ── */
 const IMG_REPO = 'city-atelier-img', WHAT = '도시 세계';
@@ -31,7 +33,7 @@ function order() {
   const D = read('data/city-design.json'), wk = (D.vocab || {}).world_ko || {};
   return Array.from(P.cards(D)).flatMap(k => P.worldsOf(D, k).map(w => ({ key: k + '_' + w, city: k, world: w, title: (c => c ? (c.tier === 'landmark' ? c.cityKo + ' ' : '') + c.ko : k)(P.card(D, k)) + ' ' + (wk[w] || w) })));
 }
-/* 몫의 빈 자리 — 세계 그림 + 일상컷 열 장(번호는 세계마다). 열쇠가 도시만이면 그 도시의 세계 전부. 캐릭터만의 컷(casual90)은 일상 장수에 세지 않는다 */
+/* 몫의 빈 자리 — 세계 그림 + 일상컷 열한 장(옛 판 화풍은 열 장 — casualSize, 번호는 세계마다). 열쇠가 도시만이면 그 도시의 세계 전부. 캐릭터만의 컷(casual90)은 일상 장수에 세지 않는다 */
 function missing(key) {
   const D = read('data/city-design.json'), st = read('data/style.json')['default'];
   const i = key.indexOf('_'), city = i < 0 ? key : key.slice(0, i), only = i < 0 ? null : key.slice(i + 1);
@@ -40,7 +42,7 @@ function missing(key) {
     const key = city;
     const b = by[w] || {};
     if (!b.f) out.push(`${key}_${w}_${st}_f.webp`);
-    out.push(...casualGap(key, st, (b.casual || {}).f || [], CASUAL_N).map(n => `${key}_${w}_${st}_f_casual${n}.webp`));
+    out.push(...casualGap(key, st, (b.casual || {}).f || [], casualSize(st)).map(n => `${key}_${w}_${st}_f_casual${n}.webp`));
   }
   return out;
 }
@@ -146,5 +148,5 @@ function main(argv) {
   console.log(JSON.stringify({ key: o.key, status: last(c).status, commit: sha, missing: last(c).missing }, null, 1));
   return 0;
 }
-module.exports = { missing, vistaGap, order, claims, nextOf, used, casualGap, DAILY_MAX, EXECUTION_MAX, CASUAL_N };
+module.exports = { missing, vistaGap, order, claims, nextOf, used, casualGap, casualSize, DAILY_MAX, EXECUTION_MAX, CASUAL_N, CASUAL_N_OLD, OLD_SIZE_STYLES };
 if (require.main === module) { try { process.exit(main(process.argv.slice(2))); } catch (e) { console.error(e.message); process.exit(1); } }

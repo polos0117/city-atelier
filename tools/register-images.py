@@ -9,7 +9,7 @@
                                          번호 90 은 캐릭터만의 컷(IMAGE_RULES 2절) — 같은 꼴, 번호만 90
   예) seoul_fantasy_jp_paint_anime_f.webp · seoul_cyberpunk_jp_paint_anime_f.webp · seoul_steampunk_jp_paint_anime_f_casual1.webp
     <도시>_<세계>_<화풍>_vista.webp     전경(2026-11-24) — 그 도시 그 세계의 풍경 한 장, 사람 없음 · 3:2 1536×1024. 도시 무대의 배경.
-                                         그 세계 몫(byForm) 안의 vista 에 든다. 일상컷이 아니고 열한 장 몫(세계 그림 + 일상 10)에도 안 세며,
+                                         그 세계 몫(byForm) 안의 vista 에 든다. 일상컷이 아니고 열두 장 몫(세계 그림 + 일상 11 — 옛 판 10)에도 안 세며,
                                          성별 표시가 없다(사람이 아니다). 도시 열쇠만 — 랜드마크 카드(<도시>-<랜드마크>)에는 전경이 없다
 세계 없는 일상컷 · 특별컷 · 연출컷 · 개방은 없다 — 도시 하나에 세계 셋과 일상컷(+ 세계마다 전경)이 전부다.
 성별 표시(_f)는 반드시 붙인다(남성 _m 은 없다 — 이름 꼴 오류). 이름은 모두 소문자다.
@@ -427,7 +427,7 @@ def main():
             unknown.append((f, "세계 열쇠가 없다 — <도시>_<세계>_<화풍>_f.webp 꼴이어야 한다(fantasy · steampunk · cyberpunk)"))
             continue
         if m.group(2) == "90" and "-" in head:
-            unknown.append((f, "랜드마크 카드에는 90번 캐릭터만의 컷이 없다(세계 그림 1 + 일상컷 10)"))
+            unknown.append((f, "랜드마크 카드에는 90번 캐릭터만의 컷이 없다(세계 그림 1 + 일상컷 11 — 옛 판 10)"))
             continue
         # 세계 몫 — 세계 그림과, 그 그림을 참고 그림으로 붙인 일상컷
         e = img.setdefault(city, {}).setdefault("byStyle", {}).setdefault(style, {}).setdefault("byForm", {}).setdefault(form, {})

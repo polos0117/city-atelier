@@ -2,8 +2,8 @@
    - 표(data/casual-tree-v2.json events · event_kinds · event_templates): 열쇠가 안 겹치고, 종류 · 표정 · 장소 특징 · 장소(생활 장면 포함) · 묶음 · 날씨 · 시간대(생활 장면표) · 프레이밍 · 세계 · 정규식이
      다 있는 값이고, 영어 칸에 한글이 없다. 종류마다 사건 셋 이상, 필수 노출 갈래마다 여덟 이상, 도시(cities) 마흔다섯마다 도시 사건 둘 이상(그 도시 장면에서 되고 다른 도시엔 안 됨)
    - 세계 낱말: 판타지 · 스팀펑크에 고를 수 있는 사건 글엔 그 세계 금지 낱말이 없다, eras · worlds 는 그 세계에서만
-   - 계획기(tools/casual-plan.cjs eventize): 세계 묶음 열 장이면 장면 컷 2 ~ 4장 사건(넓은 컷 · 상황 노출 · 순간 · 코스프레 · 자유 설계와 안 겹침) + 자유 설계 두 칸 사건 종류 = 4 ~ 6장,
-     종류 안 겹침 · 필수 노출 갈래 둘까지 · 도시 사건 한 장까지(2026-11-30) · 그 도시에만 · 표정은 사건 exprs · 날씨는 사건에 맞게, 묶음 검사(check)가 틀린 사건 칸을 잡는다, 묶음이 덜 찬 계획엔 사건 없음, 쓴 횟수(sceneUsage)
+   - 계획기(tools/casual-plan.cjs eventize): 세계 묶음 열한 장(2026-11-30, 전엔 열 장)이면 인물 사건(도시 사건) 꼭 한 장 + 공통 사건 장면 컷 2 ~ 4장(넓은 컷 · 상황 노출 · 순간 · 코스프레 · 자유 설계와 안 겹침) + 자유 설계 두 칸 사건 종류 = 5 ~ 7장(전엔 4 ~ 6장,
+     종류 안 겹침 · 필수 노출 갈래 둘까지 · 도시 사건 꼭 한 장(2026-11-30 오전 한 장까지 → 오후 필수 — 없으면 묶음 검사가 잡는다) · 그 도시에만 · 표정은 사건 exprs · 날씨는 사건에 맞게, 묶음 검사(check)가 틀린 사건 칸을 잡는다, 묶음이 덜 찬 계획엔 사건 없음, 쓴 횟수(sceneUsage)
    - 지시문(lib/prompt-city.js): 사건 컷엔 EVENT · ACTION · 사건 GAZE 줄, 자세 · 손 · 소품 · 다리 · 시선 · 돌아보기 줄 없음, 환경 컷은 삼분의 일, 주변 반응, 표정은 분명하게(짧은 꼴 · 긴 꼴),
      자유 설계 칸은 사건 종류 주문, 사건이 없는 컷은 사건을 넣기 전 조립기(커밋 a21ec4d)와 글자 하나까지 같다(저장소 내력이 없으면 그 부분만 건너뜀) */
 'use strict';
@@ -89,7 +89,7 @@ const CITIES = D.cities.map(c => c.key), row = k => C.evRow(k);
 }
 
 /* 2. 계획기 */
-const TEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], RUNS = [['seoul', [3, 11]], ['paris', [5]], ['reykjavik', [7]], ['tokyo', [2]]];
+const TEN = Array.from({ length: C.CASUAL_N }, (_, i) => i + 1), RUNS = [['seoul', [3, 11]], ['paris', [5]], ['reykjavik', [7]], ['tokyo', [2]], ['hanoi', [4]], ['cusco', [6]], ['seoul-haechi', [8]]];   /* 묶음 한 벌 — 2026-11-30 열한 장 */
 const totals = [], planned = [], samples = [];
 let typeN = 0, reqN = 0, tplN = 0, ofN = 0;
 for (const [key, seeds] of RUNS) for (const seed of seeds) {
@@ -99,9 +99,10 @@ for (const [key, seeds] of RUNS) for (const seed of seeds) {
     const res = C.plan(card, TEN, [], { seed: seed + card.worlds.indexOf(w), others: done }), cuts = res.cuts, id = `${key} ${w} seed ${seed} `;
     assert.deepEqual(C.check(cuts, card, [], done), [], id + '묶음 규칙');
     const ev = cuts.filter(c => c.event), fk = cuts.filter(c => c.evkind), sub = C.eventSubject(card);
-    assert(ev.length >= C.EVENT_MIN - 1 && ev.length <= C.EVENT_N, id + '장면 컷 사건 ' + ev.length);
+    const common = ev.filter(c => !C.isCharEvent(c));
+    assert(common.length >= C.EVENT_MIN - 1 && common.length <= C.EVENT_N, id + '공통 사건 장면 컷 ' + common.length);
     assert(ev.filter(c => C.EXPOSE_TYPES.includes(C.requiredType(c))).length <= C.REQ_EVENT_MAX, id + '필수 노출 갈래 사건 둘까지');
-    assert(ev.filter(c => row(c.event).types).length <= C.TYPE_EVENT_MAX, id + '도시 사건 한 장까지');
+    assert.equal(ev.filter(c => row(c.event).types).length, 1, id + '인물 사건(도시 사건) 꼭 한 장');
     for (const c of ev) {
       const r = row(c.event), cid = id + c.n + '번 ';
       assert(C.EVENT_FRAMES.includes(c.frame), cid + '넓은 컷 — ' + c.frame);
@@ -122,20 +123,23 @@ for (const [key, seeds] of RUNS) for (const seed of seeds) {
     const ks = [...ev, ...fk].map(C.eventKind);
     assert.equal(new Set(ks).size, ks.length, id + '묶음 안에서 종류가 안 겹친다 — ' + ks);
     assert.deepEqual(res.events.map(x => x.n).sort((a, b) => a - b), [...ev, ...fk].map(c => c.n).sort((a, b) => a - b), id + 'res.events');
-    totals.push(ev.length + fk.length); planned.push(ev.length);
+    totals.push(ev.length + fk.length); planned.push(common.length);
     if (samples.length < 3) samples.push({ card, w, res });
     done.push(...cuts);
   }
 }
-assert(planned.reduce((a, b) => a + b, 0) / planned.length >= 2.5, '장면 컷 사건이 묶음마다 평균 2.5장 이상 — ' + planned);
-assert(totals.every(n => n >= 3 && n <= 6) && totals.filter(n => n >= 4).length >= totals.length - 2, '사건 컷(자유 설계 종류 포함)은 열 장 중 4 ~ 6장 — ' + totals);
-assert(typeN >= 3 && tplN >= 1 && ofN >= 3 && reqN >= planned.length / 2, '도시 사건 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 사건 ' + ofN + ' · 필수 갈래 컷 사건 ' + reqN);
+assert(planned.reduce((a, b) => a + b, 0) / planned.length >= 2.5, '공통 사건 장면 컷이 묶음마다 평균 2.5장 이상(전과 같다) — ' + planned);
+assert(totals.every(n => n >= 4 && n <= 7) && totals.filter(n => n >= 5).length >= totals.length - 2, '사건 컷(인물 사건 · 자유 설계 종류 포함)은 열한 장 중 5 ~ 7장 — ' + totals);
+assert(typeN === totals.length && tplN >= 1 && ofN >= 3 && reqN >= planned.length / 2, '도시 사건 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 사건 ' + ofN + ' · 필수 갈래 컷 사건 ' + reqN);
 /* 같은 씨앗 같은 답 · 덜 찬 묶음엔 사건 없음 · 틀린 사건 칸을 잡는다 */
 {
   const card = C.cardOf('seoul'); card.world = 'fantasy';
   const a = C.plan(card, TEN, [], { seed: 21 }).cuts;
   assert.deepEqual(a, C.plan(card, TEN, [], { seed: 21 }).cuts, '같은 씨앗 같은 답');
-  assert(!C.plan(card, [1, 2, 3], [], { seed: 5 }).cuts.some(c => c.event || c.evkind), '열 장이 안 차는 계획엔 사건 없음');
+  assert(!C.plan(card, [1, 2, 3], [], { seed: 5 }).cuts.some(c => c.event || c.evkind), '묶음이 안 차는 계획엔 사건 없음');
+  { const iT = a.findIndex(C.isCharEvent), x = a.map((c, j) => (j === iT ? (({ event, expr, ...y }) => y)(c) : c));
+    assert(iT >= 0 && C.check(x, card, []).some(e => /^인물 사건 컷이 없다/.test(e)), '인물 사건이 없는 새 묶음을 잡는다');
+    assert(!C.check(x, card, [], [], { size: C.CASUAL_N_OLD }).some(e => /인물 사건/.test(e)), '옛 열 장 묶음 규칙은 인물 사건을 안 본다'); }
   const iE = a.findIndex(c => c.event), iP = a.findIndex(c => !c.event && !c.sfree && !c.situ && !C.isCosplay(c)), iC = a.findIndex(C.isCosplay), iF = a.findIndex(c => c.evkind);
   const bad = (i, patch, re, why) => { const x = a.map((c, j) => (j === i ? { ...c, ...patch } : c)); assert(C.check(x, card, []).some(e => re.test(e)), why + ' — ' + C.check(x, card, []).join(' | ')); };
   const rE = row(a[iE].event);
