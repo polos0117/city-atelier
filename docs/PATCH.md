@@ -7,6 +7,9 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-01 · gpt · 이스탄불 판타지 새 판 4번 선택
+- docs/runs/2026-12-01-istanbul-fantasy.md — 새 판 결과 13장과 구판 보존, 최신 원격 참조 정정, 정사각 원본 축소 처리와 다음 선택 시트 6장 지시를 기록했다.
+
 ## 2026-12-01 · claude · 코스프레 — 애니 · 만화 번갈아 · 재단 스물넷 · 상징 소품
 - data/game-cosplay.json · data/anime-cosplay.json — game-atelier 원본에서 sync 한 두 목록(게임에 FGO · 토오사카 린 modest · 에미야(아처) aka, 애니 · 만화 작품 35 · 캐릭터 203(modest 27), 재단 스물넷 = 노출 열일곱 + 덮는 재단 일곱 modest_ok · 덮는 재단 여섯의 성인판 en_adult · text.modest · modest_text)
 - tools/casual-plan.cjs — 묶음의 코스프레 한 칸을 게임 / 애니 · 만화가 번갈아(1안 — 사용자 「A안으로 해줘」, cosplaySource: 그 카드의 기본 화풍 판 쓴 코스프레를 원천마다 세어 덜 쓴 쪽, 같으면 카드 열쇠 해시 홀짝, 다 찬 원천은 다른 원천) · 쓴 것 · 이미 쓴 캐릭터는 원천마다 따로(cosplayTally(used, 원천)) · 장면 칸 cosplay.source(없으면 게임) · 재단은 cutsFor(modest 는 덮는 재단만) · 무게 노출 1 · 원작 그대로 5/3 · 다른 덮는 재단 2/3(덮는 / 노출을 먼저 고르고 그 안에서 덜 쓴 것 — 성인 덮는 재단 넷에 하나꼴) · 수영복 버전은 물가만 · 성인 캐릭터 코스프레 컷도 상황 노출(묶음 한 장 그대로) · 도발 자세, 수위 낮춤은 덮는 재단 · 노출 low · 상황 · 도발 없음(check) · 성인판 옷 gc_<재단>_adult · plan cosPick
