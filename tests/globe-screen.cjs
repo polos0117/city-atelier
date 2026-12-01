@@ -151,7 +151,10 @@ const settle = p => p.waitForFunction(() => { const k = document.querySelector('
       assert.match(await p.textContent('.th-city-sym'), new RegExp(s.card_ko.symbols));
       for (const w of WORLDS) {
         const r = p.locator('.th-role[data-world="' + w + '"]'), txt = await r.textContent();
-        for (const want of [s.worlds[w].card_ko.look, s.worlds[w].card_ko.motif, OWN.cards.seoul.worlds[w].job_ko]) assert(txt.includes(want), w + ' 칸에 ' + want);
+        /* 외형 줄 — lib/city-view.js pickedAlt 와 같은 규칙: 설계표 look.pick[w] === 2 이고 look.alt 가 있으면 card_ko.look_alt(2026-11-29 우리 2안) */
+        const lk = s.worlds[w].look || {}, ck = s.worlds[w].card_ko;
+        const look = (lk.alt && lk.pick && typeof lk.pick === 'object' && lk.pick[w] === 2 && ck.look_alt) || ck.look;
+        for (const want of [look, s.worlds[w].card_ko.motif, OWN.cards.seoul.worlds[w].job_ko]) assert(txt.includes(want), w + ' 칸에 ' + want);
         assert.equal(await r.locator('.th-fig.is-empty').count(), 1, w + ' 그림 없음 자리');
         assert.equal(await r.locator('.th-draw').getAttribute('href'), 'prompt.html?card=seoul&o=world&world=' + w, w + ' 생성기 길');
       }
