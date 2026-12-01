@@ -142,7 +142,7 @@ function recordOf(card, set, s) {
   if (x.color) scene.color = x.color;   /* 옷 색 · 데니어 · 상황(2026-11-09 삼국지에서) */
   if (x.denier === 'none') delete scene.denier; else if (x.denier) scene.denier = x.denier;
   if (x.situ === 'none') { delete scene.situ; delete scene.gsitu; }
-  return { ...P.casualRecord(D, S, card.key, scene, { world: s.world, style: STYLE, tree, tree2, life: PLAN.LIFE, props: PLAN.PROPS, cosplay: PLAN.COSPLAY }, n), record: PLAN.recordRel(card.key, s.world, n), storage: storageOf(card, s, x, scene) };
+  return { ...P.casualRecord(D, S, card.key, scene, { world: s.world, style: STYLE, tree, tree2, life: PLAN.LIFE, props: PLAN.PROPS, cosplay: PLAN.COSPLAY, anime: PLAN.ANIME }, n), record: PLAN.recordRel(card.key, s.world, n), storage: storageOf(card, s, x, scene) };
 }
 
 /* 세계컷 여섯 장(2026-11-29) — 세계마다 시트 1 · 2 = 우리 1안, 3 · 4 = 우리 2안(없으면 비움), 5 = GPT 설계 1, 6 = GPT 설계 2 */

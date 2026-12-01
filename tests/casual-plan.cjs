@@ -16,7 +16,7 @@ const D = J('data/city-design.json'), LIFE = J('data/city-life.json'), PROPS = J
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), word = w => new RegExp('\\b' + esc(w) + '\\b', 'i');
 const SCENES = LIFE.cities.seoul.scenes, byKey = (l, k) => (l || []).find(r => r.key === k);
 const TEN = Array.from({ length: C.CASUAL_N }, (_, i) => i + 1);   /* 묶음 한 벌 — 2026-11-30 열한 장(이름은 그대로) */
-const T1 = J('data/casual-tree.json'), GENERIC = new Set([...T1.places, ...(J('data/casual-tree-v2.json').extra_places || [])].map(p => p.key)), COSP = J('data/game-cosplay.json');   /* 일반 장소 = 버전1 + 버전2 새 장소(2026-11-26 — 계획기 GEN 과 같게) */
+const T1 = J('data/casual-tree.json'), GENERIC = new Set([...T1.places, ...(J('data/casual-tree-v2.json').extra_places || [])].map(p => p.key)), COSP = J('data/game-cosplay.json'), ANIM = J('data/anime-cosplay.json'), cosL = cs => (cs.source === 'anime' ? ANIM : COSP);   /* 일반 장소 = 버전1 + 버전2 새 장소(2026-11-26 — 계획기 GEN 과 같게) */
 
 let n = 0;
 const card = C.cardOf('seoul');
@@ -45,19 +45,20 @@ for (const seed of [3, 11, 29]) {
     assert(lm.length === 1 && C.lifeOf(lm[0].place) && C.lifeOf(lm[0].place).city === 'seoul' && lm[0].n === 1, id + ' 생활 장면 필수 컷은 서울 생활 장면(1번)');
     for (const f of C.EXPOSE_TYPES) assert.equal(scene.filter(c => C.requiredType(c) === f).length, 1, id + ' 노출 갈래 ' + f + ' 한 장');
     const cos = scene.filter(C.isCosplay);
-    assert.equal(cos.length, 1, id + ' 게임 코스프레 한 장');
-    { const c = cos[0], cs = c.cosplay, g = COSP.games.find(x => x.key === cs.game);
+    assert.equal(cos.length, 1, id + ' 코스프레 한 장');
+    { const c = cos[0], cs = c.cosplay, g = cosL(cs).games.find(x => x.key === cs.game);
+      assert(['game', 'anime'].includes(cs.source), id + ' 코스프레 원천 ' + cs.source);
       assert(g && String(cs.character).trim() && (g.many ? g.characters.some(x => x.name === cs.character) : cs.character === g.character), id + ' 코스프레 게임 · 캐릭터 ' + cs.game + '/' + cs.character);
-      assert(c.item === 'gc_' + cs.cut && COSP.cuts.some(x => x.key === cs.cut), id + ' 코스프레 재단 = 옷');
-      assert(c.frame !== 'face_close' && !c.color && !c.denier && !c.situ, id + ' 코스프레 컷엔 클로즈업 · 색 · 데니어 · 상황 없음');
+      assert(C.cutOfItem(c.item) === cs.cut && c.item === C.cosItem(cs.cut, C.cosModest(cs)) && COSP.cuts.some(x => x.key === cs.cut), id + ' 코스프레 재단 = 옷');
+      assert(c.frame !== 'face_close' && !c.color && !c.denier && (!c.situ || !C.cosModest(cs)), id + ' 코스프레 컷엔 클로즈업 · 색 · 데니어 없음 · 상황은 성인 캐릭터만');
       const rec = C.record(card, w, c);
-      assert(rec.prompt.includes(cs.character) && rec.prompt.includes(g.en) && rec.prompt.includes('\n\nCostume: '), id + ' 코스프레 지시문(캐릭터 · 게임 · 코스튬 줄)');
+      assert(rec.prompt.includes(cs.character) && rec.prompt.includes(g.en) && rec.prompt.includes('\n\nCostume: ') && rec.prompt.includes('\nSignature item: '), id + ' 코스프레 지시문(캐릭터 · 게임 · 코스튬 줄 · 상징 소품 줄)');
       assert.deepEqual(rec.scene.cosplay, cs, id + ' 기록 scene.cosplay'); }
     const gf = free.find(c => c.gfree), req = scene.find(c => C.requiredType(c) === gf.gfree); gfrees.push(gf.gfree);
     if (req.item) { assert.equal(gf.gnot, req.item, id + ' 갈래 자유는 그 갈래 필수 컷의 옷을 피한다'); assert(C.record(card, w, gf).prompt.includes('Not the same outfit as the one already in this set: '), id + ' 갈래 자유 피할 옷 줄'); }
     /* 상황 노출 — 보통 컷 한 장 */
     const si = scene.filter(c => c.situ);
-    assert(si.length === 1 && C.kindOf(si[0]) === 'plain' && P.situFits(si[0].situ, C.outfitEn(si[0])), id + ' 상황 노출은 보통 컷 한 장');
+    assert(si.length === 1 && C.situKind(si[0]) && P.situFits(si[0].situ, C.outfitEn(si[0])), id + ' 상황 노출은 보통 컷 · 성인 코스프레 컷 한 장');
     /* 장소 — 서울 생활 장면 ∪ 일반 장소, 같은 장소 겹침 0 · 같은 자세 추천 겹침 0(세계끼리도) */
     const ls = scene.map(c => C.lifeOf(c.place));
     scene.forEach((c, i) => assert(ls[i] ? ls[i].city === 'seoul' : GENERIC.has(c.place), id + ' 장소 ' + c.place + ' 는 서울 생활 장면 또는 일반 장소'));
@@ -184,8 +185,11 @@ try {
   bad({ lifeMust: false }, /생활 장면 필수 컷이 없다/, '생활 장면 필수 컷 없음', iL);
   bad({ ofam: 'everyday', item: '' }, /필수 노출 갈래 roleplay 컷이 없다/, '역할극 없음', iX);
   bad({ cosplay: { ...a[iC].cosplay, cut: 'knit' } }, /재단 knit 이 옷/, '코스프레 재단 ≠ 옷', iC);
-  bad({ cosplay: { ...a[iC].cosplay, game: 'no_game' } }, /게임 no_game 이 목록에 없다/, '없는 게임', iC);
-  bad({ situ: 'wet' }, /상황 노출은 보통 컷에만/, '코스프레에 상황', iC);
+  bad({ cosplay: { ...a[iC].cosplay, source: 'game', game: 'no_game' } }, /게임 no_game 이 목록에 없다/, '없는 게임', iC);
+  bad({ situ: 'wet' }, /상황 노출은 보통 컷 · 성인 캐릭터 코스프레 컷에만/, '노출 갈래 필수 컷에 상황', iX);
+  bad({ cosplay: { source: 'anime', game: 'frieren', character: 'Frieren', cut: 'street', round: 1 }, item: 'gc_street', situ: 'wet' }, /수위 낮춤 캐릭터 Frieren 코스프레엔 상황 노출 없음/, '수위 낮춤 코스프레에 상황', iC);
+  bad({ cosplay: { source: 'anime', game: 'frieren', character: 'Frieren', cut: 'bikini', round: 1 }, item: 'gc_bikini' }, /덮는 재단/, '수위 낮춤 캐릭터에 노출 재단', iC);
+  bad({ cosplay: { source: 'anime', game: 'no_work', character: 'X', cut: a[iC].cosplay.cut, round: 1 } }, /애니 · 만화 코스프레의 작품 no_work 이 목록에 없다/, '없는 작품', iC);
   bad({ gnot: 'x' }, /갈래 자유가 피할 옷/, '갈래 자유 gnot', a.findIndex(c => c.gfree));
   card.world = 'steampunk';
   /* 그 세계에만 있는 장소(worlds_only)의 컷이면 장소에서 먼저 걸려 소품 동작까지 안 간다 — 어느 세계에나 있는 장소의 컷으로(2026-11-26 표본이 바뀌어 c0 이 판타지 장소였다) */

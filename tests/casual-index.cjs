@@ -23,16 +23,19 @@ put('seoul', `fantasy-casual5.${S}-ui.json`, rec(5, { ofree: true, sfree: true, 
   { generation: { free_design: 'FREE DESIGN: design the place, activity, pose, framing and outfit yourself.\nPlace: a rooftop garden\nActivity: …\nOutfit: a sage linen halter set' } }));
 put('seoul', `fantasy-casual6.${S}-ui.json`, rec(6, { era: 'now', place: 'home_bedroom', ofam: 'swimwear' }));   /* 옛 기록 — 칸이 적다 */
 put('seoul', `fantasy-casual90.${S}-ui.json`, rec(90, { ...base, place: 'street_rooftop', ofam: 'everyday', frame: 'full_body', own: 'fantasy', placeText: 'the beacon terrace' }, { own: { job_ko: '봉수대 봉화지기', level: 'bold' } }));
+/* 애니 · 만화 코스프레(2026-12-01 번갈아) — source anime · 수위 낮춤 일상(성인판 아님) — 한글은 data/anime-cosplay.json, 옛 꼴(게임)과 안 섞인다 */
+put('tokyo', `steampunk-casual5.${S}-ui.json`, rec(5, { ...base, place: 'home_living', ofam: 'game_cosplay', item: 'gc_street', frame: 'full_body', cosplay: { source: 'anime', game: 'frieren', character: 'Frieren', cut: 'street', round: 1 } },
+  { generation: { cosplay: { source: 'anime', game: 'frieren', character: 'Frieren', cut: 'street' } } }));
 put('seoul', `fantasy.${S}-ui.json`, { card: 'seoul', world: 'fantasy' });   /* 세계 그림 기록 — 줄이 아니다 */
 put('seoul', `fantasy-vista.${S}-api.json`, { card: 'seoul' });
 
 const doc = X.build([{ name: 'city-atelier-img', dir: tmp }], { built: '2026-11-25T00:00:00Z' });
-const row = n => doc.rows.find(r => r.n === n);
+const row = n => doc.rows.find(r => r.card === 'seoul' && r.n === n);
 
 /* 꼴 — 세 공방과 같은 칸, s 는 끝에 있을 때만 */
 assert.deepEqual(Object.keys(doc), ['version', 'atelier', 'built', 'source', 'rows']);
 assert.equal(doc.atelier, 'city'); assert.deepEqual(doc.source, ['city-atelier-img']);
-assert.equal(doc.rows.length, 7, '일상컷 일곱(계획 · 세계 그림 · 전경 기록은 줄이 아니다)');
+assert.equal(doc.rows.length, 8, '일상컷 여덟(서울 일곱 + 도쿄 애니 코스프레 하나 — 계획 · 세계 그림 · 전경 기록은 줄이 아니다)');
 const KEYS = ['card', 'name', 'world', 'worldKo', 'n', 'date', 'style', 'path', 'required', 'requiredKo', 'family', 'familyKo', 'item', 'itemKo', 'shade', 'shadeKo', 'cosplay', 'free'];
 const S_KEYS = ['pl', 'act', 'fr', 'ex', 'gz', 'bd', 'cam', 'ln', 'lt', 'mo', 'cp', 'si', 'os', 'tm', 'ss', 'wt', 'era', 'ar', 'en'];
 const HAN = /[가-힣]/;
@@ -51,7 +54,7 @@ for (const r of doc.rows) {
 assert.equal(row(1).name, '서울'); assert.equal(row(1).worldKo, '판타지'); assert.equal(row(1).path, `city-atelier-img/records/seoul/fantasy-casual1.${S}-ui.json`);
 
 /* 필수 — 계획 required 글 */
-const req = Object.fromEntries(doc.rows.map(r => [r.n, r.required]));
+const req = Object.fromEntries(doc.rows.filter(r => r.card === 'seoul').map(r => [r.n, r.required]));
 assert.deepEqual(req, { 1: 'life', 2: 'lingerie', 3: 'cosplay', 4: 'situ', 5: null, 6: 'swimwear', 90: 'own' });
 assert.equal(row(1).requiredKo, '도시 생활', '장면 이름은 둘째 줄(장소)이 말한다');
 assert.equal(row(2).requiredKo, '노출 갈래(란제리풍)'); assert.match(row(4).requiredKo, /^상황 노출\(바람/);
@@ -60,6 +63,9 @@ assert.equal(row(90).requiredKo, '캐릭터만의 컷'); assert.equal(row(90).it
 /* 첫 줄 — 갈래 · 옷 · 색, 코스프레, 자유 설계 */
 assert.deepEqual([row(1).familyKo, row(1).itemKo, row(1).shade, row(1).shadeKo], ['평상복', '청바지 + 티셔츠', 'pastel', '파스텔']);
 assert.deepEqual([row(3).cosplay.by, row(3).cosplay.character, row(3).cosplay.cutKo, row(3).item, row(3).shade], ['planner', 'Asuka Kazama', '바디수트', null, null]);
+{ const an = doc.rows.find(r => r.card === 'tokyo' && r.n === 5);
+  assert.deepEqual([an.required, an.requiredKo, an.cosplay.source, an.cosplay.gameKo, an.cosplay.characterKo, an.cosplay.cutKo], ['cosplay', '애니 · 만화 코스프레', 'anime', '장송의 프리렌', '프리렌', '일상 버전'], '애니 코스프레 한글');
+  assert.equal(row(3).cosplay.source, 'game', '옛 기록(source 없음) = 게임'); }
 assert.deepEqual(row(5).free, { kind: 'ofree', kindKo: '옷 자유', outfit: 'a sage linen halter set' });
 
 /* 장면 풀이 — 둘째 줄 + 더 보기(도시 생활 장면 · 시간대 · 계절 · 날씨는 도시 표 ko) */

@@ -24,7 +24,7 @@ const ctx = { window: {}, console }; vm.createContext(ctx);
 for (const f of ['lib/prompt-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js']) vm.runInContext(read(f), ctx);
 const T = ctx.window.AtelierSpec, CT = ctx.window.AtelierCasualTree, C2 = ctx.window.AtelierCasualTreeV2;
 const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json')), T2 = C2.make(tree2, tree);
-const GC0 = JSON.parse(read('data/game-cosplay.json')), DESIGN = JSON.parse(read('data/city-design.json'));
+const GC0 = JSON.parse(read('data/game-cosplay.json')), AN0 = (() => { try { return JSON.parse(read('data/anime-cosplay.json')); } catch (e) { return { games: [], cuts: [] }; } })(), DESIGN = JSON.parse(read('data/city-design.json'));
 const DETAIL = require('./casual-detail.cjs')(ROOT);
 const OWN_N = JSON.parse(read('data/casual-own.json')).number || 90;
 const ATELIER = 'city', OUT = 'data/casual-index.json', REPO = 'city-atelier-img';
@@ -80,17 +80,19 @@ function freeOutfit(r) {
 }
 const freeKind = s => (s.gfree ? 'gfree' : s.xfree ? 'xfree' : s.ofree ? 'ofree' : s.sfree ? 'sfree' : null);
 
-/* ── 게임 코스프레 — generation.cosplay(그린 것) > scene.cosplay. by: 장면에 캐릭터가 차 있으면 planner, 비고 generation 에만 있으면 gpt ── */
-function cosplayOf(r, gc = GC0) {
+/* ── 코스프레 — generation.cosplay(그린 것) > scene.cosplay. by: 장면에 캐릭터가 차 있으면 planner, 비고 generation 에만 있으면 gpt.
+   원천(2026-12-01 게임 / 애니 · 만화 번갈아): source 'anime' 면 data/anime-cosplay.json(작품 · 캐릭터 한글), 없으면 게임(옛 기록) ── */
+function cosplayOf(r, gc = GC0, an = AN0) {
   const s = r.scene || {}, sc = s.cosplay, gn = (r.generation || {}).cosplay;
   if (s.ofam !== COS_FAM && !sc && !gn) return null;
   const filled = x => x && str(x.character);
+  const source = ((gn && gn.source) || (sc && sc.source)) === 'anime' ? 'anime' : 'game', L = source === 'anime' ? an : gc;
   const game = (gn && gn.game) || (sc && sc.game) || '';
   const character = filled(gn) ? str(gn.character) : filled(sc) ? str(sc.character) : '';
-  const cut = (gn && gn.cut) || (sc && sc.cut) || String(s.item || '').replace(/^gc_/, '');
-  const gm = (gc.games || []).find(g => g.key === game) || {};
-  return { game, gameKo: gm.ko || null, character: character || null, characterKo: character ? characterKo(gc, game, character) : null,
-    cut: cut || null, cutKo: (by(gc.cuts, cut) || {}).ko || null, by: filled(sc) ? 'planner' : 'gpt', round: Number((sc && sc.round) || 1) };
+  const cut = (gn && gn.cut) || (sc && sc.cut) || String(s.item || '').replace(/^gc_/, '').replace(/_adult$/, '');
+  const gm = (L.games || []).find(g => g.key === game) || {};
+  return { source, game, gameKo: gm.ko || null, character: character || null, characterKo: character ? characterKo(L, game, character) : null,
+    cut: cut || null, cutKo: (by(L.cuts, cut) || by(gc.cuts, cut) || {}).ko || null, by: filled(sc) ? 'planner' : 'gpt', round: Number((sc && sc.round) || 1) };
 }
 
 /* ── 계획 required 글 → { life, expose: [갈래], cosplay, situ } ── */
@@ -107,7 +109,7 @@ function assign(card, list, plan) {
     const s = x.r.scene || {};
     if (x.n === OWN_N || s.own) { out.set(x.n, ['own', '캐릭터만의 컷']); continue; }
     if (free(s)) continue;
-    if (s.ofam === COS_FAM) { out.set(x.n, ['cosplay', '게임 코스프레']); continue; }
+    if (s.ofam === COS_FAM) { out.set(x.n, ['cosplay', (((x.r.generation || {}).cosplay || {}).source || (s.cosplay || {}).source) === 'anime' ? '애니 · 만화 코스프레' : '게임 코스프레']); continue; }
     if (s.lifeMust || planCut(x.n).lifeMust || (req && req.life && s.place === card.split('-')[0] + '_' + req.life)) {
       if (![...out.values()].some(v => v[0] === 'life')) { out.set(x.n, ['life', '도시 생활']); continue;   /* 장면 이름은 둘째 줄(장소 — 장면 풀이 s.pl)이 말한다 */ }
     }

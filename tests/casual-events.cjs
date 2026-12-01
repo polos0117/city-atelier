@@ -270,6 +270,7 @@ let same = 0;
   try { old = load(LIBS.map(f => [f, cp.execFileSync('git', ['show', 'a21ec4d:' + f], { cwd: R, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })])).AtelierPrompt; } catch (e) { old = null; }
   if (!old) console.log('  (건너뜀) 저장소 내력에 a21ec4d 가 없어 옛 조립기와 견주지 못했다');
   else for (const { card, w, res } of samples) for (const c0 of res.cuts) {
+    if (C.isCosplay(c0)) continue;   /* 코스프레 컷은 2026-12-01 글이 바뀌었다(애니 · 만화 · 상징 소품 줄 · 수위 낮춤 — tests/casual-cosplay.cjs 가 본다) */
     const c = { ...c0 }; delete c.event; delete c.evkind;
     if (c.ostyle) { c.ostyle = { ...c.ostyle }; delete c.ostyle.pattern; } if (['metallic', 'neon', 'dusty', 'deep'].includes(c.color)) delete c.color;   /* 무늬 · 새 색 묶음(2026-11-29)은 옛 조립기에 없다 — 빼고 견준다 */
     for (const st of [S, longS]) { assert.equal(P.buildCasual(D, st, card.key, c, opts(w, st)), old.buildCasual(D, st, card.key, c, opts(w, st)), `${card.key} ${w} ${c.n}번 사건 없는 글이 옛 조립기와 다르다`); same++; }

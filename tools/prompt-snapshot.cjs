@@ -78,7 +78,7 @@ function casual(P, D, S, styles, cards, put) {
       for (const c of cuts) {
         const { n, ...cut } = c, scene = { ...cut, axes: { ...FIXED, ...(cut.axes || {}) }, aspect: cut.aspect || '2:3', unlocked: cut.unlocked || [] };
         for (const st of styles) put([k, w, st, 'v' + P.variantOf(D, k, w), 'casual', 'seed=' + seed, 'n=' + n].join('|'),
-          P.buildCasual(D, S, k, scene, { world: w, style: st, tree, tree2, life: PLAN.LIFE, props: PLAN.PROPS, cosplay: PLAN.COSPLAY }));
+          P.buildCasual(D, S, k, scene, { world: w, style: st, tree, tree2, life: PLAN.LIFE, props: PLAN.PROPS, cosplay: PLAN.COSPLAY, anime: PLAN.ANIME }));
       }
     }
   }

@@ -12636,6 +12636,126 @@
      "ko": "니트 원피스",
      "en": "a daring adult cosplay of a game character, cut as a cozy off-shoulder knit mini dress",
      "cut": "knit"
+    },
+    {
+     "key": "gc_micro_bikini",
+     "ko": "마이크로 비키니",
+     "en": "a daring adult cosplay of a character, cut as a string micro bikini in the costume's colours, its signature accessory kept",
+     "cut": "micro_bikini"
+    },
+    {
+     "key": "gc_sheer_robe",
+     "ko": "비치는 로브 + 란제리",
+     "en": "a daring adult cosplay of a character, cut as a sheer short robe left open over matching lace lingerie",
+     "cut": "sheer_robe"
+    },
+    {
+     "key": "gc_cutout_dress",
+     "ko": "컷아웃 미니",
+     "en": "a daring adult cosplay of a character, cut as a bodycon mini dress with bold side and underbust cut-outs",
+     "cut": "cutout_dress"
+    },
+    {
+     "key": "gc_backless",
+     "ko": "등 파인 홀터 미니",
+     "en": "a daring adult cosplay of a character, cut as a backless halter mini dress, the back bare to the waist",
+     "cut": "backless"
+    },
+    {
+     "key": "gc_latex",
+     "ko": "라텍스 캣수트",
+     "en": "a daring adult cosplay of a character, cut as a glossy latex catsuit unzipped to the sternum",
+     "cut": "latex"
+    },
+    {
+     "key": "gc_bunny",
+     "ko": "바니 레오타드",
+     "en": "a daring adult cosplay of a character, cut as a strapless bunny-style leotard with sheer tights, wrist cuffs and a collar in the costume's colours",
+     "cut": "bunny"
+    },
+    {
+     "key": "gc_faithful",
+     "ko": "원작 그대로",
+     "en": "a cosplay of a character, cut as the costume as designed — a faithful replica, nothing shortened or opened",
+     "cut": "faithful"
+    },
+    {
+     "key": "gc_street",
+     "ko": "일상 버전",
+     "en": "a cosplay of a character, cut as an everyday street version in the costume's colours — a short jacket or top with trousers, shorts or a skirt; it may show the legs (shorts or a skirt above the knee) or a little midriff (a cropped top), only one of the two, the character's emblem or signature accessory kept",
+     "cut": "street"
+    },
+    {
+     "key": "gc_street_adult",
+     "ko": "일상 버전(성인판)",
+     "en": "a daring adult cosplay of a character, cut as a daring street version in the costume's colours — a tiny cropped top or bralette under an open short jacket with micro shorts or a micro mini skirt, the character's emblem or signature accessory kept",
+     "cut": "street",
+     "adult": true
+    },
+    {
+     "key": "gc_winter",
+     "ko": "겨울 버전",
+     "en": "a cosplay of a character, cut as a winter version — a short coat over a knit, scarf and gloves in the costume's colours, with a skirt above the knee and boots or with trousers, the signature accessory or emblem kept",
+     "cut": "winter"
+    },
+    {
+     "key": "gc_winter_adult",
+     "ko": "겨울 버전(성인판)",
+     "en": "a daring adult cosplay of a character, cut as a daring winter version — an open short coat over a cropped knit or bralette, a micro mini skirt and thigh-high boots, scarf and gloves in the costume's colours, the signature accessory kept",
+     "cut": "winter",
+     "adult": true
+    },
+    {
+     "key": "gc_festival",
+     "ko": "축제 유카타 버전",
+     "en": "a cosplay of a character, cut as a summer-festival version — a yukata in the costume's colours and motifs, the obi tied at the waist, its hem may be cut short to show the legs, the signature accessory kept",
+     "cut": "festival"
+    },
+    {
+     "key": "gc_festival_adult",
+     "ko": "축제 유카타 버전(성인판)",
+     "en": "a daring adult cosplay of a character, cut as a daring festival version — a short off-shoulder yukata in the costume's colours and motifs, the hem high on the thigh, the obi tied at the waist, the signature accessory kept",
+     "cut": "festival",
+     "adult": true
+    },
+    {
+     "key": "gc_formal",
+     "ko": "예복 버전",
+     "en": "a cosplay of a character, cut as a formal version — a long-sleeved, high-necked gown in the costume's colours with its signature trim and emblem, a slit or a hem above the knee may show the legs",
+     "cut": "formal"
+    },
+    {
+     "key": "gc_formal_adult",
+     "ko": "예복 버전(성인판)",
+     "en": "a daring adult cosplay of a character, cut as a daring formal version — a backless gown in the costume's colours with a plunging neckline and a thigh-high slit, its signature trim and emblem kept",
+     "cut": "formal",
+     "adult": true
+    },
+    {
+     "key": "gc_sporty",
+     "ko": "트레이닝 버전",
+     "en": "a cosplay of a character, cut as a sporty version — a zip-up track jacket in the costume's colours with track trousers or running shorts, or a short sports top showing a little midriff with full-length trousers — only one of legs or midriff shown, the emblem kept",
+     "cut": "sporty"
+    },
+    {
+     "key": "gc_sporty_adult",
+     "ko": "트레이닝 버전(성인판)",
+     "en": "a daring adult cosplay of a character, cut as a daring sporty version — a sports bra and tiny running shorts in the costume's colours, an open track jacket slipping off the shoulders, the emblem kept",
+     "cut": "sporty",
+     "adult": true
+    },
+    {
+     "key": "gc_swim",
+     "ko": "수영복 버전",
+     "en": "a cosplay of a character, cut as a swimsuit version — an ordinary one-piece swimsuit, or a bikini worn with a sarong or board shorts, in the costume's colours with its signature motif (trim, cape-like wrap or emblem) kept; not micro, not high-cut",
+     "cut": "swim"
+    },
+    {
+     "key": "gc_swim_adult",
+     "ko": "수영복 버전(성인판)",
+     "en": "a daring adult cosplay of a character, cut as a daring swimsuit version — a string bikini or a high-cut one-piece in the costume's colours with its signature motif (trim, cape-like wrap or emblem) kept",
+     "cut": "swim",
+     "adult": true
     }
    ]
   }

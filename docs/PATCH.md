@@ -7,6 +7,17 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-01 · claude · 코스프레 — 애니 · 만화 번갈아 · 재단 스물넷 · 상징 소품
+- data/game-cosplay.json · data/anime-cosplay.json — game-atelier 원본에서 sync 한 두 목록(게임에 FGO · 토오사카 린 modest · 에미야(아처) aka, 애니 · 만화 작품 35 · 캐릭터 203(modest 27), 재단 스물넷 = 노출 열일곱 + 덮는 재단 일곱 modest_ok · 덮는 재단 여섯의 성인판 en_adult · text.modest · modest_text)
+- tools/casual-plan.cjs — 묶음의 코스프레 한 칸을 게임 / 애니 · 만화가 번갈아(1안 — 사용자 「A안으로 해줘」, cosplaySource: 그 카드의 기본 화풍 판 쓴 코스프레를 원천마다 세어 덜 쓴 쪽, 같으면 카드 열쇠 해시 홀짝, 다 찬 원천은 다른 원천) · 쓴 것 · 이미 쓴 캐릭터는 원천마다 따로(cosplayTally(used, 원천)) · 장면 칸 cosplay.source(없으면 게임) · 재단은 cutsFor(modest 는 덮는 재단만) · 무게 노출 1 · 원작 그대로 5/3 · 다른 덮는 재단 2/3(덮는 / 노출을 먼저 고르고 그 안에서 덜 쓴 것 — 성인 덮는 재단 넷에 하나꼴) · 수영복 버전은 물가만 · 성인 캐릭터 코스프레 컷도 상황 노출(묶음 한 장 그대로) · 도발 자세, 수위 낮춤은 덮는 재단 · 노출 low · 상황 · 도발 없음(check) · 성인판 옷 gc_<재단>_adult · plan cosPick
+- lib/prompt-city.js — 원천에 따라 목록(opts.anime), 수위 낮춤은 text.modest + modest_text · 노출 low · 상황 없음 · 코스튬 줄 수위 낮춤 판, 성인은 덮는 재단 글 en_adult, Outfit 줄 뒤 상징 소품 줄(사용자 「그래 그렇게 해줘」 — 시라누이 마이 · 블루 메리를 알아볼 수 없었다), 성인 코스프레 컷 상황 줄
+- lib/prompt-spec.js — CASUAL.cosplay: 「game character」 → 「character」, shortModest · wardrobeModest · signature
+- data/casual-tree.json · data/casual-tree-v2.json — 새 재단 열셋 gc_* · 덮는 재단 성인판 여섯 gc_*_adult, 옷 특징(노출 재단 · 성인판 allure, 수영복 swimsuit, 하이힐 heels … — 덮는 재단 일반판엔 allure 없음)
+- lib/studio.js · prompt.html(?v=cos2) · tools/prompt-pack.cjs · tools/prompt-snapshot.cjs — 애니 · 만화 목록도 조립기에
+- tools/casual-index.cjs — 애니 기록은 애니 목록의 작품 · 캐릭터 한글, cosplay.source, 필수 표시 「애니 · 만화 코스프레」
+- tests/casual-cosplay.cjs(새) · tests/casual-plan.cjs · tests/casual-index.cjs · tests/casual-events.cjs — 번갈아 · 재단 무게 · 수위 낮춤 · en / en_adult · 상징 소품 줄 · 수영복 버전 물가 · 애니 색인 · 옛 기록, 옛 조립기 대조는 코스프레 컷을 뺀다
+- AGENTS.md · IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md — 코스프레 컷 설명 · 기록 generation.cosplay.source
+
 ## 2026-12-01 · claude · 옷 활동 특징 사건 먼저
 - 옷마다 사건을 넣었는데 36묶음 표본에서 사건 컷 145장 중 1장 — 사용자가 가장 바란 것(「농구저지나 비치발리 … 공 돌리기, 남이 던진 공을 잡기위해 뛰었는데 손이 안닿거나」)이라 계획기가 먼저 고르게
 - tools/casual-plan.cjs — 컷의 옷이 활동 특징(act_*)을 가졌고 맞는 사건이 있으면 옷마다 사건을 열에 일곱(OUTFIT_EVENT_RATE) · 아니면 의상 계열 사건을 열에 다섯(FAM_EVENT_RATE) 그 사건들에서 고른다(묶음 규칙 그대로), 공통 사건 얹을 컷은 맞는 옷 사건이 있는 컷을 조금 먼저(OUTFIT_CUT_LEAN — 인물 사건 차례는 그대로). 36묶음 표본 옷 특징 컷 26/48(54 %)

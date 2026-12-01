@@ -111,8 +111,10 @@ node tools/prompt-pack.cjs build --dir $W/pack                                  
 - 이미지 도구가 일상 한 칸을 막아(같은 지시문 두 번 · 노출 보통 · 적게까지 다 막혀 — `IMAGE_RULES.md` 1절) 다시 정할 때는 그 칸만 `--slots N --seed <다른 씨앗>` 으로 계획기에 다시 맡기고
   `--records` 에 나머지 기록을 준다 — 그것도 한 번만. 새 계획에서도 같은 지시문 한 번 · 노출 낮추기를 밟고, 다시 막히면 5절.
 - **게임 코스프레 컷**(원소 공방 2026-11-15 ~ 11-17 에서 옮김 — 사용자 2026-11-20 「게임 코스튬도 필수로 했었는데 그게 없네?」): 의상 자체가 그 게임 캐릭터를 드러내는 코스튬 컷(그녀가 그 캐릭터의 코스프레를 입은 것 — 얼굴 · 머리색 · 몸은 첨부 그림 그대로). 목록 `data/game-cosplay.json`(원본 game-atelier — 고치지 않는다, 옆에 있으면 다를 때 계획기가 경고).
-  계획기가 게임(남은 인원의 제곱근 무게) · 캐릭터(등장인물 많은 게임은 안 쓴 캐릭터 — 여자 2 · 남자 1 무게, 다 쓰면 2회차) · 재단(열하나 — 그 게임에서 덜 쓴 것)을 정해 장면 칸 `cosplay = { game, character, cut, round }` 에 적고, 장소는 코스프레 행사 · 테마 행사장 · 오락실 · 거실 · 침실 · 댄스 무대(비키니 · 원피스 수영복 재단이면 물가도), 얼굴 클로즈업 아님. 옷 색 · 데니어 · 상황 · 세계 평상복 결은 얹지 않는다.
-  「쓴 것」 = 이 공방 그림 저장소(`city-atelier-img`)의 그린 기록 `generation.cosplay` + 아직 안 그린 계획 파일(`<세계>-casual-plan.json`)의 예약. 그래서 그린 뒤 기록에 **`generation.cosplay = { "game", "character", "cut" }`**(계획 그대로)을 꼭 남긴다.
+  계획기가 게임(남은 인원의 제곱근 무게) · 캐릭터(등장인물 많은 게임은 안 쓴 캐릭터 — 여자 2 · 남자 1 무게, 다 쓰면 2회차) · 재단을 정해 장면 칸 `cosplay = { source, game, character, cut, round }` 에 적고, 장소는 코스프레 행사 · 테마 행사장 · 오락실 · 거실 · 침실 · 댄스 무대(수영복 재단이면 물가도 — 「수영복 버전」 은 물가에서만), 얼굴 클로즈업 아님. 옷 색 · 데니어 · 세계 평상복 결은 얹지 않는다.
+  **2026-12-01 애니 · 만화 번갈아(1안 — 사용자 「A안으로 해줘」)**: 목록 `data/anime-cosplay.json`(작품 서른다섯 — 같은 꼴, 열쇠가 게임과 안 겹침)이 더해져 묶음의 코스프레 한 칸을 게임 / 애니 · 만화가 번갈아 맡는다 — 그 카드의 기본 화풍 판 쓴 코스프레를 원천마다 세어 덜 쓴 쪽(같으면 카드 열쇠 해시 홀짝), 「이미 쓴 캐릭터」 는 원천마다 따로. `source` 가 없는 옛 기록 = 게임.
+  재단 스물넷(노출 열일곱 + 덮는 재단 일곱 `modest_ok`) — 성인 캐릭터는 스물넷에서 노출 쪽 무게(덮는 재단 넷에 하나꼴, 그 가운데 원작 그대로가 가장 많이), 덮는 재단은 성인판 글 `en_adult`(트리 옷 `gc_<재단>_adult`), 도발 자세 · 상황 노출(묶음 한 장 그대로)도 다른 컷처럼. 수위 낮춤(`modest`) 캐릭터는 덮는 재단 일곱만(글은 `en`) · 도발 자세 · 상황 노출 없음 · 노출 low · 지시문 `text.modest` + `modest_text`. 코스프레 지시문엔 늘 상징 소품 줄(「Signature item: …」 — 사용자 「그래 그렇게 해줘」).
+  「쓴 것」 = 이 공방 그림 저장소(`city-atelier-img`)의 그린 기록 `generation.cosplay` + 아직 안 그린 계획 파일(`<세계>-casual-plan.json`)의 예약. 그래서 그린 뒤 기록에 **`generation.cosplay = { "source", "game", "character", "cut" }`**(계획 그대로)을 꼭 남긴다.
 - 올리기 전에 `node tools/casual-plan.cjs <도시> --world <세계> --check <이 도시의 기록 폴더>` 가 통과해야 한다(새 기록을 넣은 사본으로 본다 — 자유 설계 칸 기록엔 7절의 `generation.free_prompt`, 게임 코스프레 칸 기록엔 `generation.cosplay` 까지 넣은 뒤 — 없거나 계획과 다르면 잡는다).
 
 ## 4. 그리기와 검수
@@ -172,7 +174,7 @@ node tools/image-claim.cjs done <도시>_<세계> --execution $ATELIER_EXECUTION
                 "design": "<세계 그림 — ours1 | ours2 | gpt1 | gpt2(시트 1 · 2 | 3 · 4 | 5 | 6 — 2026-11-29, 옛 기록 ours | gpt_free)>",
                 "retries": [{"n": 1, "exposure": "bold", "result": "<filtered | anatomy | ok>", "png_sha256": "<그 시도의 원본>"}],
                 "free_prompt": "<자유 설계 칸 · 임의 설계 장 — 실제로 넘긴 지시문 통째>", "free_design": "<자유 설계 칸만 — 채운 FREE DESIGN 덩어리>",
-                "cosplay": {"game": "<게임 코스프레 칸만 — 게임 열쇠>", "character": "<그린 캐릭터 영어 이름>", "cut": "<재단 열쇠>"}},
+                "cosplay": {"source": "<game | anime — 계획 그대로>", "game": "<코스프레 칸만 — 게임 · 작품 열쇠>", "character": "<그린 캐릭터 영어 이름>", "cut": "<재단 열쇠>"}},
  "execution": "<실행 ID>", "imported": "<YYYY-MM-DD>",
  "qa": {"reviewer": "<세션>", "image_sha256": "<원본>", "passed": true, "anatomy": "ok", "observations": ["<본 것 하나씩>"], "cause": "<어긋났으면 부딪힌 줄>"},
  "acceptance": "user_approval_2026-10-31 — 묻지 않고 올리고 사용자가 올라간 뒤 본다(세계 그림은 고른 장)"}
