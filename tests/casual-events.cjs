@@ -47,6 +47,14 @@ const CITIES = D.cities.map(c => c.key), row = k => C.evRow(k);
     assert((r.weather || ['']).includes('') && (r.times || ['']).includes(''), w + ' 날씨 · 시간대 조건엔 빈 값이 있어야 한다(계획기가 시간대 · 날씨를 나중에 맞춘다)');
   }
   for (const k of kinds) assert(EV.filter(r => r.kind === k).length >= 3, '종류 ' + k + ' 의 사건이 셋은 돼야 돌려 쓴다');
+  /* 표정(2026-12-01 사용자 「이전에 삭제한 눈을 감고 크게 웃는 등의 과도한 표정 등을 덜 써줬으면 해」) — 공통 · 도시 · 세계 사건 · 틀 모두 웃음 터뜨리기 · 비명 · 입 벌림 · 눈 감기 글이 없고, exprs 에 laughing 이 없다 */
+  const LOUD = /laugh|giggl|shriek|scream|squeal|gasp|\byell(s|ed|ing)?\b|mouth (wide|open)|eyes (squeezed|shut|closed)|jaw drop/i;
+  for (const r of [...EV, ...TP]) {
+    for (const f of ['en', 'world']) assert(!LOUD.test(r[f] || ''), '사건 ' + r.key + ' ' + f + ' 에 큰 표정 글 — ' + (r[f] || '').match(LOUD));
+    assert(!(r.exprs || []).includes('laughing'), '사건 ' + r.key + ' 표정 laughing');
+  }
+  /* 세계 사건(2026-12-01) — 세계마다 그 세계에서만 고르는 사건(worlds 하나) 여섯 이상 */
+  for (const w of WORLDS) assert(EV.filter(r => r.worlds && r.worlds.length === 1 && r.worlds[0] === w).length >= 6, '세계 ' + w + ' 사건 여섯');
   for (const o of tree.required.outfits) assert(EV.filter(r => (r.ofams || []).includes(o)).length >= 8, '필수 갈래 ' + o + ' 의 사건');
   /* 틀 — {her} 는 영어 칸에, {prop} 은 한국어 칸에. 그 세계 글로 채운다(P.eventOf) */
   assert(TP.length >= 10, '틀 열둘 안팎');
