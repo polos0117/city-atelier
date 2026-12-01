@@ -4,6 +4,7 @@
 
     python -I -X utf8 tools/city-design.py check
     python -I -X utf8 tools/city-design.py reface   외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 사람(도시 · 랜드마크 × 세계 — 어느 화풍 판에도 그림 없는, 1안을 고치므로)만 한 번: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
+    python -I -X utf8 tools/city-design.py reshape   아기 얼굴형 빼기(2026-12-01) — 얼굴형이 NO_FACE(baby_face)인 1안 · 2안을 다시 고르고, 새 판에 그림 없는 2안의 겹친 무거운 눈꺼풀을 지운다
     python -I -X utf8 tools/city-design.py detail [<카드> [<세계>]]   의상 디테일 1안(2026-11-29) — 그림이 하나도 없는 사람(어느 판에도) 가운데 outfit_detail 이 없는 사람 모두(2안 짓기 전에)
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]] [--redo]   --redo 는 받을 사람의 2안을 다 빼고 다시 짓는다(2026-11-29 세계컷 확장 — 고른 안이 2인 사람은 건너뜀)
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]]   우리 2안(2026-11-29) — 인자 없으면 그림 없는 사람(기본 화풍 새 판에 그림 없는 — 옛 판에서 그린 사람도) 가운데 2안이 없는 사람 모두, 카드(· 세계)를 주면 그 사람에게(그린 사람도 — 다시 그릴 때, 사용자가 부탁할 때만)
@@ -67,6 +68,19 @@ FACE_DESIGN = {"face": ("age", "impression", "skin_tone", "eye_size", "eye_tilt"
 FACE_KEYS = ("face_shape", "eyes", "brows", "nose", "lips")
 FACE_DIFF_MIN = 3
 NO_FRECKLES = ("Korean", "Japanese", "Chinese", "Thai", "Taiwanese", "Vietnamese", "Indian")   # 동양 쪽은 주근깨 없음(사용자 2026-11-22 「설계에 동양쪽은 주근깨 안나오게 해줘」 · 타이베이 2026-11-27 · 하노이 · 자이푸르 2026-11-29)
+# 이 공방에선 안 쓰는 얼굴형(2026-12-01 사용자 「아기얼굴형은 도시랑 삼국지에선 빼자. 화풍이 반실사쪽인데 너무 이상하게 나온다.」) —
+# core 어휘(VOCAB_EN.face_shape)엔 남아 있다. 고르는 도구 · GPT 칸 채우기 목록(lib/prompt-city.js FACE_NO)에서 빼고 check 가 어느 안이든 걸러낸다
+NO_FACE = ("baby_face",)
+# 눈을 작게 만드는 값 — 무거운 눈꺼풀(heavy_lids)에 이것이 둘 이상 겹치면 눈이 묻힌다(2026-12-01 카이로 스팀펑크 2안: small · down · droopy_soft · languid + heavy_lids)
+SHUT_EYES, SHUT_IMP = ("droopy_soft", "sleepy"), ("languid", "provocative")
+
+
+def lids_stack(f):
+    """눈을 작게 만드는 값 수(무거운 눈꺼풀 빼고) — 작은 눈 · 처진 눈꼬리 · 처진 · 졸린 눈 · 반쯤 감긴 인상"""
+    return sum((f.get("eye_size") == "small", f.get("eye_tilt") == "down", f.get("eyes") in SHUT_EYES, f.get("impression") in SHUT_IMP))
+
+
+LIDS_MAX = 1   # heavy_lids 와 같이 둘 수 있는 눈 작게 하는 값 — 이보다 많으면 무거운 눈꺼풀을 주지 않는다(2안 check · alt · reface)
 DIFFER = (("silhouette", "hair_color"), ("silhouette", "body"), ("face", "face_shape"), ("silhouette", "hair"))
 WEAR = ("costume", "bold", "moderate", "low")
 SHORT_SYMBOLS, SHORT_WORLD = 40, 20
@@ -253,6 +267,8 @@ def alt_errors(wh, w, body, people):
         errs.append("%s 2안 광대 %s 가 얼굴형 %s 에 안 맞는다(CHEEK_OF)" % (wh, f2["cheeks"], f2.get("face_shape")))
     if f2.get("eye_detail") == "heavy_lids" and f2.get("eyes") in ("doe", "round_large", "sleepy"):
         errs.append(wh + " 2안 무거운 눈꺼풀이 큰 눈 · 반쯤 감긴 눈과 겹친다")
+    if f2.get("eye_detail") == "heavy_lids" and lids_stack(f2) > LIDS_MAX:
+        errs.append("%s 2안 무거운 눈꺼풀에 눈을 작게 하는 값이 %d개 겹친다(작은 눈 · 처진 눈꼬리 · 처진 · 졸린 눈 · 반쯤 감긴 인상 — %d개까지)" % (wh, lids_stack(f2), LIDS_MAX))
     if people in NO_FRECKLES and f2.get("mark") in ("freckles", "sun_kissed"):
         errs.append("%s 2안 동양 쪽(%s) 사람에 주근깨 · 해 탄 볼" % (wh, people))
     return errs
@@ -390,6 +406,9 @@ def check(doc):
                 hit = banned_in(t, ban)
                 if hit:
                     errs.append("%s 글에 그 세계 금지 낱말 %s" % (wh, hit))
+            for n, mv in enumerate(variants(body), 1):
+                if mv["face"].get("face_shape") in NO_FACE:
+                    errs.append("%s %d안 얼굴형 %s 는 이 공방에서 안 쓴다(NO_FACE — 2026-12-01) — python -I -X utf8 tools/city-design.py reshape" % (wh, n, mv["face"]["face_shape"]))
             errs.extend(alt_errors(wh, w, body, people))
             errs.extend(hair_errors(wh, body))
             errs.extend(detail_errors(wh, w, body, ban))
@@ -542,13 +561,13 @@ def people_of(doc):
 # 다듬은 뒤 검사기(check)가 걸리거나 다섯 얼굴 칸 조합이 다른 사람과 같아지면 그 한 칸은 되돌린다.
 REFINE = {   # 칸: {옛 값: [(새 값, 몫 %)]} — 도시 어휘(game 표)에 있는 옛 값만
     "eyes": {"narrow_upturned": [("fox", 50)], "round_large": [("doe", 60)], "almond_wide": [("double_lid", 40)], "droopy_soft": [("sleepy", 35)]},
-    "face_shape": {"round": [("baby_face", 50)]},
+    # face_shape round → baby_face(50%) 는 2026-12-01 뺐다(NO_FACE — 그때 바뀐 1안은 reshape 가 다시 골랐다)
     "brows": {"straight_thick": [("straight_short", 35)], "angled_sharp": [("thick_arched", 35)], "arched_thin": [("faint", 30)], "soft_round": [("faint", 20)]},
     "nose": {"small_button": [("snub", 50)], "straight_narrow": [("pointed_tip", 40)]},
     "lips": {"heart_full": [("m_lip", 40)], "small_bow": [("m_lip", 25), ("cat_mouth", 20)], "thin_long": [("downturned", 30)], "wide_smile": [("cat_mouth", 35)]},
     "mark": {"bare": [("sun_kissed", 30)], "blush": [("sun_kissed", 30)], "mole_eye": [("mole_cheek", 30)]},
 }
-# 광대 — 얼굴형 글에 이미 볼 · 광대가 있는 것(round · baby_face · diamond · inverted_triangle · angular)은 더하지 않는다
+# 광대 — 얼굴형 글에 이미 볼 · 광대가 있는 것(round · diamond · inverted_triangle · angular)은 더하지 않는다
 CHEEK_OF = {"heart": ["high"], "v_line": ["lean"], "long": ["lean", "high"], "square_soft": ["high"], "oval": ["high", "full", "lean"]}
 SOFT_IMP = {"cute", "innocent", "cheerful", "soft", "shy", "coquettish", "boyish", "dreamy", "wistful"}
 SHARP_IMP = {"sharp", "fierce", "icy", "cool", "stoic", "haughty", "femme_fatale", "rugged", "regal"}
@@ -620,7 +639,7 @@ def reface():
             f["eye_spacing"] = "wide" if imp in SOFT_IMP else "close" if imp in SHARP_IMP else ["close", "wide"][hkey(k + "|sp2") % 2]
         if hkey(k + "|dt") % 100 < 55:
             det = "aegyo_sal" if imp in SOFT_IMP else "heavy_lids" if imp in LIDS_IMP else "long_lashes"
-            if det == "heavy_lids" and f.get("eyes") in ("doe", "round_large", "sleepy"):   # 큰 눈 · 반쯤 감긴 눈에 무거운 눈꺼풀은 겹친다
+            if det == "heavy_lids" and (f.get("eyes") in ("doe", "round_large", "sleepy") or lids_stack(f) > LIDS_MAX):   # 큰 눈 · 반쯤 감긴 눈 · 눈 작게 하는 값 여럿에 무거운 눈꺼풀은 겹친다
                 det = "long_lashes"
             f["eye_detail"] = det
         for a in ("cheeks", "eye_spacing", "eye_detail"):
@@ -660,7 +679,8 @@ COLOR_KO = ((r"pink|peach|rose|cherry", "분홍"), (r"violet|purple|lilac|lavend
             (r"orange|terracotta|rust", "주황"), (r"black|jet|ink|soot", "검은"), (r"grey|gray|steel|iron|lead|stone", "잿빛"),
             (r"white|silver|platinum|pearl|salt|ice|prism|clear", "은빛"), (r"brown|chestnut|cedar|bronze|caramel", "갈색"), (r"gold|blonde|yellow|honey|brass|cream", "금빛"))
 SKIN_ORDER = ("porcelain", "fair", "warm_beige", "olive", "golden_tan", "bronze", "deep_brown")
-SOFT_FACE = ("round", "baby_face", "heart", "oval")
+SOFT_FACE = ("round", "heart", "oval")   # 부드러운 얼굴형(baby_face 는 2026-12-01 뺐다 — NO_FACE) — reshape 가 먼저 고른다, 다음은 SOFT_FACE2
+SOFT_FACE2 = ("square_soft",)
 
 
 def vocab():
@@ -716,7 +736,7 @@ def _alt_one(doc, V, key, w, body, ppl, salt):
     sil["hair_color"] = choose("hcol", [k for k in en["hair_color"] if k != s1.get("hair_color") and k not in taken("silhouette", "hair_color") and ok_text("hair_color", k)])
     sil["bangs"] = choose("bangs", [k for k in fd["bangs"] if k != s1.get("bangs")])
     face = {}
-    face["face_shape"] = choose("shape", [k for k in en["face_shape"] if k != f1.get("face_shape") and k not in taken("face", "face_shape")])
+    face["face_shape"] = choose("shape", [k for k in en["face_shape"] if k not in NO_FACE and k != f1.get("face_shape") and k not in taken("face", "face_shape")])
     for axis in ("eyes", "brows", "nose", "lips", "eye_color"):
         face[axis] = choose(axis, [k for k in en[axis] if k != f1.get(axis) and ok_text(axis, k)], prefer=lambda k, a=axis: k not in taken("face", a))
     face["impression"] = choose("imp", [k for k in fd["impression"] if k != f1.get("impression")])
@@ -745,10 +765,11 @@ def _alt_one(doc, V, key, w, body, ppl, salt):
     sp = "wide" if imp in SOFT_IMP else "close" if imp in SHARP_IMP else ["close", "wide"][H("sp2") % 2]
     face["eye_spacing"] = sp if sp != f1.get("eye_spacing") and (f1.get("eye_spacing") or H("sp") % 100 < 40) else ""
     det = "aegyo_sal" if imp in SOFT_IMP else "heavy_lids" if imp in LIDS_IMP else "long_lashes"
-    if det == "heavy_lids" and ey in ("doe", "round_large", "sleepy"):
+    no_lids = ey in ("doe", "round_large", "sleepy") or lids_stack(face) > LIDS_MAX   # 큰 눈 · 반쯤 감긴 눈 · 눈 작게 하는 값 여럿(2026-12-01)
+    if det == "heavy_lids" and no_lids:
         det = "long_lashes"
     if det == f1.get("eye_detail"):
-        alt_d = [d for d in ("long_lashes", "aegyo_sal", "heavy_lids") if d != det and not (d == "heavy_lids" and ey in ("doe", "round_large", "sleepy"))]
+        alt_d = [d for d in ("long_lashes", "aegyo_sal", "heavy_lids") if d != det and not (d == "heavy_lids" and no_lids)]
         det = alt_d[H("dt2") % len(alt_d)]
     face["eye_detail"] = det if (f1.get("eye_detail") or H("dt") % 100 < 55) else ""
     for k in ALT_CLEAR:   # 1안도 비웠고 2안도 비면 적지 않는다
@@ -920,6 +941,110 @@ def alt_make(only_key=None, only_world=None, redo=False):
     print("우리 2안%s — 새로 %d명%s%s" % (" 다시 짓기" if redo else "", len(made), (" · 이미 있음 %d명" % len(kept)) if kept else "", (" · 고른 안이 2라 건너뜀 %d명: %s" % (len(picked), ", ".join(picked))) if picked else " · 고른 안(look.pick) 있는 사람 없음"))
     for m in made:
         print("  " + m)
+
+
+RESHAPE_DATE = "2026-12-01"
+
+
+def reshape():
+    """아기 얼굴형 빼기(2026-12-01 사용자 「아기얼굴형은 도시랑 삼국지에선 빼자. 화풍이 반실사쪽인데 너무 이상하게 나온다.」).
+    ① 어느 안이든 얼굴형이 NO_FACE 인 사람 — 1안 · 2안 모두, 그림이 있어도(통째로 빼자 했다 — 1안 잠금은 이 칸 하나만 푼다) — 의 얼굴형을 다시 고른다:
+       같은 세계 다른 안 · 다른 세계 두 안과 다르고(DIFFER) 광대(CHEEK_OF)와 맞는 것 가운데 부드러운 것(SOFT_FACE → SOFT_FACE2 → 나머지) 먼저, 같은 무리 안은 카드 · 세계 열쇠 해시.
+       검사기(check)가 걸리면 다음 값, 세계 그림 지시문이 WORD_CAP 에 닿아도 다음 값.
+    ② 기본 화풍 새 판에 그림 없는 사람의 2안 무거운 눈꺼풀(heavy_lids)이 눈 작게 하는 값과 LIDS_MAX 넘게 겹치면 지운다(1안에 눈매 디테일이 있으면 빈 글 '')"""
+    doc = load()
+    V = vocab()
+    shapes = sorted(k for k in V["en"]["face_shape"] if k not in NO_FACE)
+    tier = lambda k: 0 if k in SOFT_FACE else 1 if k in SOFT_FACE2 else 2
+    rest = lambda: [e for e in check(doc)[0] if "NO_FACE" not in e and "무거운 눈꺼풀에 눈을 작게" not in e]
+    assert not rest(), "검사기가 먼저 통과해야 한다(NO_FACE · 눈꺼풀 겹침 빼고):\n" + "\n".join(rest()[:5])
+    cards = {}
+    for c in doc["cities"]:
+        for card in [c] + (c.get("landmarks") or []):
+            cards[c["key"] if card is c else c["key"] + "-" + card["key"]] = card
+    done, cnt = [], {}
+    for key, w, body, ppl in people_of(doc):
+        lk = body["look"]
+        for n in (1, 2):
+            if n == 2 and not isinstance(lk.get("alt"), dict):
+                continue
+            if merged(body, n)["face"].get("face_shape") not in NO_FACE:
+                continue
+            box = lk["face"] if n == 1 else lk["alt"]["face"]
+            old = box["face_shape"]
+            mine = [v["face"].get("face_shape") for i, v in enumerate(variants(body), 1) if i != n]
+            taken = {v["face"].get("face_shape") for ow, ob in (cards[key].get("worlds") or {}).items() if ow != w for v in variants(ob)}
+            cand = [k for k in shapes if k not in mine and k not in taken]
+            h = hkey("%s|%s|%d|reshape" % (key, w, n))
+            cand.sort(key=lambda k: (tier(k), (shapes.index(k) - h) % len(shapes)))
+            got = None
+            for k in cand:
+                box["face_shape"] = k
+                ck = merged(body, n)["face"].get("cheeks")
+                if ck and ck not in CHEEK_OF.get(k, ()):
+                    continue
+                if rest() or over_cap(doc, [(key, w)], n):
+                    continue
+                got = k
+                break
+            extra = ""
+            if not got:   # 얼굴형만으로는 안 될 때(랜드마크 얼굴 칸 셋 이상 다름 등) — 그 안의 눈썹 · 코 · 입 가운데 한 칸도 다시(1안과 다르게 · 금지 낱말 없이 · 해시 차례)
+                ban = sum(((((doc.get("vocab") or {}).get("markers") or {}).get(w) or {}).get(x) or [] for x in ("banned_en", "casual_banned_en")), [])
+                f1 = merged(body, 1)["face"]
+                for k in cand:
+                    box["face_shape"] = k
+                    for axis in ("brows", "nose", "lips"):
+                        was = box.get(axis)
+                        vals = [v for v in sorted(V["en"][axis]) if v != merged(body, n)["face"].get(axis) and (n == 1 or v != f1.get(axis))
+                                and not banned_in(V["en"][axis][v], ban) and not (axis == "lips" and v == "wide_smile")]
+                        vals.sort(key=lambda v: hkey("%s|%s|%d|reshape|%s|%s" % (key, w, n, axis, v)))
+                        for v in vals:
+                            box[axis] = v
+                            if not rest() and not over_cap(doc, [(key, w)], n):
+                                got, extra = k, ", %s %s→%s" % (axis, was or merged(body, 3 - n)["face"].get(axis), v)
+                                break
+                        if got:
+                            break
+                        if was is None:
+                            box.pop(axis, None)
+                        else:
+                            box[axis] = was
+                    if got:
+                        break
+            if not got:
+                box["face_shape"] = old
+                raise SystemExit("%s %s %d안 — 규칙을 다 지키는 얼굴형이 없다(후보 %s)" % (key, w, n, " · ".join(cand) or "없음"))
+            note = " · %s 아기 얼굴형 빼기 — face_shape %s→%s%s" % (RESHAPE_DATE, old, got, extra)
+            if n == 1:
+                lk["why"] = (lk.get("why") or "") + note
+            else:
+                lk["alt"]["why"] = (lk["alt"].get("why") or "") + note
+            done.append((key, w, n, got + extra))
+            cnt[(n, got)] = cnt.get((n, got), 0) + 1
+    drawn = drawn_set()
+    lids = []
+    for key, w, body, ppl in people_of(doc):
+        a = body["look"].get("alt")
+        if (key, w) in drawn or not isinstance(a, dict) or a["face"].get("eye_detail") != "heavy_lids":
+            continue
+        f2 = merged(body, 2)["face"]
+        if lids_stack(f2) <= LIDS_MAX:
+            continue
+        if body["look"]["face"].get("eye_detail"):
+            a["face"]["eye_detail"] = ""
+        else:
+            del a["face"]["eye_detail"]
+        a["why"] = (a.get("why") or "") + " · %s 무거운 눈꺼풀 지움 — 눈 작게 하는 값 %d개와 겹침" % (RESHAPE_DATE, lids_stack(f2))
+        lids.append((key, w))
+    errs = check(doc)[0]
+    assert not errs, "다시 고른 뒤 검사기가 걸린다:\n" + "\n".join(errs)
+    with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+        fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    print("아기 얼굴형 빼기 — 1안 %d명 · 2안 %d명 · %s" % (sum(1 for x in done if x[2] == 1), sum(1 for x in done if x[2] == 2),
+          " ".join("%d안 %s %d" % (n, k, v) for (n, k), v in sorted(cnt.items()))))
+    for key, w, n, k in done:
+        print("  %s %s %d안 → %s%s" % (key, w, n, k, " (새 판에 그림 있음)" if (key, w) in drawn else ""))
+    print("무거운 눈꺼풀 지움 — 2안 %d명: %s" % (len(lids), ", ".join("%s %s" % x for x in lids)))
 
 
 DETAIL_DATE = "2026-11-29"
@@ -1119,6 +1244,9 @@ def load():
 def main(argv):
     if len(argv) >= 2 and argv[1] == "reface":
         reface()
+        return 0
+    if len(argv) >= 2 and argv[1] == "reshape":
+        reshape()
         return 0
     if len(argv) >= 2 and argv[1] == "alt":
         pos = [a for a in argv[2:] if not a.startswith("--")]

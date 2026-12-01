@@ -7,6 +7,13 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-01 · claude · 아기 얼굴형 빼기
+- tools/city-design.py — 사용자 「아기얼굴형은 도시랑 삼국지에선 빼자. 화풍이 반실사쪽인데 너무 이상하게 나온다.」. `NO_FACE`(baby_face) — 2안 고르는 목록 · `REFINE`(round→baby_face) · `SOFT_FACE` 에서 빼고 `check` 가 1안 · 2안 어디든 거른다. 새 명령 `reshape`(얼굴형 다시 고르기 — 같은 세계 다른 안 · 다른 세계 두 안과 다르게, 부드러운 것 먼저, check · 낱말 상한 통과까지). 무거운 눈꺼풀 겹침 규칙 `lids_stack` · `LIDS_MAX`(작은 눈 · 처진 눈꼬리 · 처진 · 졸린 눈 · languid · provocative 가 둘 이상이면 heavy_lids 안 줌 — 2안 check · alt · reface)
+- data/city-design.json — `reshape`: 아기 얼굴형 1안 5명(oval 2 · square_soft 2 · long 1) · 2안 72명(long 17 · oval 12 · square_soft 12 · heart 11 · round 11 · diamond 9 — 새 판에서 그린 2안 6명 포함: 서울 스팀펑크 · 도쿄 사이버펑크 · 파리 사이버펑크 · 런던 스팀펑크 · 뉴욕 판타지 · 이스탄불 판타지), 얼굴형만으로 랜드마크 얼굴 규칙이 안 맞던 셋은 한 칸 더(창덕궁 사이버펑크 코 · 자유의 여신상 스팀펑크 눈썹 · 카이로 타워 사이버펑크 눈썹). 새 판에 그림 없는 2안 14명의 겹친 무거운 눈꺼풀을 지움(카이로 스팀펑크 2안 포함). 그 밖은 글자 그대로(prompt-snapshot diff — 세계 그림 1안 5명 · 2안 82명, GPT 주문은 목록이 바뀌어 모두, 일상컷 · 전경 0)
+- lib/prompt-city.js — GPT 칸 채우기 얼굴형 목록에서 baby_face 를 뺌(`FACE_NO.face_shape` — core 어휘엔 남음), prompt.html `?v=nobaby`
+- tests/city-design.py · tests/prompt-city.cjs — 아기 얼굴형 1안 · 2안 · 눈꺼풀 겹침이 걸리는지, GPT 주문에 아기 얼굴형 글 없음. `ALT_CARD` 는 고른 안이 없는 카드로(등록 워크플로가 서울 스팀펑크 2안을 골라 서울이면 「1안 = 기본」 단언이 이미 깨져 있었다)
+- AGENTS.md · IMAGE_RULES.md · .claude/skills/design-expand/SKILL.md — 아기 얼굴형 없음 한 줄
+
 ## 2026-12-01 · gpt · 이스탄불 판타지 새 판 4번 선택
 - docs/runs/2026-12-01-istanbul-fantasy.md — 새 판 결과 13장과 구판 보존, 최신 원격 참조 정정, 정사각 원본 축소 처리와 다음 선택 시트 6장 지시를 기록했다.
 

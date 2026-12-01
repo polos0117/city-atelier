@@ -116,6 +116,10 @@ cases = {
     "2안 눈 크기 부딪침": lambda d: hw(d, "fantasy")["look"]["alt"]["face"].update(eyes="fox", eye_size="large"),
     "2안 광대가 얼굴형에 안 맞음": lambda d: hw(d, "fantasy")["look"]["alt"]["face"].update(face_shape="round", cheeks="lean"),
     "2안 화면 짧은 말 없음": lambda d: hw(d, "fantasy")["card_ko"].pop("look_alt"),
+    # 아기 얼굴형 빼기(2026-12-01 — NO_FACE) · 무거운 눈꺼풀에 눈 작게 하는 값 여럿(LIDS_MAX)
+    "1안 얼굴형 baby_face": lambda d: lm(d, "fantasy")["look"]["face"].__setitem__("face_shape", "baby_face"),
+    "2안 얼굴형 baby_face": lambda d: hw(d, "fantasy")["look"]["alt"]["face"].__setitem__("face_shape", "baby_face"),
+    "2안 무거운 눈꺼풀 겹침": lambda d: hw(d, "fantasy")["look"]["alt"]["face"].update(eyes="droopy_soft", eye_size="small", eye_tilt="down", eye_detail="heavy_lids", impression="languid"),
     "동양 쪽 2안에 해 탄 볼": lambda d: bk(d, "fantasy")["look"]["alt"]["face"].__setitem__("mark", "sun_kissed"),
     "2안 얼굴 다섯 칸 조합이 남과 같음": lambda d: hw(d, "fantasy")["look"]["alt"]["face"].update({k: sw(d, "fantasy")["look"]["face"][k] for k in cd.FACE_KEYS}),
     "2안 없이 고른 안 2": lambda d: (sw(d, "fantasy")["look"].pop("alt"), sw(d, "fantasy").pop("sil_alt"), sw(d, "fantasy")["card_ko"].pop("look_alt"), sw(d, "fantasy")["look"].__setitem__("pick", {"fantasy": 2})),   # 2026-11-29 부터 서울도 2안이 있다 — 사본에서 2안을 빼고
@@ -192,4 +196,6 @@ assert all(isinstance(b.get("outfit_detail_alt"), list) for _, _, b, _ in cd.peo
 assert not [(k, w) for k, w, b, _ in cd.people_of(doc) if (k, w) in _drawn and "outfit_detail" in b], "그린 사람 1안에 의상 디테일이 없다"
 assert all("outfit_detail" in b for k, w, b, _ in cd.people_of(doc) if (k, w) not in _drawn), "그림 없는 사람 1안 의상 디테일"
 assert {"high_ponytail", "french_braid"} <= _lf and not {"braided_pigtails", "wavy_bob", "bob_tails", "blunt_long"} & _lf and cd.hair_opts({"hair": "side_shaved_braid", "bangs": "none"})[1] == ("off_center", "deep_side"), "core v11 헤어스타일 길이 · 가르마"
+assert not [(k, w) for k, w, b, _ in cd.people_of(doc) for v in cd.variants(b) if v["face"].get("face_shape") in cd.NO_FACE] and "baby_face" not in cd.SOFT_FACE, "아기 얼굴형 없음(2026-12-01)"
+assert cd.lids_stack({"eye_size": "small", "eye_tilt": "down", "eyes": "droopy_soft", "impression": "languid"}) == 4 and cd.lids_stack({"eyes": "fox"}) == 0, "lids_stack"
 print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림" % len(cases))

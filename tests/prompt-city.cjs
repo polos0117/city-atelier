@@ -259,7 +259,7 @@ assert(rec.atelier === 'city' && rec.styleUndecided === false && rec.file === 's
 /* GPT 설계 주문 — 칸 채우기(2026-11-20 삼국지에서 옮김): 주문 = 안내 + 우리 설계 지시문(칸 표시), 원소 말 없음 · 칸만 바꾼 글은 통과 · 칸 밖 · 두 장 같음은 걸림 */
 const FACE_TOK = ['IMPRESSION', 'SKIN TONE', 'FACE SHAPE', 'CHEEKS', 'EYE SHAPE', 'EYE SPACING', 'EYE DETAIL', 'EYE COLOUR', 'BROWS', 'NOSE', 'LIPS'];   /* 2026-11-29 B8 — 광대 · 눈 간격 · 눈매 디테일 */
 let nearN = 0;
-const ALT_CARD = P.cards(D).find(k => P.worldsOf(D, k).every(w => P.altOf(D, k, w)));   /* 우리 2안이 있는 카드 하나(2026-11-29) */
+const ALT_CARD = P.cards(D).find(k => P.worldsOf(D, k).every(w => P.altOf(D, k, w) && P.variantOf(D, k, w) === 1));   /* 우리 2안이 있고 고른 안(look.pick)이 없는 카드 하나(2026-11-29 · 2026-12-01 — 등록 워크플로가 서울 스팀펑크에 2안을 골라 적어 서울은 빠진다) */
 assert(ALT_CARD, '2안이 있는 카드');
 for (const card of ['seoul', 'seoul-haechi', ALT_CARD]) for (const w of D.vocab.worlds) {
   const f = P.buildWorldFree(D, S, card, w, {}), tpl = P.worldFillTemplate(D, S, card, w, {}), id = card + ' ' + w + ' 칸 채우기';
@@ -405,6 +405,7 @@ for (const w of T.WORLDS.map(x => x.key)) { const t = PC.build({ design: D, styl
   /* GPT 칸 — 목록 밖(우리 것) · 같은 부위 · 실루엣과 부딪침 · 두 설계 같음 */
   const k = ALT_CARD, w = 'fantasy', tpl = P.worldFillTemplate(D, S, k, w, {}), f = P.buildWorldFree(D, S, k, w, {});
   assert(tpl.includes('Costume details: [COSTUME DETAILS: …].') && f.includes('Must differ — costume details') && f.includes('SLEEVES — 1) '), 'GPT 주문 — 의상 디테일 칸 · 부위별 목록');
+  assert(T.VOCAB_EN.face_shape.baby_face && P.cards(D).every(kk => P.worldsOf(D, kk).every(ww => !P.buildWorldFree(D, S, kk, ww, {}).includes(T.VOCAB_EN.face_shape.baby_face))), 'GPT 주문 얼굴형 목록에 아기 얼굴형 없음(2026-12-01 — core 어휘엔 남음, FACE_NO)');
   const ours2 = P.variantBody(P.card(D, k).city.worlds[w], w, 2).outfit_detail.map(x => P.detailRow(w, x).en);
   const base = 'SUMMARY: x\n' + tpl.replace(/\[[A-Z ]+: …\]/g, 'x').replace('Design idea: …', 'Design idea: y.'), msg = T.WORLD_FREE.msg;
   const withD = d => base.replace('Costume details: x.', 'Costume details: ' + d + '.');
