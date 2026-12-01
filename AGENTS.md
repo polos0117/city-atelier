@@ -19,12 +19,12 @@
 
 | 화면 | 파일 | 무엇 |
 |---|---|---|
-| 첫 화면 | `index.html` · `lib/globe.js` · `lib/globe-math.js` · `lib/city-view.js` · `lib/dex-view.js` | 도시 극장(막 · 조명 · 세계 고르개 · 도구 단추 · 아래 탭 둘). 지구본 탭 = 회전 무대 위 SVG 지구본(끌어 돌림 — Blender glb 가 오면 three.js, `docs/PORT_NOTES.md` 끝) + 전광판(앞 · 뒤 · 「세 사람 무대로」). 도시 무대 = 세 세계 세 사람(글은 설계표 `card_ko` · 직업표) — 그 세계 전경이 있으면 그 위에 작은 지도(랜드마크 좌표) · 카드 띠(2026-11-24), 한 장. 전체 도감(`?tab=dex`) = 도시마다 표 한 장(색 띠 · 세계 세 칸 · 일상컷 수 · 「그림 없음」 → 생성기 · 「설계 전」 · 새 그림 점 — 오늘 · 어제 등록분, 그 도시를 열면 꺼짐, 도구 상자 「새 그림 모두 확인」) |
+| 첫 화면 | `index.html` · `lib/globe.js` · `lib/globe-math.js` · `lib/city-view.js` · `lib/dex-view.js` | 도시 극장(막 · 조명 · 세계 고르개 · 도구 단추 · 아래 탭 둘). 지구본 탭 = 회전 무대 위 SVG 지구본(끌어 돌림 — Blender glb 가 오면 three.js, `docs/PORT_NOTES.md` 끝) + 전광판(앞 · 뒤 · 「세 사람 무대로」). 도시 무대 = 세 세계 세 사람(글은 설계표 `card_ko` · 직업표) — 그 세계 전경이 있으면 그 위에 작은 지도(랜드마크 좌표) · 카드 띠(2026-11-24), 한 장. 전체 도감(`?tab=dex`) = 도시마다 표 한 장(색 띠 · 세계 세 칸 · 일상컷 수 · 「그림 없음」 → 생성기 · 「설계 전」 · 새 그림 점 — 오늘 · 어제 등록분, 그 도시를 열면 꺼짐, 도구 상자 「새 그림 모두 확인」 · 랜드마크 줄 — 도시마다 접기 「랜드마크 n · 그림 p」 + 머리 보기 고르개 도시만 · 랜드마크 펼치기 · 랜드마크만(주소 `lm`, 2026-12-01)) |
 | 공간 | `lib/room.css` · `lib/workspace-theme.js` | 공간 여섯 = 세계 셋 × 객석 불 끔/켬. 세계는 주소 · 고르개를 따라 저절로, 밝기는 도구 상자(`city_room_v1`). 변수는 `room.css` 한 곳 |
 | 도구 상자 | `lib/toolbox.js` · `lib/toolbox.css` | 「도구」 단추(공방은 머리 오른쪽 위) → 화풍 · 프롬프트 · 즐겨찾기 · 설정(객석 불 · 밀도 · 움직임) · 패치 기록. 도구 화면의 머리는 가는 막대 `ToolBar` |
 | 화풍 비교 | `styles.html` · `data/style-compare.json` · `tools/style-compare.py` | 같은 카드를 화풍별로 — 서울 묶음은 Task 11 |
 | 프롬프트 | `prompt.html` · `lib/studio.js` · `lib/prompt-spec.js` · `lib/prompt-city.js` · `lib/casual-tree*.js` | 생성기. 도시 › 갈래 › 단계(Task 3). 세계 그림은 도시 꼴(`PromptCity.build` — 도시 motif + 세계 표지, 금지 낱말은 5칸 Avoid 줄만). 일상컷은 그 세계의 그 도시의 하루(Task 4 — 생활 장면표 `data/city-life.json` · 세계 소품 사전 `data/world-props.json`, 계획기 `tools/casual-plan.cjs`). 본보기 지시문 `docs/samples/seoul-world-prompts.md` · `docs/samples/seoul-casual-prompts.md` |
-| 주소 | `lib/walk-core.js` | 순수 함수. `?tab=globe\|dex &city= &card= &pic= &w= &st= &view=` — 층 globe · dex · city · card(`DESIGN.md` 2절) |
+| 주소 | `lib/walk-core.js` | 순수 함수. `?tab=globe\|dex &city= &card= &pic= &w= &st= &view= &lm=` — 층 globe · dex · city · card(`DESIGN.md` 2절) |
 
 ## 지켜야 할 것
 
@@ -117,7 +117,7 @@ node tests/theme.cjs                 # 공간 여섯 · 세계 따라감 · 밝�
 node tests/globe-screen.cjs          # 지구본 탭 · 도시 무대 · 한 장(CDN 모듈은 처음 한 번 받아 ESM_DIR 옆 cdn-cache 에)
 node tests/vista-screen.cjs          # 도시 무대 전경(배경 · 작은 지도 · 카드 띠 · 흐름 · 움직임 줄이기)
 node tests/splash-screen.cjs         # 들어갈 때 로딩 화면(lib/splash.js — ESM_DIR 에 pixi.js@8.19.0 사본도): 처음 한 번 · 2초 안에 걷힘 · 건너뛰기 · 움직임 줄이기 · 전경 없음 · PixiJS 막힘 · 느린 그림 · 깊은 주소
-node tests/dex-screen.cjs            # 전체 도감(여섯 판 · 가짜 등록부로 그림 · 새 그림 점, 날짜는 ?today=)
+node tests/dex-screen.cjs            # 전체 도감(여섯 판 · 가짜 등록부로 그림 · 새 그림 점, 날짜는 ?today= · 랜드마크 줄 · 보기 셋 · 뒤로 그대로)
 node tests/screen.cjs                # 화풍 비교 · 생성기 도시 판 · 세계 그림 걸음 · 일상컷 걸음
 node tests/prompt-pack-screen.cjs    # 서울 세계 그림 셋 + 일상 열한 장 묶음(폰 344×882 · 일상 번호 고르개 1 ~ 11)
 # 파이썬 (python -I -X utf8)

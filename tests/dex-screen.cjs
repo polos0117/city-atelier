@@ -9,6 +9,7 @@ const assert = require('node:assert/strict'), fs = require('node:fs'), path = re
 const H = require('./lib/harness.cjs');
 const D = JSON.parse(fs.readFileSync(path.join(H.ROOT, 'data/city-design.json'), 'utf8')), S = JSON.parse(fs.readFileSync(path.join(H.ROOT, 'data/style.json'), 'utf8'));
 const WORLDS = ['fantasy', 'steampunk', 'cyberpunk'], READY = D.cities.filter(c => Object.keys(c.worlds || {}).length).map(c => c.key);
+const LMC = D.cities.filter(c => READY.includes(c.key) && (c.landmarks || []).length), LMN = LMC.reduce((s, c) => s + c.landmarks.length, 0);   /* 랜드마크가 있는 설계된 도시 · 랜드마크 수 */
 const TEXT = '.th-dex h2, .th-stats b, .th-stats span, .th-legend, .th-tk-cols span, .th-tk-name b, .th-tk-name small, .th-seat.is-empty, .th-count b, .th-count small, .th-new, .th-seat-n, .th-tab, .th-worlds button';
 const rgb = hex => 'rgb(' + hex.match(/[0-9a-f]{2}/gi).map(x => parseInt(x, 16)).join(', ') + ')';
 const smallTargets = p => p.$$eval('button, a, select', els => els.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && (r.width < 44 || r.height < 44); }).map(e => e.outerHTML.slice(0, 90)));
@@ -63,7 +64,9 @@ const newSeats = p => p.$$eval('.th-ticket .th-seat .th-new', es => es.map(e => 
         }
       }
       assert.deepEqual(READY, ['seoul', 'tokyo', 'beijing', 'paris', 'london', 'rome', 'newyork', 'istanbul', 'cairo', 'rio', 'busan', 'bangkok', 'barcelona', 'sydney', 'mexicocity', 'daejeon', 'venice', 'prague', 'dubai', 'hongkong', 'sanfrancisco', 'vienna', 'edinburgh', 'kyoto', 'capetown', 'moscow', 'buenosaires', 'havana', 'marrakech', 'reykjavik', 'taipei', 'lisbon', 'berlin', 'gyeongju', 'lasvegas', 'amsterdam', 'budapest', 'seville', 'hanoi', 'osaka', 'jaipur', 'neworleans', 'vancouver', 'cusco', 'honolulu'], '설계된 도시는 마흔다섯 곳 모두(암스테르담 · 부다페스트 · 세비야 · 하노이 · 오사카 · 자이푸르 · 뉴올리언스 · 밴쿠버 · 쿠스코 · 호놀룰루 2026-11-29 · 부에노스아이레스 · 아바나 · 마라케시 · 레이캬비크 · 타이베이 · 리스본 · 베를린 · 경주 · 라스베이거스 2026-11-27 · 빈 · 에든버러 · 교토 · 케이프타운 · 모스크바 2026-11-26 · 다섯 도시 2026-11-25 · 대전 2026-11-23 · 도쿄 · 뉴욕 2026-11-20 · 로마 · 파리 · 런던 · 베이징 · 이스탄불 · 카이로 · 리우데자네이루 2026-11-21)');
-      assert.deepEqual(await p.$$eval('.th-stats b', bs => bs.map(b => b.textContent.replace(/\s/g, ''))), [READY.length + '/45', '0/135', '0'], at + ' 위 머리');
+      assert.deepEqual(await p.$$eval('.th-stats b', bs => bs.map(b => b.textContent.replace(/\s/g, ''))), [READY.length + '/45', '0/135', '0/' + LMN * 3, '0'], at + ' 위 머리(랜드마크 그림 칸 더함 — 2026-12-01)');
+      assert.match(await p.textContent('.th-stats div:nth-child(3) span'), new RegExp('^랜드마크 ' + LMN + '곳'), at + ' 랜드마크 수');
+      assert.equal(await p.locator('.th-lm').count(), 0, at + ' 랜드마크 줄은 접혀 있다(도시만)');
       assert.equal(await p.locator('.th-new').count(), 1, at + ' 새 그림 점은 범례 하나뿐');
       assert.match(await p.getAttribute('.th-tk-cols span.is-cur', 'style'), new RegExp('--w-' + w + '\\)'), at + ' 고른 세계 머리 강조');
       assert.deepEqual(await smallTargets(p), [], at + ' 44px');
@@ -125,7 +128,7 @@ const newSeats = p => p.$$eval('.th-ticket .th-seat .th-new', es => es.map(e => 
       assert.deepEqual(opts.map(x => x.v), [ST, OLD], '고를 것 — 기본(새 판) · 그림 있는 옛 판');
       assert(/^기본 · 1장 · .*2판$/.test(opts[0].t) && /^3장 · /.test(opts[1].t) && !/[A-Z]{3,}/.test(opts.map(x => x.t).join()), '고르개 글 ' + JSON.stringify(opts));
       assert.deepEqual(await seatsOf(p), [G('fantasy', ST), '-', '-'], '새 판 칸만 — 옛 판 그림으로 채우지 않는다');
-      assert.deepEqual(await p.$$eval('.th-stats b', bs => bs.map(b => b.textContent.replace(/\s/g, ''))).then(x => x.slice(1)), ['1/135', '0'], '위 머리도 고른 화풍');
+      assert.deepEqual(await p.$$eval('.th-stats b', bs => bs.map(b => b.textContent.replace(/\s/g, ''))).then(x => x.slice(1)), ['1/135', '0/' + LMN * 3, '0'], '위 머리도 고른 화풍');
       assert.equal(await p.locator('.th-dex-style-empty').count(), 0, '새 판에 그림이 있으면 안내 없음');
       assert.deepEqual(await smallTargets(p), [], '고르개 44px'); assert(await H.noOverflow(p), '고르개 넘침 없음');
       await p.selectOption('.th-dex-style select', OLD);
@@ -156,7 +159,7 @@ const newSeats = p => p.$$eval('.th-ticket .th-seat .th-new', es => es.map(e => 
       WORLDS.forEach((w, i) => { assert.equal(seats[i].tag, 'BUTTON', w + ' 그림 칸'); assert(seats[i].img.endsWith('/thumb/' + F(w)), w + ' 작은 그림 ' + seats[i].img); });
       assert.deepEqual(seats.map(s => s.n), ['2', '', ''], '세계별 일상컷 수');
       assert.equal(await p.textContent('.th-ticket[data-city="seoul"] .th-count b'), '2', '서울 일상컷 수');
-      assert.deepEqual(await p.$$eval('.th-stats b', bs => bs.map(b => b.textContent.replace(/\s/g, ''))), [READY.length + '/45', '3/135', '2'], '위 머리 — 설계된 도시 · 그림 셋 · 일상컷 둘');
+      assert.deepEqual(await p.$$eval('.th-stats b', bs => bs.map(b => b.textContent.replace(/\s/g, ''))), [READY.length + '/45', '3/135', '0/' + LMN * 3, '2'], '위 머리 — 설계된 도시 · 그림 셋 · 랜드마크 그림 없음 · 일상컷 둘');
       assert.deepEqual(await newSeats(p), ['seoul:fantasy', 'seoul:steampunk'], '새 그림 점 — 오늘 · 어제만(사흘 전 사이버펑크는 아님)');
       assert.deepEqual(await smallTargets(p), [], '그림 칸 44px'); assert(await H.noOverflow(p), '그림 칸 넘침');
       for (const [txt, c] of await H.contrast(p, '.th-new, .th-seat-n, .th-count b')) assert(c >= 4.5, '새 점 대비 ' + c + ' — ' + txt);
@@ -188,6 +191,97 @@ const newSeats = p => p.$$eval('.th-ticket .th-seat .th-new', es => es.map(e => 
       assert.deepEqual(await newSeats(q), [], '이틀 지나면 새 그림 아님');
       assert.deepEqual(o.errors, [], '모두 확인 콘솔'); checks += 6; await o.ctx.close(); }
 
+    /* 전체 도감의 랜드마크(2026-12-01 — 사용자 「그 도시에 안들어가더라도 랜드마크 이미지를 볼 수 있는 도감방식」):
+       도시마다 접기 단추 「랜드마크 n · 그림 p」 · 펴면 랜드마크 줄(세 칸 — 그림 → 한 장 · 그림 없음 → 생성기 card=<도시>-<랜드마크> · 새 점 · 일상컷 수) ·
+       머리 보기 고르개 셋(도시만 · 랜드마크 펼치기 · 랜드마크만 — 주소 lm) · 한 장에 갔다 뒤로 와도 보기 · 펼친 도시 · 스크롤 그대로 · 세계 강조 · 화풍 · 44px · 넘침 0 */
+    { const YS = 'daejeon-yuseongspa', YF = YS + '_cyberpunk_' + ST + '_f.webp', OLD = 'kr_drawn_rim_dewy';
+      const L2 = JSON.parse(JSON.stringify(FAKE_LM)); L2.img[YS] = { byStyle: { [ST]: { byForm: { cyberpunk: { f: YF } } } } }; L2.img['seoul-gyeongbokgung'] = { byStyle: { [OLD]: { byForm: { steampunk: { f: 'seoul-gyeongbokgung_steampunk_' + OLD + '_f.webp' } } } } };
+      const fx2 = [{ url: /\/data\/img\.json/, body: JSON.stringify(L2), contentType: 'application/json' }];
+      const lmCards = p => p.$$eval('.th-lm', ls => ls.map(l => l.dataset.card));
+      const mode = p => p.$$eval('.th-lm-mode button', bs => bs.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.lm).join());
+      const q = () => p.evaluate(() => location.search);
+      const o = await open('/index.html?tab=dex&w=cyberpunk&today=' + DAY, { fulfill: fx2 }), p = o.page; await p.waitForSelector('.th-ticket');
+      // 도시만(기본) — 접기 단추는 랜드마크가 있는 도시에만, 「랜드마크 n · 그림 p」
+      assert.equal(await mode(p), 'city', '보기 기본 = 도시만');
+      assert.deepEqual(await p.$$eval('.th-lm-toggle', bs => bs.map(b => b.dataset.city)), LMC.map(c => c.key), '접기 단추 — 랜드마크가 있는 도시만');
+      assert.equal((await p.textContent('.th-lm-toggle[data-city="seoul"]')).replace(/^[\u25B8\u25BE]/, ''), '랜드마크 8 · 그림 1', '서울 — 여덟 곳 가운데 그림 있는 곳 하나(고른 화풍만 — 옛 판 경복궁은 안 센다)');
+      assert.equal((await p.textContent('.th-lm-toggle[data-city="daejeon"]')).replace(/^[\u25B8\u25BE]/, ''), '랜드마크 3 · 그림 1');
+      assert.deepEqual(await p.$$eval('.th-stats b', bs => bs.map(b => b.textContent.replace(/\s/g, ''))).then(x => x[2]), '2/' + LMN * 3, '위 머리 — 랜드마크 그림 둘(해치 · 유성온천)');
+      assert.equal(await p.locator('.th-lm').count(), 0, '처음엔 접힘');
+      // 도시 하나 펴기 — 그 도시 랜드마크 줄만, 주소 그대로
+      await p.tap('.th-lm-toggle[data-city="seoul"]');
+      assert.equal(await p.getAttribute('.th-lm-toggle[data-city="seoul"]', 'aria-expanded'), 'true', '서울 펼침');
+      assert.deepEqual(await lmCards(p), D.cities.find(c => c.key === 'seoul').landmarks.map(l => 'seoul-' + l.key), '서울 랜드마크 여덟 줄(설계표 차례)');
+      assert.equal(await q(), '?tab=dex&w=cyberpunk', '도시마다 접기는 주소를 안 바꾼다');
+      const hs = await p.$$eval('.th-lm[data-card="seoul-haechi"] .th-seat', ss => ss.map(s => ({ tag: s.tagName, href: s.getAttribute('href'), cur: s.classList.contains('is-cur'), n: (s.querySelector('.th-seat-n') || {}).textContent || '', img: (s.querySelector('img') || {}).src || '', dot: !!s.querySelector('.th-new'), lazy: (s.querySelector('img') || {}).loading })));
+      assert.equal(hs[0].tag, 'BUTTON'); assert(hs[0].img.endsWith('/thumb/' + HF + '.webp') && hs[0].lazy === 'lazy', '해치 판타지 작은 그림(늦게 읽기)'); assert.equal(hs[0].n, '2', '해치 판타지 일상컷 수'); assert(hs[0].dot, '해치 새 그림 점(오늘)');
+      assert.deepEqual(hs.slice(1).map(x => x.href), ['prompt.html?card=seoul-haechi&o=world&world=steampunk', 'prompt.html?card=seoul-haechi&o=world&world=cyberpunk'], '그림 없음 → 생성기(랜드마크 카드)');
+      assert.deepEqual(hs.map(x => x.cur), [false, false, true], '세계 고르개 강조도 랜드마크 칸에');
+      assert.equal((await p.$$eval('.th-lm[data-card="seoul-gyeongbokgung"] .th-seat', ss => ss.map(s => s.tagName))).join(), 'A,A,A', '옛 판 경복궁은 기본 화풍에선 그림 없음');
+      assert.equal(await p.textContent('.th-lm[data-card="seoul-haechi"] .th-count b'), '2', '해치 일상컷 수');
+      assert.deepEqual(await newSeats(p), ['seoul:fantasy', 'seoul:steampunk'], '도시 표 점은 도시 그림만(랜드마크 점은 랜드마크 줄에)');
+      assert.deepEqual(await smallTargets(p), [], '펼친 랜드마크 44px'); assert(await H.noOverflow(p), '펼친 랜드마크 넘침 0');
+      for (const [txt, c] of await H.contrast(p, '.th-lm-name, .th-lm-toggle, .th-lm .th-seat.is-empty, .th-lm .th-count b, .th-lm-mode button, .th-stats span')) assert(c >= 4.5, '랜드마크 대비 ' + c + ' — ' + txt);
+      await p.tap('.th-lm-toggle[data-city="seoul"]'); assert.equal(await p.locator('.th-lm').count(), 0, '다시 누르면 접힘');
+      // 대전 펴고 깊이 내려가 랜드마크 칸 → 한 장 → 뒤로: 펼친 도시 · 스크롤 그대로
+      await p.tap('.th-lm-toggle[data-city="daejeon"]'); await p.locator('.th-lm[data-card="' + YS + '"]').scrollIntoViewIfNeeded();
+      await p.evaluate(() => scrollBy(0, 37)); const y0 = await p.evaluate(() => scrollY); assert(y0 > 600, '깊은 자리 ' + y0);
+      await p.tap('.th-lm[data-card="' + YS + '"] .th-seat[data-world="cyberpunk"]'); await p.waitForSelector('.th-card');
+      assert.equal(await q(), '?tab=dex&city=daejeon&card=' + YS + '&pic=' + encodeURIComponent(YF) + '&w=cyberpunk', '랜드마크 칸 → 한 장(city=도시 · card=랜드마크)');
+      assert.match(await p.textContent('.th-card figcaption'), /대전 · 유성온천/, '한 장 = 그 랜드마크');
+      await p.tap('.th-back'); await p.waitForSelector('.th-ticket');
+      assert.equal(await q(), '?tab=dex&w=cyberpunk', '뒤로 — 도감');
+      assert.equal(await p.getAttribute('.th-lm-toggle[data-city="daejeon"]', 'aria-expanded'), 'true', '뒤로 와도 대전은 펼친 채');
+      assert.equal(await p.getAttribute('.th-lm-toggle[data-city="seoul"]', 'aria-expanded'), 'false', '서울은 접힌 채');
+      assert(Math.abs(await p.evaluate(() => scrollY) - y0) <= 2, '뒤로 와도 그 자리 ' + y0 + ' → ' + await p.evaluate(() => scrollY));
+      // 보기 고르개 — 랜드마크 펼치기: 모두 펴고(도시마다 펼침 기억은 비운다), 도시 하나 접기 · 주소 lm=open
+      await p.evaluate(() => scrollTo(0, 0)); await p.tap('.th-lm-mode [data-lm="open"]');
+      assert.equal(await q(), '?tab=dex&w=cyberpunk&lm=open', '펼치기 → 주소 lm=open'); assert.equal(await mode(p), 'open');
+      assert.equal(await p.locator('.th-lm').count(), LMN, '랜드마크 모두 ' + LMN);
+      assert.equal(await p.locator('.th-lm-toggle[aria-expanded="false"]').count(), 0, '접기 단추 모두 펼침');
+      assert.equal(await p.locator('.th-ticket').count(), D.cities.length, '도시 표도 그대로');
+      await p.tap('.th-lm-toggle[data-city="tokyo"]'); assert.equal(await p.locator('.th-lm').count(), LMN - 3, '펼치기에서도 도시 하나 접기');
+      assert.deepEqual(await smallTargets(p), [], '펼치기 44px'); assert(await H.noOverflow(p), '펼치기 넘침 0');
+      // 그 보기로 한 장 → 뒤로: 보기 · 접은 도쿄 그대로
+      await p.locator('.th-lm[data-card="seoul-haechi"]').scrollIntoViewIfNeeded(); const y1 = await p.evaluate(() => scrollY);
+      await p.tap('.th-lm[data-card="seoul-haechi"] .th-seat[data-world="fantasy"]'); await p.waitForSelector('.th-card');
+      assert.equal(await q(), '?tab=dex&city=seoul&card=seoul-haechi&pic=' + encodeURIComponent(HF + '.webp') + '&w=cyberpunk&lm=open', '한 장 주소에도 lm');
+      await p.goBack(); await p.waitForSelector('.th-ticket');
+      assert.equal(await q(), '?tab=dex&w=cyberpunk&lm=open'); assert.equal(await mode(p), 'open', '뒤로 — 펼치기 그대로');
+      assert.equal(await p.getAttribute('.th-lm-toggle[data-city="tokyo"]', 'aria-expanded'), 'false', '뒤로 — 접은 도쿄 그대로');
+      assert(Math.abs(await p.evaluate(() => scrollY) - y1) <= 2, '뒤로 — 스크롤 그대로');
+      assert.equal(await p.locator('.th-lm[data-card="seoul-haechi"] .th-new').count(), 0, '해치를 열었으니 새 점 꺼짐');
+      // 랜드마크만 — 도시 표 없이 도시 머리 아래 랜드마크 줄, 칸 머리 「랜드마크」
+      await p.tap('.th-lm-mode [data-lm="only"]');
+      assert.equal(await q(), '?tab=dex&w=cyberpunk&lm=only'); assert.equal(await mode(p), 'only');
+      assert.equal(await p.locator('.th-ticket').count(), 0, '랜드마크만 — 도시 표 없음');
+      assert.deepEqual(await p.$$eval('.th-lm-group', gs => gs.map(g => g.dataset.city)), LMC.map(c => c.key), '도시 머리 — 랜드마크가 있는 도시만(설계표 차례)');
+      assert.deepEqual(await lmCards(p), LMC.flatMap(c => c.landmarks.map(l => c.key + '-' + l.key)), '랜드마크 줄 모두(도시별로)');
+      assert.equal(await p.textContent('.th-tk-cols span:nth-child(2)'), '랜드마크', '칸 머리');
+      assert.equal(await p.textContent('.th-lm-group[data-city="seoul"] .th-lm-sum'), '랜드마크 8 · 그림 1');
+      assert.deepEqual(await smallTargets(p), [], '랜드마크만 44px'); assert(await H.noOverflow(p), '랜드마크만 넘침 0');
+      for (const [txt, c] of await H.contrast(p, '.th-lm-city b, .th-lm-city small, .th-lm-sum, .th-lm-name, .th-tk-cols span')) assert(c >= 4.5, '랜드마크만 대비 ' + c + ' — ' + txt);
+      await p.reload(); await p.waitForSelector('.th-lm-group'); assert.equal(await mode(p), 'only', '새로 고쳐도 랜드마크만');
+      await p.tap('.th-lm-group[data-city="daejeon"] .th-lm-city'); await p.waitForSelector('.th-role');
+      assert.equal(await q(), '?tab=dex&city=daejeon&w=cyberpunk&lm=only', '도시 머리 → 그 도시 무대');
+      await p.tap('.th-back'); await p.waitForSelector('.th-lm-group');
+      // 화풍 고르개도 랜드마크 줄에 — 옛 판이면 경복궁 스팀펑크가 그림
+      await p.selectOption('.th-dex-style select', OLD); await p.waitForFunction(o => new URLSearchParams(location.search).get('st') === o, OLD);
+      assert.deepEqual(await p.$$eval('.th-lm[data-card="seoul-gyeongbokgung"] .th-seat', ss => ss.map(s => s.tagName)), ['A', 'BUTTON', 'A'], '옛 판 — 경복궁 스팀펑크 그림');
+      assert.equal(await p.locator('.th-lm[data-card="seoul-haechi"] .th-seat.has-pic').count(), 0, '옛 판 — 해치(새 판 그림)는 그림 없음');
+      assert.equal(await q(), '?tab=dex&w=cyberpunk&st=' + OLD + '&lm=only', '화풍 · 보기 같이');
+      // 도시만으로 — 주소에서 lm 이 빠지고 펼친 도시 없음
+      await p.tap('.th-lm-mode [data-lm="city"]');
+      assert.equal(await q(), '?tab=dex&w=cyberpunk&st=' + OLD, '도시만 → 주소에서 lm 빠짐'); assert.equal(await p.locator('.th-lm').count(), 0, '도시만 — 모두 접힘(대전 펼침 기억은 보기를 바꿀 때 비운다)');
+      assert.deepEqual(o.errors, [], '랜드마크 콘솔'); checks += 52; await o.ctx.close();
+      /* 사진 — 폰 344 · PC 1280(기기 배율 2) */
+      if (process.env.SHOT_DIR) {
+        for (const [name, vp, url] of [['dex-lm-phone', H.COVER, '/index.html?tab=dex&w=fantasy&lm=open&today=' + DAY], ['dex-lm-desktop', H.WIDE, '/index.html?tab=dex&w=fantasy&lm=only&today=' + DAY]]) {
+          const s2 = await open(url, { viewport: vp, scale: 2, touch: vp === H.COVER, fulfill: fx2 }); await s2.page.waitForSelector('.th-lm'); await s2.page.evaluate(() => document.fonts.ready); await calm(s2.page);
+          await s2.page.screenshot({ path: path.join(process.env.SHOT_DIR, name + '.png'), fullPage: vp !== H.COVER }); await s2.ctx.close();
+        }
+      } }
+
     /* PC 1280 — 깨지지 않음 */
     { const o = await open('/index.html?tab=dex&w=fantasy&today=' + DAY, { viewport: H.WIDE, touch: false, fulfill: fake }), p = o.page; await p.waitForSelector('.th-seat.has-pic');
       assert.equal(await p.locator('.th-ticket').count(), D.cities.length); assert(await H.noOverflow(p), '1280 넘침');
@@ -202,5 +296,5 @@ const newSeats = p => p.$$eval('.th-ticket .th-seat .th-new', es => es.map(e => 
       assert(await p.$$eval('.th-tk-name b', bs => bs.every(b => b.scrollWidth <= b.clientWidth + 1)), '344 도시 이름이 잘리지 않음');
       await o.ctx.close(); checks += 1; }
   } finally { await br.close(); srv.close(); }
-  console.log('PASS 도감: 여섯 판(10줄 · 색 띠 · 세 칸 · 그림 없음 → 생성기 · 설계 전 · 머리 · 세계 강조 · 44px · 넘침 · 대비 · 콘솔) · 줄 누르기 · 가짜 등록부(그림 · 일상컷 · 새 점 · 열면 꺼짐 · 새로 고침 · 모두 확인 · 날짜) · 화풍 고르개(새 판 · 옛 판 · 빈 새 판) · 1280 — ' + checks + '가지');
+  console.log('PASS 도감: 여섯 판(10줄 · 색 띠 · 세 칸 · 그림 없음 → 생성기 · 설계 전 · 머리 · 세계 강조 · 44px · 넘침 · 대비 · 콘솔) · 줄 누르기 · 가짜 등록부(그림 · 일상컷 · 새 점 · 열면 꺼짐 · 새로 고침 · 모두 확인 · 날짜) · 화풍 고르개(새 판 · 옛 판 · 빈 새 판) · 랜드마크(접기 · 보기 셋 · 랜드마크 칸 → 한 장 · 뒤로 그대로 · 화풍 · 세계) · 1280 — ' + checks + '가지');
 })().catch(e => { console.error(e); process.exit(1); });

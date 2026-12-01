@@ -7,6 +7,16 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-01 · claude · 전체 도감 랜드마크
+- 사용자 「도시공방도 그 도시에 안들어가더라도 랜드마크 이미지를 볼 수 있는 도감방식이 있었으면 좋겠어.」
+- lib/dex-view.js — 도시 표 아래 접기 단추 「랜드마크 n · 그림 p」 → 랜드마크 줄(세 칸 — 그림 → 한 장 · 그림 없음 → 생성기 card=<도시>-<랜드마크> · 새 점 · 일상컷 수, 세계 강조 · 화풍 그대로). 머리 보기 고르개 도시만 · 랜드마크 펼치기 · 랜드마크만(도시 머리 아래 랜드마크 줄만). 위 머리에 「랜드마크 n곳 · 그림」. 도시마다 접고 편 것은 이 탭에 기억(city_dex_lm_v1)
+- lib/walk-core.js — 전역 열쇠 lm(open · only, 빈 값 = 도시만) — 차례는 view 뒤, 모르는 값은 비운다
+- index.html — lm 을 바꿔 쓰기(역사 안 늘림) · 들어가기 · 탭에 lm, 랜드마크 칸 → 한 장(city=도시 · card=랜드마크), 들어갈 때 스크롤 자리를 역사 칸에 적고 뒤로 오면 그 자리로. ?v= — words · room.css lm1, walk-core 10, dex-view lm1(prompt.html · styles.html 도)
+- lib/room.css — .th-lm-mode · .th-tkgroup · .th-lm-toggle · .th-lms · .th-lm · .th-lm-group · .th-lm-head, 위 머리 넷(420px 이하 2 × 2)
+- lib/words.js — dex.stat.lm · dex.col.lm · dex.lm.*
+- tests/dex-screen.cjs · tests/walk-core.cjs — 접기 · 보기 셋 · 랜드마크 칸 → 한 장 주소 · 뒤로 와도 보기 · 펼친 도시 · 스크롤 · 화풍 · 세계 · 44px · 넘침 / lm 읽기 · 검증 · 부모
+- DESIGN.md(2절 주소 lm · 5절 랜드마크 · 9절) · AGENTS.md — 줄
+
 ## 2026-11-30 · claude · core v12 — 길고 가는 눈은 뜬 눈으로
 - 사용자 「이거봐봐 완전 못생겼잖아」(GPT 세션 베이징 사이버펑크 · 제갈량 메카 1안 — 긴 홑꺼풀 눈이 실눈 · 눈 감은 웃음으로) → 「응 고쳐서 다시 그리는데 gpt 세션에서도 그려봐야겠어」
 - lib/prompt-spec.js · lib/look-spec.js — style-atelier core v12 블록(core/sync.cjs): 눈 monolid_long · fox · phoenix 에 「fully open … not squinting」, half_smile 에 「eyes open」, 인상 decadent 의 heavy-lidded → 뜬 눈

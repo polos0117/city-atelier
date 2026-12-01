@@ -8,7 +8,8 @@
 <title>도시 공방</title>
 <!-- 도시 극장(시안 B, DESIGN.md). 막 · 조명 · 세계 고르개(위) · 도구 단추(오른쪽 위) · 아래 탭 둘(지구본 · 전체 도감).
      층: 지구본(첫 화면 — 회전 무대 위 지구본 lib/globe.js + 전광판) · 도시 무대 · 한 장(lib/city-view.js, Task 8) · 전체 도감(lib/dex-view.js, Task 9 — 도시마다 표 한 장, 새 그림 점).
-     공간 여섯(세계 × 객석 불)은 lib/workspace-theme.js + lib/room.css. 주소는 lib/walk-core.js 꼴(?tab=globe|dex &city= &card= &pic= &w=).
+     공간 여섯(세계 × 객석 불)은 lib/workspace-theme.js + lib/room.css. 주소는 lib/walk-core.js 꼴(?tab=globe|dex &city= &card= &pic= &w= &st= &lm=).
+     들어갈 때 지금 자리(scrollY)를 그 역사 칸에 적어 두고, 뒤로 오면 그 자리로(도감 깊은 곳에서 한 장에 갔다 와도 그 줄 — 2026-12-01).
      세계를 바꾸면 주소의 w 를 바꿔 쓰고(역사 안 늘림) 막이 한 번 내려온다(움직임 켬일 때만). 탭 · 도시 · 한 장 들어가기는 역사 한 칸.
      importmap 'three' — 모형(glb)이 있을 때만 lib/globe.js 가 three.js 를 부른다(GLTFLoader 가 'three' 를 찾는다). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,13 +18,13 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap"></noscript>
 <link rel="stylesheet" href="lib/workspace.css?v=5">
 <script src="lib/workspace-theme.js?v=4"></script>
-<script src="lib/words.js?v=worldx"></script>
+<script src="lib/words.js?v=lm1"></script>
 <script src="lib/favorites.js?v=3"></script>
 <script src="lib/patch.js?v=1"></script>
-<script src="lib/walk-core.js?v=9"></script>
+<script src="lib/walk-core.js?v=10"></script>
 <script src="lib/img.js?v=13"></script>
 <script src="lib/globe-math.js?v=1"></script>
-<link rel="stylesheet" href="lib/room.css?v=redraw">
+<link rel="stylesheet" href="lib/room.css?v=lm1">
 <link rel="stylesheet" href="lib/toolbox.css?v=4">
 <link rel="stylesheet" href="lib/splash.css?v=1">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
@@ -32,13 +33,13 @@
 <div id="app"></div>
 <script type="module">
 import {h,render} from 'https://esm.sh/preact@10.24.3';
-import {useState,useEffect,useRef,useMemo} from 'https://esm.sh/preact@10.24.3/hooks';
+import {useState,useEffect,useLayoutEffect,useRef,useMemo} from 'https://esm.sh/preact@10.24.3/hooks';
 import {Toolbox} from './lib/toolbox.js?v=7';
 import {mountGlobe} from './lib/globe.js?v=1';
 import {CityStage,CardView,ready,latlon,known,landmarksOf,vistaOf} from './lib/city-view.js?v=redraw';
 import {enterWithSplash,clause} from './lib/splash.js?v=1';
 import {loadPixi} from './lib/pixi.js?v=1';
-import {DexView,worldFiles,freshFiles} from './lib/dex-view.js?v=redraw';
+import {DexView,worldFiles,freshFiles} from './lib/dex-view.js?v=lm1';
 const W = window.W, A = window.AtelierAppearance, R = window.AtelierWalk, GM = window.GlobeMath, IMG = window.AtelierImg;
 const here = () => R.readRoute(location.search);
 const remember = () => { try { sessionStorage.setItem('city_walk_last', location.search); } catch (e) {} };
@@ -67,10 +68,15 @@ function Theater() {
   const [route, setRoute] = useState(here), [look, setLook] = useState(() => A.get()), [drop, setDrop] = useState(0), dropEl = useRef(null);
   const [data, setData] = useState(null), [fail, setFail] = useState(false), [focus, setFocusState] = useState(FOCUS), [note, setNote] = useState('');
   const moved = useRef(false);   /* 전광판 이름 켜짐은 도시가 바뀔 때만(처음 그릴 때는 아니다) */
+  const backY = useRef(null);    /* 뒤로 온 칸에 적어 둔 자리 — 그린 뒤 그리로 */
   const [, setSeen] = useState(0);   /* 새 그림을 본 것으로 적으면 다시 그린다 */
   const setFocus = k => { FOCUS = k; moved.current = true; setFocusState(k); setNote(''); };
   useEffect(() => {
-    const pop = () => setRoute(here()), app = () => setLook(A.get());
+    const pop = () => {
+      const s = history.state, y = s && typeof s.y === 'number' ? s.y : null;
+      if (y != null) { backY.current = y; try { history.replaceState(Object.assign({}, s, { y: null }), ''); } catch (e) {} }   /* 한 번만 — 도구 상자를 닫고 돌아올 때 옛 자리로 튀지 않게 */
+      setRoute(here());
+    }, app = () => setLook(A.get());
     addEventListener('popstate', pop); addEventListener('atelier-appearance', app);
     DATA.then(x => {
       setData(x);
@@ -80,6 +86,7 @@ function Theater() {
     return () => { removeEventListener('popstate', pop); removeEventListener('atelier-appearance', app); };
   }, []);
   useEffect(remember, [route]);
+  useLayoutEffect(() => { const y = backY.current; if (y == null || !data) return; backY.current = null; scrollTo(0, y); });
   /* 그 도시를 열어 보면(도시 무대 · 한 장) 그 도시의 새 그림이 꺼진다 */
   useEffect(() => {
     if (!data || !route.city) return;
@@ -106,13 +113,15 @@ function Theater() {
     setRoute(next); setDrop(n => n + 1);
   };
   /* 들어가기는 역사 한 칸(돌아가기 단추가 history.back 으로 되돌린다), 돌아가기는 그 칸을 걷는다 */
-  const enter = patch => { const next = Object.assign({}, R.EMPTY, { tab: route.tab, w: route.w, st: route.st, view: route.view }, patch); history.pushState({ in: 1 }, '', location.pathname + R.routeSearch(next)); setRoute(here()); scrollTo(0, 0); };
+  const enter = patch => { const next = Object.assign({}, R.EMPTY, { tab: route.tab, w: route.w, st: route.st, view: route.view, lm: route.lm }, patch);
+    try { history.replaceState(Object.assign({}, history.state, { y: scrollY }), ''); } catch (e) {}
+    history.pushState({ in: 1 }, '', location.pathname + R.routeSearch(next)); setRoute(here()); scrollTo(0, 0); };
   const leave = () => {
     if (history.state && history.state.in) { history.back(); return; }
     const up = R.parentOf(route) || R.EMPTY;
     history.replaceState(null, '', location.pathname + R.routeSearch(up)); setRoute(here());
   };
-  const tabHref = k => location.pathname + R.routeSearch(Object.assign({}, R.EMPTY, { tab: k === 'dex' ? 'dex' : '', w: route.w, st: route.st, view: route.view }));
+  const tabHref = k => location.pathname + R.routeSearch(Object.assign({}, R.EMPTY, { tab: k === 'dex' ? 'dex' : '', w: route.w, st: route.st, view: route.view, lm: route.lm }));
   const goTab = (e, k) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     e.preventDefault(); if (k === tab && layer === tab) return;
@@ -131,14 +140,16 @@ function Theater() {
 
   /* 화풍 고르개(도감, 2026-11-29) — 기본 화풍이면 주소에서 st 를 뺀다. 전역 값이라 도시 무대 · 한 장도 그 화풍을 본다 */
   const pickStyle = k => { const next = Object.assign({}, route, { st: k === data.s['default'] ? '' : k }); try { history.replaceState(history.state, '', location.pathname + R.routeSearch(next)); } catch (e) {} setRoute(next); };
+  /* 랜드마크 보기(도감 머리, 2026-12-01) — 주소 lm(도시만이면 뺀다), 세계 · 화풍처럼 바꿔 쓴다(역사 안 늘림) */
+  const pickLm = k => { const next = Object.assign({}, route, { lm: k }); try { history.replaceState(history.state, '', location.pathname + R.routeSearch(next)); } catch (e) {} setRoute(next); };
   let body;
   if (fail) body = [h('section', { class: 'th-marquee', key: 'm' }, h('p', null, W('walk.fail')))];
   else if (!data) body = [h('main', { class: 'th-stage', key: 's' }, h('div', { class: 'th-slot', 'aria-hidden': 'true' })), h('section', { class: 'th-marquee', key: 'm' }, h('p', null, W('walk.loading')))];
   else if (layer === 'city' || (layer === 'card' && !known(data.img, route.card, route.pic))) body = [h(CityStage, { key: 'c', data, city: route.city, world: look.world, st: route.st, from: route.tab, day: TODAY, onBack: leave, onCard: (pic, card) => enter({ tab: route.tab, city: route.city, card, pic }) })];
   else if (layer === 'card') body = [h(CardView, { key: 'k', data, city: route.card, pic: route.pic, st: route.st, onBack: leave,
     onPic: pic => { const next = Object.assign({}, route, { pic }); history.replaceState(history.state, '', location.pathname + R.routeSearch(next)); setRoute(next); } })];
-  else if (layer === 'dex') body = [h(DexView, { key: 'd', data, world: look.world, st: route.st, day: TODAY, onStyle: pickStyle, onCity: k => enter({ city: k, tab: 'dex' }),
-    onCard: (k, pic) => enter({ tab: 'dex', city: k, card: k, pic }) })];
+  else if (layer === 'dex') body = [h(DexView, { key: 'd', data, world: look.world, st: route.st, lm: route.lm, day: TODAY, onStyle: pickStyle, onLm: pickLm, onCity: k => enter({ city: k, tab: 'dex' }),
+    onCard: (k, pic, city) => enter({ tab: 'dex', city: city || k, card: k, pic }) })];   /* 랜드마크 칸은 card=<도시>-<랜드마크>, city=그 도시 */
   else {
     const c = cityOf(focus) || data.d.cities[0], prev = cityOf(GM.step(cities, c.key, -1)), next = cityOf(GM.step(cities, c.key, 1)), on = ready(c);
     const nav = (cls, x, arrow) => h('button', { type: 'button', class: cls, 'aria-label': W(cls === 'th-mq-prev' ? 'globe.prev' : 'globe.next', { city: x.ko }), onClick: () => setFocus(x.key) },

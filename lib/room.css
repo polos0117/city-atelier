@@ -386,7 +386,7 @@ html[data-motion="on"] .th-role:nth-child(3) .th-beam {animation-delay:.5s}
 .th-stats div {padding:6px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
 .th-stats b {display:block;font-size:22px;line-height:1.1;color:var(--accent)}
 .th-stats small {font-size:13px}
-.th-stats span {font-size:10.5px;font-weight:700;color:var(--muted)}
+.th-stats span {font-size:10.5px;font-weight:700;color:var(--muted);word-break:keep-all}
 .th-dex-style {display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:700;color:var(--muted)}
 .th-dex-style select {flex:1 1 auto;min-width:0;max-width:100%;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:600 13px/1.2 inherit;font-family:inherit;text-overflow:ellipsis}
 .th-dex-style-empty {margin:6px 0 0;font-size:12px;color:var(--muted)}
@@ -421,6 +421,27 @@ html[data-motion="on"] .th-role:nth-child(3) .th-beam {animation-delay:.5s}
 .th-count b {display:block;font-size:17px}
 .th-count small {display:block;margin-top:2px;font-size:9px;font-weight:700;color:var(--muted)}
 .th-tk-note {grid-column:1/-1;margin:2px 0 2px 16px;font-size:12px;line-height:1.5;color:var(--text)}
+/* 도감의 랜드마크(2026-12-01) — 도시 표 아래 접기 단추 · 랜드마크 줄(도시 표와 같은 칸 자리, 색 띠 자리에 도시 색 가는 선) · 머리의 보기 고르개 · 랜드마크만 판의 도시 머리 */
+@media (max-width:420px) {.th-stats {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:421px) {.th-stats {grid-template-columns:repeat(4,minmax(0,1fr))}}
+.th-lm-mode {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:10px}
+.th-lm-mode button {min-width:0;min-height:44px;padding:2px 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;word-break:keep-all;cursor:pointer}
+.th-lm-mode button[aria-pressed="true"] {background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.th-tkgroup,.th-lm-group {display:flex;flex-direction:column;gap:4px}
+.th-lm-toggle {align-self:flex-start;margin-left:15px;min-height:44px;padding:0 14px 0 10px;border:1px dashed var(--line);border-radius:22px;background:transparent;color:var(--text);
+  font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.th-lm-toggle[aria-expanded="true"] {border-style:solid;border-color:var(--accent);background:var(--card)}
+.th-lm-toggle i {font-style:normal;color:var(--accent)}
+.th-lms {list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.th-lm {display:grid;grid-template-columns:10px minmax(0,1fr) repeat(3,44px) 30px;gap:5px;align-items:center;min-height:52px;padding:3px 6px 3px 0;border-radius:8px;background:var(--card);border:1px dashed var(--line)}
+.th-lm-stub {align-self:stretch;margin:2px 0 2px 4px;border-left:3px solid var(--pc);border-radius:2px}
+.th-lm-name {min-width:0;padding-left:8px;font-size:13px;font-weight:800;line-height:1.2;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
+.th-lm-head {display:flex;align-items:center;gap:8px;margin-top:6px}
+.th-lm-group:first-child .th-lm-head {margin-top:0}
+.th-lm-city {min-width:0;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 8px 0 10px;border:0;border-left:6px solid var(--pc);border-radius:4px;background:none;color:var(--text);font-family:inherit;cursor:pointer}
+.th-lm-city b {font-size:18px;line-height:1.1;white-space:nowrap}
+.th-lm-city small {font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th-lm-sum {margin-left:auto;font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
 
 /* ── 들어갈 때 로딩 화면(2026-11-24 — lib/splash.js · lib/splash.css, 지구본 → 도시 무대) — 간판 글씨 이름 · 세계 강조색(늘 어두운 판이라 객석 불 끔 값) */
 .sp {--sp-display:var(--display);--sp-weight:400;--sp-ink:#fbf8f2}
