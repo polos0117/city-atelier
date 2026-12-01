@@ -108,6 +108,8 @@ const CITIES = D.cities.map(c => c.key), row = k => C.evRow(k);
 const TEN = Array.from({ length: C.CASUAL_N }, (_, i) => i + 1), RUNS = [['seoul', [3, 11]], ['paris', [5]], ['reykjavik', [7]], ['tokyo', [2]], ['hanoi', [4]], ['cusco', [6]], ['seoul-haechi', [8]]];   /* 묶음 한 벌 — 2026-11-30 열한 장 */
 const totals = [], planned = [], samples = [];
 let typeN = 0, reqN = 0, tplN = 0, ofN = 0, multiN = 0, mixN = 0, closeN = 0, cosN = 0, cosEvN = 0, situN = 0, situMoN = 0;
+let tagCutN = 0, tagEvN = 0;   /* 옷 활동 특징(act_*) 옷을 입은 공통 사건 컷 · 그 가운데 옷 특징 사건(2026-12-01) */
+const OFX = tree2.outfit_features, actOf = c => [...(OFX.defaults[c.ofam] || []), ...(OFX.add[c.item] || [])].filter(x => /^act_/.test(x));
 const cosEvCuts = [], situMoCuts = [];
 for (const [key, seeds] of RUNS) for (const seed of seeds) {
   const card = C.cardOf(key), done = [];
@@ -141,6 +143,7 @@ for (const [key, seeds] of RUNS) for (const seed of seeds) {
       assert.equal(c.axes.action_level, 'mostly active', cid + '움직이는 컷');
       assert.equal(c.aspect, C.aspectOf(c), cid + '화면비 = 넓힌 프레이밍의 것');
       assert(C.worldOk(w, [P.eventOf(T2, c, PROPS, w).en, P.eventOf(T2, c, PROPS, w).world].join(' ')), cid + '그 세계 금지 낱말 없음');
+      if (!r.types && actOf(c).length) { tagCutN++; if (C.isTagEvent(r)) tagEvN++; }
       if (r.types) typeN++; if (C.EXPOSE_TYPES.includes(C.requiredType(c))) reqN++; if (c.event.includes('.')) tplN++; if (r.ofams) ofN++;
     }
     for (const c of fk) assert(c.sfree && kinds.includes(c.evkind) && !c.event, id + c.n + '번 사건 종류는 자유 설계 칸에만');
@@ -156,6 +159,8 @@ for (const [key, seeds] of RUNS) for (const seed of seeds) {
 assert(planned.reduce((a, b) => a + b, 0) / planned.length >= 2.5, '공통 사건 장면 컷이 묶음마다 평균 2.5장 이상(전과 같다) — ' + planned);
 assert(totals.every(n => n >= 4 && n <= 7) && totals.filter(n => n >= 5).length >= totals.length - 2, '사건 컷(인물 사건 · 자유 설계 종류 포함)은 열한 장 중 5 ~ 7장 — ' + totals);
 assert(typeN === totals.length && tplN >= 1 && ofN >= 3 && reqN >= planned.length / 2, '도시 사건 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 사건 ' + ofN + ' · 필수 갈래 컷 사건 ' + reqN);
+/* 옷마다 사건 먼저(2026-12-01 — 전엔 사건 컷 145장 중 1장): 활동 특징 옷을 입은 공통 사건 컷의 셋에 하나 이상이 그 옷 사건 */
+assert(tagCutN >= 8 && tagEvN / tagCutN >= 1 / 3, '옷 활동 특징 사건 ' + tagEvN + ' / ' + tagCutN);
 assert(mixN >= multiN * 0.8, '사건 둘 이상인 묶음 대부분이 가까운 · 넓은 컷 섞임 — ' + mixN + ' / ' + multiN);
 assert(cosEvN >= 3 && situMoN >= 1, '코스프레 컷 사건 ' + cosEvN + ' / ' + cosN + ' · 상황 컷 순간 ' + situMoN + ' / ' + situN);
 /* 같은 씨앗 같은 답 · 덜 찬 묶음엔 사건 없음 · 틀린 사건 칸을 잡는다 */
@@ -272,4 +277,4 @@ let same = 0;
   }
 }
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(도시 사건 ' + EV.filter(r => r.types).length + ' — 도시 ' + CITIES.length + '곳 둘 이상) · 틀 ' + TP.length + ' · 종류 ' + kinds.length + ' · 묶음 ' + totals.length + '(장면 컷 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') +
-  ' · 도시 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ') · 거리 섞임 ' + mixN + '/' + multiN + ' · 가까운 사건 ' + closeN + ' · 코스프레 컷 사건 ' + cosEvN + '/' + cosN + ' · 상황 컷 순간 ' + situMoN + '/' + situN + ' · 틀린 칸 잡기 · 쓴 횟수 · 지시문(사건 컷 ' + evPrompts + ' · 자유 설계 ' + freePrompts + ' · 낱말 코스프레 + 사건 ' + cosWords + ' · 상황 + 순간 ' + situWords + ' · 자유 설계 칸 ' + freeWords + ' / 가장 긴 장면 컷 ' + maxWords + ') · 사건 없는 글 = 옛 조립기 ' + same + '장');
+  ' · 도시 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ') · 옷 특징 사건 ' + tagEvN + '/' + tagCutN + ' · 거리 섞임 ' + mixN + '/' + multiN + ' · 가까운 사건 ' + closeN + ' · 코스프레 컷 사건 ' + cosEvN + '/' + cosN + ' · 상황 컷 순간 ' + situMoN + '/' + situN + ' · 틀린 칸 잡기 · 쓴 횟수 · 지시문(사건 컷 ' + evPrompts + ' · 자유 설계 ' + freePrompts + ' · 낱말 코스프레 + 사건 ' + cosWords + ' · 상황 + 순간 ' + situWords + ' · 자유 설계 칸 ' + freeWords + ' / 가장 긴 장면 컷 ' + maxWords + ') · 사건 없는 글 = 옛 조립기 ' + same + '장');

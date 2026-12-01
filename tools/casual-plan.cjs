@@ -761,6 +761,20 @@ function eventsAt(c, card, world, ra, sub) {
 /* 장면 컷에 사건 — 고른 것 [{ n, event, kind }]. cuts 는 이 묶음의 장면 컷(자유 설계 칸은 아직 없다), 넓힌 컷은 제자리에서 바뀐다.
    needChar(2026-11-30 — 열한 장 묶음): 인물 사건(도시 사건)이 묶음(old 포함)에 없으면 먼저 한 장, 공통 사건은 인물 사건 말고 EVENT_MIN ~ EVENT_N 장.
    needChar 가 아니면(열 장 옛 묶음) 예전 그대로 — 사건 EVENT_MIN ~ EVENT_N 장 가운데 도시 사건은 TYPE_EVENT_MAX 장까지 */
+/* 옷 활동 특징 사건 먼저(2026-12-01 사용자 「농구저지나 비치발리(수영복,유니폼 등)을 입었을 땐 공 돌리기, 남이 던진 공을 잡기위해 뛰었는데 손이 안닿거나 바닥에 엎어지는 등」 —
+   표에 넣었더니 사건 컷 145장 중 1장) — 컷의 옷이 활동 특징(act_*)을 가졌고 그 옷에 맞는 사건이 있으면: 옷마다 사건(outfit_features.add 의 act_*)은 열에 일곱(OUTFIT_EVENT_RATE),
+   그 밖엔 의상 계열 사건(outfit_features.defaults 의 act_*)을 열에 다섯(FAM_EVENT_RATE) 그 사건들 가운데서 고른다(못 고르면 예전 풀). 묶음 규칙(종류 · 사건 안 겹침 · 가까운 사건 한도 · 필수 갈래 한도)은 그대로.
+   공통 사건을 얹을 컷을 고를 때도 맞는 옷 사건이 있는 컷을 조금 먼저(OUTFIT_CUT_LEAN). 인물 사건(도시 사건) 고르기는 그대로 */
+const OUTFIT_EVENT_RATE = 0.7, FAM_EVENT_RATE = 0.5, OUTFIT_CUT_LEAN = 4;
+const OF_TAGS = (() => { const of = tree2.outfit_features || {}, act = o => Object.values(o || {}).flat().filter(x => /^act_/.test(x)); return { item: new Set(act(of.add)), fam: new Set(act(of.defaults)) }; })();
+const isItemEvent = r => !!(r && r.outfit && [].concat(r.outfit).some(x => OF_TAGS.item.has(x)));
+const isFamEvent = r => !!(r && r.outfit && !isItemEvent(r) && [].concat(r.outfit).some(x => OF_TAGS.fam.has(x)));
+const isTagEvent = r => isItemEvent(r) || isFamEvent(r);
+/* 그 컷(옷 · 장소)에 맞는 옷 특징 사건이 있나 — 지금 프레이밍이나 넓은 컷 하나에서 */
+function tagEventsFit(c, card, world, sub) {
+  return (tree2.events || []).some(r => isTagEvent(r) && eventFits(card, world, r, c.place) && eventCosOk(c, r)
+    && [c.frame, ...EVENT_FRAMES].some(f => C2.eventOk(T2, { ...c, frame: f, weather: '', time: '' }, r, sub)));
+}
 function eventize(cuts, card, old = [], others = [], ra = Math.random, usage = null, { needChar = false, freshOnly = false } = {}) {
   for (const c of cuts) delete c.event;
   if (!(tree2.events || []).length) return [];
@@ -773,10 +787,14 @@ function eventize(cuts, card, old = [], others = [], ra = Math.random, usage = n
   const EP = typeEv ? new Set() : cityEventPlaces(card), EPf = typeEv ? new Set() : freshEventPlaces(card, others);   /* 도시 사건 장소 컷부터(아직 도시 사건이 없을 때 — 다른 세계가 안 쓴 사건의 장소 먼저) */
   const rank = c => (EPf.has(c.place) ? -25 : EP.has(c.place) ? -20 : 0) + (isReq(c) ? 0 : 10) + (EVENT_FRAMES.includes(c.frame) ? EVENT_FRAMES.indexOf(c.frame) : EVENT_FRAMES.length);
   const elig = cuts.filter(c => !eventSkip(c)).map(c => ({ c, r: ra() })).sort((a, b) => rank(a.c) - rank(b.c) || a.r - b.r).map(x => x.c);
+  /* 공통 사건 차례 — 맞는 옷 특징 사건이 있는 컷을 조금 먼저(인물 사건 차례 elig 는 그대로) */
+  const tagFit = new Map(elig.map(c => [c, tagEventsFit(c, card, world, sub)]));
+  const eligCommon = elig.map((c, i) => ({ c, i })).sort((a, b) => (rank(a.c) - (tagFit.get(a.c) ? OUTFIT_CUT_LEAN : 0)) - (rank(b.c) - (tagFit.get(b.c) ? OUTFIT_CUT_LEAN : 0)) || a.i - b.i).map(x => x.c);
   const errsOf = list => check(list, card, old, others), base = new Set(errsOf(cuts));
   /* 한 컷에 사건 하나 — want(r) 가 받는 사건만. 지금 프레이밍부터, 안 되면 넓은 컷으로 넓혀 본다. 얹었으면 true.
      allowSeen — 같은 카드 다른 세계 · 묶음이 쓴 사건도 마지막 프레이밍에선 받는다(false 면 안 받는다 — 인물 사건은 모든 컷에서 새것을 먼저 찾는다) */
   /* closeOnly — 가까운 컷을 제 프레이밍 그대로만(거리 섞기 — 넓히지 않는다). 가까운 컷은 가까운 사건이 CLOSE_EVENT_MAX 장 차기 전엔 제 프레이밍부터(가까이도 되는 사건), 그 뒤엔 넓혀만 본다 */
+  const r0char = list => list.every(r => r.types);   /* 인물 사건만 고르는 차례는 그대로 */
   const put = (c, want, allowSeen = true, closeOnly = false) => {
     if (c.event || (isReq(c) && reqEv >= REQ_EVENT_MAX)) return false;
     const closeHere = CLOSE_EVENT_FRAMES.includes(c.frame) && closeEv < CLOSE_EVENT_MAX;
@@ -795,6 +813,11 @@ function eventize(cuts, card, old = [], others = [], ra = Math.random, usage = n
       const fresh = list.filter(r => !seen.has(evFamily(r.key)));
       if (!fresh.length && (!allowSeen || q < frames.length - 1)) continue;   /* 다른 세계 · 묶음이 쓴 사건뿐이면 다른 프레이밍부터 */
       if (fresh.length) list = fresh;
+      if (!r0char(list)) {   /* 옷 특징 사건 먼저 — 옷마다 사건, 아니면 의상 계열 사건 */
+        const it = list.filter(isItemEvent), fm = list.filter(isFamEvent);
+        if (it.length && ra() < OUTFIT_EVENT_RATE) list = it;
+        else if (fm.length && ra() < FAM_EVENT_RATE) list = fm;
+      }
       const sc = r => (evU[evFamily(r.key)] || 0) + 0.5 * ((kindU[r.kind] || 0) + (otherKind[r.kind] || 0)) - (r.ofams ? 0.5 : 0) - (r.types && !typeEv ? 1 : 0);   /* 그 옷 갈래 사건 · 첫 도시 사건은 조금 먼저 */
       const lo = Math.min(...list.map(sc)), pool = list.filter(r => sc(r) - lo < 0.5), r = pool[Math.floor(ra() * pool.length)];
       if (cand !== c) { for (const k of Object.keys(c)) if (!(k in cand)) delete c[k]; Object.assign(c, cand); }
@@ -816,9 +839,9 @@ function eventize(cuts, card, old = [], others = [], ra = Math.random, usage = n
   }
   /* 거리 섞기 — 아직 가까운 사건이 없으면 공통 사건 첫 장은 가까운 컷(제 프레이밍 그대로)에서 먼저 찾는다. 인물 사건이 넓은 컷이면 이것으로 가까운 한 장 · 넓은 한 장,
      인물 사건이 가까운 컷이면 공통 사건은 다 넓은 컷(CLOSE_EVENT_MAX) */
-  if (need > 0 && !closeEv) for (const c of elig) { if (CLOSE_EVENT_FRAMES.includes(c.frame) && put(c, r => !needChar || !r.types, true, true)) { need--; break; } }
+  if (need > 0 && !closeEv) for (const c of eligCommon) { if (CLOSE_EVENT_FRAMES.includes(c.frame) && put(c, r => !needChar || !r.types, true, true)) { need--; break; } }
   /* 공통 사건 — 열한 장 묶음은 인물 사건 말고, 옛 묶음은 도시 사건도(한 장까지) */
-  for (const c of elig) {
+  for (const c of eligCommon) {
     if (need <= 0) break;
     if (put(c, r => !needChar || !r.types)) need--;
   }
@@ -1254,6 +1277,6 @@ function main(argv) {
   }
   return 0;
 }
-module.exports = { CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, momentSituOk, SITU_MOMENT_RATE, MOMENT_RATE, MOMENT_MAX, momentize, isReq, CASUAL_N_OLD, OLD_SIZE_STYLES, casualSize, KINDS_OLD, kindsOf, kindsLeft, isCharEvent, charEventCands, EVENT_N, EVENT_MIN, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EVENT_KINDS, EV_WEATHER_HEAVY, evRow, evFamily, eventKind, eventSubject, eventFits, eventsAt, eventize, eventAmbience, eventKinds, aspectOf, LIFE, PROPS, lifeOf, lifePlaces, lifeAmbience, placeRules, BANNED, worldOk, NOT_USES, famsAt, plainFams, placeCands, openPlaces, GEN, KINDS, kindOf, LIFE_FIRST, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES,
+module.exports = { OUTFIT_EVENT_RATE, FAM_EVENT_RATE, OUTFIT_CUT_LEAN, OF_TAGS, isItemEvent, isFamEvent, isTagEvent, tagEventsFit, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, momentSituOk, SITU_MOMENT_RATE, MOMENT_RATE, MOMENT_MAX, momentize, isReq, CASUAL_N_OLD, OLD_SIZE_STYLES, casualSize, KINDS_OLD, kindsOf, kindsLeft, isCharEvent, charEventCands, EVENT_N, EVENT_MIN, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EVENT_KINDS, EV_WEATHER_HEAVY, evRow, evFamily, eventKind, eventSubject, eventFits, eventsAt, eventize, eventAmbience, eventKinds, aspectOf, LIFE, PROPS, lifeOf, lifePlaces, lifeAmbience, placeRules, BANNED, worldOk, NOT_USES, famsAt, plainFams, placeCands, openPlaces, GEN, KINDS, kindOf, LIFE_FIRST, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES,
   COSPLAY, COS_FAM, COS_SWIM, COSPLAY_ROOTS, cosplayReposOk, isCosplay, cosItem, cutOfItem, cosCutOk, cosplayRow, cosplayUsage, cosplayTally, cosplayOpen, cosplayFull, cosplayAgain, cosplayWeight, pickCosplay, normName };
 if (require.main === module) process.exit(main(process.argv.slice(2)));
