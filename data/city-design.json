@@ -13927,6 +13927,9 @@
               },
               "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→soft_plush, hair updo_bun→butterfly_layers, hair_color tungsten_ember→pole_tipped, bangs curtain→one_eye, face_shape diamond→heart, eyes droopy_soft→round_large, brows arched_thin→soft_round, nose broad_soft→snub, lips small_bow→heart_full, eye_color ember→leaf_green, impression glamorous→melancholic, skin_tone warm_beige→fair, eye_size medium→large, eye_tilt down→up, mark red_lip→scar, cheeks -→high, eye_spacing -→wide, eye_detail -→long_lashes, sil silk_sorceress→dark_spiked, parting off_center, 의상 디테일 high_low_hem · laced_thigh_boots",
               "made": "2026-11-29"
+            },
+            "pick": {
+              "fantasy": 2
             }
           },
           "hold": {
