@@ -7,6 +7,11 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-02 · claude · core v13 — 갈색 눈(노랗게 그리지 않게)
+- 사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」
+- lib/prompt-spec.js · lib/look-spec.js — style-atelier core v13 블록: dark_brown 「…, not amber or gold」, hazel 「green-brown, not yellow」(이 공방 표에 있는 열쇠만 덮는다 — 새 열쇠 chestnut_brown · black_brown · soft_brown · grey_brown 은 공방 표에 넣을 때 쓴다)
+- prompt.html — ?v=core13
+
 ## 2026-12-02 · claude · 대전 스팀펑크 1안 · 2안 새로 설계
 - 사용자 「대전 스팀펑크 1,2안 다 다시 만들어줘」 → 「설계부터 새로」 → API 시험 두 장을 보고 「응 대전 먼저 올리고」
 - data/city-design.json daejeon steampunk — 1안: 철도 차장(rail_conductor) · 다이아몬드형 · 쌍꺼풀 큰 눈 · 하늘빛 눈 · 올리브 피부 · 우아한 인상 · 키 큰 곡선 · 낮은 꽁지머리(허리) · 가운데 가르마 · 놋쇠 금발. 2안: 연구소 발명가(lady_inventor) · 부드럽게 둥근 얼굴 · 여우 눈 · 호박빛 눈 · 짧은 일자 눈썹 · 장난스러운 인상 · 볼 점 · 모래시계 · 웨이브 단발 · 커튼 앞머리 · 구릿빛 머리. 옛 판 그림이 있어 잠겨 있던 1안을 사용자가 풀었다(옛 그림 · 기록은 그대로). card_ko 도 바꿈. check 오류 0
