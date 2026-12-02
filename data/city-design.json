@@ -21234,26 +21234,26 @@
           "look": {
             "face": {
               "face_shape": "square_soft",
-              "eyes": "round_large",
-              "brows": "straight_thick",
-              "nose": "small_button",
+              "eyes": "almond_wide",
+              "brows": "angled_sharp",
+              "nose": "pointed_tip",
               "lips": "full_wide",
               "eye_color": "teal",
-              "age": "early_20s",
-              "impression": "cute",
+              "age": "mid_20s",
+              "impression": "sharp",
               "skin_tone": "warm_beige",
               "eye_size": "large",
               "eye_tilt": "level",
-              "mark": "blush",
-              "expr": "proud"
+              "mark": "mole_eye",
+              "expr": "confident"
             },
             "silhouette": {
-              "body": "petite_voluptuous",
-              "hair": "pixie_cut",
-              "hair_color": "cobalt_blue",
-              "bangs": "side_swept"
+              "body": "hourglass",
+              "hair": "finger_waves",
+              "hair_color": "wine_red",
+              "bangs": "none"
             },
-            "why": "유리섬 화로에서 색유리 꽃을 불어 커다란 샹들리에를 엮는 유리장 — 눈이 반짝이는 귀여운 사람. 작은 키에 가슴 · 엉덩이가 풍만한 몸(petite_voluptuous) · 화로 앞에서 걸리지 않게 짧게 친 헝클어진 픽시 컷(pixie_cut) · 유리빛 광택이 도는 짙은 코발트 머리(cobalt_blue — 무라노 코발트 유리) · 옆으로 넘긴 앞머리(side_swept) · 두꺼운 가죽 작업 앞치마에 걷어 올린 소매 · 공구 멜빵 · 한 손의 큰 놋쇠 장갑(boiler_engineer — 뜨거운 유리를 다루는 손)으로 실루엣이 단단하고 앙증맞다. 부드러운 각의 얼굴 · 동그스름한 아몬드 눈(크게) · 자연스러운 숱의 곧은 눈썹 · 끝이 둥근 코 · 알맞게 도톰한 입술, 청록 눈(teal — 석호와 유리), 따뜻한 베이지 피부(warm_beige)에 화로 열기로 발그레한 볼(blush), 20대 초반, 귀여운 인상(cute)에 입을 다문 뿌듯한 얼굴(proud). 판타지(하트형 · 형석 보라 옆머리 · 가는 팔다리에 풍만한 몸 · 도자기빛 피부) · 사이버펑크(달걀형 · 복숭아빛 낮은 묶음 · 키 큰 곡선 · 올리브빛 피부)와 얼굴 칸 다섯 · 머리 · 체형 · 피부가 다 다르고, 로마 스팀펑크(둥근 얼굴 · 치켜 올라간 눈 · 들린 코)와도 얼굴 칸 다섯이 다르다.",
+            "why": "2026-12-02 사용자 「베네치아 1안 설계 너무 이상해..」 → 「베네치아 먼저해줘」 — 각진 턱에 아이 같은 값(귀여운 인상 · 크고 둥근 눈 · 단추 코 · 홍조 · 작은 키에 큰 가슴)이 몰려 어색했다. 무라노 유리 공방의 보일러 기술자(boiler_engineer, 그대로): 턱선이 부드럽게 각진 얼굴 · 큰 아몬드 눈 · 날카롭게 꺾인 눈썹 · 끝이 뾰족한 가는 코 · 도톰한 입술 · 석호 옥빛 청록 눈(도시 색 lagoon jade) · 따뜻한 베이지 피부 · 눈가 점 · 또렷한 인상에 자신 있는 얼굴 · 20대 중반. 모래시계 몸 · 1920년대 핑거웨이브 · 앞머리 없음 · 베네치아 레드 와인빛 머리(도시 색 Venetian red). (옛 판 그림의 설계 — 코발트 픽시 · 귀여운 인상 — 는 옛 기록에 남는다) 2안은 GPT 세션이 같은 날 새 판에 그려 골라(pick 2) 그대로 두고, 1안 눈 크기 · 눈꼬리만 2안과 다르게(large · level).",
             "alt": {
               "face": {
                 "face_shape": "round",
@@ -21291,7 +21291,7 @@
             "en": "a fitted bodice under a honey-brown leather work apron, fastened with a row of millefiori glass studs like a thousand tiny flowers of coloured glass; earrings shaped like tiny glass chandeliers dripping cobalt and ruby drops"
           },
           "card_ko": {
-            "look": "코발트 픽시 · 작고 풍만한 몸",
+            "look": "와인빛 핑거웨이브 · 모래시계",
             "motif": "밀레피오리 · 유리 귀걸이",
             "look_alt": "갈색 땋은 머리 · 굴곡진 몸"
           },
