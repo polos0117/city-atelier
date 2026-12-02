@@ -81,6 +81,23 @@ const out = path.join(tmp, 'casual-index.json');
 assert.equal(X.write(doc, out), true); assert.equal(X.write({ ...doc, built: '2026-11-26T00:00:00Z' }, out), false, '줄이 같으면 안 쓴다');
 assert.equal(fs.readFileSync(out, 'utf8').split('\n').length, 2, '한 줄 JSON');
 
+/* CLI도 두 그림 저장소를 모두 읽고, 하나라도 없으면 기존 결과를 보존한다. */
+{
+  const second = path.join(tmp, 'second'), dir = path.join(second, 'records', 'prague');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `cyberpunk-casual1.${S}-ui.json`), JSON.stringify({ ...rec(1, base), card: 'prague', world: 'cyberpunk' }));
+  const cliOut = path.join(tmp, 'two-repos.json'), cp = require('node:child_process');
+  const run = repos => cp.spawnSync(process.execPath, [path.join(__dirname, '..', 'tools', 'casual-index.cjs'), '--repos', repos, '--out', cliOut], { encoding: 'utf8' });
+  const result = run(tmp + ',' + second);
+  assert.equal(result.status, 0, result.stderr);
+  const combined = JSON.parse(fs.readFileSync(cliOut, 'utf8'));
+  assert.equal(combined.rows.length, 9);
+  assert.deepEqual(combined.source, ['city-atelier-img', 'city-atelier-img-2']);
+  assert(combined.rows.some(r => r.path.startsWith('city-atelier-img-2/records/prague/')));
+  const before = fs.readFileSync(cliOut, 'utf8');
+  assert.equal(run(tmp + ',' + path.join(tmp, 'missing')).status, 2);
+  assert.equal(fs.readFileSync(cliOut, 'utf8'), before);
+}
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`PASS 일상컷 색인(도시): 줄 ${doc.rows.length} · 꼴 · 한글 칸 · 계획 필수 표시 · 코스프레 · 자유 설계 · 장면 풀이 · 그대로 두기`);
 /* 실루엣 갈래(2026-11-25) — cls 가 있으면 한글 clsKo 도 있다, 수영복 · 란제리 줄 가운데 얼마는 cls 를 가진다 */

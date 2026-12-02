@@ -7,6 +7,10 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-03 · gpt · 둘째 그림 저장소의 일상컷 설명도 자동 색인
+- tools/casual-index.cjs · .github/workflows/register-images.yml — 그림 저장소 두 곳의 기록을 함께 읽어 프라하 사이버펑크 새 판의 의상·장면 설명이 누락되지 않도록 연결.
+- tests/casual-index.cjs — 여러 저장소의 CLI 색인과 저장소 누락 시 기존 결과 보존을 검사.
+
 ## 2026-12-03 · gpt · 프라하 판타지 4번 선택 묶음 완료
 - docs/runs/2026-12-03-prague-fantasy.md — 세계컷 4번(우리 2안), 일상컷 11장과 크리스털 샹들리에 마도사 전용컷의 생성·검수·등록 내역.
 

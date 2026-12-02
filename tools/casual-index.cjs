@@ -14,7 +14,7 @@
      GPT 가 지은 것(자유 설계 Outfit 줄 · GPT 가 고른 코스프레 캐릭터)은 기록의 영어 그대로.
    - rows 는 날짜 새것 먼저(같으면 카드 · 세계 · 번호). 줄이 같으면 파일을 그대로 둔다(built 만 바뀌는 커밋을 막는다).
 
-     node tools/casual-index.cjs [--repos <그림 저장소>] [--out <파일>] [--check]
+     node tools/casual-index.cjs [--repos <그림 저장소,그림 저장소2>] [--out <파일>] [--check]
        --repos  기본 옆의 ../city-atelier-img(등록 워크플로는 img-repo). 저장소가 없으면 쓰지 않고 멈춘다(반쪽 색인으로 덮지 않게) */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
@@ -181,9 +181,9 @@ function write(doc, file = path.join(ROOT, OUT)) {
 }
 function main(argv) {
   const opt = {}; for (let i = 0; i < argv.length; i++) { const k = argv[i].replace(/^--/, ''); opt[k] = k === 'check' ? true : argv[++i]; }
-  const dir = path.resolve(opt.repos || path.join(ROOT, '..', REPO));
-  if (!fs.existsSync(path.join(dir, 'records'))) { console.error('그림 저장소가 없다: ' + dir + ' — 받은 뒤 다시(반쪽 색인으로 덮지 않는다)'); return 2; }
-  const doc = build([{ name: REPO, dir }]), st = stats(doc);
+  const repos = (opt.repos || path.join(ROOT, '..', REPO)).split(',').map((p, i) => ({ name: i ? REPO + '-' + (i + 1) : REPO, dir: path.resolve(p) }));
+  for (const { dir } of repos) if (!fs.existsSync(path.join(dir, 'records'))) { console.error('그림 저장소가 없다: ' + dir + ' — 받은 뒤 다시(반쪽 색인으로 덮지 않는다)'); return 2; }
+  const doc = build(repos), st = stats(doc);
   console.log(`일상컷 색인 — ${st.rows} 줄 · 필수 ${Object.entries(st.byReq).map(([k, v]) => k + ' ' + v).join(' · ')} · 코스프레 ${st.cosplay} · 자유 설계 ${st.free}(Outfit 줄 ${st.outfit}) · 장면 풀이 ${st.s}`);
   if (opt.check) return 0;
   const file = opt.out ? path.resolve(opt.out) : path.join(ROOT, OUT);
