@@ -21278,6 +21278,9 @@
               },
               "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→curvy, hair pixie_cut→giant_braid, hair_color cobalt_blue→chestnut, bangs side_swept→straight, face_shape square_soft→round, eyes round_large→fox, brows straight_thick→thick_arched, nose small_button→upturned, lips full_wide→small_bow, eye_color teal→rose, impression cute→shy, skin_tone warm_beige→porcelain, eye_size large→medium, eye_tilt level→up, mark blush→sun_kissed, eye_spacing -→wide, eye_detail -→aegyo_sal, sil boiler_engineer→detective_cape, 의상 디테일 bustle_bow · buckled_sleeves",
               "made": "2026-11-29"
+            },
+            "pick": {
+              "steampunk": 2
             }
           },
           "hold": {
