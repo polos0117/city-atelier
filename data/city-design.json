@@ -20077,49 +20077,52 @@
           "look": {
             "face": {
               "face_shape": "diamond",
-              "eyes": "narrow_upturned",
-              "brows": "low_heavy",
-              "nose": "small_button",
-              "lips": "full_wide",
-              "eye_color": "amber",
-              "age": "early_20s",
-              "impression": "sassy",
-              "skin_tone": "warm_beige",
-              "eye_size": "medium",
-              "eye_tilt": "up",
-              "mark": "red_lip",
-              "expr": "confident"
+              "eyes": "double_lid",
+              "brows": "arched_thin",
+              "nose": "straight_narrow",
+              "lips": "small_bow",
+              "eye_color": "sky_blue",
+              "age": "mid_20s",
+              "impression": "elegant",
+              "skin_tone": "olive",
+              "eye_size": "large",
+              "eye_tilt": "level",
+              "mark": "gloss",
+              "expr": "soft_smile"
             },
             "silhouette": {
-              "body": "curvy_athletic",
-              "hair": "flipped_shoulder",
-              "hair_color": "mirror_steel",
-              "bangs": "side_swept"
+              "body": "tall_curvy",
+              "hair": "low_ponytail",
+              "hair_color": "brass_gold",
+              "bangs": "parted",
+              "hair_length": "mid_back"
             },
-            "why": "대전은 1905년 경부선 대전역이 들어서며 자란 철도 도시로 경부선 · 호남선이 여기서 만나고 갈리며, 옛 호남선 열차는 대전역에서 기관차의 방향을 바꾸느라 오래 섰고 그 사이 승강장 가락국수가 명물이 되었다 — 그 분기점의 놋쇠 전차대 신호수 — 손이 빠르고 당찬 사람. 가슴과 엉덩이가 둥글면서 몸이 탄탄한 굴곡 몸(curvy_athletic — 서울 · 부산 스팀펑크와 다른 몸) · 어깨에 닿아 끝이 바깥으로 말린 머리(flipped_shoulder) · 잘 닦은 레일처럼 푸른 빛이 도는 거울 강철빛 머리(mirror_steel — 처음 쓰는 색) · 옆으로 넘긴 앞머리(side_swept) · 어깨 케이프가 겹친 긴 코트와 모자 · 장갑(detective_cape — 처음 쓰는 실루엣)으로 곧고 날렵하다. 광대가 살짝 선 다이아몬드형 얼굴 · 눈꼬리가 살짝 올라간 아몬드 눈 · 조금 낮게 놓인 짙은 눈썹 · 끝이 둥근 작은 코 · 도톰하고 자연스러운 폭의 입술, 호박빛 눈(amber), 따뜻한 베이지 피부(warm_beige)에 장밋빛 입술(red_lip), 20대 초반, 당찬 인상(sassy)에 자신 있는 얼굴(confident). 판타지(달걀형 · 홑꺼풀 눈 · 빗빛 물결머리 · 버들 곡선 · 흰 피부) · 사이버펑크(부드러운 각진 얼굴 · 아몬드 눈 · 제논빛 포니테일 · 늘씬 글래머 · 금빛 도는 피부)와 얼굴 칸 넷 · 머리 · 체형 · 피부가 다 다르다. 얼굴 칸은 다른 도시 스팀펑크 사람(랜드마크 포함) 누구와도 셋 이상 다르다. 2026-11-23 인상 sharp → sassy(사용자 「다 넣어주고 공방 다 적용해줘」 — 새 인상 열넷을 인물 · 장면에 맞춰 나눔).",
+            "why": "2026-12-02 사용자 「대전 스팀펑크 1,2안 다 다시 만들어줘」 → 「설계부터 새로」 — 철길이 만나고 갈리는 과학 도시의 차분하고 꼼꼼한 철도 차장(rail_conductor). 광대가 살짝 선 다이아몬드형 얼굴 · 또렷한 쌍꺼풀의 큰 눈 · 가늘게 아치진 눈썹 · 곧고 좁은 코 · 작은 활 모양 입술 · 맑은 하늘빛 눈(도시 색 clear sky blue) · 올리브 피부 · 윤기 입술 · 20대 중반 · 우아한 인상에 옅은 미소. 키 큰 굴곡 몸 · 허리까지 오는 낮게 묶은 꽁지머리 · 가운데 가른 앞머리 · 황금 들판빛 놋쇠 금발(도시 색 golden-field ochre). (옛 판 그림의 설계 — 탐정 망토 · 거울 강철빛 바깥말이 · 당찬 인상 — 는 옛 기록에 남는다)",
             "alt": {
               "face": {
                 "face_shape": "round",
                 "eyes": "fox",
-                "brows": "angled_sharp",
-                "nose": "straight_narrow",
-                "lips": "wide_smile",
-                "eye_color": "iridescent",
-                "impression": "cool",
-                "skin_tone": "fair",
-                "eye_size": "small",
-                "eye_tilt": "level",
-                "mark": "mole_lip",
-                "eye_detail": "long_lashes"
+                "brows": "straight_short",
+                "nose": "pointed_tip",
+                "lips": "m_lip",
+                "eye_color": "amber",
+                "impression": "mischievous",
+                "skin_tone": "warm_beige",
+                "eye_size": "medium",
+                "eye_tilt": "up",
+                "mark": "mole_cheek",
+                "eye_detail": "long_lashes",
+                "cheeks": ""
               },
               "silhouette": {
-                "body": "pear_curvy",
-                "hair": "crimped_waves",
-                "hair_color": "violet",
-                "bangs": "choppy"
+                "body": "athletic_hourglass",
+                "hair": "wavy_bob",
+                "hair_color": "copper",
+                "bangs": "curtain",
+                "hair_length": ""
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→pear_curvy, hair flipped_shoulder→crimped_waves, hair_color mirror_steel→violet, bangs side_swept→choppy, face_shape diamond→round, eyes narrow_upturned→fox, brows low_heavy→angled_sharp, nose small_button→straight_narrow, lips full_wide→wide_smile, eye_color amber→iridescent, impression sassy→cool, skin_tone warm_beige→fair, eye_size medium→small, eye_tilt up→level, mark red_lip→mole_lip, eye_detail -→long_lashes, sil detective_cape→aerial_acrobat, 의상 디테일 sailor_collar · lace_headband",
-              "made": "2026-11-29"
+              "why": "2026-12-02 사용자 「대전 스팀펑크 1,2안 다 다시 만들어줘」 → 「설계부터 새로」 — 같은 철도 · 과학 도시의 다른 사람: 연구소 발명가(lady_inventor). 1안과 얼굴 칸 전부 · 헤어 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다르다 — 부드럽게 둥근 성인 얼굴 · 여우 눈 · 짧은 일자 눈썹 · 끝이 뾰족한 가는 코 · M자 윗입술 · 호박빛 눈 · 따뜻한 베이지 피부에 볼의 작은 점 둘 · 장난스러운 인상, 탄탄한 모래시계 몸 · 턱 길이 웨이브 단발 · 커튼 앞머리 · 구릿빛 머리.",
+              "made": "2026-12-02"
             }
           },
           "hold": {
@@ -20130,12 +20133,12 @@
             "en": "a deep navy wool coat with a layered shoulder cape, two lines of silver rails embroidered in brass thread running down from her collar and parting into a Y at her waist like two great railway lines dividing; little brass buttons shaped like railway turntables, and a small enamel badge of a turntable wheel on her cap"
           },
           "card_ko": {
-            "look": "강철빛 바깥말이 · 탄탄 곡선",
+            "look": "놋쇠 금발 낮은 꽁지 · 키 큰 곡선",
             "motif": "Y자 레일 케이프 · 전차대 단추",
-            "look_alt": "보라 긴 머리 · 서양배 곡선"
+            "look_alt": "구릿빛 웨이브 단발 · 모래시계"
           },
-          "sil": "detective_cape",
-          "sil_alt": "aerial_acrobat",
+          "sil": "rail_conductor",
+          "sil_alt": "lady_inventor",
           "outfit_detail_alt": [
             "sailor_collar",
             "lace_headband"
