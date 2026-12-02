@@ -90,6 +90,7 @@ node tools/prompt-snapshot.cjs diff … --undrawn --show 40     # 바뀐 쪽 셈
 - **낱말 상한** — 세계 그림 지시문 1150(`WORD_CAP` · `tests/prompt-sections.cjs` 1안), 2안은 `tests/prompt-city.cjs` 가 1152 아래. `alt` · `detail` 은 넘으면 다음 씨앗 · 다음 짝(하노이 스팀펑크가 걸렸다). 새 줄을 넣으면 가장 긴 사람부터 센다.
 - **NO_FACE** — 얼굴형 `baby_face` 는 이 공방에서 안 쓴다(2026-12-01 — core 어휘엔 남음). 새 고르는 규칙 · GPT 목록(`FACE_NO`)에도 빼고, 무거운 눈꺼풀은 눈 작게 하는 값과 둘 이상 겹치지 않게(`lids_stack` · `LIDS_MAX`).
 - **눈 색 노랑 12%까지**(2026-12-02) — 새 설계에 호박 · 꿀 · 헤이즐을 갈색 대신 쓰지 않는다(갈색은 `BROWN_EYES` 다섯). 노랑은 why 에 까닭이 있을 때만 · `EYE_KEEP` 에 적는다. `check` 가 몫을 보고, 넘치면 `tools/city-design.py eyes`(그린 1안까지는 사용자가 부탁할 때만 `--drawn` — 눈 색 칸만). `lib/look-spec.js` 는 `port-look-spec.cjs` 를 다시 돌리지 말고(game 표와 갈라짐) 손으로 줄을 더한다.
+- **각진 얼굴 + 아이 같은 값**(2026-12-02) — 각진 얼굴형(square_soft · long · diamond)에 아이 같은 값(귀여운 · 수줍은 인상 · 둥근 큰 눈 · 단추 코 · 홍조 · petite 체형 · 애교살) 셋 이상, 아무 얼굴형에 넷 이상은 안 된다(`child_clash` — check 오류). 새 고르는 규칙도 `child_clash` 로 거르고, 있는 겹침은 `tools/city-design.py child`.
 - **NO_FRECKLES** — 한국 · 일본 · 중국 · 태국 · 대만 · 베트남 · 인도 사람에겐 주근깨 · 해 탄 볼(`sun_kissed`) 없음(`reface` · 검사기).
 - **전경은 옛 판 그대로**(사용자 2026-11-30) — 새 판 전경 빈 자리를 내지 않는다(`vistaGap` · `tools/vista-prompt.cjs`). 설계를 넓혀도 전경 지시문은 안 바뀌어야 한다.
 - **빈 칸은 글을 안 더한다** — 새 칸은 값이 있을 때만 줄 · 토막을 붙여 그린 사람 1안이 글자 그대로(가르마 · 길이 · 의상 디테일 모두 이 꼴).

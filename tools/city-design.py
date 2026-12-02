@@ -5,6 +5,7 @@
     python -I -X utf8 tools/city-design.py check
     python -I -X utf8 tools/city-design.py reface   외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 사람(도시 · 랜드마크 × 세계 — 어느 화풍 판에도 그림 없는, 1안을 고치므로)만 한 번: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
     python -I -X utf8 tools/city-design.py reshape   아기 얼굴형 빼기(2026-12-01) — 얼굴형이 NO_FACE(baby_face)인 1안 · 2안을 다시 고르고, 새 판에 그림 없는 2안의 겹친 무거운 눈꺼풀을 지운다
+    python -I -X utf8 tools/city-design.py child   각진 얼굴 + 아이 같은 값 겹침 고치기(2026-12-02) — 겹친 1안(그린 사람도 — 바꾼 칸만) · 2안(새 판에 그림 없는 사람만)의 가장 적은 칸을 바꾼다(CHILD_* · child_moves), check 가 겹침을 막는다(안 그린 설계 오류 · 그린 설계 알림), alt · reface · reshape 는 겹침을 만들지 않는다
     python -I -X utf8 tools/city-design.py eyes [--drawn]   (--drawn: 그린 1안도 눈 색 칸만 풀어 — 사용자 「응 그 칸만 풀어서 바꿔줘」, EYE_KEEP 은 그대로) 눈 색 노란 계열 줄이기(2026-12-02) — 아직 안 그린 1안(어느 판에도 그림 없음 · EYE_KEEP 빼고) · 2안(새 판에 그림 없음)의 노란 눈(YELLOW_EYES)을 갈색(그 나라 사람에 맞게) · 다른 색으로(eye_order), check 가 몫 YELLOW_MAX 를 본다
     python -I -X utf8 tools/city-design.py detail [<카드> [<세계>]]   의상 디테일 1안(2026-11-29) — 그림이 하나도 없는 사람(어느 판에도) 가운데 outfit_detail 이 없는 사람 모두(2안 짓기 전에)
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]] [--redo]   --redo 는 받을 사람의 2안을 다 빼고 다시 짓는다(2026-11-29 세계컷 확장 — 고른 안이 2인 사람은 건너뜀)
@@ -82,6 +83,28 @@ def lids_stack(f):
 
 
 LIDS_MAX = 1   # heavy_lids 와 같이 둘 수 있는 눈 작게 하는 값 — 이보다 많으면 무거운 눈꺼풀을 주지 않는다(2안 check · alt · reface)
+# ── 각진 얼굴 + 아이 같은 값 겹침(2026-12-02 사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) ──
+# 반실사 화풍에서 각진 턱에 아이 같은 값(귀여운 인상 · 크고 둥근 눈 · 단추 코 · 홍조 · 작은 키에 큰 가슴 · 애교살)이 몰리면 어색하다(베네치아 스팀펑크 1안).
+# 한 안(1안 · 2안 — 합친 값)에서 무리 여섯 가운데 몇이 아이 같은가를 센다: 인상 · 눈(둥근 큰 눈 · 사슴 눈 · 큰 눈 크기) · 코 · 홍조(blush 만 — sun_kissed 아님) · 작은 체구(petite 든 체형) · 애교살.
+# 각진 얼굴형(CHILD_ANGULAR)은 CHILD_MAX_ANGULAR 까지, 아무 얼굴형이든 CHILD_MAX 까지 — 넘으면 겹침(check: 안 그린 설계는 오류 · 그린 설계는 알림, 고르는 도구는 만들지 않는다)
+CHILD_IMP = ("cute", "innocent", "shy", "cheerful", "coquettish", "dreamy")
+CHILD_EYES = ("round_large", "doe")
+CHILD_NOSE = ("small_button", "snub", "upturned")
+CHILD_ANGULAR = ("square_soft", "long", "diamond")
+CHILD_MAX_ANGULAR, CHILD_MAX = 2, 3
+CHILD_QUOTE = "사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」"
+
+
+def child_hits(f, s):
+    """그 안(합친 face · silhouette)의 아이 같은 값 무리 — 목록(impression · eyes · nose · blush · petite · aegyo_sal)"""
+    return [n for n, hit in (("impression", f.get("impression") in CHILD_IMP), ("eyes", f.get("eyes") in CHILD_EYES or f.get("eye_size") == "large"),
+                             ("nose", f.get("nose") in CHILD_NOSE), ("blush", f.get("mark") == "blush"), ("petite", "petite" in (s.get("body") or "")),
+                             ("aegyo_sal", f.get("eye_detail") == "aegyo_sal")) if hit]
+
+
+def child_clash(f, s):
+    """각진 얼굴에 아이 같은 값 셋 이상 · 아무 얼굴형에 넷 이상"""
+    return len(child_hits(f, s)) > (CHILD_MAX_ANGULAR if f.get("face_shape") in CHILD_ANGULAR else CHILD_MAX)
 # ── 눈 색 — 노란 계열 줄이기(2026-12-02 사용자 「기분탓인지 모르겠는데 4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 … 눈 색 작업해줘」) ──
 # 도시 눈 표에 그냥 갈색이 없어 호박 · 꿀 · 헤이즐을 갈색 대신 썼고, 그림 모델은 따뜻한 눈을 금 · 노랑으로 그린다(1안 29% · 2안 19%).
 # core v13 갈색 다섯(VOCAB_EN.eye_color)을 이 공방 표에 더하고, 그림 없는 사람의 노란 눈을 갈색 · 다른 색으로 다시 골랐다(eyes 명령), check 가 몫을 본다.
@@ -591,6 +614,15 @@ def check(doc):
     for who in combos.values():
         if len(who) > 1 and any(n == 2 for _, _, n in who):
             errs.append("2안 얼굴 다섯 칸 조합이 남과 같다 — %s" % ", ".join("%s %s %d안" % x for x in who))
+    # 각진 얼굴 + 아이 같은 값 겹침(2026-12-02) — 안 그린 설계(1안: 어느 판에도 그림 없음 · 2안: 새 판에 그림 없음)는 오류, 그린 설계는 알림
+    for key, w, body, _ in people_of(doc):
+        for n, v in enumerate(variants(body), 1):
+            if child_clash(v["face"], v["silhouette"]):
+                drawn = (key, w) in locks()[n - 1]
+                (warns if drawn else errs).append("%s %s %d안 아이 같은 값 겹침 — 얼굴형 %s 에 %s(%s)%s" % (
+                    key, w, n, v["face"].get("face_shape"), " · ".join(child_hits(v["face"], v["silhouette"])),
+                    "각진 얼굴은 %d개까지" % CHILD_MAX_ANGULAR if v["face"].get("face_shape") in CHILD_ANGULAR else "%d개까지" % CHILD_MAX,
+                    " — 그린 설계라 둔다" if drawn else " — python -I -X utf8 tools/city-design.py child"))
     if undecided:
         warns.append("설계 미정(worlds {}) 도시 %d곳" % undecided)
     ye, yw = yellow_errors(doc)   # 눈 색 노란 계열 몫(2026-12-02)
@@ -689,7 +721,7 @@ def reface():
             if nv == old or (nv == "sun_kissed" and ppl in NO_FRECKLES):   # 해 탄 볼은 주근깨로 읽힐 수 있어 동양 쪽엔 주지 않는다
                 continue
             f[axis] = nv
-            if axis in FACE_KEYS and any(combo(b["look"]["face"]) == combo(f) for kk, ww, b, _ in people if b is not body) or check(doc)[0]:
+            if axis in FACE_KEYS and any(combo(b["look"]["face"]) == combo(f) for kk, ww, b, _ in people if b is not body) or child_clash(f, lk["silhouette"]) or check(doc)[0]:
                 f[axis] = old; continue
             notes.append("%s %s→%s" % (axis, old, nv)); cnt[nv] = cnt.get(nv, 0) + 1
         opts = CHEEK_OF.get(f.get("face_shape"))
@@ -700,6 +732,8 @@ def reface():
         if hkey(k + "|dt") % 100 < 55:
             det = "aegyo_sal" if imp in SOFT_IMP else "heavy_lids" if imp in LIDS_IMP else "long_lashes"
             if det == "heavy_lids" and (f.get("eyes") in ("doe", "round_large", "sleepy") or lids_stack(f) > LIDS_MAX):   # 큰 눈 · 반쯤 감긴 눈 · 눈 작게 하는 값 여럿에 무거운 눈꺼풀은 겹친다
+                det = "long_lashes"
+            if det == "aegyo_sal" and child_clash(dict(f, eye_detail=det), lk["silhouette"]):   # 아이 같은 값 겹침(2026-12-02)
                 det = "long_lashes"
             f["eye_detail"] = det
         for a in ("cheeks", "eye_spacing", "eye_detail"):
@@ -979,6 +1013,8 @@ def _alt_one(doc, V, key, w, body, ppl, salt):
     for k in ALT_CLEAR:   # 1안도 비웠고 2안도 비면 적지 않는다
         if face[k] == "" and not f1.get(k):
             del face[k]
+    if child_clash(face, sil):   # 각진 얼굴 + 아이 같은 값 겹침(2026-12-02) — 다음 씨앗으로
+        return None
     sil_alt = choose("sil", [k for k in SIL_KEYS.get(w, ()) if k != body.get("sil")], prefer=lambda k: SIL_USE.get((w, k), 0) <= min(SIL_USE.get((w, x), 0) for x in SIL_KEYS.get(w, ()) if x != body.get("sil")))
     dts = pick_details(w, sil_alt, set(body.get("outfit_detail") or []), ban, "%s|%s|alt%d" % (key, w, salt))
     if not dts:
@@ -1189,6 +1225,8 @@ def reshape():
                 ck = merged(body, n)["face"].get("cheeks")
                 if ck and ck not in CHEEK_OF.get(k, ()):
                     continue
+                if child_clash(merged(body, n)["face"], merged(body, n)["silhouette"]):   # 각진 얼굴 + 아이 같은 값 겹침(2026-12-02)
+                    continue
                 if rest() or over_cap(doc, [(key, w)], n):
                     continue
                 got = k
@@ -1206,7 +1244,7 @@ def reshape():
                         vals.sort(key=lambda v: hkey("%s|%s|%d|reshape|%s|%s" % (key, w, n, axis, v)))
                         for v in vals:
                             box[axis] = v
-                            if not rest() and not over_cap(doc, [(key, w)], n):
+                            if not rest() and not child_clash(merged(body, n)["face"], merged(body, n)["silhouette"]) and not over_cap(doc, [(key, w)], n):
                                 got, extra = k, ", %s %s→%s" % (axis, was or merged(body, 3 - n)["face"].get(axis), v)
                                 break
                         if got:
@@ -1251,6 +1289,127 @@ def reshape():
     for key, w, n, k in done:
         print("  %s %s %d안 → %s%s" % (key, w, n, k, " (새 판에 그림 있음)" if (key, w) in drawn else ""))
     print("무거운 눈꺼풀 지움 — 2안 %d명: %s" % (len(lids), ", ".join("%s %s" % x for x in lids)))
+
+
+CHILD_DATE = "2026-12-02"
+# 겹침 고치기(child) — 아이 같은 값 무리마다 바꿀 칸 · 새 값 후보(앞이 먼저 — 그 안의 결을 살리는 쪽) · 값(적을수록 먼저: 표식 → 애교살 → 눈 크기 → 코 → 인상 → 눈 모양 → 체형)
+CHILD_IMP_TO = {"cute": ("mischievous", "sassy", "confident"), "innocent": ("soft", "elegant", "wistful"), "shy": ("wistful", "soft", "melancholic"),
+                "cheerful": ("confident", "sassy", "mischievous"), "dreamy": ("wistful", "mysterious", "melancholic"), "coquettish": ("sassy", "mischievous", "seductive")}
+CHILD_MARK_TO = ("bare", "mole_cheek", "gloss", "mole_eye")
+CHILD_NOSE_TO = ("straight_narrow", "pointed_tip", "aquiline", "broad_soft")
+CHILD_EYES_TO = ("almond_wide", "double_lid", "deep_set", "monolid_long")
+CHILD_BODY_TO = {"petite": ("slender", "lean_toned"), "petite_curvy": ("curvy", "pear_curvy", "willowy_curvy"), "petite_voluptuous": ("voluptuous", "hourglass", "busty_slender")}
+
+
+def child_moves(f, s, key):
+    """그 안의 겹침을 줄이는 수 — [(값, 무리, [(칸 무리 face|silhouette, 칸, 후보들)])]. 후보 None 은 그 칸을 비운다(애교살)"""
+    hits, out = child_hits(f, s), []
+    rot = lambda opts, tag: sorted(opts, key=lambda o: (opts.index(o) // 2, hkey("%s|child|%s|%s" % (key, tag, o))))   # 앞 둘은 해시로 섞는다(같은 값만 몰리지 않게)
+    if "blush" in hits:
+        out.append((1, "blush", [("face", "mark", rot(CHILD_MARK_TO, "mark"))]))
+    if "aegyo_sal" in hits:
+        out.append((2, "aegyo_sal", [("face", "eye_detail", ["long_lashes", None])]))
+    if "eyes" in hits:
+        big, size = f.get("eyes") in CHILD_EYES, f.get("eye_size") == "large"
+        if size and not big:
+            out.append((3, "eyes", [("face", "eye_size", ["medium"])]))
+        elif big and not size:
+            out.append((6, "eyes", [("face", "eyes", rot(CHILD_EYES_TO, "eyes"))]))
+        else:
+            out.append((8, "eyes", [("face", "eyes", rot(CHILD_EYES_TO, "eyes")), ("face", "eye_size", ["medium"])]))
+    if "nose" in hits:
+        out.append((4, "nose", [("face", "nose", rot(CHILD_NOSE_TO, "nose"))]))
+    if "impression" in hits:
+        out.append((5, "impression", [("face", "impression", list(CHILD_IMP_TO[f["impression"]]))]))
+    if "petite" in hits:
+        out.append((9, "petite", [("silhouette", "body", list(CHILD_BODY_TO.get(s["body"], ("slender", "curvy"))))]))
+    return out
+
+
+def child_make():
+    """각진 얼굴 + 아이 같은 값 겹침 고치기(2026-12-02 CHILD_QUOTE) — 겹친 안마다 가장 적은 칸만 바꾼다(child_moves 값 차례 · 후보 차례, 검사기 · 낱말 상한을 지키는 첫 것).
+    1안은 그린 사람도(사용자가 이 칸들만 풀었다 — 바꾼 칸만), 2안은 기본 화풍 새 판에 그림 없는 사람만(새 판에서 그린 2안 — 고른 것도 안 고른 것도 — 은 그대로, 알림).
+    체형을 바꾸면 화면 짧은 말(card_ko.look · look_alt)의 체형 이름도. why 끝에 날짜 · 사용자 말 · 바꾼 칸 한 토막"""
+    doc = load()
+    lock1, lock2 = locks()
+    rest = lambda: [e for e in check(doc)[0] if "아이 같은 값 겹침" not in e]
+    assert not rest(), "검사기가 먼저 통과해야 한다(겹침 빼고):\n" + "\n".join(rest()[:5])
+    done, skipped = [], []
+    for key, w, body, ppl in people_of(doc):
+        lk = body["look"]
+        for n in (1, 2):
+            if n == 2 and not isinstance(lk.get("alt"), dict):
+                continue
+            v = merged(body, n)
+            if not child_clash(v["face"], v["silhouette"]):
+                continue
+            if n == 2 and (key, w) in lock2:
+                skipped.append((key, w, pick_of(body, w) == 2, child_hits(v["face"], v["silhouette"])))
+                continue
+            f, s = v["face"], v["silhouette"]
+            limit = CHILD_MAX_ANGULAR if f.get("face_shape") in CHILD_ANGULAR else CHILD_MAX
+            need = len(child_hits(f, s)) - limit
+            moves = child_moves(f, s, "%s|%s|%d" % (key, w, n))
+            combos = sorted(itertools.combinations(moves, need), key=lambda c: (sum(m[0] for m in c), [m[0] for m in c]))
+            boxes = {"face": lk["face"] if n == 1 else lk["alt"]["face"], "silhouette": lk["silhouette"] if n == 1 else lk["alt"]["silhouette"]}
+            got = None
+            for combo in combos:
+                slots = [x for m in combo for x in m[2]]
+                for vals in itertools.islice(itertools.product(*[opts for _, _, opts in slots]), 40):
+                    old = [(g, a, boxes[g].get(a, KeyError)) for g, a, _ in slots]
+                    for (g, a, _), nv in zip(slots, vals):
+                        if nv is None:   # 그 칸을 비운다 — 2안은 1안에 값이 있으면 빈 글(1안 값을 물려받지 않게)
+                            if n == 2 and lk["face"].get(a):
+                                boxes[g][a] = ""
+                            else:
+                                boxes[g].pop(a, None)
+                        else:
+                            boxes[g][a] = nv
+                    m2 = merged(body, n)
+                    if not child_clash(m2["face"], m2["silhouette"]) and not rest() and not over_cap(doc, [(key, w)], n):
+                        got = [(g, a, (o if o is not KeyError else None), vv) for (g, a, o), vv in zip(old, vals)]
+                        break
+                    for g, a, o in old:
+                        if o is KeyError:
+                            boxes[g].pop(a, None)
+                        else:
+                            boxes[g][a] = o
+                if got:
+                    break
+            if not got:
+                raise SystemExit("%s %s %d안 — 규칙을 다 지키며 겹침을 푸는 값이 없다(%s)" % (key, w, n, " · ".join(child_hits(f, s))))
+            notes = ["%s %s→%s" % (a, o or f.get(a) or "-", vv or "지움") for g, a, o, vv in got]
+            for g, a, o, vv in got:   # 체형을 바꾸면 화면 짧은 말의 체형 이름도
+                if a == "body":
+                    ck = body.setdefault("card_ko", {})
+                    fld = "look" if n == 1 else "look_alt"
+                    old_ko, new_ko = BODY_KO.get(o or f.get("body"), ""), BODY_KO.get(vv, vv)
+                    t = ck.get(fld) or ""
+                    parts = t.split(" · ")
+                    if old_ko and old_ko in parts:
+                        ck[fld] = " · ".join(new_ko if x == old_ko else x for x in parts)
+                    elif len(parts) == 2:   # 손으로 쓴 체형 말(「작고 풍만한 몸」 …) — 머리 · 몸 둘째 토막을 갈아 끼운다
+                        ck[fld] = parts[0] + " · " + new_ko
+                    if len(ck[fld]) > SHORT_WORLD:
+                        ck[fld] = ck[fld][:SHORT_WORLD]
+                    notes.append("card_ko.%s %s→%s" % (fld, t, ck[fld]))
+            note = " · %s 각진 얼굴 + 아이 같은 값 겹침 고치기(%s) — 얼굴형 %s 에 %s → %s" % (
+                CHILD_DATE, CHILD_QUOTE, f.get("face_shape"), " · ".join(child_hits(f, s)), ", ".join(notes))
+            if n == 1 and (key, w) in lock1:
+                note += "(그린 1안 — 이 칸만 풂)"
+            tgt = lk if n == 1 else lk["alt"]
+            tgt["why"] = (tgt.get("why") or "") + note
+            done.append((key, w, n, f.get("face_shape"), notes, (key, w) in (lock1 if n == 1 else lock2)))
+    errs = check(doc)[0]
+    assert not errs, "고친 뒤 검사기가 걸린다:\n" + "\n".join(errs)
+    with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+        fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    print("각진 얼굴 + 아이 같은 값 겹침 고치기 — 1안 %d명(그린 1안 %d) · 2안 %d명 · 새 판에서 그린 2안이라 둔 %d명" % (
+        sum(1 for x in done if x[2] == 1), sum(1 for x in done if x[2] == 1 and x[5]), sum(1 for x in done if x[2] == 2), len(skipped)))
+    for key, w, n, shape, notes, dr in done:
+        print("  %s %s %d안(%s) %s%s" % (key, w, n, shape, ", ".join(notes), " (그린 1안)" if dr else ""))
+    for key, w, pk, hits in skipped:
+        print("  둠: %s %s 2안 — 새 판에 그림%s · %s" % (key, w, " · 고른 안 2" if pk else "", " · ".join(hits)))
 
 
 DETAIL_DATE = "2026-11-29"
@@ -1456,6 +1615,9 @@ def main(argv):
         return 0
     if len(argv) >= 2 and argv[1] == "reshape":
         reshape()
+        return 0
+    if len(argv) >= 2 and argv[1] == "child":
+        child_make()
         return 0
     if len(argv) >= 2 and argv[1] == "alt":
         pos = [a for a in argv[2:] if not a.startswith("--")]

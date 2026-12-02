@@ -209,4 +209,47 @@ assert any("노란 계열" in e for e in cd.check(_d)[0]), "노란 눈 몫 오�
 _o = cd.eye_order(cd.vocab()["en"], "Korean", {"dark_brown"}, set(), "t", (), "fantasy")
 assert _o and not set(_o) & set(cd.YELLOW_EYES + cd.GOLDISH_EYES + ("dark_brown",)) and set(cd.BROWN_EYES) <= set(cd.vocab()["en"]["eye_color"]), "eye_order"
 assert cd.brown_fit("Korean") == cd.EYE_BROWN_FIT["east"] and cd.brown_fit("French", "deep_brown") == cd.EYE_BROWN_FIT["warm"], "brown_fit"
-print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림 · 노란 눈 몫" % len(cases))
+# 각진 얼굴 + 아이 같은 값 겹침(2026-12-02 「… 앞으로는 같은 조합 안나오게해줘.」) — 안 그린 설계 오류 · 그린 설계 알림 · 고르는 도구는 안 만든다
+_l1, _l2 = cd.locks()
+assert cd.child_hits({"impression": "cute", "eye_size": "large", "nose": "snub", "mark": "blush", "eye_detail": "aegyo_sal"}, {"body": "petite_voluptuous"}) == ["impression", "eyes", "nose", "blush", "petite", "aegyo_sal"], "child_hits"
+assert cd.child_hits({"mark": "sun_kissed", "eyes": "fox", "eye_size": "medium"}, {"body": "curvy"}) == [], "해 탄 볼 · 보통 눈은 아이 같은 값이 아니다"
+assert cd.child_clash({"face_shape": "square_soft", "impression": "shy", "eyes": "doe", "nose": "snub"}, {}) and not cd.child_clash({"face_shape": "oval", "impression": "shy", "eyes": "doe", "nose": "snub"}, {}), "각진 얼굴 셋 · 둥근 얼굴 셋"
+assert cd.child_clash({"face_shape": "oval", "impression": "shy", "eyes": "doe", "nose": "snub", "mark": "blush"}, {}) and cd.child_clash({"face_shape": "diamond", "mark": "blush", "eye_detail": "aegyo_sal"}, {"body": "petite"}), "아무 얼굴 넷 · 다이아몬드 셋"
+assert not [x for x in cd.check(doc)[0] if "아이 같은 값" in x], "진짜 표에 안 그린 겹침이 없다"
+
+
+def _childish(n, pred, lock):
+    """조건에 맞는 첫 사람의 n안을 아이 같은 값 넷으로 — 그 사람의 다른 안과 겹치지 않는 값으로(1안 ≠ 2안 규칙은 다른 오류라 메시지로만 본다)"""
+    def mut(d):
+        for k, w, b, _ in cd.people_of(d):
+            if ((k, w) in lock) != pred or not isinstance(b["look"].get("alt"), dict):
+                continue
+            box = b["look"]["face"] if n == 1 else b["look"]["alt"]["face"]
+            box.update(impression="shy", eyes="doe", nose="snub", mark="blush")
+            mut.who = (k, w)
+            return
+    return mut
+
+
+for _n, _lock in ((1, _l1), (2, _l2)):
+    _m = _childish(_n, False, _lock)
+    _d = copy.deepcopy(doc)
+    _m(_d)
+    assert any("%s %s %d안 아이 같은 값 겹침" % (_m.who[0], _m.who[1], _n) in e for e in cd.check(_d)[0]), "안 그린 %d안 겹침이 오류로 안 걸린다" % _n
+_m = _childish(2, True, _l2)
+_d = copy.deepcopy(doc)
+_m(_d)
+_e, _w = cd.check(_d)
+_tag = "%s %s 2안 아이 같은 값 겹침" % _m.who
+assert any(_tag in x for x in _w) and not any(_tag in x for x in _e), "새 판에서 그린 2안 겹침은 알림(오류 아님)"
+# 2안 짓기(_alt_one)는 겹침을 안 만든다 — 그림 없는 사람 몇에게 씨앗 여럿
+_V = cd.vocab()
+for _k, _w2, _b, _p in [p for p in cd.people_of(doc) if (p[0], p[1]) not in _l2][:12]:
+    for _s in range(8):
+        _got = cd._alt_one(doc, _V, _k, _w2, _b, _p, _s)
+        if _got:
+            assert not cd.child_clash(_got[0]["face"], _got[0]["silhouette"]), "2안 짓기가 겹침을 만든다 — %s %s 씨앗 %d" % (_k, _w2, _s)
+# 고치기 수(child_moves) — 값 적은 차례(표식 → 애교살 → 눈 크기 → 코 → 인상 → 눈 모양 → 체형)
+_mv = cd.child_moves({"impression": "cute", "eye_size": "large", "nose": "snub", "mark": "blush", "eye_detail": "aegyo_sal"}, {"body": "petite_curvy"}, "t")
+assert [m[1] for m in sorted(_mv)] == ["blush", "aegyo_sal", "eyes", "nose", "impression", "petite"] and all(o not in cd.CHILD_IMP for o in sum(cd.CHILD_IMP_TO.values(), ())), "child_moves"
+print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림 · 노란 눈 몫 · 아이 같은 값 겹침" % len(cases))
