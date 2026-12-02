@@ -21511,6 +21511,9 @@
               },
               "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→willowy_curvy, hair side_swept→low_ponytail, hair_color deep_blood→chrome_prism, bangs none→side_swept, face_shape long→baby_face, eyes almond_wide→doe, brows arched_thin→thick_arched, nose small_button→straight_narrow, lips full_wide→cat_mouth, eye_color gold→sodium_yellow, impression glamorous→soft, skin_tone porcelain→fair, eye_size medium→large, eye_tilt up→level, mark dark_lip→red_lip, eye_detail -→aegyo_sal, sil frost_witch→valkyrie, parting off_center, hair_length shoulder, 의상 디테일 long_train · fur_collar · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→heart · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color sodium_yellow(나트륨 노랑)→navy(navy)",
               "made": "2026-11-29"
+            },
+            "pick": {
+              "fantasy": 2
             }
           },
           "hold": {
