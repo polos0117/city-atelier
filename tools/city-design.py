@@ -5,6 +5,7 @@
     python -I -X utf8 tools/city-design.py check
     python -I -X utf8 tools/city-design.py reface   외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 사람(도시 · 랜드마크 × 세계 — 어느 화풍 판에도 그림 없는, 1안을 고치므로)만 한 번: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
     python -I -X utf8 tools/city-design.py reshape   아기 얼굴형 빼기(2026-12-01) — 얼굴형이 NO_FACE(baby_face)인 1안 · 2안을 다시 고르고, 새 판에 그림 없는 2안의 겹친 무거운 눈꺼풀을 지운다
+    python -I -X utf8 tools/city-design.py eyes [--drawn]   (--drawn: 그린 1안도 눈 색 칸만 풀어 — 사용자 「응 그 칸만 풀어서 바꿔줘」, EYE_KEEP 은 그대로) 눈 색 노란 계열 줄이기(2026-12-02) — 아직 안 그린 1안(어느 판에도 그림 없음 · EYE_KEEP 빼고) · 2안(새 판에 그림 없음)의 노란 눈(YELLOW_EYES)을 갈색(그 나라 사람에 맞게) · 다른 색으로(eye_order), check 가 몫 YELLOW_MAX 를 본다
     python -I -X utf8 tools/city-design.py detail [<카드> [<세계>]]   의상 디테일 1안(2026-11-29) — 그림이 하나도 없는 사람(어느 판에도) 가운데 outfit_detail 이 없는 사람 모두(2안 짓기 전에)
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]] [--redo]   --redo 는 받을 사람의 2안을 다 빼고 다시 짓는다(2026-11-29 세계컷 확장 — 고른 안이 2인 사람은 건너뜀)
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]]   우리 2안(2026-11-29) — 인자 없으면 그림 없는 사람(기본 화풍 새 판에 그림 없는 — 옛 판에서 그린 사람도) 가운데 2안이 없는 사람 모두, 카드(· 세계)를 주면 그 사람에게(그린 사람도 — 다시 그릴 때, 사용자가 부탁할 때만)
@@ -81,6 +82,62 @@ def lids_stack(f):
 
 
 LIDS_MAX = 1   # heavy_lids 와 같이 둘 수 있는 눈 작게 하는 값 — 이보다 많으면 무거운 눈꺼풀을 주지 않는다(2안 check · alt · reface)
+# ── 눈 색 — 노란 계열 줄이기(2026-12-02 사용자 「기분탓인지 모르겠는데 4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 … 눈 색 작업해줘」) ──
+# 도시 눈 표에 그냥 갈색이 없어 호박 · 꿀 · 헤이즐을 갈색 대신 썼고, 그림 모델은 따뜻한 눈을 금 · 노랑으로 그린다(1안 29% · 2안 19%).
+# core v13 갈색 다섯(VOCAB_EN.eye_color)을 이 공방 표에 더하고, 그림 없는 사람의 노란 눈을 갈색 · 다른 색으로 다시 골랐다(eyes 명령), check 가 몫을 본다.
+YELLOW_EYES = ("amber", "gold", "honey", "rust_amber", "sodium_yellow", "pale_citrine", "chartreuse", "hazel")
+GOLDISH_EYES = ("iridescent", "anodized_violet")   # 글에 금빛이 든 눈(iridescent … gold · … gold rim) — 다시 고를 때 후보에서 뺀다(노란 계열 셈엔 안 든다)
+BROWN_EYES = ("dark_brown", "chestnut_brown", "black_brown", "soft_brown", "grey_brown")
+YELLOW_MAX = 0.12   # 한 안(1안 · 2안)의 노란 계열 눈 몫 — 넘으면 알림, 아직 안 그린 설계가 넘기면서 EYE_KEEP 아닌 노란 눈이 있으면 오류
+YELLOW_BROWN_PCT = 70   # eyes · alt 가 노란 눈 대신(2안은 새로) 고를 때 갈색 몫 %(나머지는 노랑 아닌 다른 색 — 고르게)
+EYE_BROWN_FIT = {   # 그 나라 사람에 자연스러운 갈색(앞이 먼저) — 없으면 BROWN_EYES 다
+    "east": ("black_brown", "dark_brown", "chestnut_brown"),
+    "warm": ("dark_brown", "black_brown", "chestnut_brown"),
+    "west": ("chestnut_brown", "soft_brown", "grey_brown", "dark_brown"),
+}
+# 노란 눈 대신 고를 다른 색 — 자연스러운 파랑 · 초록 · 잿빛(원소 빛 · 불꽃 · 주황 · 빨강 눈은 안 고른다), 사이버펑크는 네온 몇 가지도
+OTHER_EYES = ("azure", "emerald", "forest_green", "ice_blue", "navy", "sky_blue", "steel_blue", "teal", "graphite_grey", "storm_grey", "silver_grey", "sapphire")
+OTHER_EYES_CYBER = OTHER_EYES + ("violet", "lilac", "rose", "mint", "ion_blue")
+DARK_SKIN = ("bronze", "deep_brown")   # 이 피부면 나라와 상관없이 짙은 갈색 무리(EYE_BROWN_FIT warm)
+EYE_PEOPLE = {"east": ("Korean", "Japanese", "Chinese", "Taiwanese", "Thai", "Vietnamese"),
+              "warm": ("Indian", "Egyptian", "Turkish", "Moroccan", "Emirati", "Mexican", "Brazilian", "Peruvian", "Cuban", "South African")}
+# 노란 눈이 정체성인 그림 없는 1안 — 설계 why 에 그 빛의 까닭이 있거나 팔레트가 금빛이고 설계가 그렇게 말하는 것만 둔다
+EYE_KEEP = {
+    ("newyork-grandcentral", "fantasy"): "gold — 「천장의 금빛 별」(why)",
+    ("vancouver", "steampunk"): "honey — 「놋쇠 시계의 빛」(why)",
+    ("honolulu", "steampunk"): "pale_citrine — 「레몬 시럽 빛」(why)",
+    ("barcelona-boqueria", "steampunk"): "amber — 「사프란빛」(why)",
+    ("bangkok-democracymonument", "fantasy"): "gold — 팔레트 「gilded palace gold」 · why 「금빛 눈」",
+    # 그린 1안(eyes --drawn 이 풀어도 둔다 — why 에 그 빛의 까닭)
+    ("seoul", "fantasy"): "gold — 「궁궐 금빛」(why)",
+    ("beijing-forbiddencity", "fantasy"): "gold — 「금빛 궁성의 여제 · 금빛 유리기와」(why)",
+    ("paris-eiffeltower", "steampunk"): "honey — 「가스등 빛 꿀빛 금색」(why)",
+    ("paris-eiffeltower", "cyberpunk"): "gold — 「신호 빛 같은 금빛」(why)",
+    ("rome", "fantasy"): "honey — 「옛 청동상과 황제의 금빛」(why)",
+    ("rome-colosseum", "cyberpunk"): "gold — 「유적의 밤빛을 금빛으로 바꾸는 빛의 관리자」(why)",
+    ("sanfrancisco", "fantasy"): "gold — 「금빛 해협의 안개 나팔 지기」(why)",
+    ("vienna", "steampunk"): "hazel — 「밤나무 길 같은 헤이즐 눈」(why)",
+    ("vienna", "cyberpunk"): "amber — 「커피 같은 호박빛 눈」(why)",
+    ("edinburgh", "fantasy"): "rust_amber — 「식은 불씨 같은 녹슨 호박빛 눈」(why)",
+    ("seville", "fantasy"): "rust_amber — 「오렌지 금빛의 불씨」(why)",
+    ("seville", "cyberpunk"): "gold — 「양산 불빛 같은 금빛 눈」(why)",
+    ("hanoi", "cyberpunk"): "sodium_yellow — 「가로등 나트륨빛 노란 눈」(why)",
+    ("daejeon", "cyberpunk"): "pale_citrine — 「작은 해 같은 옅은 시트린빛 눈」(why)",
+}
+# 그린 1안 눈 색 칸만 풀기(2026-12-02 사용자 「응 그 칸만 풀어서 바꿔줘」 — eyes --drawn): 어느 판에서 그린 1안이든 eye_color 한 칸만 바꾼다(다른 칸 · 2안 잠금은 그대로)
+EYES_DRAWN_QUOTE = "사용자 「응 그 칸만 풀어서 바꿔줘」"
+EYE_KO = {"dark_brown": "짙은 갈색", "chestnut_brown": "밤색", "black_brown": "흑갈색", "soft_brown": "부드러운 갈색", "grey_brown": "회갈색",
+          "amber": "호박색", "gold": "금색", "honey": "꿀빛", "rust_amber": "녹슨 호박색", "sodium_yellow": "나트륨 노랑", "pale_citrine": "옅은 시트린",
+          "chartreuse": "연두 노랑", "hazel": "헤이즐"}
+
+
+def brown_fit(ppl, skin=None):
+    if skin in DARK_SKIN and ppl not in EYE_PEOPLE["east"]:
+        return EYE_BROWN_FIT["warm"]
+    for g, names in EYE_PEOPLE.items():
+        if ppl in names:
+            return EYE_BROWN_FIT[g]
+    return EYE_BROWN_FIT["west"]
 DIFFER = (("silhouette", "hair_color"), ("silhouette", "body"), ("face", "face_shape"), ("silhouette", "hair"))
 WEAR = ("costume", "bold", "moderate", "low")
 SHORT_SYMBOLS, SHORT_WORLD = 40, 20
@@ -536,6 +593,9 @@ def check(doc):
             errs.append("2안 얼굴 다섯 칸 조합이 남과 같다 — %s" % ", ".join("%s %s %d안" % x for x in who))
     if undecided:
         warns.append("설계 미정(worlds {}) 도시 %d곳" % undecided)
+    ye, yw = yellow_errors(doc)   # 눈 색 노란 계열 몫(2026-12-02)
+    errs += ye
+    warns += yw
     miss = sorted(length_free() - set(LENGTH_FIT))
     if miss:
         warns.append("길이 낱말이 없는 헤어스타일 %s 가 LENGTH_FIT 에 없다 — 길이를 안 붙인다(맞는 길이를 적어 둔다)" % " · ".join(miss))
@@ -704,6 +764,148 @@ def color_ko(text):
     return ""
 
 
+EYE_USE = {}   # 눈 색 값 수(1안 · 2안 모두) — 적게 쓰인 것 먼저(eye_use_init)
+
+
+def eye_use_init(doc):
+    EYE_USE.clear()
+    for _, _, b, _ in people_of(doc):
+        for v in variants(b):
+            e = v["face"].get("eye_color")
+            if e:
+                EYE_USE[e] = EYE_USE.get(e, 0) + 1
+
+
+def eye_order(en, ppl, avoid, taken, seed, ban=(), world=None, skin=None):
+    """노란 눈 대신 고를 눈 색 차례(앞이 먼저) — 노란 계열 · 금빛 든 글 · avoid(같은 사람 다른 안) · 금지 낱말 없이.
+    씨앗 해시가 YELLOW_BROWN_PCT 아래면 그 나라 사람에 맞는 갈색(brown_fit) 무리가 먼저, 아니면 다른 색 무리가 먼저(뒤 무리도 뒤에 붙는다).
+    무리 안은 그 카드 다른 세계가 안 쓴 것 → 적게 쓰인 것(EYE_USE) → 해시"""
+    tab = en["eye_color"]
+    ok = lambda k: k not in avoid and k not in YELLOW_EYES and k not in GOLDISH_EYES and not banned_in(tab.get(k) or "", ban)
+    browns = [k for k in brown_fit(ppl, skin) if k in tab and ok(k)]
+    rest = [k for k in (OTHER_EYES_CYBER if world == "cyberpunk" else OTHER_EYES) if k in tab and ok(k)]
+    key = lambda k: (k in taken, EYE_USE.get(k, 0), hkey(seed + "|eye|" + k))
+    browns.sort(key=key)
+    rest.sort(key=key)
+    return browns + rest if hkey(seed + "|eyeb") % 100 < YELLOW_BROWN_PCT else rest + browns
+
+
+_LOCKS = []
+
+
+def locks():
+    """(1안 잠금, 2안 잠금) — drawn_set(any_edition=True) · drawn_set() 를 한 번만 읽는다(check 가 여러 번 부른다)"""
+    if not _LOCKS:
+        _LOCKS.append((drawn_set(any_edition=True), drawn_set()))
+    return _LOCKS[0]
+
+
+def yellow_eyes(doc):
+    """안마다 (n, 모두 수, 노란 수, 안 그린 수, 안 그린 노란 [(카드, 세계, 눈 색)]) — 안 그린 = 1안은 어느 판에도 그림 없음 · 2안은 새 판에 그림 없음"""
+    out = []
+    for n in (1, 2):
+        lock = locks()[n - 1]
+        tot = yel = und = 0
+        uy = []
+        for key, w, body, _ in people_of(doc):
+            if n == 2 and not isinstance((body.get("look") or {}).get("alt"), dict):
+                continue
+            e = merged(body, n)["face"].get("eye_color")
+            tot += 1
+            yel += e in YELLOW_EYES
+            if (key, w) not in lock:
+                und += 1
+                if e in YELLOW_EYES:
+                    uy.append((key, w, e))
+        out.append((n, tot, yel, und, uy))
+    return out
+
+
+def yellow_errors(doc):
+    """눈 색 노란 계열 몫(2026-12-02) — (오류, 알림). 모두의 몫이 YELLOW_MAX 를 넘으면 알림(그린 사람은 못 바꾼다),
+    안 그린 설계 몫이 넘으면서 EYE_KEEP(1안 정체성) 아닌 노란 눈이 있으면 오류 → python -I -X utf8 tools/city-design.py eyes"""
+    errs, warns = [], []
+    for n, tot, yel, und, uy in yellow_eyes(doc):
+        if tot and yel > YELLOW_MAX * tot:
+            warns.append("%d안 노란 계열 눈이 %d/%d(%.1f%%) — %d%% 넘음(그린 사람 %d · 안 그린 %d — 그린 사람은 그대로 둔다)" % (n, yel, tot, 100.0 * yel / tot, round(YELLOW_MAX * 100), yel - len(uy), len(uy)))
+        bad = [x for x in uy if n == 2 or (x[0], x[1]) not in EYE_KEEP]
+        if und and len(uy) > YELLOW_MAX * und and bad:
+            errs.append("%d안 아직 안 그린 설계의 노란 계열 눈이 %d/%d(%.1f%%) — %d%% 넘음: %s%s — tools/city-design.py eyes" % (
+                n, len(uy), und, 100.0 * len(uy) / und, round(YELLOW_MAX * 100), ", ".join("%s %s %s" % x for x in bad[:6]), " …" if len(bad) > 6 else ""))
+    return errs, warns
+
+
+EYES_DATE = "2026-12-02"
+
+
+def eyes_make(drawn=False):
+    """눈 색 노란 계열 줄이기(2026-12-02) — 아직 안 그린 설계의 노란 계열 눈(YELLOW_EYES)을 eye_order 첫 값(검사기 · 낱말 상한을 지키는)으로.
+    1안은 어느 판에도 그림 없는 사람만(EYE_KEEP 은 그대로), 2안은 기본 화풍 새 판에 그림 없는 사람만. 같은 사람 1안 · 2안은 다른 눈 색. why 끝에 한 토막.
+    drawn=True(--drawn) 면 그린 1안의 잠금을 eye_color 한 칸만 푼다(EYES_DRAWN_QUOTE — 다른 칸은 손대지 않는다, EYE_KEEP 은 그대로)"""
+    doc = load()
+    V = vocab()
+    lock1, lock2 = locks()
+    rest = lambda: [e for e in check(doc)[0] if "노란 계열" not in e]
+    assert not rest(), "검사기가 먼저 통과해야 한다(노란 눈 몫 빼고):\n" + "\n".join(rest()[:5])
+    eye_use_init(doc)
+    cards = {}
+    for c in doc["cities"]:
+        for card in [c] + (c.get("landmarks") or []):
+            cards[c["key"] if card is c else c["key"] + "-" + card["key"]] = card
+    done, kept = [], []
+    for key, w, body, ppl in people_of(doc):
+        lk = body["look"]
+        ban = sum(((((doc.get("vocab") or {}).get("markers") or {}).get(w) or {}).get(x) or [] for x in ("banned_en", "casual_banned_en")), [])
+        for n in (1, 2):
+            has2 = isinstance(lk.get("alt"), dict)
+            if n == 2 and not has2:
+                continue
+            cur = merged(body, n)["face"].get("eye_color")
+            if cur not in YELLOW_EYES or (key, w) in (lock1 if n == 1 else lock2) and not (drawn and n == 1):
+                continue
+            if n == 1 and (key, w) in EYE_KEEP:
+                kept.append((key, w, cur))
+                continue
+            box = lk["face"] if n == 1 else lk["alt"]["face"]
+            avoid = {merged(body, 3 - n)["face"].get("eye_color")} if has2 else set()
+            taken = {v["face"].get("eye_color") for ow, ob in (cards[key].get("worlds") or {}).items() if ow != w for v in variants(ob)}
+            got = None
+            for k in eye_order(V["en"], ppl, avoid, taken, "%s|%s|%d|eyes" % (key, w, n), ban, w, merged(body, n)["face"].get("skin_tone")):
+                box["eye_color"] = k
+                if rest() or over_cap(doc, [(key, w)], n):
+                    continue
+                got = k
+                break
+            if not got:
+                box["eye_color"] = cur
+                raise SystemExit("%s %s %d안 — 규칙을 다 지키는 눈 색이 없다" % (key, w, n))
+            EYE_USE[cur] -= 1
+            EYE_USE[got] = EYE_USE.get(got, 0) + 1
+            note = " · %s 눈 색 노란 계열 줄이기 — eye_color %s(%s)→%s(%s)" % (EYES_DATE, cur, EYE_KO.get(cur, cur), got, EYE_KO.get(got, got))
+            if n == 1 and (key, w) in lock1:
+                note += "(그린 1안 — 이 칸만 풂, %s)" % EYES_DRAWN_QUOTE
+            if n == 1:
+                lk["why"] = (lk.get("why") or "") + note
+            else:
+                lk["alt"]["why"] = (lk["alt"].get("why") or "") + note
+            done.append((key, w, n, cur, got, (key, w) in (lock1 if n == 1 else lock2)))
+    errs = check(doc)[0]
+    assert not errs, "다시 고른 뒤 검사기가 걸린다:\n" + "\n".join(errs)
+    with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+        fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    cnt = {}
+    for x in done:
+        cnt[x[4]] = cnt.get(x[4], 0) + 1
+    print("눈 색 노란 계열 줄이기%s — 1안 %d명(그린 1안 %d) · 2안 %d명 · 정체성이라 둔 1안 %d명 · %s" % (" --drawn" if drawn else "", sum(1 for x in done if x[2] == 1), sum(1 for x in done if x[5]), sum(1 for x in done if x[2] == 2), len(kept),
+          " ".join("%s %d" % x for x in sorted(cnt.items(), key=lambda x: -x[1]))))
+    for key, w, n, cur, got, dr in done:
+        print("  %s %s %d안 %s → %s%s" % (key, w, n, cur, got, " (그린 1안)" if dr else ""))
+    for key, w, cur in kept:
+        print("  둠: %s %s 1안 %s — %s" % (key, w, cur, EYE_KEEP[(key, w)]))
+    for n, tot, yel, und, uy in yellow_eyes(doc):
+        print("%d안 노란 계열 %d/%d(%.1f%%) · 안 그린 설계 %d/%d" % (n, yel, tot, 100.0 * yel / tot, len(uy), und))
+
+
 def _alt_one(doc, V, key, w, body, ppl, salt):
     """한 사람의 2안 후보 — (alt, sil_alt, look_alt). 고를 것이 없으면 None"""
     H = lambda tag: hkey("%s|%s|alt%d|%s" % (key, w, salt, tag))
@@ -737,7 +939,7 @@ def _alt_one(doc, V, key, w, body, ppl, salt):
     sil["bangs"] = choose("bangs", [k for k in fd["bangs"] if k != s1.get("bangs")])
     face = {}
     face["face_shape"] = choose("shape", [k for k in en["face_shape"] if k not in NO_FACE and k != f1.get("face_shape") and k not in taken("face", "face_shape")])
-    for axis in ("eyes", "brows", "nose", "lips", "eye_color"):
+    for axis in ("eyes", "brows", "nose", "lips"):
         face[axis] = choose(axis, [k for k in en[axis] if k != f1.get(axis) and ok_text(axis, k)], prefer=lambda k, a=axis: k not in taken("face", a))
     face["impression"] = choose("imp", [k for k in fd["impression"] if k != f1.get("impression")])
     used = sorted({b["look"]["face"].get("skin_tone") for _, _, b, p in people_of(doc) if p == ppl} - {f1.get("skin_tone"), None})
@@ -745,6 +947,8 @@ def _alt_one(doc, V, key, w, body, ppl, salt):
         i = SKIN_ORDER.index(f1["skin_tone"]) if f1.get("skin_tone") in SKIN_ORDER else 2
         used = [SKIN_ORDER[j] for j in (i - 1, i + 1) if 0 <= j < len(SKIN_ORDER)]
     face["skin_tone"] = choose("skin", used)
+    # 눈 색(2026-12-02) — 노란 계열 없이, 갈색 몫 YELLOW_BROWN_PCT(그 나라 사람 · 2안 피부에 맞는 갈색) · 나머지는 다른 색, 그 카드 다른 세계가 안 쓴 · 적게 쓰인 것 먼저
+    face["eye_color"] = (eye_order(en, ppl, {f1.get("eye_color")}, taken("face", "eye_color"), "%s|%s|alt%d" % (key, w, salt), ban, w, face["skin_tone"]) or [None])[0]
     ey = face["eyes"]
     face["eye_size"] = choose("size", [k for k in fd["eye_size"] if k != f1.get("eye_size") and not any(a == "eye_size" and v == k and ey in sh for a, v, sh in CLASH)])
     face["eye_tilt"] = choose("tilt", [k for k in fd["eye_tilt"] if k != f1.get("eye_tilt") and not any(a == "eye_tilt" and v == k and ey in sh for a, v, sh in CLASH)])
@@ -887,6 +1091,7 @@ def alt_make(only_key=None, only_world=None, redo=False):
     SIL_USE.clear()
     detail_use_init(doc)
     hair_use_init(doc)
+    eye_use_init(doc)
     for _, w, b, _ in people_of(doc):
         for s in (b.get("sil"), b.get("sil_alt")):
             if s:
@@ -909,6 +1114,7 @@ def alt_make(only_key=None, only_world=None, redo=False):
             if not check(doc)[0] and not (cap and over_cap(doc, [(key, w)])):
                 SIL_USE[(w, body["sil_alt"])] = SIL_USE.get((w, body["sil_alt"]), 0) + 1
                 detail_count(w, body["outfit_detail_alt"])
+                EYE_USE[body["look"]["alt"]["face"]["eye_color"]] = EYE_USE.get(body["look"]["alt"]["face"]["eye_color"], 0) + 1
                 for f in ALT_HAIR:
                     if body["look"]["alt"]["silhouette"].get(f):
                         HAIR_USE[(f, body["look"]["alt"]["silhouette"][f])] = HAIR_USE.get((f, body["look"]["alt"]["silhouette"][f]), 0) + 1
@@ -1244,6 +1450,9 @@ def load():
 def main(argv):
     if len(argv) >= 2 and argv[1] == "reface":
         reface()
+        return 0
+    if len(argv) >= 2 and argv[1] == "eyes":
+        eyes_make("--drawn" in argv[2:])
         return 0
     if len(argv) >= 2 and argv[1] == "reshape":
         reshape()

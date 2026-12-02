@@ -7,6 +7,17 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-02 · claude · 눈 색 — 노란 계열 줄이기
+- 사용자 「기분탓인지 모르겠는데 4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」 → 그린 1안은 「응 그 칸만 풀어서 바꿔줘」(눈 색 칸만)
+- lib/look-spec.js — 눈 색 표에 core v13 갈색 다섯(dark_brown · chestnut_brown · black_brown · soft_brown · grey_brown). tools/port-look-spec.cjs 를 다시 돌리면 game 표가 갈라져 열쇠가 빠지므로(doe · fox …) 표에 손으로 다섯 줄만 더했다
+- tools/port-look-spec.cjs — EXTRA.eye_color 에 같은 다섯(기록)
+- tools/city-design.py — YELLOW_EYES · BROWN_EYES · OTHER_EYES · EYE_BROWN_FIT(나라 · 짙은 피부) · EYE_KEEP(정체성 노랑 19 — why 에 까닭) · EYE_KO, eye_order(노랑 · 금빛 글 없이 갈색 70% · 나머지 자연색 — 2안 alt 도 이것으로), 새 명령 eyes [--drawn](--drawn = 그린 1안의 eye_color 한 칸만 풂), check 에 노란 눈 몫 YELLOW_MAX 12%(넘으면 알림 · 안 그린 설계가 넘기면 오류)
+- data/city-design.json — 1안 67명(안 그린 17 · 그린 50 — 눈 색 칸만) · 2안 49명(새 판에 그림 없는) 다시 고름, why 끝에 한 토막. 노란 몫 1안 29.3% → 6.5% · 2안 19.0% → 2.4%. 그린 1안 지시문은 눈 색 글만 바뀜(800장 전부 옛 눈 글 → 새 눈 글로 같음), 일상컷 · 전경 그대로
+- lib/prompt-city.js — GPT 칸 채우기 눈 색 목록: 노란 계열 다섯(honey · rust_amber · sodium_yellow · pale_citrine · chartreuse) 빼고 갈색 다섯을 맨 앞에
+- prompt.html — look-spec.js · prompt-city.js `?v=eyes1`
+- tests/city-design.py — 노란 눈 몫 · 몫 넘기면 걸림 · eye_order · brown_fit
+- AGENTS.md · .claude/skills/design-expand/SKILL.md — 눈 색 규칙 한 줄
+
 ## 2026-12-02 · claude · core v13 — 갈색 눈(노랗게 그리지 않게)
 - 사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」
 - lib/prompt-spec.js · lib/look-spec.js — style-atelier core v13 블록: dark_brown 「…, not amber or gold」, hazel 「green-brown, not yellow」(이 공방 표에 있는 열쇠만 덮는다 — 새 열쇠 chestnut_brown · black_brown · soft_brown · grey_brown 은 공방 표에 넣을 때 쓴다)

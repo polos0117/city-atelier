@@ -198,4 +198,15 @@ assert all("outfit_detail" in b for k, w, b, _ in cd.people_of(doc) if (k, w) no
 assert {"high_ponytail", "french_braid"} <= _lf and not {"braided_pigtails", "wavy_bob", "bob_tails", "blunt_long"} & _lf and cd.hair_opts({"hair": "side_shaved_braid", "bangs": "none"})[1] == ("off_center", "deep_side"), "core v11 헤어스타일 길이 · 가르마"
 assert not [(k, w) for k, w, b, _ in cd.people_of(doc) for v in cd.variants(b) if v["face"].get("face_shape") in cd.NO_FACE] and "baby_face" not in cd.SOFT_FACE, "아기 얼굴형 없음(2026-12-01)"
 assert cd.lids_stack({"eye_size": "small", "eye_tilt": "down", "eyes": "droopy_soft", "impression": "languid"}) == 4 and cd.lids_stack({"eyes": "fox"}) == 0, "lids_stack"
-print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림" % len(cases))
+# 눈 색 노란 계열(2026-12-02) — 몫 YELLOW_MAX 아래 · 안 그린 2안 40명을 꿀빛으로 바꾸면 걸림 · 다시 고를 때 노랑 · 금빛 든 글 없음 · 갈색 무리
+for _n, _t, _y, _u, _uy in cd.yellow_eyes(doc):
+    assert _y <= cd.YELLOW_MAX * _t, "%d안 노란 눈 %d/%d" % (_n, _y, _t)
+_l2 = cd.locks()[1]
+_d = copy.deepcopy(doc)
+for _k, _w, _b, _ in [p for p in cd.people_of(_d) if (p[0], p[1]) not in _l2][:40]:
+    _b["look"]["alt"]["face"]["eye_color"] = "honey"
+assert any("노란 계열" in e for e in cd.check(_d)[0]), "노란 눈 몫 오류"
+_o = cd.eye_order(cd.vocab()["en"], "Korean", {"dark_brown"}, set(), "t", (), "fantasy")
+assert _o and not set(_o) & set(cd.YELLOW_EYES + cd.GOLDISH_EYES + ("dark_brown",)) and set(cd.BROWN_EYES) <= set(cd.vocab()["en"]["eye_color"]), "eye_order"
+assert cd.brown_fit("Korean") == cd.EYE_BROWN_FIT["east"] and cd.brown_fit("French", "deep_brown") == cd.EYE_BROWN_FIT["warm"], "brown_fit"
+print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림 · 노란 눈 몫" % len(cases))

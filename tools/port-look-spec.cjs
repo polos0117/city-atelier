@@ -86,7 +86,10 @@ const EXTRA = {
     /* 2026-11-11 수은 */ cinnabar: 'cinnabar-red eyes',
     /* 근본 여덟(A) — 알루미늄 · 마그네슘 · 타이타늄 · 니켈 · 크로뮴 */ sapphire: 'clear sapphire-blue eyes', chlorophyll_green: 'fresh chlorophyll-green eyes', anodized_violet: 'anodized violet-blue eyes with a gold rim', nickel_green: 'clear apple-green eyes like nickel salts', ruby: 'ruby-red eyes',
     /* 2026-11-13 근본 여덟 B — 플루오린 · 브로민 · 제논 */ pale_citrine: 'pale citrine-yellow eyes', tyrian_purple: 'deep Tyrian-purple eyes', ion_blue: 'glowing pale ion-blue eyes',
-    /* 2026-11-13 비스무트 · 라듐 · 네오디뮴 */ iridescent: 'iridescent eyes shifting gold, rose and blue', radium_blue: 'eyes glowing a faint ghostly blue', dichroic: 'dichroic eyes shifting between lavender and blue' },
+    /* 2026-11-13 비스무트 · 라듐 · 네오디뮴 */ iridescent: 'iridescent eyes shifting gold, rose and blue', radium_blue: 'eyes glowing a faint ghostly blue', dichroic: 'dichroic eyes shifting between lavender and blue',
+    /* 2026-12-02 화풍공방 core v13 — 갈색 눈 다섯(사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 — 도시 눈 표에 그냥 갈색이 없어 호박 · 꿀 · 헤이즐을 갈색 대신 썼다). 글은 core 블록이 덮는다 */
+    dark_brown: 'dark brown eyes, not amber or gold', chestnut_brown: 'warm chestnut-brown eyes, not amber or gold', black_brown: 'deep black-brown eyes',
+    soft_brown: 'soft medium-brown eyes, not amber or gold', grey_brown: 'taupe grey-brown eyes' },
   /* 머리 윤곽 — game 어휘 열은 열다섯 나라 · 세 세계에 모자라 돌려쓰게 된다(2026-11-03 사용자 「머리스타일은 지금 수가 제한적이라 계속 돌려쓰는 추세」).
      위로 올려 묶는 것은 updo_bun 하나뿐 — 스팀펑크 올림머리 금지(city-design.py)가 그대로 듣게 새 것은 다 내리거나 반만 묶는다 */
   hair: {
