@@ -7,6 +7,10 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-02 · gpt · 멕시코시티 사이버펑크 4번·일상 묶음
+- 사용자 선택 세계컷 4번(우리 2안)과 일상컷 11장·캐릭터 직업컷 90번을 그림 저장소 2에 등록. 생성 지시문·참고 이미지 해시·크기·검수는 첫 그림 저장소의 records/mexicocity에 보존.
+- 이전 일상 계획은 history에 보존하고 새 판 계획을 기록. 도감·썸네일·고른 안은 자동 등록 워크플로가 반영하며 data/img.json과 설계표는 직접 수정하지 않음.
+
 ## 2026-12-01 · claude · 반실사 얼굴 낱말 — 둥근 얼굴 · 나이 줄 · 홍조
 - 사용자 「부산 스팀펑크 이거 몇 안이야? 얼굴 왜 이래?」(새 판 1안이 볼 통통한 앳된 얼굴) → 「응 고쳐서 다시 그려줘」 → 다시 그린 그림을 보고 「이정도로 해줘」
 - lib/prompt-city.js — core 블록 뒤 이 공방에서만: 둥근 얼굴형 「round, soft face with full cheeks and a small rounded chin」 → 「softly rounded adult face with gentle cheekbones and a defined chin」, 나이 early_20s 「about twenty — a youthful face」 → 「early twenties — an adult face」(낱말 수 같음), 둥근 얼굴 + 볼 홍조(mark blush)면 홍조를 뺀다. 원소 · 포켓몬 · core 는 그대로
