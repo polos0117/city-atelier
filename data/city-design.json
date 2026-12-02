@@ -2991,7 +2991,7 @@
                 "eye_size": "large",
                 "eye_tilt": "up",
                 "mark": "red_lip",
-                "eye_detail": "aegyo_sal"
+                "eye_detail": "long_lashes"
               },
               "silhouette": {
                 "body": "muscular_curvy",
@@ -2999,7 +2999,7 @@
                 "hair_color": "permanganate",
                 "bangs": "parted"
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→muscular_curvy, hair half_up→twin_loops, hair_color cedar→permanganate, bangs curtain→parted, face_shape oval→diamond, eyes droopy_soft→doe, brows soft_round→thick_arched, nose straight_narrow→aquiline, lips small_bow→thin_long, eye_color hazel→ice_blue, impression cheerful→coquettish, skin_tone fair→golden_tan, eye_size medium→large, eye_tilt down→up, mark mole_eye→red_lip, eye_detail -→aegyo_sal, sil lady_inventor→aerial_acrobat, 의상 디테일 hook_boots · swallow_tails",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→muscular_curvy, hair half_up→twin_loops, hair_color cedar→permanganate, bangs curtain→parted, face_shape oval→diamond, eyes droopy_soft→doe, brows soft_round→thick_arched, nose straight_narrow→aquiline, lips small_bow→thin_long, eye_color hazel→ice_blue, impression cheerful→coquettish, skin_tone fair→golden_tan, eye_size medium→large, eye_tilt down→up, mark mole_eye→red_lip, eye_detail -→aegyo_sal, sil lady_inventor→aerial_acrobat, 의상 디테일 hook_boots · swallow_tails · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 diamond 에 impression · eyes · aegyo_sal → eye_detail aegyo_sal→long_lashes(새 판에서 그린 2안 — 이 칸만 풂, 사용자 「설계만 고쳐줘」 · 그림은 그대로)",
               "made": "2026-11-29"
             }
           },
@@ -6691,7 +6691,7 @@
                 "skin_tone": "porcelain",
                 "eye_size": "small",
                 "eye_tilt": "down",
-                "mark": "blush",
+                "mark": "mole_cheek",
                 "cheeks": "high",
                 "eye_detail": "aegyo_sal"
               },
@@ -6701,7 +6701,7 @@
                 "hair_color": "flare_white",
                 "bangs": "straight"
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→long_legged_curvy, hair shag_layers→braids, hair_color royal_purple→flare_white, bangs choppy→straight, face_shape oval→square_soft, eyes narrow_upturned→monolid_long, brows straight_thick→thick_arched, nose small_button→aquiline, lips heart_full→downturned, eye_color gold→amber, impression femme_fatale→dreamy, skin_tone deep_brown→porcelain, eye_size medium→small, eye_tilt up→down, mark winged_liner→blush, cheeks -→high, eye_detail -→aegyo_sal, sil hacker_cloak→pressure_suit, 의상 디테일 light_belt · glowing_hem",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→long_legged_curvy, hair shag_layers→braids, hair_color royal_purple→flare_white, bangs choppy→straight, face_shape oval→square_soft, eyes narrow_upturned→monolid_long, brows straight_thick→thick_arched, nose small_button→aquiline, lips heart_full→downturned, eye_color gold→amber, impression femme_fatale→dreamy, skin_tone deep_brown→porcelain, eye_size medium→small, eye_tilt up→down, mark winged_liner→blush, cheeks -→high, eye_detail -→aegyo_sal, sil hacker_cloak→pressure_suit, 의상 디테일 light_belt · glowing_hem · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 square_soft 에 impression · blush · aegyo_sal → mark blush→mole_cheek(새 판에서 그린 2안 — 이 칸만 풂, 사용자 「설계만 고쳐줘」 · 그림은 그대로)",
               "made": "2026-11-29"
             }
           },
@@ -7833,7 +7833,7 @@
                 "eye_tilt": "level",
                 "mark": "mole_cheek",
                 "eye_spacing": "wide",
-                "eye_detail": "aegyo_sal"
+                "eye_detail": "long_lashes"
               },
               "silhouette": {
                 "body": "willowy_curvy",
@@ -7842,7 +7842,7 @@
                 "bangs": "none",
                 "parting": "center"
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body pear_curvy→willowy_curvy, hair side_braid→long_wavy, hair_color wine_red→snow_white, bangs straight→none, face_shape round→oval, eyes narrow_upturned→round_large, brows soft_round→low_heavy, nose upturned→snub, lips small_bow→thin_long, eye_color forest_green→tyrian_purple, impression coquettish→cute, skin_tone fair→warm_beige, eye_size medium→large, eye_tilt up→level, mark freckles→mole_cheek, eye_spacing -→wide, eye_detail -→aegyo_sal, sil mech_gauntlet→clockwork_ballerina, parting center, 의상 디테일 gear_cufflinks · button_spats",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body pear_curvy→willowy_curvy, hair side_braid→long_wavy, hair_color wine_red→snow_white, bangs straight→none, face_shape round→oval, eyes narrow_upturned→round_large, brows soft_round→low_heavy, nose upturned→snub, lips small_bow→thin_long, eye_color forest_green→tyrian_purple, impression coquettish→cute, skin_tone fair→warm_beige, eye_size medium→large, eye_tilt up→level, mark freckles→mole_cheek, eye_spacing -→wide, eye_detail -→aegyo_sal, sil mech_gauntlet→clockwork_ballerina, parting center, 의상 디테일 gear_cufflinks · button_spats · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 oval 에 impression · eyes · nose · aegyo_sal → eye_detail aegyo_sal→long_lashes(새 판에서 그린 2안 — 이 칸만 풂, 사용자 「설계만 고쳐줘」 · 그림은 그대로)",
               "made": "2026-11-29"
             },
             "pick": {
@@ -8968,7 +8968,7 @@
                 "eye_size": "small",
                 "eye_tilt": "down",
                 "mark": "bare",
-                "eye_detail": "aegyo_sal"
+                "eye_detail": "long_lashes"
               },
               "silhouette": {
                 "body": "petite_curvy",
@@ -8977,7 +8977,7 @@
                 "bangs": "none",
                 "parting": "center"
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→petite_curvy, hair long_curly→bun_tails, hair_color antique_gold→stone_grey, bangs parted→none, face_shape oval→baby_face, eyes almond_wide→monolid_long, brows low_heavy→straight_thick, nose straight_narrow→broad_soft, lips full_wide→wide_smile, eye_color emerald→violet, impression regal→shy, skin_tone deep_brown→fair, eye_size medium→small, eye_tilt level→down, mark gloss→bare, eye_detail -→aegyo_sal, sil crown_regalia→petal_fae, parting center, 의상 디테일 back_lacing · pouch_belt · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→long",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→petite_curvy, hair long_curly→bun_tails, hair_color antique_gold→stone_grey, bangs parted→none, face_shape oval→baby_face, eyes almond_wide→monolid_long, brows low_heavy→straight_thick, nose straight_narrow→broad_soft, lips full_wide→wide_smile, eye_color emerald→violet, impression regal→shy, skin_tone deep_brown→fair, eye_size medium→small, eye_tilt level→down, mark gloss→bare, eye_detail -→aegyo_sal, sil crown_regalia→petal_fae, parting center, 의상 디테일 back_lacing · pouch_belt · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→long · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 long 에 impression · petite · aegyo_sal → eye_detail aegyo_sal→long_lashes(새 판에서 그린 2안 — 이 칸만 풂, 사용자 「설계만 고쳐줘」 · 그림은 그대로)",
               "made": "2026-11-29"
             }
           },
@@ -15221,7 +15221,7 @@
                 "nose": "straight_narrow",
                 "lips": "m_lip",
                 "eye_color": "gold",
-                "impression": "shy",
+                "impression": "wistful",
                 "skin_tone": "bronze",
                 "eye_size": "large",
                 "eye_tilt": "down",
@@ -15235,7 +15235,7 @@
                 "hair_length": "mid_back",
                 "parting": "deep_side"
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→petite_curvy, hair shag_layers→drill_curls, hair_color pewter→nitrogen_frost, bangs choppy→one_eye, face_shape round→square_soft, eyes narrow_upturned→almond_wide, brows straight_thick→straight_short, nose aquiline→straight_narrow, lips wide_smile→m_lip, eye_color teal→gold, impression coquettish→shy, skin_tone golden_tan→bronze, eye_size medium→large, eye_tilt up→down, mark mole_lip→smoky, sil engineer→clockwork_bodice, parting deep_side, hair_length mid_back, 의상 디테일 leather_pauldron · cameo_collar",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→petite_curvy, hair shag_layers→drill_curls, hair_color pewter→nitrogen_frost, bangs choppy→one_eye, face_shape round→square_soft, eyes narrow_upturned→almond_wide, brows straight_thick→straight_short, nose aquiline→straight_narrow, lips wide_smile→m_lip, eye_color teal→gold, impression coquettish→shy, skin_tone golden_tan→bronze, eye_size medium→large, eye_tilt up→down, mark mole_lip→smoky, sil engineer→clockwork_bodice, parting deep_side, hair_length mid_back, 의상 디테일 leather_pauldron · cameo_collar · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 square_soft 에 impression · eyes · petite → impression shy→wistful(새 판에서 그린 2안 — 이 칸만 풂, 사용자 「설계만 고쳐줘」 · 그림은 그대로)",
               "made": "2026-11-29"
             }
           },
@@ -18882,7 +18882,7 @@
                 "eye_tilt": "up",
                 "mark": "mole_lip",
                 "eye_spacing": "wide",
-                "eye_detail": "aegyo_sal"
+                "eye_detail": "long_lashes"
               },
               "silhouette": {
                 "body": "long_legged_curvy",
@@ -18891,7 +18891,7 @@
                 "bangs": "choppy",
                 "hair_length": "mid_back"
               },
-              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→long_legged_curvy, hair finger_waves→twin_tails, hair_color bismuth_rainbow→plasma_blue, bangs side_swept→choppy, face_shape heart→baby_face, eyes round_large→fox, brows straight_thick→low_heavy, nose aquiline→snub, lips thin_long→cat_mouth, eye_color tyrian_purple→peach, impression femme_fatale→shy, skin_tone warm_beige→fair, eye_size large→small, eye_tilt level→up, mark winged_liner→mole_lip, eye_spacing -→wide, eye_detail -→aegyo_sal, sil crinoline_cage→alchemist_coat, hair_length mid_back, 의상 디테일 watch_chains · looped_overskirt · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→long",
+              "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→long_legged_curvy, hair finger_waves→twin_tails, hair_color bismuth_rainbow→plasma_blue, bangs side_swept→choppy, face_shape heart→baby_face, eyes round_large→fox, brows straight_thick→low_heavy, nose aquiline→snub, lips thin_long→cat_mouth, eye_color tyrian_purple→peach, impression femme_fatale→shy, skin_tone warm_beige→fair, eye_size large→small, eye_tilt level→up, mark winged_liner→mole_lip, eye_spacing -→wide, eye_detail -→aegyo_sal, sil crinoline_cage→alchemist_coat, hair_length mid_back, 의상 디테일 watch_chains · looped_overskirt · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→long · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 long 에 impression · nose · aegyo_sal → eye_detail aegyo_sal→long_lashes(새 판에서 그린 2안 — 이 칸만 풂, 사용자 「설계만 고쳐줘」 · 그림은 그대로)",
               "made": "2026-11-29"
             }
           },

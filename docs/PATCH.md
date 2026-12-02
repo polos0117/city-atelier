@@ -7,6 +7,12 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-03 · claude · 그린 설계 겹침 고치기 · 스킬 정리
+- tools/city-design.py — `child --drawn`(사용자 「설계만 고쳐줘」 — `CHILD_DRAWN_QUOTE`): 새 판에서 그린 2안도 child_moves 가 만지는 칸(mark · eye_detail · eyes · eye_size · nose · impression · body)만 풀어 고친다(사용자가 부탁할 때만). 다른 규칙(1안 ≠ 2안 · 한 도시 DIFFER · 랜드마크 얼굴 · 눈 노랑 몫 · 낱말 상한)은 그대로, check 알림 글에 `child --drawn`
+- data/city-design.json — 새 판에서 그린 2안 여섯(그림은 그대로 · 다음에 다시 그릴 때 새 설계): 도쿄 · 로마(고른 안 2) · 멕시코시티 스팀펑크 · 뉴욕 판타지 eye_detail aegyo_sal → long_lashes, 런던 사이버펑크 mark blush → mole_cheek, 방콕 스팀펑크 impression shy → wistful. 스냅샷: 바뀐 것은 그 여섯의 2안 세계컷 96 · GPT 주문 20(1안 · 2안 값을 빼는 목록 — 정상)뿐, 1안 · 일상컷 · 전경 0 — 글은 그 얼굴 토막만. check 겹침 알림 6 → 0
+- .claude/skills/design-expand/SKILL.md — 겹침 줄에 `child --drawn`(부탁할 때만), 반실사 얼굴 낱말 줄(2026-12-01 「응 고쳐서 다시 그려줘」 → 「이정도로 해줘」 — round · early_20s 덮기 · round 면 홍조 뺌, core 로 옮기지 않음, 낱말 상한 1150). 사용자 「그리고 이거 skills 에도 정의되어 있지 않았나? 거기도 수정해야지?」
+- AGENTS.md — 8절 겹침 줄에 그린 2안 여섯을 `child --drawn` 으로 고친 것, 반실사 얼굴 낱말 한 줄
+
 ## 2026-12-03 · gpt · 둘째 그림 저장소의 일상컷 설명도 자동 색인
 - tools/casual-index.cjs · .github/workflows/register-images.yml — 그림 저장소 두 곳의 기록을 함께 읽어 프라하 사이버펑크 새 판의 의상·장면 설명이 누락되지 않도록 연결.
 - tests/casual-index.cjs — 여러 저장소의 CLI 색인과 저장소 누락 시 기존 결과 보존을 검사.

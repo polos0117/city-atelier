@@ -5,7 +5,8 @@
     python -I -X utf8 tools/city-design.py check
     python -I -X utf8 tools/city-design.py reface   외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 사람(도시 · 랜드마크 × 세계 — 어느 화풍 판에도 그림 없는, 1안을 고치므로)만 한 번: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
     python -I -X utf8 tools/city-design.py reshape   아기 얼굴형 빼기(2026-12-01) — 얼굴형이 NO_FACE(baby_face)인 1안 · 2안을 다시 고르고, 새 판에 그림 없는 2안의 겹친 무거운 눈꺼풀을 지운다
-    python -I -X utf8 tools/city-design.py child   각진 얼굴 + 아이 같은 값 겹침 고치기(2026-12-02) — 겹친 1안(그린 사람도 — 바꾼 칸만) · 2안(새 판에 그림 없는 사람만)의 가장 적은 칸을 바꾼다(CHILD_* · child_moves), check 가 겹침을 막는다(안 그린 설계 오류 · 그린 설계 알림), alt · reface · reshape 는 겹침을 만들지 않는다
+    python -I -X utf8 tools/city-design.py child [--drawn]   각진 얼굴 + 아이 같은 값 겹침 고치기(2026-12-02) — 겹친 1안(그린 사람도 — 바꾼 칸만) · 2안(새 판에 그림 없는 사람만)의 가장 적은 칸을 바꾼다(CHILD_* · child_moves), check 가 겹침을 막는다(안 그린 설계 오류 · 그린 설계 알림), alt · reface · reshape 는 겹침을 만들지 않는다
+        (--drawn: 새 판에서 그린 2안도 child_moves 가 만지는 칸만 풀어 — 사용자 「설계만 고쳐줘」(CHILD_DRAWN_QUOTE), 그림은 그대로 · 다음에 다시 그릴 때 새 설계. 사용자가 부탁할 때만)
     python -I -X utf8 tools/city-design.py eyes [--drawn]   (--drawn: 그린 1안도 눈 색 칸만 풀어 — 사용자 「응 그 칸만 풀어서 바꿔줘」, EYE_KEEP 은 그대로) 눈 색 노란 계열 줄이기(2026-12-02) — 아직 안 그린 1안(어느 판에도 그림 없음 · EYE_KEEP 빼고) · 2안(새 판에 그림 없음)의 노란 눈(YELLOW_EYES)을 갈색(그 나라 사람에 맞게) · 다른 색으로(eye_order), check 가 몫 YELLOW_MAX 를 본다
     python -I -X utf8 tools/city-design.py detail [<카드> [<세계>]]   의상 디테일 1안(2026-11-29) — 그림이 하나도 없는 사람(어느 판에도) 가운데 outfit_detail 이 없는 사람 모두(2안 짓기 전에)
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]] [--redo]   --redo 는 받을 사람의 2안을 다 빼고 다시 짓는다(2026-11-29 세계컷 확장 — 고른 안이 2인 사람은 건너뜀)
@@ -93,6 +94,9 @@ CHILD_NOSE = ("small_button", "snub", "upturned")
 CHILD_ANGULAR = ("square_soft", "long", "diamond")
 CHILD_MAX_ANGULAR, CHILD_MAX = 2, 3
 CHILD_QUOTE = "사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」"
+# 그린 설계도 겹침 칸만 풀기(2026-12-02 사용자 「설계만 고쳐줘」 — child --drawn): 새 판에서 그린 2안의 잠금을 child_moves 가 만지는 칸(mark · eye_detail · eyes · eye_size · nose · impression · body)만 푼다.
+# 그림은 그대로 두고 다음에 다시 그릴 때 새 설계로 — 다른 칸 · 다른 규칙(1안 ≠ 2안 · 한 도시 DIFFER · 랜드마크 얼굴 · 눈 노랑 몫 · 낱말 상한)은 그대로
+CHILD_DRAWN_QUOTE = "사용자 「설계만 고쳐줘」"
 
 
 def child_hits(f, s):
@@ -622,7 +626,7 @@ def check(doc):
                 (warns if drawn else errs).append("%s %s %d안 아이 같은 값 겹침 — 얼굴형 %s 에 %s(%s)%s" % (
                     key, w, n, v["face"].get("face_shape"), " · ".join(child_hits(v["face"], v["silhouette"])),
                     "각진 얼굴은 %d개까지" % CHILD_MAX_ANGULAR if v["face"].get("face_shape") in CHILD_ANGULAR else "%d개까지" % CHILD_MAX,
-                    " — 그린 설계라 둔다" if drawn else " — python -I -X utf8 tools/city-design.py child"))
+                    " — 그린 설계라 둔다(사용자가 부탁하면 child --drawn — 그 칸만)" if drawn else " — python -I -X utf8 tools/city-design.py child"))
     if undecided:
         warns.append("설계 미정(worlds {}) 도시 %d곳" % undecided)
     ye, yw = yellow_errors(doc)   # 눈 색 노란 계열 몫(2026-12-02)
@@ -1326,9 +1330,10 @@ def child_moves(f, s, key):
     return out
 
 
-def child_make():
+def child_make(drawn=False):
     """각진 얼굴 + 아이 같은 값 겹침 고치기(2026-12-02 CHILD_QUOTE) — 겹친 안마다 가장 적은 칸만 바꾼다(child_moves 값 차례 · 후보 차례, 검사기 · 낱말 상한을 지키는 첫 것).
     1안은 그린 사람도(사용자가 이 칸들만 풀었다 — 바꾼 칸만), 2안은 기본 화풍 새 판에 그림 없는 사람만(새 판에서 그린 2안 — 고른 것도 안 고른 것도 — 은 그대로, 알림).
+    drawn=True(--drawn — CHILD_DRAWN_QUOTE)면 새 판에서 그린 2안도 같은 칸만 푼다(그림은 그대로 — 다음에 다시 그릴 때 새 설계).
     체형을 바꾸면 화면 짧은 말(card_ko.look · look_alt)의 체형 이름도. why 끝에 날짜 · 사용자 말 · 바꾼 칸 한 토막"""
     doc = load()
     lock1, lock2 = locks()
@@ -1343,7 +1348,7 @@ def child_make():
             v = merged(body, n)
             if not child_clash(v["face"], v["silhouette"]):
                 continue
-            if n == 2 and (key, w) in lock2:
+            if n == 2 and (key, w) in lock2 and not drawn:
                 skipped.append((key, w, pick_of(body, w) == 2, child_hits(v["face"], v["silhouette"])))
                 continue
             f, s = v["face"], v["silhouette"]
@@ -1397,6 +1402,8 @@ def child_make():
                 CHILD_DATE, CHILD_QUOTE, f.get("face_shape"), " · ".join(child_hits(f, s)), ", ".join(notes))
             if n == 1 and (key, w) in lock1:
                 note += "(그린 1안 — 이 칸만 풂)"
+            elif n == 2 and (key, w) in lock2:
+                note += "(새 판에서 그린 2안 — 이 칸만 풂, %s · 그림은 그대로)" % CHILD_DRAWN_QUOTE
             tgt = lk if n == 1 else lk["alt"]
             tgt["why"] = (tgt.get("why") or "") + note
             done.append((key, w, n, f.get("face_shape"), notes, (key, w) in (lock1 if n == 1 else lock2)))
@@ -1404,10 +1411,11 @@ def child_make():
     assert not errs, "고친 뒤 검사기가 걸린다:\n" + "\n".join(errs)
     with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
         fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
-    print("각진 얼굴 + 아이 같은 값 겹침 고치기 — 1안 %d명(그린 1안 %d) · 2안 %d명 · 새 판에서 그린 2안이라 둔 %d명" % (
-        sum(1 for x in done if x[2] == 1), sum(1 for x in done if x[2] == 1 and x[5]), sum(1 for x in done if x[2] == 2), len(skipped)))
+    print("각진 얼굴 + 아이 같은 값 겹침 고치기%s — 1안 %d명(그린 1안 %d) · 2안 %d명(새 판에서 그린 2안 %d) · 새 판에서 그린 2안이라 둔 %d명" % (
+        " --drawn" if drawn else "", sum(1 for x in done if x[2] == 1), sum(1 for x in done if x[2] == 1 and x[5]), sum(1 for x in done if x[2] == 2),
+        sum(1 for x in done if x[2] == 2 and x[5]), len(skipped)))
     for key, w, n, shape, notes, dr in done:
-        print("  %s %s %d안(%s) %s%s" % (key, w, n, shape, ", ".join(notes), " (그린 1안)" if dr else ""))
+        print("  %s %s %d안(%s) %s%s" % (key, w, n, shape, ", ".join(notes), (" (그린 1안)" if n == 1 else " (새 판에서 그린 2안)") if dr else ""))
     for key, w, pk, hits in skipped:
         print("  둠: %s %s 2안 — 새 판에 그림%s · %s" % (key, w, " · 고른 안 2" if pk else "", " · ".join(hits)))
 
@@ -1617,7 +1625,7 @@ def main(argv):
         reshape()
         return 0
     if len(argv) >= 2 and argv[1] == "child":
-        child_make()
+        child_make("--drawn" in argv[2:])
         return 0
     if len(argv) >= 2 and argv[1] == "alt":
         pos = [a for a in argv[2:] if not a.startswith("--")]
