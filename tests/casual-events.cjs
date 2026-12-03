@@ -111,6 +111,7 @@ let typeN = 0, reqN = 0, tplN = 0, ofN = 0, multiN = 0, mixN = 0, closeN = 0, co
 let tagCutN = 0, tagEvN = 0;   /* 옷 활동 특징(act_*) 옷을 입은 공통 사건 컷 · 그 가운데 옷 특징 사건(2026-12-01) */
 const OFX = tree2.outfit_features, actOf = c => [...(OFX.defaults[c.ofam] || []), ...(OFX.add[c.item] || [])].filter(x => /^act_/.test(x));
 const cosEvCuts = [], situMoCuts = [];
+const FREE_EV = { ofree: 0, gfree: 0 };   /* 사건 종류를 받은 자유 설계 칸(2026-12-03 — 묶음마다 한 칸, 씨앗으로 옷 자유 · 갈래 자유 반반) */
 for (const [key, seeds] of RUNS) for (const seed of seeds) {
   const card = C.cardOf(key), done = [];
   for (const w of card.worlds) {
@@ -147,7 +148,11 @@ for (const [key, seeds] of RUNS) for (const seed of seeds) {
       if (r.types) typeN++; if (C.EXPOSE_TYPES.includes(C.requiredType(c))) reqN++; if (c.event.includes('.')) tplN++; if (r.ofams) ofN++;
     }
     for (const c of fk) assert(c.sfree && kinds.includes(c.evkind) && !c.event, id + c.n + '번 사건 종류는 자유 설계 칸에만');
-    assert.equal(fk.length, 2, id + '자유 설계 두 칸 모두 사건 종류');
+    assert.equal(fk.length, 1, id + '자유 설계 두 칸 가운데 한 칸만 사건 종류(2026-12-03 — 다른 칸은 일상의 한 순간)');
+    FREE_EV[fk[0].ofree ? 'ofree' : 'gfree']++;
+    if (!FREE_EV.checked) { const two = cuts.map(c => c.sfree && !c.evkind ? { ...c, evkind: kinds.find(k => !cuts.some(y => C.eventKind(y) === k)) } : c);
+      assert(C.check(two, card, [], done).some(e => /^사건 있는 자유 설계 칸/.test(e)), id + 'check — 새 계획 자유 설계 칸 사건 둘을 잡는다');
+      assert(!C.check([], card, two.filter(c => c.sfree).map(c => ({ ...c, n: c.n + 20 })), done).some(e => /^사건 있는 자유 설계 칸/.test(e)), id + 'check — 옛 묶음(둘 다 사건)은 통과'); FREE_EV.checked = 1; }
     const ks = [...ev, ...fk].map(C.eventKind);
     assert.equal(new Set(ks).size, ks.length, id + '묶음 안에서 종류가 안 겹친다 — ' + ks);
     assert.deepEqual(res.events.map(x => x.n).sort((a, b) => a - b), [...ev, ...fk].map(c => c.n).sort((a, b) => a - b), id + 'res.events');
@@ -157,7 +162,7 @@ for (const [key, seeds] of RUNS) for (const seed of seeds) {
   }
 }
 assert(planned.reduce((a, b) => a + b, 0) / planned.length >= 2.5, '공통 사건 장면 컷이 묶음마다 평균 2.5장 이상(전과 같다) — ' + planned);
-assert(totals.every(n => n >= 4 && n <= 7) && totals.filter(n => n >= 5).length >= totals.length - 2, '사건 컷(인물 사건 · 자유 설계 종류 포함)은 열한 장 중 5 ~ 7장 — ' + totals);
+assert(totals.every(n => n >= 4 && n <= 6) && totals.filter(n => n >= 5).length >= totals.length / 2, '사건 컷(인물 사건 · 자유 설계 종류 한 칸 포함)은 열한 장 중 4 ~ 6장(2026-12-03 — 자유 설계 칸 사건이 한 칸이 되어 전 5 ~ 7 에서 하나 줄었다) — ' + totals);
 assert(typeN === totals.length && tplN >= 1 && ofN >= 3 && reqN >= planned.length / 2, '도시 사건 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 사건 ' + ofN + ' · 필수 갈래 컷 사건 ' + reqN);
 /* 옷마다 사건 먼저(2026-12-01 — 전엔 사건 컷 145장 중 1장): 활동 특징 옷을 입은 공통 사건 컷의 셋에 하나 이상이 그 옷 사건 */
 assert(tagCutN >= 8 && tagEvN / tagCutN >= 1 / 3, '옷 활동 특징 사건 ' + tagEvN + ' / ' + tagCutN);
@@ -237,7 +242,7 @@ for (const { card, w, res } of samples) {
     } else assert(!/^EVENT — /m.test(t) && !t.includes(E.action) && !t.includes(E.actionClose) && !t.includes(E.gaze) && !t.includes(TS.CASUAL.short.exprEvent) && !t.includes('Event distance'), id + '사건 없는 컷엔 사건 줄이 없다');
   }
 }
-assert(evPrompts >= 6 && freePrompts >= 4, '지시문 본 사건 컷 ' + evPrompts + ' · 자유 설계 ' + freePrompts);
+assert(evPrompts >= 6 && freePrompts >= 2, '지시문 본 사건 컷 ' + evPrompts + ' · 자유 설계 ' + freePrompts);   /* 자유 설계 칸 사건은 묶음에 한 칸(2026-12-03 — 전엔 둘이라 4) */
 /* 코스프레 컷의 사건(2026-11-30) — 코스튬 줄(Outfit · 코스프레 OUTPUT · WARDROBE · CHARACTER 끝 · 짧은 꼴 코스튬 줄)은 사건을 뗀 같은 컷과 글자 하나까지 같고, 사건 줄이 붙는다.
    상황 컷의 순간 — 상황 줄(Outfit 줄의 상황 글)은 순간을 뗀 컷과 같고 Small moment 줄이 붙는다.
    낱말 수 — 이 공방 일상컷엔 낱말 상한이 없다(1150 · 1152 는 세계 그림). 짧은 꼴(기본 화풍)로 재어 적고, 표본 묶음의 가장 긴 일상컷(긴 줄 · 자유 설계 칸)을 넘지 않는지만 본다 */
@@ -260,11 +265,21 @@ assert(!/\b(?:legs?|weight|feet|foot|stance|mid-step)\b/i.test(E.actionClose), '
     assert(o1 === p0.match(/^Outfit: .*$/m)[0] && p1.includes('Small moment: ' + mo.en + '.') && !p0.includes('Small moment: '), `${card.key} ${w} ${c.n}번 상황 컷 순간 줄 — ` + c.moment);
     if (st === S) situWords = Math.max(situWords, p1.split(/\s+/).length);
   }
-  for (const { card, w, res } of samples) for (const c of res.cuts) { const n = C.record(card, w, c).prompt.split(/\s+/).length; if (c.evkind) freeWords = Math.max(freeWords, n); else maxWords = Math.max(maxWords, n); }
+  /* 공방 안 자주 쓴 것(2026-12-03) — 세 번 넘는 것만 · 많은 차례 · 다섯까지, 줄은 Recent 바로 뒤 · 스물다섯 낱말까지(가장 긴 이름 다섯 — 자유 설계 칸 낱말도 이것으로 잰다), 사건 줄엔 「삼분의 일」 이 없다, 출발점은 도시 */
+  const FDo = TS.FREE_DESIGN, wc = t => String(t).split(/\s+/).length, OFTEN_ALL = FDo.oftenMotifs.slice().sort((a, b) => wc(b.en) - wc(a.en)).slice(0, C.OFTEN_MAX).map(m => m.key);
+  assert.deepEqual([...C.oftenMotifs(['a paper boat race', 'a relay with confetti', 'ring toss, a tiny boat', 'the boat race final', 'confetti again', 'tea'])], ['race', 'paper_boat'], '세 번 넘는 것만 · 많은 차례');
+  assert.equal(C.oftenMotifs(Array(5).fill('race kite balloon lantern bubbles umbrella fireworks')).length, C.OFTEN_MAX, '다섯까지');
+  assert(!/third of the frame|wide enough/.test(FDo.event) && /^Event distance: close .*or wide/.test(FDo.eventDistance) && /Start from her city — /.test(FDo.head), '거리는 거리 줄이 · 출발점은 도시');
+  for (const { card, w, res } of samples) for (const c of res.cuts) { const n = C.record(card, w, c.evkind ? { ...c, often: OFTEN_ALL } : c).prompt.split(/\s+/).length; if (c.evkind) freeWords = Math.max(freeWords, n); else maxWords = Math.max(maxWords, n); }
+  { const x = samples.flatMap(o => o.res.cuts.map(c => ({ o, c }))).find(z => z.c.evkind), p = C.record(x.o.card, x.o.w, { ...x.c, often: OFTEN_ALL }).prompt, l = (p.match(/^Used often lately in this atelier — .*$/m) || [''])[0];
+    assert(l && wc(l) <= 25 && /^Recent scenes to avoid: .*\nUsed often lately/m.test(p) && !/^Used often lately/m.test(C.record(x.o.card, x.o.w, x.c).prompt), '자주 쓴 것 줄 — ' + l);
+    var oftenWords = wc(l); }
   assert(cosWords && situWords && Math.max(cosWords, situWords) <= maxWords * 1.05, '코스프레 + 사건 ' + cosWords + ' · 상황 + 순간 ' + situWords + ' 낱말(표본 가장 긴 컷 ' + maxWords + ')');
 }
 /* 사건이 없는 컷은 사건을 넣기 전 조립기(a21ec4d)와 같은 글 — 짧은 꼴 · 긴 꼴, 사건 칸을 뗀 사건 컷 · 사건 종류를 뗀 자유 설계 칸까지 */
 let same = 0;
+/* 자유 설계 칸의 출발점(2026-12-03 — 「그 사람」 → 「그 도시」)은 옛 조립기와 견줄 때 옛 글로 되돌려 본다 — 나머지는 글자 그대로 */
+const cityStart = t => t.split('Start from her city — its food, festivals, transport, landmarks, weather and neighbourhood life — and her own traits, and show').join('Start from who she is — her legend, traits and personality — and show');
 {
   let old = null;
   try { old = load(LIBS.map(f => [f, cp.execFileSync('git', ['show', 'a21ec4d:' + f], { cwd: R, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })])).AtelierPrompt; } catch (e) { old = null; }
@@ -273,9 +288,10 @@ let same = 0;
     if (C.isCosplay(c0)) continue;   /* 코스프레 컷은 2026-12-01 글이 바뀌었다(애니 · 만화 · 상징 소품 줄 · 수위 낮춤 — tests/casual-cosplay.cjs 가 본다) */
     const c = { ...c0 }; delete c.event; delete c.evkind;
     if (c.ostyle) { c.ostyle = { ...c.ostyle }; delete c.ostyle.pattern; } if (['metallic', 'neon', 'dusty', 'deep'].includes(c.color)) delete c.color;   /* 무늬 · 새 색 묶음(2026-11-29)은 옛 조립기에 없다 — 빼고 견준다 */
-    for (const st of [S, longS]) { assert.equal(P.buildCasual(D, st, card.key, c, opts(w, st)), old.buildCasual(D, st, card.key, c, opts(w, st)), `${card.key} ${w} ${c.n}번 사건 없는 글이 옛 조립기와 다르다`); same++; }
-    if (!c0.event && !c0.evkind) { const r1 = P.casualRecord(D, S, card.key, c, opts(w), c.n), r0 = old.casualRecord(D, S, card.key, c, opts(w), c.n); delete r1.date; delete r0.date; assert.equal(JSON.stringify(r1), JSON.stringify(r0), '기록도 같다'); }
+    for (const st of [S, longS]) { assert.equal(cityStart(P.buildCasual(D, st, card.key, c, opts(w, st))), old.buildCasual(D, st, card.key, c, opts(w, st)), `${card.key} ${w} ${c.n}번 사건 없는 글이 옛 조립기와 다르다`); same++; }
+    if (!c0.event && !c0.evkind) { const r1 = P.casualRecord(D, S, card.key, c, opts(w), c.n), r0 = old.casualRecord(D, S, card.key, c, opts(w), c.n); delete r1.date; delete r0.date; assert.equal(cityStart(JSON.stringify(r1)), JSON.stringify(r0), '기록도 같다'); }
   }
 }
+assert(FREE_EV.ofree && FREE_EV.gfree && FREE_EV.checked, '사건 종류 칸은 옷 자유 · 갈래 자유 둘 다 — ' + JSON.stringify(FREE_EV));
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(도시 사건 ' + EV.filter(r => r.types).length + ' — 도시 ' + CITIES.length + '곳 둘 이상) · 틀 ' + TP.length + ' · 종류 ' + kinds.length + ' · 묶음 ' + totals.length + '(장면 컷 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') +
-  ' · 도시 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ') · 옷 특징 사건 ' + tagEvN + '/' + tagCutN + ' · 거리 섞임 ' + mixN + '/' + multiN + ' · 가까운 사건 ' + closeN + ' · 코스프레 컷 사건 ' + cosEvN + '/' + cosN + ' · 상황 컷 순간 ' + situMoN + '/' + situN + ' · 틀린 칸 잡기 · 쓴 횟수 · 지시문(사건 컷 ' + evPrompts + ' · 자유 설계 ' + freePrompts + ' · 낱말 코스프레 + 사건 ' + cosWords + ' · 상황 + 순간 ' + situWords + ' · 자유 설계 칸 ' + freeWords + ' / 가장 긴 장면 컷 ' + maxWords + ') · 사건 없는 글 = 옛 조립기 ' + same + '장');
+  ' · 도시 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ') · 옷 특징 사건 ' + tagEvN + '/' + tagCutN + ' · 거리 섞임 ' + mixN + '/' + multiN + ' · 가까운 사건 ' + closeN + ' · 코스프레 컷 사건 ' + cosEvN + '/' + cosN + ' · 상황 컷 순간 ' + situMoN + '/' + situN + ' · 틀린 칸 잡기 · 쓴 횟수 · 지시문(사건 컷 ' + evPrompts + ' · 자유 설계 ' + freePrompts + ' · 낱말 코스프레 + 사건 ' + cosWords + ' · 상황 + 순간 ' + situWords + ' · 자유 설계 칸 ' + freeWords + ' / 가장 긴 장면 컷 ' + maxWords + ' · 자주 쓴 것 줄 ' + oftenWords + ' / 25 · 자유 설계 칸 사건 옷 자유 ' + FREE_EV.ofree + ' · 갈래 자유 ' + FREE_EV.gfree + ') · 사건 없는 글 = 옛 조립기 ' + same + '장');
