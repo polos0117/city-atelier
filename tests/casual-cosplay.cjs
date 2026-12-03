@@ -36,7 +36,7 @@ assert.equal(C.cosItem('street', false), 'gc_street_adult'); assert.equal(C.cosI
   for (let i = 0; i < 2000; i++) {
     const x = C.pickCosplay([], r, () => true, () => true, i % 2 ? 'anime' : 'game', ch => !ch.modest);
     adult.anime++; if (C.COS_COVERED.includes(x.cut)) { adult.covered++; adult.coveredBy[x.cut] = (adult.coveredBy[x.cut] || 0) + 1; }
-    const y = C.pickCosplay([], r, () => true, g => g.key === 'frieren', 'anime', ch => !!ch.modest); mod.n++; if (!C.COS_COVERED.includes(y.cut)) mod.bad++;
+    const y = C.pickCosplay([], r, () => true, g => g.key === 'evangelion', 'anime', ch => !!ch.modest); mod.n++; if (!C.COS_COVERED.includes(y.cut)) mod.bad++;
   }
   const share = adult.covered / adult.anime, top = Object.entries(adult.coveredBy).sort((a, b) => b[1] - a[1])[0][0];
   assert(share > 0.18 && share < 0.32, '성인 덮는 재단 넷에 하나꼴 — ' + share.toFixed(3));
@@ -68,11 +68,11 @@ assert.equal(C.cosItem('street', false), 'gc_street_adult'); assert.equal(C.cosI
   assert(!C.cosCutOk('swim', 'home_bedroom') && C.cosCutOk('bikini', 'home_bedroom') && !C.cosCutOk('street', all[0]) && C.cosCutOk('micro_bikini', all[0]), '물가 규칙');
 }
 
-/* 5. 묶음 — 수위 낮춤(프리렌 · 일상) · 수위 낮춤 수영복 · 성인(메라 · 일상) */
+/* 5. 묶음 — 수위 낮춤(바이올렛 · 일상) · 수위 낮춤 수영복 · 성인(프리렌 · 일상) */
 {
-  const cd = C.cardOf('seoul'), FR = { source: 'anime', game: 'frieren', character: 'Frieren', cut: 'street', round: 1 }, MERA = { source: 'anime', game: 'dc_justice_league', character: 'Mera', cut: 'street', round: 1 };
+  const cd = C.cardOf('seoul'), VIOLET = { source: 'anime', game: 'violet_evergarden', character: 'Violet Evergarden', cut: 'street', round: 1 }, FR = { source: 'anime', game: 'frieren', character: 'Frieren', cut: 'street', round: 1 };
   const street = G.cuts.find(c => c.key === 'street');
-  for (const [w, pick, seed] of [['fantasy', FR, 3], ['cyberpunk', { ...FR, character: 'Fern', cut: 'swim' }, 4], ['steampunk', MERA, 5]]) {
+  for (const [w, pick, seed] of [['fantasy', VIOLET, 3], ['cyberpunk', { ...VIOLET, cut: 'swim' }, 4], ['steampunk', FR, 5]]) {
     cd.world = w; const res = C.plan(cd, TEN, [], { seed, cosPick: pick }), c = res.cuts.find(C.isCosplay), modest = C.cosModest(pick), id = w + ' ' + pick.character + ' ' + pick.cut;
     assert.deepEqual(C.check(res.cuts, cd, []), [], id + ' 묶음 규칙');
     assert.equal(c.item, C.cosItem(pick.cut, modest), id + ' 옷');
@@ -85,17 +85,17 @@ assert.equal(C.cosItem('street', false), 'gc_street_adult'); assert.equal(C.cosI
       if (pick.cut === 'swim') assert(C.isWater(c.place), id + ' 수영복 버전은 물가 — ' + c.place);
       assert(!/glamorous adult outfit/.test(rec.prompt), id + ' 수위 낮춤 코스튬 줄');
     } else {
-      assert(out.includes(street.en_adult) && !out.includes(street.en) && /a daring adult cosplay of Mera/.test(out), id + ' 성인 + 일상 → en_adult');
+      assert(out.includes(street.en_adult) && !out.includes(street.en) && /a daring adult cosplay of Frieren/.test(out), id + ' 성인 + 일상 → en_adult');
       assert(C.situKind(c) && C2.sceneFeatures(T2, c).includes('allure'), id + ' 성인 — 상황 · 도발 자세를 받는다');
     }
   }
   /* 수위 낮춤 캐릭터 + 노출 재단 · 상황은 걸린다, 성인 캐릭터 + 상황(맞는 옷)은 된다 */
   cd.world = 'fantasy';
-  const base = C.plan(cd, TEN, [], { seed: 3, cosPick: FR }).cuts, i = base.findIndex(C.isCosplay), at = patch => base.map((c, j) => (j === i ? { ...c, ...patch } : c));
+  const base = C.plan(cd, TEN, [], { seed: 3, cosPick: VIOLET }).cuts, i = base.findIndex(C.isCosplay), at = patch => base.map((c, j) => (j === i ? { ...c, ...patch } : c));
   assert(C.check(at({ situ: 'wet' }), cd, []).some(e => /상황 노출 없음/.test(e)), '수위 낮춤 + 상황');
   assert(C.check(at({ item: 'gc_street_adult' }), cd, []).some(e => /옷은 gc_street/.test(e)), '수위 낮춤 + 성인판 옷');
   assert(C.check(at({ axes: { ...base[i].axes, skin_exposure: 'bold' } }), cd, []).some(e => /노출 low/.test(e)), '수위 낮춤 + 노출 bold');
-  const noSitu = base.map(c => (c.situ ? (({ situ, ...x }) => x)(c) : c)).map((c, j) => (j === i ? { ...c, cosplay: MERA, item: 'gc_street_adult', axes: { ...c.axes, skin_exposure: 'bold' }, situ: 'wind' } : c));
+  const noSitu = base.map(c => (c.situ ? (({ situ, ...x }) => x)(c) : c)).map((c, j) => (j === i ? { ...c, cosplay: FR, item: 'gc_street_adult', axes: { ...c.axes, skin_exposure: 'bold' }, situ: 'wind' } : c));
   assert(!C.check(noSitu, cd, []).some(e => /상황 노출은 보통 컷/.test(e)), '성인 코스프레 컷의 상황 노출은 된다');
 }
 
