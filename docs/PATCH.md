@@ -7,6 +7,15 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-03 · claude · 기질 엔진 — 반응 표 · 분배기 · 일상 · 세계컷 줄
+- data/temper.json · lib/temper.js · tools/temper-table.py — 포켓몬 공방 엔진(a949c80)을 그대로 옮김(네 공방 같은 사본, 사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」). 표 도구 strip 두 줄 고침(「fighting back a smile」 · 「into a … grin」 — 도시 사건 둘 · 원소 사건 하나의 끊긴 글, pkm · sam 글은 그대로)
+- tools/casual-plan.cjs — 묶음 끝 · 캐릭터만의 컷에 temperCuts(temper · reaction, 표정은 이 공방 규칙 안일 때만), 보여 주기 줄에 「기질」
+- lib/prompt-city.js — 일상컷 REACTION 한 줄(맡은 손 줄 · GAZE · EXPRESSION 대신, 사건 컷은 ACTION 뒤 몸만 · 사건 글 기질 말 빼기), 자유 설계 칸 Temperament 한 줄, 세계컷 기본 자세 → base 의 world.<든 것> 행 · 턱 말 · 설계 표정 줄 빼기(세계 꼬리는 싣지 않음 — 가장 긴 것 1149 → 1141), SCENE_V2 에 temper · reaction
+- lib/studio.js · prompt.html — 표 · 배역표 읽기, 손으로 고치면 반응 지움, `?v=temper1`
+- tools/prompt-pack.cjs · tools/world-fill-check.cjs · tools/prompt-snapshot.cjs · tools/city-design.py — 같은 모듈을 실어 생성기와 같은 글
+- tests/prompt-sections.cjs · tests/casual-events.cjs · tests/casual-plan.cjs — 표 열쇠 · 반응이 줄을 대신(덧붙이지 않음) · 기질 없으면 글자 그대로 · 낱말 상한
+- AGENTS.md — 3-2 「기질」 네 공방 같은 사본
+
 ## 2026-12-03 · claude · 기질 쌍 배역표 — 294명
 - data/temper-cast.json — 새 기질 체계(사용자 승인 — 엔진은 포켓몬 공방에서 짓는 중, 다 되면 옮긴다)의 사람마다 기질 쌍. 열쇠 「<카드>_<세계>」(그림 잠금 · 파일 이름과 같음 — 도시 135 · 랜드마크 159), 칸 base(12) · second(15 + 자기 것이 아닌 base) · src(근거 글 토막). 우리 1안 · 2안은 같은 인물의 다른 설계라 한 사람 한 쌍(베네치아 스팀펑크 2안 = shy + mischievous 「가면 뒤에서 웃고」). 근거는 설계표 look.why 「… 사람」 · 인상 · 표정 · 하는 일 · 소품 · persona — 몸짓 · 소품으로 보이는 기질 먼저. 분포 base 최대 bold 13.6% · 쌍 최대 calm + tidy 3.1%
 - tools/temper-cast.py — 낱말 규칙(첫 판) → 손 고침 표(FIX_TABLE — 294명 모두 읽고 적음, 규칙과 쌍이 같은 사람 74) → build · check(낱말 · base ≠ second · 빠짐 · 정렬) · stats · review

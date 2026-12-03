@@ -9,7 +9,7 @@ const assert = require('node:assert/strict'), fs = require('node:fs'), path = re
 const H = require('./lib/harness.cjs'), ROOT = H.ROOT;
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const D = JSON.parse(read('data/city-design.json')), S = JSON.parse(read('data/style.json'));
-const { T, P } = (() => { const c = { window: {} }; vm.createContext(c); for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-city.js']) vm.runInContext(read(f), c); return { T: c.window.AtelierSpec, P: c.window.AtelierPrompt }; })();
+const { T, P } = (() => { const c = { window: {} }; vm.createContext(c); for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-city.js']) vm.runInContext(read(f), c); c.window.AtelierTemper = require('../lib/temper.js'); return { T: c.window.AtelierSpec, P: c.window.AtelierPrompt }; })();
 const TREE = JSON.parse(read('data/casual-tree.json')), TREE2 = JSON.parse(read('data/casual-tree-v2.json')), LIFE = JSON.parse(read('data/city-life.json')), PROPS = JSON.parse(read('data/world-props.json'));
 const casualOf = (scene, world) => P.buildCasual(D, S, 'seoul', scene, { world, style: DEF, tree: TREE, tree2: TREE2, life: LIFE, props: PROPS });
 const LIVE = Object.keys(S.styles).filter(k => !S.styles[k].retired), DEF = S.default;

@@ -44,6 +44,14 @@
 ### 3-1. 캐릭터만의 컷 — 새 도시를 설계하면 직업도 같이
 새 도시를 설계하면 **그 자리에서** 캐릭터만의 컷(일상컷 90번)의 직업도 같이 설계해 `data/casual-own.json` 에 적는다(원소 공방 1-1-1 규칙을 옮김). 표에 줄이 없는 카드는 계획기가 이 컷을 건너뛰므로 나중으로 미루면 그 카드만 한 장이 빈다. 직업은 도시의 상징 · 명물 · 별명에서, 세계마다 다른 직업(`mode: per_world`) — 동물 · 상표 · 실존 인물은 피하고, 세 세계 자세가 서로 다르게. 줄마다 장소 글 · 하는 일 · 자세 추천 · 도구 · 노출 단계별 의상 글 셋(bold · moderate · low)을 쓰고 `node tools/casual-plan.cjs <도시> --world all` 로 90번이 짜지는지 본다. 그림 작업 중인 카드의 줄은 바꾸기 전에 사용자에게 묻는다.
 
+### 3-2. 기질(2026-12-03) — 네 공방 같은 사본
+`data/temper.json`(표) · `lib/temper.js`(고르기 · 줄 만들기) · `tools/temper-table.py`(표를 짓는 도구)는 **pkm · sam · element · city 네 공방이 글자 하나 다르지 않은 사본**이다(사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」). 한 곳에서 고치면 넷 다 같은 글로 덮는다 — 표는 손으로 고치지 말고 `python3 tools/temper-table.py data/temper.json` 으로 다시 쓴다. 이 공방 것은 사람마다 기질 쌍 `data/temper-cast.json`(열쇠 `<카드>_<세계>` — 1안 · 2안 같은 줄, `tools/temper-cast.py`)과 부르는 자리뿐이다.
+- 계획기 `tools/casual-plan.cjs` 의 `temperCuts` 가 묶음 끝(끝 검사 앞) · 캐릭터만의 컷(90번)에 컷마다 `temper`(쌍) · `reaction`(행 id · ko · en · lead · gap)을 적고, 반응의 표정을 `expr` 로 쓴다 — 이 공방 일상컷 표정 목록 · 동작 추천 · 사건 exprs · 코스프레 수위 안일 때만(안 맞으면 원래 표정). 보여 주기 줄에 「기질」.
+- 조립부 `lib/prompt-city.js` `casualDetailsV2` 는 계획의 행 id 를 표에서 다시 지어 지금 사람 기질과 맞을 때만 그 행이 맡는 손 줄 · GAZE · EXPRESSION(표정 꼬리 포함)을 빼고 `REACTION:` 한 줄(팔 줄 · 얼굴 지킴)을 넣는다. 사건 컷은 ACTION 뒤 사건 시선 자리에 몸만 된 행(손은 사건 줄 몫)이고, 사건 글의 기질 말(표 `strip`)을 뺀다. GPT 자유 설계 칸은 `Temperament:` 한 줄.
+- 세계컷은 계획 없이도 base 의 `world.<든 것>` 행이 기본 자세 줄(짧은 판 · 칸 꼴 Pose 줄, 긴 판 OUTPUT 자세)을 대신하고, 구도 줄의 턱 말(「her head level, chin neither raised nor tucked — 」)과 설계 표정 줄을 뺀다. 든 것은 소품(hold) 머리 명사가 무기면 `weapon`, 아니면 `tool`. 표의 세계 꼬리(「motion, effects and setting may be dramatic …」)는 이 공방에선 싣지 않는다(낱말 상한 1150 — 가장 긴 것 1141). 고른 자세(WORLD_POSES)는 그대로.
+- 생성기(`lib/studio.js`)는 표 · 배역표를 읽어 `AtelierTemper.use` 로 넘기고, temper · reaction 은 장면 칸(SCENE_V2)으로 주소를 따라가되 잠그지도 견주지도 않는다 — 손으로 고르거나 무작위 · 다시 고르면 지운다. 도구(`tools/prompt-pack.cjs` · `world-fill-check.cjs` · `prompt-snapshot.cjs` · `city-design.py`)도 같은 모듈을 쓴다.
+- 기질이 없거나 계획에 반응이 없으면 지시문은 글자 하나 안 바뀐다(`tests/casual-events.cjs` 3d · `tests/prompt-sections.cjs`).
+
 ### 4. 화면에 말을 적지 않는다
 사람이 읽는 말은 전부 `lib/words.js`(`W('home.building')`). 생성기의 영어 문구는 `lib/prompt-spec.js`, 외형 선택지는 `lib/look-spec.js`. `node tests/words.cjs`. `<title>` 은 `app.title` 과 같아야 한다. 설계표의 글은 자료라서 화면이 그대로 읽는다.
 

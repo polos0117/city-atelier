@@ -25,6 +25,7 @@ const sha = s => crypto.createHash('sha256').update(String(s)).digest('hex');
 function load() {
   const ctx = { window: {}, console }; vm.createContext(ctx);
   for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-city.js']) vm.runInContext(read(f), ctx);
+  ctx.window.AtelierTemper = require(path.join(ROOT, 'lib', 'temper.js'));   /* 기질(2026-12-03) — 생성기와 같은 지시문(세계컷 기본 자세 · 일상컷 반응) */
   const D = JSON.parse(process.env.CITY_DESIGN_FILE ? fs.readFileSync(process.env.CITY_DESIGN_FILE, 'utf8') : read('data/city-design.json'));
   return { T: ctx.window.AtelierSpec, P: ctx.window.AtelierPrompt, D, S: JSON.parse(read('data/style.json')) };
 }

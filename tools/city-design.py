@@ -1091,6 +1091,7 @@ def over_cap(doc, who, variant=2):
         return []
     js = ("const vm=require('vm'),fs=require('fs'),path=require('path');const [R,F,Wh,CAP,V]=process.argv.slice(1);const c={window:{}};vm.createContext(c);"
           "for(const f of ['lib/prompt-spec.js','lib/look-spec.js','lib/prompt-city.js'])vm.runInContext(fs.readFileSync(path.join(R,f),'utf8'),c);"
+          "c.window.AtelierTemper=require(path.join(R,'lib','temper.js'));"   # 기질(2026-12-03) — 세계컷 기본 자세가 반응 줄이라 낱말을 생성기 그대로 센다
           "const P=c.window.AtelierPrompt,D=JSON.parse(fs.readFileSync(F,'utf8')),S=JSON.parse(fs.readFileSync(path.join(R,'data/style.json'),'utf8'));"
           "const L=Object.keys(S.styles).filter(k=>!S.styles[k].retired);"
           "process.stdout.write(JSON.stringify(JSON.parse(Wh).filter(([k,w])=>L.some(st=>P.build(D,S,k,w,{style:st,variant:+V}).split(/\\s+/).length>=+CAP))))")

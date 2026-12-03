@@ -7,10 +7,13 @@ const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:a
 const ctx = { window: {}, console }; vm.createContext(ctx);
 for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-city.js']) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx);
 const T = ctx.window.AtelierSpec, P = ctx.window.AtelierPrompt, CF = T.CORE_FRAME;
+/* 기질(2026-12-03, lib/temper.js — 네 공방 같은 사본) — 생성기처럼 표 · 배역표(<카드>_<세계>)를 읽어 낱말 상한도 기질 세계컷으로 잰다 */
+const TM = require('../lib/temper.js'); ctx.window.AtelierTemper = TM;
+const CHIN = 'her head level, chin neither raised nor tucked — ';
 const D = JSON.parse(fs.readFileSync('data/city-design.json', 'utf8')), S = JSON.parse(fs.readFileSync('data/style.json', 'utf8'));
 assert(CF && CF.s1 && CF.anatomy && CF.avoid, 'core 칸 틀(CORE_FRAME) — core v4 블록');
 const LIVE = Object.keys(S.styles).filter(k => !S.styles[k].retired);
-let n = 0, maxW = 0;
+let n = 0, maxW = 0, tmW = 0;
 for (const style of LIVE) {
   assert(P.worldSectionsOn(S, style), style + ' 는 칸 꼴');
   const styleNo = P.splitNo(P.shortStyle(S, style));
@@ -29,6 +32,11 @@ for (const style of LIVE) {
     assert(/^One figure only; no text/m.test(B[5]) && !/five fingers/.test(B[5]) && /^Avoid: /m.test(B[5]), id + ' 5칸 — 손가락 말 없음 · Avoid(④⑤)');
     assert(!lines.some(l => !/^Avoid: /.test(l) && /(?:^|[.;:] )No [a-z]/.test(l) && !/unless/.test(l)), id + ' 「No …」 금지 문장은 Avoid 로(조건 unless 마디만 남김)');
     assert(!/\b(?:CONCEPT|WORLD|SILHOUETTE|TIME & WEATHER|TRAITS|EXPOSURE|IDENTITY|CITY MOTIF|WORLD MARKS|PROP|SETTING)\b/.test(t) && !/\.\./.test(t) && !/: \./.test(t), id + ' 옛 줄 이름 · 찌꺼기 없음');
+    if (TM.castOf(key + '_' + w)) {   /* 기질 세계컷 — 기본 자세 줄이 base 의 world.<든 것> 반응, 턱 말 · 설계 표정 줄 없음 */
+      const pose = (t.match(/^Pose: .*$/m) || [''])[0];
+      assert(pose && !pose.includes(T.WORLD_SHORT.pose) && !t.includes(CHIN) && !/^Expression: /m.test(t) && !/\{held\}|dramatic while her design/.test(t), id + ' 기질 세계컷 자세 줄\n' + pose);
+      tmW++;
+    }
     const wc = t.split(/\s+/).length; maxW = Math.max(maxW, wc); assert(wc > 450 && wc < 1150, id + ' 낱말 ' + wc);   /* 상한 950 → 1150(2026-11-20 — 카드마다 실루엣 줄이 붙고 뉴욕 · 서울 판타지가 넘었다, 글은 줄이지 않는다) */
     n++;
   }
@@ -45,4 +53,32 @@ const ts = P.build(D, S, 'seoul', 'steampunk', { shot: { time: times[0].key }, n
 assert(/^Time & weather: /m.test(T4) && /^Scene note: a windy ridge$/m.test(T4) && !/TIME & WEATHER|SCENE NOTE/.test(ts), '시간대 · 덧붙임 — 4칸에 칸 꼴 이름');
 const SO = Object.assign({}, S, { worldSections: false, worldShort: false }), to = P.build(D, SO, 'seoul', 'steampunk', { shot: { time: times[0].key }, notes: { scene: 'a windy ridge' } });
 assert(!P.worldSectionsOn(SO, SO['default']) && to.includes(times[0].en) && to.includes('SCENE NOTE: a windy ridge') && /^CITY MOTIF of Seoul, worn on her: /m.test(to) && /^WORLD MARKS, carried on her clothes, body, props and light: /m.test(to), '칸 꼴을 끈 줄 꼴 — 옛 이름 그대로 · 도시 줄');
-console.log('PASS 칸 꼴 세계 그림: ' + n + '장(화풍 ' + LIVE.length + ') · 칸 머리 = core 칸 틀 · 걸림 다섯 · 도시 칸(motif · 표지 · 소품) · 옛 줄 이름 없음 · 가장 긴 것 ' + maxW + '낱말');
+/* 기질 세계컷(2026-12-03) — pkm tests/prompt-engine.cjs 기질 칸을 도시 꼴로: 사람마다 늘 같은 반응(base), 든 것(hold)에 맞는 갈래 · 쥐는 법, 자세 · 턱 · 표정 줄만 바뀌고 나머지는 글자 그대로,
+   고른 자세(shot.pose) · 기질 없는 사람은 그대로, 낱말은 대략 그대로(+15 까지) */
+assert(tmW > 2000, '기질 세계컷 ' + tmW);
+{
+  const TB = TM.table(), WS = T.WORLD_SHORT;
+  assert(WS.composition.includes(CHIN), '구도 줄의 턱 말(뺄 글)');
+  for (const [key, w, held] of [['venice', 'steampunk', 'tool'], ['rio', 'fantasy', 'tool'], ['seoul-haechi', 'fantasy', 'tool']]) {
+    const id = key + '_' + w, r = TM.worldFor(id, held), t = P.build(D, S, key, w, {}), where = id + ' 세계컷 기질';
+    assert(r && r.row.trait === TM.castOf(id).base && r.row.sit === 'world.' + held, where + ' — base 의 world.' + held);
+    assert.deepEqual(TM.worldFor(id, held), r, where + ' — 늘 같은 반응');
+    const pose = TM.worldPose(r, held, false), tail = TB.lines.world.split('{en}')[1], want = (pose.slice(0, -tail.length)).replace(/^./, x => x.toUpperCase());
+    assert(t.includes('Pose: ' + want + '.') && want.includes(r.row.grip) && want.includes('her ' + held), where + ' 자세 줄 · 쥐는 법\n' + want);
+    for (const v of P.altOf(D, key, w) ? [1, 2] : [1]) {
+      const a = P.build(D, S, key, w, { variant: v });
+      const CAST = TM.castAll(); TM.use({ cast: {} }); const b = P.build(D, S, key, w, { variant: v }), bl = P.worldLines(D, S, key, w, { variant: v }), chose = P.build(D, S, key, w, { variant: v, shot: { pose: 'stride' } }); TM.use({ cast: CAST });
+      const ex = (b.match(/^Expression: .*\n/m) || [''])[0];
+      assert.equal(a, b.replace('Pose: ' + WS.pose + '.', 'Pose: ' + want + '.').replace(CHIN, '').replace(ex, ''), where + ' 안 ' + v + ' — 나머지는 글자 그대로');
+      assert(a.split(/\s+/).length <= b.split(/\s+/).length + 15 && a.split(/\s+/).length < 1150, where + ' 낱말 ' + a.split(/\s+/).length + ' / ' + b.split(/\s+/).length);
+      assert.equal(P.build(D, S, key, w, { variant: v, shot: { pose: 'stride' } }), chose, where + ' — 고른 자세는 그대로');
+      assert(!bl.some(x => x[1].includes('her tool')), where + ' — 기질이 없으면 옛 글');
+      const L = P.worldLines(D, S, key, w, { variant: v }), out = L.find(x => x[0] === 'output')[1];
+      assert(out.includes(want + '; the environment may be rich') && !L.some(x => x[0] === 'expr'), where + ' — 긴 판 OUTPUT 줄 · 설계 표정 없음');
+    }
+  }
+  /* 든 것 — 머리 명사가 무기면 weapon(창 · 검 …), 등불 · 지팡이 · 부채는 tool. 무기를 든 사람이 있다 */
+  const helds = P.cards(D).flatMap(k => P.worldsOf(D, k).map(w => [k, w, P.worldLines(D, S, k, w, {}).temper]));
+  assert(helds.every(([, , x]) => x && x.held !== 'empty') && helds.some(([, , x]) => x.held === 'weapon') && helds.filter(([, , x]) => x.held === 'weapon').length < helds.length / 5, '든 것 갈래 — ' + helds.filter(([, , x]) => x.held === 'weapon').map(([k, w]) => k + '_' + w).slice(0, 5));
+}
+console.log('PASS 칸 꼴 세계 그림: ' + n + '장(화풍 ' + LIVE.length + ') · 기질 세계컷 ' + tmW + ' · 칸 머리 = core 칸 틀 · 걸림 다섯 · 도시 칸(motif · 표지 · 소품) · 옛 줄 이름 없음 · 가장 긴 것 ' + maxW + '낱말');

@@ -331,4 +331,34 @@ for (const w of ['fantasy', 'steampunk']) {
       assert.deepEqual(C.check(r.cuts, cd, [], done), [], k + ' ' + w + ' 묶음 규칙'); done.push(...r.cuts); n++; }
   }
 }
-console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(서울 세 세계 × 씨앗 셋 + 도시 표본)이 열한 장(필수 다섯 — 생활 장면 · 노출 갈래 셋 · 게임 코스프레, 보통 넷, 자유 설계 둘 · 인물 사건 꼭 한 장 — 294명 모두 고를 인물 사건, 옛 열 장 묶음 그대로 통과) · 묶음 규칙 · 상황 노출은 보통 컷 한 장 · 장소 겹침 0(생활 장면 ∪ 일반 장소) · 자세 겹침 0(세계끼리도) · 금지 장소 · 코스프레 게임 · 캐릭터 · 재단 · 시간 · 계절 · 날씨는 서울 표 안 · 장면 글 · 소품 · 옷의 결 · 금지 낱말 0, 직업컷 셋(자세 서로 다르게), 있는 세 장 위에 일곱 장, 같은 씨앗 같은 답, 틀린 칸, 코스프레 고르기, 도쿄 세 세계 열 장 · 직업컷`);
+/* 기질(2026-12-03, lib/temper.js · data/temper.json — 네 공방 같은 사본, data/temper-cast.json 294명 <카드>_<세계>) — 표의 손 · 장소 종류 · 사건 종류 · 표정 열쇠가 이 공방 트리에 있고,
+   계획기(temperCuts)가 컷마다 temper · reaction 을 적고(같은 씨앗 같은 답), 표정은 이 공방 규칙 안(check 통과), 자유 설계 칸은 기질 쌍만, 남겨 둔 컷의 반응은 그대로 */
+let tmN = 0;
+{
+  const TM = C.TM, TB = TM.table(), t2 = J('data/casual-tree-v2.json'), CAST = J('data/temper-cast.json');
+  assert(TB.hands.v.concat(TB.hands.idle).every(h => t2.hands.some(x => x.key === h)), '기질 손 열쇠');
+  assert(TB.places.familiar.concat(TB.places.stranger).every(k => Object.values(t2.places).some(l => l.includes(k))), '기질 장소 종류 열쇠(k_*)');
+  assert.deepEqual(Object.values(TB.families).flatMap(f => f.kinds || []).sort(), t2.event_kinds.map(k => k.key).sort(), '사건 종류 열다섯이 기질 갈래에 하나씩');
+  assert(TB.rows.every(r => !r.expr || t2.expressions[r.expr]), '기질 행 표정 열쇠');
+  assert(P.cards(D).every(k => P.worldsOf(D, k).every(w => TM.castOf(k + '_' + w))) && Object.keys(CAST).length === 294, '배역표 — 카드 × 세계 모두');
+  for (const [key, w] of [['venice', 'steampunk'], ['rio', 'fantasy']]) {
+    const cd = C.cardOf(key); cd.world = w;
+    const cast = TM.castOf(key + '_' + w), res = C.plan(cd, TEN, [], { seed: 7 }), again = C.plan(cd, TEN, [], { seed: 7 }), id = key + '_' + w + ' 기질 ';
+    assert.deepEqual(C.check(res.cuts, cd, [], []), [], id + '묶음 규칙(표정)');
+    assert.deepEqual(res.cuts.map(c => [c.reaction && c.reaction.id, c.expr]), again.cuts.map(c => [c.reaction && c.reaction.id, c.expr]), id + '같은 씨앗 같은 반응');
+    const rx = res.cuts.filter(c => c.reaction);
+    assert(rx.length >= 6 && rx.every(c => TM.sameCast(c.temper, cast) && TM.forScene(c, key + '_' + w) && c.reaction.ko && c.reaction.en && c.reaction.sit), id + '반응 ' + rx.length + '장');
+    assert(rx.every(c => !c.expr || C.temperExprOk(c, c.expr) || !TM.compose(c.reaction.id).expr || TM.compose(c.reaction.id).expr !== c.expr), id + '반응 표정은 이 공방 규칙 안일 때만');
+    assert(res.cuts.filter(c => c.sfree).every(c => TM.sameCast(c.temper, cast) && !c.reaction && /^Temperament: /.test(TM.pairFor(c, key + '_' + w))), id + '자유 설계 칸은 기질 쌍만');
+    assert(/^ · 기질 /.test(rx.map(C.temperText).join('\n')), id + '계획 줄(기질 · 반응 한글)');
+    tmN += rx.length;
+  }
+  /* 남겨 둔 컷(있는 세 장 위에 여덟 장) — 앞 컷의 반응은 그대로, 같은 반응 행 되풀이 없음 */
+  const cd = C.cardOf('venice'); cd.world = 'steampunk';
+  const first = C.plan(cd, [1, 2, 3], [], { seed: 5 }), keep = JSON.stringify(first.cuts.map(c => c.reaction || null));
+  const more = C.plan(cd, [4, 5, 6, 7, 8, 9, 10, 11], first.cuts, { seed: 9 });
+  assert.equal(JSON.stringify(first.cuts.map(c => c.reaction || null)), keep, '남겨 둔 컷의 반응 그대로');
+  const ids = [...first.cuts, ...more.cuts].filter(c => c.reaction).flatMap(c => c.reaction.id.split('+'));
+  assert(ids.length >= 6 && new Set(ids).size >= ids.length - 2, '묶음 안 반응 되풀이 거의 없음 — ' + ids);
+}
+console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(서울 세 세계 × 씨앗 셋 + 도시 표본)이 열한 장(필수 다섯 — 생활 장면 · 노출 갈래 셋 · 게임 코스프레, 보통 넷, 자유 설계 둘 · 인물 사건 꼭 한 장 — 294명 모두 고를 인물 사건, 옛 열 장 묶음 그대로 통과) · 묶음 규칙 · 상황 노출은 보통 컷 한 장 · 장소 겹침 0(생활 장면 ∪ 일반 장소) · 자세 겹침 0(세계끼리도) · 금지 장소 · 코스프레 게임 · 캐릭터 · 재단 · 시간 · 계절 · 날씨는 서울 표 안 · 장면 글 · 소품 · 옷의 결 · 금지 낱말 0, 직업컷 셋(자세 서로 다르게), 있는 세 장 위에 일곱 장, 같은 씨앗 같은 답, 틀린 칸, 코스프레 고르기, 도쿄 세 세계 열 장 · 직업컷 · 기질 반응 ${tmN}장`);
