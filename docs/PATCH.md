@@ -7,6 +7,14 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-03 · claude · 기질 2판 — 꼴에 맞는 반응 · 반응 몫 70% · 남은 기분 말 빼기 · 든 것 갈래
+- data/temper.json · lib/temper.js · tools/temper-table.py — 기질 2판(실제 묶음 시험에서 드러난 것, 사용자 「응 고쳐주고」, 네 공방 같은 사본): 행마다 needs · forbid 를 컷 꼴(`cutTags` — 앉음 · 누움 · 기댐 · 가까움 · 옆 · 뒤 · 두 손 · 브이 · 사건 바쁨 · 입 · 조용 · 사람 · 장난 친 쪽)과 견줘 자세 · 받침이 안 맞는 행은 안 고름, 얼굴만 행 · 사람 없는 사건 행 · 둘째 기질 행(2~3 → 7~8) · 기분 반전 행 더해 248 → 427행, 시선이 카메라인 컷은 camera, 날씨 사고 → mishap · 조용한 일 · 손일 사건엔 큰 웃음 없음 · 장난 친 쪽은 ev.prank, 세계컷 든 것을 무기 · 도구 · 그릇 · 작은 물건 · 빈손으로(`heldKind`), 한 묶음 안 같은 행 되풀이 없음 · 계획 표정 = 반응 표정
+- data/temper.json — 반응 몫 0.7(일상컷 70%, 상황별 덮어쓰기 없음 — 카메라 컷도 70%) 사용자 「70%로 하고 카메라 앞 컷은 늘 안나와도 될 것 같아」. 몫 밖 컷은 reaction null · reactionWhy rate 로 원래 줄 그대로
+- lib/prompt-city.js — 반응이 있으면 사건 글 · 장면 메모 · ACTION 「Her face shows …」 의 기분 말을 뺌, 세계컷 든 것 갈래(`heldKind` — 그릇 · 작은 물건)와 그 이름
+- prompt.html — ?v=temper2
+- tests/casual-events.cjs · tests/prompt-sections.cjs — 빼는 말 · 든 것 갈래
+- AGENTS.md — 기질 2판 한 줄
+
 ## 2026-12-03 · claude · 기질 엔진 — 반응 표 · 분배기 · 일상 · 세계컷 줄
 - data/temper.json · lib/temper.js · tools/temper-table.py — 포켓몬 공방 엔진(a949c80)을 그대로 옮김(네 공방 같은 사본, 사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」). 표 도구 strip 두 줄 고침(「fighting back a smile」 · 「into a … grin」 — 도시 사건 둘 · 원소 사건 하나의 끊긴 글, pkm · sam 글은 그대로)
 - tools/casual-plan.cjs — 묶음 끝 · 캐릭터만의 컷에 temperCuts(temper · reaction, 표정은 이 공방 규칙 안일 때만), 보여 주기 줄에 「기질」

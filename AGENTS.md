@@ -51,6 +51,7 @@
 - 세계컷은 계획 없이도 base 의 `world.<든 것>` 행이 기본 자세 줄(짧은 판 · 칸 꼴 Pose 줄, 긴 판 OUTPUT 자세)을 대신하고, 구도 줄의 턱 말(「her head level, chin neither raised nor tucked — 」)과 설계 표정 줄을 뺀다. 든 것은 소품(hold) 머리 명사가 무기면 `weapon`, 아니면 `tool`. 표의 세계 꼬리(「motion, effects and setting may be dramatic …」)는 이 공방에선 싣지 않는다(낱말 상한 1150 — 가장 긴 것 1141). 고른 자세(WORLD_POSES)는 그대로.
 - 생성기(`lib/studio.js`)는 표 · 배역표를 읽어 `AtelierTemper.use` 로 넘기고, temper · reaction 은 장면 칸(SCENE_V2)으로 주소를 따라가되 잠그지도 견주지도 않는다 — 손으로 고르거나 무작위 · 다시 고르면 지운다. 도구(`tools/prompt-pack.cjs` · `world-fill-check.cjs` · `prompt-snapshot.cjs` · `city-design.py`)도 같은 모듈을 쓴다.
 - 기질이 없거나 계획에 반응이 없으면 지시문은 글자 하나 안 바뀐다(`tests/casual-events.cjs` 3d · `tests/prompt-sections.cjs`).
+- **2판(2026-12-03, 실제 묶음 시험 뒤)**: 행마다 `needs` · `forbid`(컷 꼴 `cutTags` — 앉음 · 누움 · 기댐 · 가까움 · 옆 · 뒤 · 두 손 · 브이 · 사건 바쁨 · 입 · 조용 · 사람 · 장난 친 쪽)로 꼴과 안 맞는 행은 안 고른다, 얼굴만 행(`face`) · 사람 없는 사건 행 · 기분 반전(`gap`) 행을 더해 427행. 시선이 카메라면 camera 상황. 반응은 일상컷의 **70%**(`rate.casual` 0.7, 상황별 덮어쓰기 없음 — 사용자 「70%로 하고 카메라 앞 컷은 늘 안나와도 될 것 같아」), 몫 밖 컷은 `reaction: null` · `reactionWhy: 'rate'` 로 원래 줄 그대로. 한 묶음 안 같은 행 되풀이 없음, 계획 표정은 반응 표정. 반응이 있으면 사건 글 · 장면 메모 · ACTION 「Her face shows …」 의 기분 말과(눈 감는 반응이면) 응시 말도 뺀다. 세계컷 든 것은 `heldKind`(무기 · 도구 · 그릇 · 작은 물건 · 빈손)로 쥐는 법을 고른다.
 
 ### 4. 화면에 말을 적지 않는다
 사람이 읽는 말은 전부 `lib/words.js`(`W('home.building')`). 생성기의 영어 문구는 `lib/prompt-spec.js`, 외형 선택지는 `lib/look-spec.js`. `node tests/words.cjs`. `<title>` 은 `app.title` 과 같아야 한다. 설계표의 글은 자료라서 화면이 그대로 읽는다.

@@ -59,12 +59,15 @@ assert(tmW > 2000, '기질 세계컷 ' + tmW);
 {
   const TB = TM.table(), WS = T.WORLD_SHORT;
   assert(WS.composition.includes(CHIN), '구도 줄의 턱 말(뺄 글)');
-  for (const [key, w, held] of [['venice', 'steampunk', 'tool'], ['rio', 'fantasy', 'tool'], ['seoul-haechi', 'fantasy', 'tool']]) {
+  /* 2판(2026-12-03) — 든 것을 무기 · 도구 · 그릇 · 작은 물건 · 빈손으로(TM.heldKind), 이름은 그 물건(「her orb」 · 「her chalice」) */
+  const WRX = /\b(?:sword|sabre|saber|blade|spear|lance|halberd|glaive|axe|bow|crossbow|rifle|pistol|gun|revolver|musket|dagger|katana|whip|trident|rapier|scythe|mace|pike)s?\b/i, isW = h => WRX.test(String(h).split(/\s(?:on|with|of|topped|holding|showing|that|which|whose|hung|carried|sprouting|in|from)\s/)[0]);
+  for (const [key, w, held] of [['venice', 'steampunk', 'tool'], ['rio', 'fantasy', 'tool'], ['seoul-haechi', 'fantasy', 'item'], ['rome', 'fantasy', 'vessel']]) {
+    const hk = TM.heldKind(P.holdOf(P.card(D, key), w), isW); assert.equal(hk.kind, held, key + ' ' + w + ' 든 것 갈래');
     const id = key + '_' + w, r = TM.worldFor(id, held), t = P.build(D, S, key, w, {}), where = id + ' 세계컷 기질';
     assert(r && r.row.trait === TM.castOf(id).base && r.row.sit === 'world.' + held, where + ' — base 의 world.' + held);
     assert.deepEqual(TM.worldFor(id, held), r, where + ' — 늘 같은 반응');
-    const pose = TM.worldPose(r, held, false), tail = TB.lines.world.split('{en}')[1], want = (pose.slice(0, -tail.length)).replace(/^./, x => x.toUpperCase());
-    assert(t.includes('Pose: ' + want + '.') && want.includes(r.row.grip) && want.includes('her ' + held), where + ' 자세 줄 · 쥐는 법\n' + want);
+    const pose = TM.worldPose(r, held, false, hk.noun), tail = TB.lines.world.split('{en}')[1], want = (pose.slice(0, -tail.length)).replace(/^./, x => x.toUpperCase());
+    assert(t.includes('Pose: ' + want + '.') && want.includes(r.row.grip) && want.includes(hk.noun + ' '), where + ' 자세 줄 · 쥐는 법\n' + want);
     for (const v of P.altOf(D, key, w) ? [1, 2] : [1]) {
       const a = P.build(D, S, key, w, { variant: v });
       const CAST = TM.castAll(); TM.use({ cast: {} }); const b = P.build(D, S, key, w, { variant: v }), bl = P.worldLines(D, S, key, w, { variant: v }), chose = P.build(D, S, key, w, { variant: v, shot: { pose: 'stride' } }); TM.use({ cast: CAST });

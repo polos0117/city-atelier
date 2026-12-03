@@ -227,8 +227,8 @@ for (const { card, w, res } of samples) {
     if (c.event) {
       const r = P.eventOf(T2, c, PROPS, w), rx = RX(card, w, c);   /* 기질 반응이 있으면 사건 글의 기질 말이 빠지고 시선 · 표정 줄은 REACTION 이 맡는다(3d) */
       for (const p of [t, tl]) {
-        const act = C.CLOSE_EVENT_FRAMES.includes(c.frame) ? E.actionClose : E.action;
-        assert(p.includes(TS.CASUAL.event.line.replace('{event}', rx ? TM.stripEvent(r.en) : r.en)) && p.includes(act) && !p.includes(act === E.action ? E.actionClose : E.action) && !BODY.test(p), id + 'EVENT · ACTION 줄(가까운 컷은 가까운 꼴), 몸 줄 없음 — ' + (p.match(BODY) || [''])[0]);
+        const act0 = C.CLOSE_EVENT_FRAMES.includes(c.frame) ? E.actionClose : E.action, act = rx ? TM.stripAction(act0) : act0;   /* 반응이 있으면 ACTION 의 「Her face shows …」 는 반응이 대신(2판) */
+        assert(p.includes(TS.CASUAL.event.line.replace('{event}', rx ? TM.stripEvent(r.en, rx) : r.en)) && p.includes(act) && !p.includes(act0 === E.action ? TM.stripAction(E.actionClose) : TM.stripAction(E.action)) && (!rx || !p.includes(act0)) && !BODY.test(p), id + 'EVENT · ACTION 줄(가까운 컷은 가까운 꼴), 몸 줄 없음 — ' + (p.match(BODY) || [''])[0]);
         const gz = p.match(/^GAZE: .*$/gm) || []; assert(rx ? !gz.length : gz.length === 1 && gz[0] === E.gaze, id + '시선 줄은 사건 시선 하나(반응이 있으면 없음)');
         assert(/^Place: /m.test(p) && /^Outfit: /m.test(p) && /^COMPOSITION: /m.test(p) && !/^Small moment: /m.test(p), id + '장소 · 옷 · 구도 줄은 그대로');
         assert(c.frame !== 'environmental' || p.includes(E.wide), id + '환경 컷은 삼분의 일');
