@@ -418,10 +418,10 @@ for (const w of T.WORLDS.map(x => x.key)) { const t = PC.build({ design: D, styl
   assert(P.worldFillErrors(D, S, k, w, withD(hem.en + '; ' + sl[2].en), {}, withD(sl[2].en + '; ' + hem.en)).includes(msg.two_detail), '두 설계의 디테일이 같다(차례만 다름) → 걸림');
 }
 
-/* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 지시문에 드러내는 노출 글이 없고, 배경 아이들 · 덮인 옷 줄이 실린다. 상황 노출도 안 실린다 */
+/* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 지시문에 드러내는 노출 글이 없고, 빈 놀이터(2026-12-03 — 전엔 배경 아이들) · 덮인 옷 줄이 실린다. 상황 노출도 안 실린다 */
 for (const style of LIVE) for (const w of D.vocab.worlds) {
   const o = cas(w, { place: 'playground', ofam: 'everyday', situ: 'wet', axes: { skin_exposure: 'bold' }, posture: 'swing_sit', frame: 'full_body' }, style), txt = typeof o === 'string' ? o : o.text;
-  assert(/children may appear only as small, soft-focus background figures/.test(txt) && /fully non-revealing/.test(txt), 'playground kids lines ' + style + ' ' + w);
+  assert(/the playground is empty around her; no children or other people anywhere/.test(txt) && /fully non-revealing/.test(txt), 'playground kids lines ' + style + ' ' + w);
   assert(!/most revealing|natural cleavage|more scene-appropriate shoulder|skin clearly showing|Situation: right now/i.test(txt), 'playground bold exposure ' + style + ' ' + w + '\n' + txt);
 }
 
