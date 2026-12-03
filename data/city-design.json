@@ -23322,6 +23322,9 @@
               },
               "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→broad_strong, hair pixie→finger_waves, hair_color blue_black→cyan, bangs none→one_eye, face_shape diamond→oval, eyes narrow_upturned→monolid_long, brows straight_thick→thick_arched, nose straight_narrow→pointed_tip, lips heart_full→m_lip, eye_color radium_blue→anodized_violet, impression provocative→cute, skin_tone olive→porcelain, eye_size medium→small, eye_tilt up→down, mark red_lip→winged_liner, eye_spacing -→wide, sil racer_jumpsuit→runway_avantgarde, parting off_center, 의상 디테일 sheer_tights · visor_collar",
               "made": "2026-11-29"
+            },
+            "pick": {
+              "cyberpunk": 2
             }
           },
           "hold": {
