@@ -66,8 +66,8 @@ assert(tmW > 2000, '기질 세계컷 ' + tmW);
     const id = key + '_' + w, r = TM.worldFor(id, held), t = P.build(D, S, key, w, {}), where = id + ' 세계컷 기질';
     assert(r && r.row.trait === TM.castOf(id).base && r.row.sit === 'world.' + held, where + ' — base 의 world.' + held);
     assert.deepEqual(TM.worldFor(id, held), r, where + ' — 늘 같은 반응');
-    const pose = TM.worldPose(r, held, false, hk.noun), tail = TB.lines.world.split('{en}')[1], want = (pose.slice(0, -tail.length)).replace(/^./, x => x.toUpperCase());
-    assert(t.includes('Pose: ' + want + '.') && want.includes(r.row.grip) && want.includes(hk.noun + ' '), where + ' 자세 줄 · 쥐는 법\n' + want);
+    const pose = TM.worldPose(r, held, false, hk.noun, hk.placed), tail = TB.lines.world.split('{en}')[1], want = (pose.slice(0, -tail.length)).replace(/^./, x => x.toUpperCase());
+    assert(t.includes('Pose: ' + want + '.') && (hk.placed ? !want.includes(r.row.grip) : want.includes(r.row.grip)) && want.includes(hk.noun + ' '), where + ' 자세 줄 · 쥐는 법\n' + want);
     for (const v of P.altOf(D, key, w) ? [1, 2] : [1]) {
       const a = P.build(D, S, key, w, { variant: v });
       const CAST = TM.castAll(); TM.use({ cast: {} }); const b = P.build(D, S, key, w, { variant: v }), bl = P.worldLines(D, S, key, w, { variant: v }), chose = P.build(D, S, key, w, { variant: v, shot: { pose: 'stride' } }); TM.use({ cast: CAST });
