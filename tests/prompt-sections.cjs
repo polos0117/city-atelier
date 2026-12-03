@@ -72,13 +72,23 @@ assert(tmW > 2000, '기질 세계컷 ' + tmW);
       const a = P.build(D, S, key, w, { variant: v });
       const CAST = TM.castAll(); TM.use({ cast: {} }); const b = P.build(D, S, key, w, { variant: v }), bl = P.worldLines(D, S, key, w, { variant: v }), chose = P.build(D, S, key, w, { variant: v, shot: { pose: 'stride' } }); TM.use({ cast: CAST });
       const ex = (b.match(/^Expression: .*\n/m) || [''])[0];
-      assert.equal(a, b.replace('Pose: ' + WS.pose + '.', 'Pose: ' + want + '.').replace(CHIN, '').replace(ex, ''), where + ' 안 ' + v + ' — 나머지는 글자 그대로');
+      /* 4판(2026-12-03) — 쥐는 법이 붙으면 Prop 줄의 받침 · 수평 말(stripProp), 눈에 기대는 기질이면 얼굴 줄의 어긋나는 눈 말(worldFace)도 뺀다 */
+      const h0 = P.holdOf(P.card(D, key), w), h1 = TM.worldGrips(r, hk) ? TM.stripProp(h0) : h0;
+      let exp = TM.worldFace(b.replace('Pose: ' + WS.pose + '.', 'Pose: ' + want + '.').replace(CHIN, '').replace(ex, ''), r);
+      if (h1 !== h0) exp = exp.split(h0).join(h1);
+      assert.equal(a, exp, where + ' 안 ' + v + ' — 나머지는 글자 그대로');
       assert(a.split(/\s+/).length <= b.split(/\s+/).length + 15 && a.split(/\s+/).length < 1150, where + ' 낱말 ' + a.split(/\s+/).length + ' / ' + b.split(/\s+/).length);
       assert.equal(P.build(D, S, key, w, { variant: v, shot: { pose: 'stride' } }), chose, where + ' — 고른 자세는 그대로');
       assert(!bl.some(x => x[1].includes('her tool')), where + ' — 기질이 없으면 옛 글');
       const L = P.worldLines(D, S, key, w, { variant: v }), out = L.find(x => x[0] === 'output')[1];
       assert(out.includes(want + '; the environment may be rich') && !L.some(x => x[0] === 'expr'), where + ' — 긴 판 OUTPUT 줄 · 설계 표정 없음');
     }
+  }
+  /* 4판(2026-12-03 다시 그리기 — 하노이 국수 그릇: 자세는 엉덩이 높이인데 Prop 줄 「a warming ring glowing softly beneath it」 이 손바닥 위 수평으로 붙들었다) */
+  {
+    const t = P.build(D, S, 'hanoi', 'cyberpunk', {}), CAST = TM.castAll();
+    assert(TM.castOf('hanoi_cyberpunk').base === 'drowsy' && /Prop: in one hand she holds a steaming bowl [^;]*resting across it; her other hand is free\./.test(t) && !/beneath it/.test(t) && /her bowl dangling at her hip [^.]*rim tipped toward the ground/.test(t), '하노이 사이버펑크 — Prop 받침 말 빼기 · 기울어진 그릇\n' + t);
+    TM.use({ cast: {} }); assert(/a warming ring glowing softly beneath it/.test(P.build(D, S, 'hanoi', 'cyberpunk', {})), '기질이 없으면 Prop 줄 그대로'); TM.use({ cast: CAST });
   }
   /* 든 것 — 머리 명사가 무기면 weapon(창 · 검 …), 등불 · 지팡이 · 부채는 tool. 무기를 든 사람이 있다 */
   const helds = P.cards(D).flatMap(k => P.worldsOf(D, k).map(w => [k, w, P.worldLines(D, S, k, w, {}).temper]));
