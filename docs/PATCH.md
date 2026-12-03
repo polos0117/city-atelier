@@ -7,6 +7,10 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-03 · claude · 기질 쌍 배역표 — 294명
+- data/temper-cast.json — 새 기질 체계(사용자 승인 — 엔진은 포켓몬 공방에서 짓는 중, 다 되면 옮긴다)의 사람마다 기질 쌍. 열쇠 「<카드>_<세계>」(그림 잠금 · 파일 이름과 같음 — 도시 135 · 랜드마크 159), 칸 base(12) · second(15 + 자기 것이 아닌 base) · src(근거 글 토막). 우리 1안 · 2안은 같은 인물의 다른 설계라 한 사람 한 쌍(베네치아 스팀펑크 2안 = shy + mischievous 「가면 뒤에서 웃고」). 근거는 설계표 look.why 「… 사람」 · 인상 · 표정 · 하는 일 · 소품 · persona — 몸짓 · 소품으로 보이는 기질 먼저. 분포 base 최대 bold 13.6% · 쌍 최대 calm + tidy 3.1%
+- tools/temper-cast.py — 낱말 규칙(첫 판) → 손 고침 표(FIX_TABLE — 294명 모두 읽고 적음, 규칙과 쌍이 같은 사람 74) → build · check(낱말 · base ≠ second · 빠짐 · 정렬) · stats · review
+
 ## 2026-12-03 · claude · 자유 칸 사건 — 거리 · 공방 안 겹침 피하기 · 도시에서 시작
 - lib/prompt-spec.js — 자유 설계 사건 줄에서 「삼분의 일」 문장을 뺐다(나머지 글자 그대로), 거리 줄은 「Event distance: close (chest-up, waist-up, face), cause and reaction both in frame, or wide; vary from the set's other events.」(사용자 「응 진행해줘」) · 첫머리 「Start from who she is — her legend, traits and personality —」 → 「Start from her city — its food, festivals, transport, landmarks, weather and neighbourhood life — and her own traits,」 · 자주 쓴 것 줄 틀 · 표
 - lib/prompt-city.js · lib/studio.js — 최근 장면 줄 뒤에 「Used often lately in this atelier — …」(사용자 「겹치는 소품 피하기는 그 공방내에서만 피하게 하면 되지 않나?」) · 장면 칸 `often` · 다시 고르면 지움

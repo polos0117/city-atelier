@@ -1,0 +1,1472 @@
+{
+ "amsterdam_cyberpunk": {
+  "base": "earnest",
+  "second": "bold",
+  "src": "하늘 배달부 — 늦는 법이 없는, 자신만만하고 거침없는 사람"
+ },
+ "amsterdam_fantasy": {
+  "base": "haughty",
+  "second": "aloof",
+  "src": "튤립 감정관 — 도도하고 서늘한 사람"
+ },
+ "amsterdam_steampunk": {
+  "base": "cheerful",
+  "second": "glutton",
+  "src": "스트룹와플을 굽는 풍차 아가씨 — 장난스럽고 밝은 사람"
+ },
+ "bangkok-chatuchak_cyberpunk": {
+  "base": "bold",
+  "second": "frugal",
+  "src": "옛 옷을 빛 실로 고쳐 새로 짓는 — 도발적인 사람"
+ },
+ "bangkok-chatuchak_fantasy": {
+  "base": "mischievous",
+  "second": "defiant",
+  "src": "정원 마녀 상인 — 장난기 있는 사람 · 흥정을 즐기는"
+ },
+ "bangkok-chatuchak_steampunk": {
+  "base": "haughty",
+  "second": "collector",
+  "src": "골동품 감정사 — 도도하고 화려한 사람"
+ },
+ "bangkok-democracymonument_cyberpunk": {
+  "base": "shy",
+  "second": "tidy",
+  "src": "기념탑 빛 복원가 — 가늘고 아련한 사람"
+ },
+ "bangkok-democracymonument_fantasy": {
+  "base": "aloof",
+  "second": "wary",
+  "src": "문서함을 지키는 날개 전령 — 곧고 높이 선 신비로운 사람"
+ },
+ "bangkok-democracymonument_steampunk": {
+  "base": "bold",
+  "second": "bravado",
+  "src": "교차로 신호 지휘수 — 작고 당찬 사람"
+ },
+ "bangkok-lumphini_cyberpunk": {
+  "base": "cheerful",
+  "second": "nimble",
+  "src": "새벽 러닝 페이스메이커 — 가볍게 달리는 사람"
+ },
+ "bangkok-lumphini_fantasy": {
+  "base": "gentle",
+  "second": "drowsy",
+  "src": "정원 수호자 · 느긋하고 다정한 쉼터 같은 사람"
+ },
+ "bangkok-lumphini_steampunk": {
+  "base": "shy",
+  "second": "tidy",
+  "src": "시계탑 태엽지기 — 작고 수줍은 사람"
+ },
+ "bangkok_cyberpunk": {
+  "base": "aloof",
+  "second": "nimble",
+  "src": "긴 꼬리 배 조종사 — 차갑고 당당한 사람"
+ },
+ "bangkok_fantasy": {
+  "base": "calm",
+  "second": "caring",
+  "src": "등불 물길지기 — 우아하고 고요한 사람"
+ },
+ "bangkok_steampunk": {
+  "base": "cheerful",
+  "second": "bold",
+  "src": "증기 툭툭 기관사 — 씩씩하고 밝은 사람"
+ },
+ "barcelona-arctriomf_cyberpunk": {
+  "base": "calm",
+  "second": "charming",
+  "src": "맞이 안내자 — 침착하고 시원한 사람"
+ },
+ "barcelona-arctriomf_fantasy": {
+  "base": "bold",
+  "second": "tidy",
+  "src": "월계관을 건네는 전령 — 당당하고 반듯한 사람"
+ },
+ "barcelona-arctriomf_steampunk": {
+  "base": "haughty",
+  "second": "charming",
+  "src": "시상 진행자 — 시선을 끄는 관능적인 사람"
+ },
+ "barcelona-boqueria_cyberpunk": {
+  "base": "mischievous",
+  "second": "glutton",
+  "src": "가장 싱싱한 것을 먼저 알아보는 · 장난기 많고 날랜 사람"
+ },
+ "barcelona-boqueria_fantasy": {
+  "base": "bold",
+  "second": "charming",
+  "src": "노래하듯 손님을 부르는 — 거침없고 당찬 사람"
+ },
+ "barcelona-boqueria_steampunk": {
+  "base": "mischievous",
+  "second": "charming",
+  "src": "향신료 저울지기 — 애교 있고 셈이 빠른 사람"
+ },
+ "barcelona-palaumusica_cyberpunk": {
+  "base": "aloof",
+  "second": "earnest",
+  "src": "소리 · 빛 지휘자 — 차갑고 곧은 사람"
+ },
+ "barcelona-palaumusica_fantasy": {
+  "base": "drowsy",
+  "second": "calm",
+  "src": "첫째 목소리 — 꿈꾸는 인상에 고요한 얼굴"
+ },
+ "barcelona-palaumusica_steampunk": {
+  "base": "shy",
+  "second": "earnest",
+  "src": "오르간 조율사 — 파이프 뒤에 숨어 소리만 내보내는 사람"
+ },
+ "barcelona_cyberpunk": {
+  "base": "fiery",
+  "second": "tenacious",
+  "src": "그랄라 신호수 — 사납고 단단한 사람"
+ },
+ "barcelona_fantasy": {
+  "base": "calm",
+  "second": "collector",
+  "src": "깨진 조각을 모아 반짝이는 하나로 쌓는 · 우아하고 고요한 사람"
+ },
+ "barcelona_steampunk": {
+  "base": "haughty",
+  "second": "drowsy",
+  "src": "분수 빛 기관사 — 화려하고 여유로운 사람"
+ },
+ "beijing-forbiddencity_cyberpunk": {
+  "base": "calm",
+  "second": "collector",
+  "src": "오백 년 보물의 금을 메우는 차분한 사람"
+ },
+ "beijing-forbiddencity_fantasy": {
+  "base": "haughty",
+  "second": "wary",
+  "src": "엄격한 격식 … 문을 쉽게 열지 않는다"
+ },
+ "beijing-forbiddencity_steampunk": {
+  "base": "earnest",
+  "second": "caring",
+  "src": "시계를 돌보는 젊은 시계 장인 — 작고 부지런한 사람"
+ },
+ "beijing-greatwall_cyberpunk": {
+  "base": "calm",
+  "second": "tenacious",
+  "src": "바람을 오래 맞아 온 차분한 사람"
+ },
+ "beijing-greatwall_fantasy": {
+  "base": "earnest",
+  "second": "tenacious",
+  "src": "굳세고 묵묵한 사람 · 물러서지 않는다"
+ },
+ "beijing-greatwall_steampunk": {
+  "base": "bold",
+  "second": "nimble",
+  "src": "산악 철도의 기관사 — 시원하고 씩씩한 사람"
+ },
+ "beijing-summerpalace_cyberpunk": {
+  "base": "cheerful",
+  "second": "caring",
+  "src": "물길 관리자 — 밝고 단단한 사람"
+ },
+ "beijing-summerpalace_fantasy": {
+  "base": "drowsy",
+  "second": "gentle",
+  "src": "물안개처럼 부드러운 사람 · 느긋하고 다정"
+ },
+ "beijing-summerpalace_steampunk": {
+  "base": "drowsy",
+  "second": "charming",
+  "src": "찻집 안주인 — 화려하고 느긋한 사람"
+ },
+ "beijing_cyberpunk": {
+  "base": "drowsy",
+  "second": "wary",
+  "src": "봉화 관제사 — 나른하게 퇴폐적인 인상"
+ },
+ "beijing_fantasy": {
+  "base": "calm",
+  "second": "elegant",
+  "src": "제사 공주 — 길고 고요하게 선 사람"
+ },
+ "beijing_steampunk": {
+  "base": "cheerful",
+  "second": "earnest",
+  "src": "시보 북지기 — 동그랗고 생기 있는 사람"
+ },
+ "berlin_cyberpunk": {
+  "base": "aloof",
+  "second": "drowsy",
+  "src": "테크노 DJ — 퇴폐적이고 무심한 사람"
+ },
+ "berlin_fantasy": {
+  "base": "drowsy",
+  "second": "shy",
+  "src": "빛 그림 마도사 — 꿈꾸는 듯 아득한 사람"
+ },
+ "berlin_steampunk": {
+  "base": "bold",
+  "second": "defiant",
+  "src": "손님에게 눈썹을 치켜드는 당돌하고 씩씩한 사람"
+ },
+ "budapest_cyberpunk": {
+  "base": "drowsy",
+  "second": "bravado",
+  "src": "체스 고수 — 졸린 듯 느긋하게 두면서도 늘 이기는 사람"
+ },
+ "budapest_fantasy": {
+  "base": "fiery",
+  "second": "wary",
+  "src": "온천을 지키는 기사 — 사납고 거침없는 사람"
+ },
+ "budapest_steampunk": {
+  "base": "calm",
+  "second": "tidy",
+  "src": "다리 기술자 — 속을 읽을 수 없는 침착한 사람"
+ },
+ "buenosaires_cyberpunk": {
+  "base": "drowsy",
+  "second": "caring",
+  "src": "좋은 공기지기 — 바람 속에서 먼 곳을 보는 꿈꾸는 사람"
+ },
+ "buenosaires_fantasy": {
+  "base": "drowsy",
+  "second": "elegant",
+  "src": "탱고 — 팜파탈 인상에 눈꺼풀을 반쯤 내린 얼굴"
+ },
+ "buenosaires_steampunk": {
+  "base": "mischievous",
+  "second": "nimble",
+  "src": "필레테 화공 — 손 빠르고 장난기 많은 사람"
+ },
+ "busan-gamcheon_cyberpunk": {
+  "base": "drowsy",
+  "second": "caring",
+  "src": "공중 정원을 돌보는 정원사 — 부드럽고 느긋한 사람"
+ },
+ "busan-gamcheon_fantasy": {
+  "base": "gentle",
+  "second": "mischievous",
+  "src": "손재주 좋고 다정하며 골목마다 이야기를 숨겨 둔 사람"
+ },
+ "busan-gamcheon_steampunk": {
+  "base": "curious",
+  "second": "tidy",
+  "src": "골목 지도 제작자 — 차분히 걷고 살피는 사람"
+ },
+ "busan-gwanganbridge_cyberpunk": {
+  "base": "aloof",
+  "second": "tidy",
+  "src": "조명 작곡가 — 가늘고 서늘하게 정돈된 사람"
+ },
+ "busan-gwanganbridge_fantasy": {
+  "base": "calm",
+  "second": "elegant",
+  "src": "바다 바람의 음유시인 — 길고 고요한 사람"
+ },
+ "busan-gwanganbridge_steampunk": {
+  "base": "bold",
+  "second": "nimble",
+  "src": "등불지기 — 탑을 오르내리는 탄탄한 사람"
+ },
+ "busan-taejongdae_cyberpunk": {
+  "base": "bold",
+  "second": "caring",
+  "src": "구조대원 — 거친 바다로 뛰어드는 날렵한 사람"
+ },
+ "busan-taejongdae_fantasy": {
+  "base": "aloof",
+  "second": "wary",
+  "src": "순찰 궁수 — 서늘한 인상에 결연한 표정"
+ },
+ "busan-taejongdae_steampunk": {
+  "base": "calm",
+  "second": "tenacious",
+  "src": "등대지기 — 바닷바람에 단련된 고요한 사람"
+ },
+ "busan_cyberpunk": {
+  "base": "calm",
+  "second": "tidy",
+  "src": "크레인 지휘자 — 차분하고 손이 정확한 사람"
+ },
+ "busan_fantasy": {
+  "base": "bold",
+  "second": "bravado",
+  "src": "불꽃 마법사 — 화려하고 여유 있는 사람 · 거침없으며"
+ },
+ "busan_steampunk": {
+  "base": "cheerful",
+  "second": "charming",
+  "src": "증기 전차의 차장 — 밝고 붙임성 있는 사람"
+ },
+ "cairo-cairotower_cyberpunk": {
+  "base": "bold",
+  "second": "bravado",
+  "src": "빛 연출가 — 무대 위에서 빛나는 당찬 사람"
+ },
+ "cairo-cairotower_fantasy": {
+  "base": "drowsy",
+  "second": "curious",
+  "src": "다정하고 꿈꾸는 사람 · 느긋하게 모두를 둘러보는"
+ },
+ "cairo-cairotower_steampunk": {
+  "base": "mischievous",
+  "second": "elegant",
+  "src": "식물학자 — 재치 있고 멋을 아는 사람"
+ },
+ "cairo-pyramids_cyberpunk": {
+  "base": "aloof",
+  "second": "tidy",
+  "src": "보존 기술자 — 조용하고 꼼꼼한 사람"
+ },
+ "cairo-pyramids_fantasy": {
+  "base": "earnest",
+  "second": "wary",
+  "src": "흰 돌 수호 기사 — 곧고 흔들림 없는 사람"
+ },
+ "cairo-pyramids_steampunk": {
+  "base": "calm",
+  "second": "nimble",
+  "src": "바지선 기관장 — 손이 빠르고 듬직한 사람"
+ },
+ "cairo-sphinx_cyberpunk": {
+  "base": "gentle",
+  "second": "tidy",
+  "src": "색 복원가 — 다정하고 섬세한 사람"
+ },
+ "cairo-sphinx_fantasy": {
+  "base": "drowsy",
+  "second": "tenacious",
+  "src": "파수 무희 — 느긋하고 끈질긴 사람"
+ },
+ "cairo-sphinx_steampunk": {
+  "base": "earnest",
+  "second": "nimble",
+  "src": "증기 모래 펌프 기관사 — 끈기 있고 날렵한 사람"
+ },
+ "cairo_cyberpunk": {
+  "base": "aloof",
+  "second": "curious",
+  "src": "별빛 측량사 — 길고 서늘한 사람"
+ },
+ "cairo_fantasy": {
+  "base": "haughty",
+  "second": "earnest",
+  "src": "물때 수호자 — 힘 있고 당당한 사람"
+ },
+ "cairo_steampunk": {
+  "base": "gentle",
+  "second": "earnest",
+  "src": "등불 장인 — 다정하고 손이 야무진 사람"
+ },
+ "capetown_cyberpunk": {
+  "base": "fiery",
+  "second": "wary",
+  "src": "빛 깃발로 사람들을 물가로 부르는 — 사납고 단단한 사람"
+ },
+ "capetown_fantasy": {
+  "base": "drowsy",
+  "second": "calm",
+  "src": "구름처럼 나른하고 고요한 아름다움의 사람"
+ },
+ "capetown_steampunk": {
+  "base": "cheerful",
+  "second": "tidy",
+  "src": "시보구 지기 — 정확한 순간에 놓는, 또랑또랑한 사람"
+ },
+ "cusco_cyberpunk": {
+  "base": "aloof",
+  "second": "collector",
+  "src": "키푸 — 속을 읽을 수 없는 신비로운 사람"
+ },
+ "cusco_fantasy": {
+  "base": "fiery",
+  "second": "wary",
+  "src": "성벽을 지키는 사나운 사람"
+ },
+ "cusco_steampunk": {
+  "base": "cheerful",
+  "second": "curious",
+  "src": "밝고 활짝 열린 인상에 호기심 어린 얼굴"
+ },
+ "daejeon-daecheonglake_cyberpunk": {
+  "base": "cheerful",
+  "second": "nimble",
+  "src": "물길 순찰 라이더 — 발랄하고 장난기 있는 사람"
+ },
+ "daejeon-daecheonglake_fantasy": {
+  "base": "shy",
+  "second": "collector",
+  "src": "물에 잠긴 마을들의 노래를 부르는 — 조용하고 쓸쓸한 사람"
+ },
+ "daejeon-daecheonglake_steampunk": {
+  "base": "aloof",
+  "second": "tenacious",
+  "src": "둑지기 — 말수 적고 꿋꿋한 사람"
+ },
+ "daejeon-hanbittower_cyberpunk": {
+  "base": "cheerful",
+  "second": "mischievous",
+  "src": "빛의 연출가 — 밝고 장난스러운 사람"
+ },
+ "daejeon-hanbittower_fantasy": {
+  "base": "curious",
+  "second": "elegant",
+  "src": "별을 읽는 이 — 생각에 잠기는 우아한 사람 · 호기심 많고 밝다"
+ },
+ "daejeon-hanbittower_steampunk": {
+  "base": "cheerful",
+  "second": "charming",
+  "src": "박람회의 안주인이자 길잡이 — 손님을 이끄는 사람"
+ },
+ "daejeon-yuseongspa_cyberpunk": {
+  "base": "drowsy",
+  "second": "caring",
+  "src": "온천 치유사 — 느긋하고 나른한 사람"
+ },
+ "daejeon-yuseongspa_fantasy": {
+  "base": "gentle",
+  "second": "caring",
+  "src": "따뜻한 샘의 치유자 — 맑고 다정한 사람"
+ },
+ "daejeon-yuseongspa_steampunk": {
+  "base": "earnest",
+  "second": "calm",
+  "src": "온천장 기관사 — 손이 야무지고 침착한 사람"
+ },
+ "daejeon_cyberpunk": {
+  "base": "earnest",
+  "second": "caring",
+  "src": "인공 태양을 돌보는 — 차분하고 정확한 사람"
+ },
+ "daejeon_fantasy": {
+  "base": "gentle",
+  "second": "calm",
+  "src": "비를 부르는 마법사 — 고요하고 다정한 사람"
+ },
+ "daejeon_steampunk": {
+  "base": "calm",
+  "second": "tidy",
+  "src": "차분하고 꼼꼼한 철도 차장"
+ },
+ "dubai_cyberpunk": {
+  "base": "drowsy",
+  "second": "aloof",
+  "src": "화려함에 지친 듯 나른하고 차가운 사람"
+ },
+ "dubai_fantasy": {
+  "base": "drowsy",
+  "second": "collector",
+  "src": "진주 감정사 — 화려하고 느긋한 사람"
+ },
+ "dubai_steampunk": {
+  "base": "fiery",
+  "second": "bravado",
+  "src": "증기 나룻배 선장 — 거침없고 당찬 사람"
+ },
+ "edinburgh_cyberpunk": {
+  "base": "bold",
+  "second": "mischievous",
+  "src": "빛 백파이프 연주자 — 도발적이고 장난스러운 사람"
+ },
+ "edinburgh_fantasy": {
+  "base": "fiery",
+  "second": "bold",
+  "src": "불지기 — 맹렬하고 당당한 사람"
+ },
+ "edinburgh_steampunk": {
+  "base": "mischievous",
+  "second": "curious",
+  "src": "렌즈지기 — 장난기 많고 호기심 어린 사람"
+ },
+ "gyeongju_cyberpunk": {
+  "base": "mischievous",
+  "second": "bravado",
+  "src": "벌칙 주사위를 굴려 벌칙을 매기는 짓궂은 사람"
+ },
+ "gyeongju_fantasy": {
+  "base": "bold",
+  "second": "wary",
+  "src": "금을 제 몸으로 지킨다는 당당한 사람"
+ },
+ "gyeongju_steampunk": {
+  "base": "curious",
+  "second": "drowsy",
+  "src": "책력지기 — 늘 먼 하늘을 보는 몽환적인 사람"
+ },
+ "hanoi_cyberpunk": {
+  "base": "drowsy",
+  "second": "glutton",
+  "src": "쌀국수 — 졸린 듯 나른하지만 국물 맛은 안 흐트러지는 사람"
+ },
+ "hanoi_fantasy": {
+  "base": "fiery",
+  "second": "wary",
+  "src": "연꽃 파수꾼 — 날 서고 매서운 사람"
+ },
+ "hanoi_steampunk": {
+  "base": "curious",
+  "second": "nimble",
+  "src": "물인형 — 손 빠르고 호기심 많은 사람"
+ },
+ "havana_cyberpunk": {
+  "base": "mischievous",
+  "second": "frugal",
+  "src": "고치고 또 고쳐 — 새침하고 손 빠른 사람"
+ },
+ "havana_fantasy": {
+  "base": "shy",
+  "second": "tenacious",
+  "src": "파도에서 도시를 지키는 말레콘 — 우수 어린 아름다움의 사람"
+ },
+ "havana_steampunk": {
+  "base": "aloof",
+  "second": "tidy",
+  "src": "시가 토르세도르 — 차갑고 솜씨 좋은 사람"
+ },
+ "hongkong_cyberpunk": {
+  "base": "bold",
+  "second": "bravado",
+  "src": "빛 돛 정크선 선장 — 도발적이고 여유만만한 사람"
+ },
+ "hongkong_fantasy": {
+  "base": "drowsy",
+  "second": "elegant",
+  "src": "침향 조향사 — 나른하고 느긋한"
+ },
+ "hongkong_steampunk": {
+  "base": "bold",
+  "second": "tenacious",
+  "src": "대나무 비계 장인 — 겁 없고 다부진 사람"
+ },
+ "honolulu_cyberpunk": {
+  "base": "bold",
+  "second": "bravado",
+  "src": "서핑 강사 — 빛나는 보드를 끼고 도발적으로 웃는 대담한 사람"
+ },
+ "honolulu_fantasy": {
+  "base": "drowsy",
+  "second": "nimble",
+  "src": "파도 전령 — 무역풍에 몸을 맡긴 듯 느긋하고 나른한 사람"
+ },
+ "honolulu_steampunk": {
+  "base": "cheerful",
+  "second": "glutton",
+  "src": "셰이브 아이스 장인 — 귀엽고 장난기 있는 사람"
+ },
+ "istanbul-cistern_cyberpunk": {
+  "base": "calm",
+  "second": "collector",
+  "src": "빛의 전당 큐레이터 — 작고 풍만하며 반듯한 사람"
+ },
+ "istanbul-cistern_fantasy": {
+  "base": "shy",
+  "second": "collector",
+  "src": "잊혔다 다시 찾아진 것을 조용히 지킨다 · 쓸쓸한 사람"
+ },
+ "istanbul-cistern_steampunk": {
+  "base": "earnest",
+  "second": "tenacious",
+  "src": "물길 기사 — 날 선 인상에 일에 집중한 얼굴"
+ },
+ "istanbul-dolmabahce_cyberpunk": {
+  "base": "calm",
+  "second": "tidy",
+  "src": "외교 의전 통역사 — 성숙한 인상에 차분한 얼굴"
+ },
+ "istanbul-dolmabahce_fantasy": {
+  "base": "haughty",
+  "second": "elegant",
+  "src": "의전장 — 도도한 인상에 자부의 미소"
+ },
+ "istanbul-dolmabahce_steampunk": {
+  "base": "shy",
+  "second": "curious",
+  "src": "가스등 기사 — 수줍은 인상에 궁금한 듯한 얼굴"
+ },
+ "istanbul-grandbazaar_cyberpunk": {
+  "base": "drowsy",
+  "second": "collector",
+  "src": "보석 감정사 — 느긋한 사람"
+ },
+ "istanbul-grandbazaar_fantasy": {
+  "base": "cheerful",
+  "second": "collector",
+  "src": "보석 상인 — 입을 다문 채 눈까지 웃는 얼굴"
+ },
+ "istanbul-grandbazaar_steampunk": {
+  "base": "bold",
+  "second": "defiant",
+  "src": "경매사 — 말솜씨 좋은 사람"
+ },
+ "istanbul_cyberpunk": {
+  "base": "aloof",
+  "second": "wary",
+  "src": "건너는 길을 지키는 횡단 관제사 — 길고 고요한 사람"
+ },
+ "istanbul_fantasy": {
+  "base": "bold",
+  "second": "elegant",
+  "src": "튤립 궁정의 등불 공주 — 풍만하고 화려한 사람"
+ },
+ "istanbul_steampunk": {
+  "base": "bold",
+  "second": "curious",
+  "src": "비행사 — 탄탄하고 날렵한 사람 · 바람개비"
+ },
+ "jaipur_cyberpunk": {
+  "base": "drowsy",
+  "second": "mischievous",
+  "src": "날염 — 나른하고 퇴폐적인 멋 · 다 안다는 듯한 옅은 비웃음"
+ },
+ "jaipur_fantasy": {
+  "base": "earnest",
+  "second": "nimble",
+  "src": "바람을 타고 분홍 지붕 위를 나는, 눈매가 날카롭고 단호한 사람"
+ },
+ "jaipur_steampunk": {
+  "base": "curious",
+  "second": "aloof",
+  "src": "천문 기구 — 속을 알 수 없는 신비한 사람"
+ },
+ "kyoto_cyberpunk": {
+  "base": "haughty",
+  "second": "tidy",
+  "src": "빛 직조공 — 손끝의 솜씨는 깐깐하다"
+ },
+ "kyoto_fantasy": {
+  "base": "mischievous",
+  "second": "gentle",
+  "src": "염색 마녀 — 곁눈으로 웃으며 · 말씨는 부드럽고"
+ },
+ "kyoto_steampunk": {
+  "base": "curious",
+  "second": "elegant",
+  "src": "새것은 먼저 들인다 · 우아하고 세련된 인상"
+ },
+ "lasvegas_cyberpunk": {
+  "base": "aloof",
+  "second": "nimble",
+  "src": "간판 복원가 — 줄 하나로 오르내리는 쿨한 사람"
+ },
+ "lasvegas_fantasy": {
+  "base": "haughty",
+  "second": "bravado",
+  "src": "깃털 여왕 — 객석을 내려다보는 화려하고 당당한 사람"
+ },
+ "lasvegas_steampunk": {
+  "base": "drowsy",
+  "second": "gentle",
+  "src": "밸브 오르간 연주자 — 순하고 몽상적인 사람"
+ },
+ "lisbon_cyberpunk": {
+  "base": "haughty",
+  "second": "tidy",
+  "src": "타일 복원가 — 말없이 타일을 맞추는, 차갑고 도도한 사람"
+ },
+ "lisbon_fantasy": {
+  "base": "shy",
+  "second": "elegant",
+  "src": "파두 마녀 — 조용히 서글픈 사람"
+ },
+ "lisbon_steampunk": {
+  "base": "bold",
+  "second": "cheerful",
+  "src": "승강기지기 — 당차고 쾌활한 사람"
+ },
+ "london-bigben_cyberpunk": {
+  "base": "drowsy",
+  "second": "collector",
+  "src": "유산 복원가 — 길고 부드러운 사람"
+ },
+ "london-bigben_fantasy": {
+  "base": "calm",
+  "second": "earnest",
+  "src": "늘 제시간이고, 그 시간을 지키는 일을 자랑으로 여긴다"
+ },
+ "london-bigben_steampunk": {
+  "base": "earnest",
+  "second": "nimble",
+  "src": "시계 조율사 — 작고 야무지고 손이 빠른 사람"
+ },
+ "london-buckingham_cyberpunk": {
+  "base": "gentle",
+  "second": "caring",
+  "src": "정원 숲지기 — 맑고 부드러운 사람"
+ },
+ "london-buckingham_fantasy": {
+  "base": "gentle",
+  "second": "elegant",
+  "src": "궁정 의전 귀부인 — 화사하고 다정한 사람"
+ },
+ "london-buckingham_steampunk": {
+  "base": "bold",
+  "second": "tidy",
+  "src": "마차 기관사 — 키 있고 늠름한 사람"
+ },
+ "london-towerbridge_cyberpunk": {
+  "base": "shy",
+  "second": "curious",
+  "src": "다리의 음향 조각가 — 가늘고 아련한 사람"
+ },
+ "london-towerbridge_fantasy": {
+  "base": "earnest",
+  "second": "tenacious",
+  "src": "비켜 줄 줄 알면서도 물러서지 않는다"
+ },
+ "london-towerbridge_steampunk": {
+  "base": "bold",
+  "second": "nimble",
+  "src": "비행사 — 작고 날렵하고 겁 없는 사람"
+ },
+ "london_cyberpunk": {
+  "base": "aloof",
+  "second": "wary",
+  "src": "열쇠지기 — 탄탄하고 서늘한 사람"
+ },
+ "london_fantasy": {
+  "base": "haughty",
+  "second": "tidy",
+  "src": "시간 여군주 — 길고 위엄 있게 선 사람"
+ },
+ "london_steampunk": {
+  "base": "cheerful",
+  "second": "charming",
+  "src": "다리의 신호수 — 작고 동글동글하고 생기 있는 사람"
+ },
+ "marrakech_cyberpunk": {
+  "base": "gentle",
+  "second": "curious",
+  "src": "맑고 순한 인상에 한쪽 눈썹을 든 궁금한 얼굴"
+ },
+ "marrakech_fantasy": {
+  "base": "aloof",
+  "second": "charming",
+  "src": "광장의 이야기꾼 — 속을 알 수 없는 신비한 사람"
+ },
+ "marrakech_steampunk": {
+  "base": "bold",
+  "second": "bravado",
+  "src": "물장수 — 당차고 시원시원한 사람 · 뽐내듯 다문 입"
+ },
+ "mexicocity-chapultepec_cyberpunk": {
+  "base": "shy",
+  "second": "collector",
+  "src": "기억 보관소의 큐레이터 — 아련한 사람"
+ },
+ "mexicocity-chapultepec_fantasy": {
+  "base": "drowsy",
+  "second": "gentle",
+  "src": "정원 마법사 — 생각에 잠기는 부드러운 사람"
+ },
+ "mexicocity-chapultepec_steampunk": {
+  "base": "aloof",
+  "second": "curious",
+  "src": "별 · 날씨 관측사 — 밤하늘을 읽는 속을 알 수 없는 사람"
+ },
+ "mexicocity-postalpalace_cyberpunk": {
+  "base": "aloof",
+  "second": "collector",
+  "src": "종이 편지를 끝까지 지키는 차가운 사람"
+ },
+ "mexicocity-postalpalace_fantasy": {
+  "base": "haughty",
+  "second": "collector",
+  "src": "우편 총관 — 왕도의 모든 소식을 쥔 도도한 사람"
+ },
+ "mexicocity-postalpalace_steampunk": {
+  "base": "earnest",
+  "second": "bold",
+  "src": "우편 분류 담당관 — 도시의 편지를 다 맡는 당당한 사람"
+ },
+ "mexicocity-zocalo_cyberpunk": {
+  "base": "haughty",
+  "second": "charming",
+  "src": "빛의 무대의 가수 — 군중을 한눈에 홀리는 사람"
+ },
+ "mexicocity-zocalo_fantasy": {
+  "base": "bold",
+  "second": "charming",
+  "src": "음유 전령 — 당차고 말솜씨 좋은 사람"
+ },
+ "mexicocity-zocalo_steampunk": {
+  "base": "mischievous",
+  "second": "sulky",
+  "src": "빙상 곡예사 — 새침하고 장난스러운 사람"
+ },
+ "mexicocity_cyberpunk": {
+  "base": "cheerful",
+  "second": "nimble",
+  "src": "하늘 배달부 — 밝고 장난기 있는 사람"
+ },
+ "mexicocity_fantasy": {
+  "base": "haughty",
+  "second": "gentle",
+  "src": "꽃배 여왕 — 위엄 있고 따뜻한 사람"
+ },
+ "mexicocity_steampunk": {
+  "base": "calm",
+  "second": "tidy",
+  "src": "유리 막 기관사 — 우아하고 손이 정확한 사람"
+ },
+ "moscow_cyberpunk": {
+  "base": "aloof",
+  "second": "elegant",
+  "src": "프리마 발레리나 — 차갑고 아름다운 사람"
+ },
+ "moscow_fantasy": {
+  "base": "gentle",
+  "second": "collector",
+  "src": "겹겹 인형 속에 작은 빛을 담는 화공 — 맑고 다정한 사람"
+ },
+ "moscow_steampunk": {
+  "base": "earnest",
+  "second": "curious",
+  "src": "빛 연금술사 — 날카롭고 집중하는 사람"
+ },
+ "neworleans_cyberpunk": {
+  "base": "drowsy",
+  "second": "shy",
+  "src": "몸은 어둠에 녹이고 트럼펫 소리로만 답하는 나른하고 고요한 사람"
+ },
+ "neworleans_fantasy": {
+  "base": "fiery",
+  "second": "defiant",
+  "src": "대장장이 기사 — 사납고 날 선 사람 · 다 안다는 듯한 웃음"
+ },
+ "neworleans_steampunk": {
+  "base": "drowsy",
+  "second": "haughty",
+  "src": "큰 계단 꼭대기에서 가면 무도객을 내려다보는 나른하고 퇴폐적인 사람"
+ },
+ "newyork-centralpark_cyberpunk": {
+  "base": "aloof",
+  "second": "calm",
+  "src": "기상관 — 서늘하고 차분한 사람"
+ },
+ "newyork-centralpark_fantasy": {
+  "base": "shy",
+  "second": "caring",
+  "src": "숲 정원을 돌보는 숲지기 — 둥글고 다정한 사람"
+ },
+ "newyork-centralpark_steampunk": {
+  "base": "cheerful",
+  "second": "nimble",
+  "src": "스케이트 선생 — 화사한 사람"
+ },
+ "newyork-grandcentral_cyberpunk": {
+  "base": "cheerful",
+  "second": "charming",
+  "src": "승무원 — 작고 상냥한 사람"
+ },
+ "newyork-grandcentral_fantasy": {
+  "base": "aloof",
+  "second": "collector",
+  "src": "수많은 발걸음을 다 기억하는 · 신비롭고 우아한 사람"
+ },
+ "newyork-grandcentral_steampunk": {
+  "base": "haughty",
+  "second": "bravado",
+  "src": "역장 — 작지만 당당한 사람"
+ },
+ "newyork-liberty_cyberpunk": {
+  "base": "earnest",
+  "second": "tidy",
+  "src": "보존 기술자 — 조용하고 꼼꼼한 사람"
+ },
+ "newyork-liberty_fantasy": {
+  "base": "bold",
+  "second": "caring",
+  "src": "횃불을 높이 든 단단하고 너그러운 사람"
+ },
+ "newyork-liberty_steampunk": {
+  "base": "earnest",
+  "second": "nimble",
+  "src": "구리 장인 — 손이 바쁘고 눈이 밝은 사람"
+ },
+ "newyork_cyberpunk": {
+  "base": "bold",
+  "second": "nimble",
+  "src": "착륙 유도원 — 날렵하고 탄탄한 사람"
+ },
+ "newyork_fantasy": {
+  "base": "haughty",
+  "second": "calm",
+  "src": "항구의 빛을 다스리는 여군주 — 위로 길게 솟는 사람"
+ },
+ "newyork_steampunk": {
+  "base": "gentle",
+  "second": "charming",
+  "src": "가스등 아가씨 — 둥글고 포근한 사람"
+ },
+ "osaka_cyberpunk": {
+  "base": "aloof",
+  "second": "glutton",
+  "src": "먹다 쓰러진다 · 뒤집개를 휘두르는 날카로운 사람"
+ },
+ "osaka_fantasy": {
+  "base": "fiery",
+  "second": "tenacious",
+  "src": "돌담 기사 — 사납고 굽힘 없는 사람"
+ },
+ "osaka_steampunk": {
+  "base": "mischievous",
+  "second": "defiant",
+  "src": "만자이 둘이 말을 받아친다 · 장난기 많은 사람"
+ },
+ "paris-eiffeltower_cyberpunk": {
+  "base": "bold",
+  "second": "tidy",
+  "src": "시보 송신관 — 곧고 매끈하게 빛나는 사람"
+ },
+ "paris-eiffeltower_fantasy": {
+  "base": "aloof",
+  "second": "defiant",
+  "src": "흉물이라는 손가락질을 견디고"
+ },
+ "paris-eiffeltower_steampunk": {
+  "base": "mischievous",
+  "second": "nimble",
+  "src": "점등원 — 작고 재빠른 사람"
+ },
+ "paris-louvre_cyberpunk": {
+  "base": "calm",
+  "second": "tidy",
+  "src": "보존관 — 맑고 조용히 빛나는 사람"
+ },
+ "paris-louvre_fantasy": {
+  "base": "haughty",
+  "second": "wary",
+  "src": "궁전을 지키는 여기사 — 단단하면서 기품 있는 사람"
+ },
+ "paris-louvre_steampunk": {
+  "base": "curious",
+  "second": "collector",
+  "src": "큐레이터 — 차분하고 눈이 밝은 사람"
+ },
+ "paris-opera_cyberpunk": {
+  "base": "gentle",
+  "second": "nimble",
+  "src": "프리마 발레리나 — 가볍고 부드럽게 빛나는 사람"
+ },
+ "paris-opera_fantasy": {
+  "base": "haughty",
+  "second": "elegant",
+  "src": "프리마 돈나 — 풍성하고 화려한 사람"
+ },
+ "paris-opera_steampunk": {
+  "base": "calm",
+  "second": "earnest",
+  "src": "무대 기계 감독 — 손이 크고 침착한 사람"
+ },
+ "paris_cyberpunk": {
+  "base": "bold",
+  "second": "tenacious",
+  "src": "강물에 흔들려도 가라앉지 않는다"
+ },
+ "paris_fantasy": {
+  "base": "gentle",
+  "second": "elegant",
+  "src": "빛 공주 — 길고 우아하게 흐르는 사람"
+ },
+ "paris_steampunk": {
+  "base": "cheerful",
+  "second": "mischievous",
+  "src": "작고 풍만하고 생기 있는 사람 · 장난스러운 인상"
+ },
+ "prague_cyberpunk": {
+  "base": "mischievous",
+  "second": "aloof",
+  "src": "줄인형사 — 신비롭고 속을 알 수 없는 사람 · 득의한 표정"
+ },
+ "prague_fantasy": {
+  "base": "haughty",
+  "second": "charming",
+  "src": "크리스털 마도사 — 화려하고 매혹적인 사람"
+ },
+ "prague_steampunk": {
+  "base": "curious",
+  "second": "shy",
+  "src": "시계지기 — 수줍고 호기심 많은 사람"
+ },
+ "reykjavik_cyberpunk": {
+  "base": "drowsy",
+  "second": "curious",
+  "src": "꿈꾸는 인상에 생각 잠긴 얼굴"
+ },
+ "reykjavik_fantasy": {
+  "base": "aloof",
+  "second": "earnest",
+  "src": "얼음 결정처럼 차고 곧은 아름다움의 사람"
+ },
+ "reykjavik_steampunk": {
+  "base": "bold",
+  "second": "nimble",
+  "src": "지열 밸브 — 손 빠르고 당찬 사람"
+ },
+ "rio-copacabana_cyberpunk": {
+  "base": "fiery",
+  "second": "nimble",
+  "src": "풋발리 챔피언 — 작고 빠른 사람"
+ },
+ "rio-copacabana_fantasy": {
+  "base": "cheerful",
+  "second": "elegant",
+  "src": "불꽃 축제의 여왕 — 길고 우아한 사람"
+ },
+ "rio-copacabana_steampunk": {
+  "base": "calm",
+  "second": "caring",
+  "src": "바다 구조대장 — 차분하고 든든한 사람"
+ },
+ "rio-lapaarches_cyberpunk": {
+  "base": "drowsy",
+  "second": "elegant",
+  "src": "밤 가수 — 느긋하고 깊은 사람"
+ },
+ "rio-lapaarches_fantasy": {
+  "base": "shy",
+  "second": "gentle",
+  "src": "물길의 마법사 — 수줍은 인상에 다정한 표정"
+ },
+ "rio-lapaarches_steampunk": {
+  "base": "earnest",
+  "second": "elegant",
+  "src": "전차의 차장 — 날렵하고 맵시 있는 사람"
+ },
+ "rio-sugarloaf_cyberpunk": {
+  "base": "calm",
+  "second": "wary",
+  "src": "보전 구역 관리자 — 고요하고 단정한 사람"
+ },
+ "rio-sugarloaf_fantasy": {
+  "base": "haughty",
+  "second": "wary",
+  "src": "파수 기사 — 오르는 이에게만 꼭대기를 내준다"
+ },
+ "rio-sugarloaf_steampunk": {
+  "base": "aloof",
+  "second": "tenacious",
+  "src": "등반가 — 줄을 타고 벽을 오르는 사람"
+ },
+ "rio_cyberpunk": {
+  "base": "fiery",
+  "second": "bravado",
+  "src": "바테리아 지휘자 — 날카롭고 당당한 사람 · 밝고 뜨거우며"
+ },
+ "rio_fantasy": {
+  "base": "cheerful",
+  "second": "charming",
+  "src": "해넘이 전령 — 화려하고 따뜻한 사람 · 축제에서 숨을 쉰다"
+ },
+ "rio_steampunk": {
+  "base": "bold",
+  "second": "mischievous",
+  "src": "곤돌라 조종사 — 씩씩하고 장난기 있는 사람"
+ },
+ "rome-colosseum_cyberpunk": {
+  "base": "calm",
+  "second": "tidy",
+  "src": "빛의 관리자 — 길고 고요한 선의 사람"
+ },
+ "rome-colosseum_fantasy": {
+  "base": "bold",
+  "second": "bravado",
+  "src": "무패 여검투사 챔피언"
+ },
+ "rome-colosseum_steampunk": {
+  "base": "haughty",
+  "second": "bravado",
+  "src": "투기장 저녁 공연의 단장 — 매끈하고 화려한 무대의 사람"
+ },
+ "rome-navona_cyberpunk": {
+  "base": "fiery",
+  "second": "nimble",
+  "src": "빛 트랙의 경주 선수 — 빠르고 날 선 사람"
+ },
+ "rome-navona_fantasy": {
+  "base": "mischievous",
+  "second": "bravado",
+  "src": "가면극의 주연 여배우 — 연극적이고 장난기 있는 사람"
+ },
+ "rome-navona_steampunk": {
+  "base": "haughty",
+  "second": "bold",
+  "src": "증기선 선장 — 당당하고 시원한 사람"
+ },
+ "rome-spanishsteps_cyberpunk": {
+  "base": "bold",
+  "second": "charming",
+  "src": "밤 시사회의 진행자 — 날렵하고 세련된 무대의 사람"
+ },
+ "rome-spanishsteps_fantasy": {
+  "base": "cheerful",
+  "second": "shy",
+  "src": "밝고 사랑스러운 봄의 사람 · 수줍은 인상"
+ },
+ "rome-spanishsteps_steampunk": {
+  "base": "gentle",
+  "second": "caring",
+  "src": "꽃 장수 — 작고 다정한 사람"
+ },
+ "rome_cyberpunk": {
+  "base": "drowsy",
+  "second": "elegant",
+  "src": "길잡이 — 느긋하고 매끈한 곡선의 사람"
+ },
+ "rome_fantasy": {
+  "base": "haughty",
+  "second": "drowsy",
+  "src": "당당하고 느긋하며 분수 곁에서 해를 즐긴다"
+ },
+ "rome_steampunk": {
+  "base": "mischievous",
+  "second": "charming",
+  "src": "분수 기관사 아가씨 — 작고 동그랗고"
+ },
+ "sanfrancisco_cyberpunk": {
+  "base": "curious",
+  "second": "drowsy",
+  "src": "빛 벽화가 — 몽환적이고 호기심 많은 사람"
+ },
+ "sanfrancisco_fantasy": {
+  "base": "shy",
+  "second": "wary",
+  "src": "안개 나팔 지기 — 고요하고 쓸쓸한 아름다움의 사람"
+ },
+ "sanfrancisco_steampunk": {
+  "base": "bold",
+  "second": "nimble",
+  "src": "케이블카 그립 조종사 — 당차고 손 빠른 사람"
+ },
+ "seoul-bukchon_cyberpunk": {
+  "base": "aloof",
+  "second": "collector",
+  "src": "옛 골목의 기억 보관인 — 말수 적은 사람"
+ },
+ "seoul-bukchon_fantasy": {
+  "base": "calm",
+  "second": "elegant",
+  "src": "귀족 댁 아가씨 — 단아하고 차분한 사람"
+ },
+ "seoul-bukchon_steampunk": {
+  "base": "mischievous",
+  "second": "nimble",
+  "src": "기와지붕 위를 나는 골목 전령 — 가볍고 장난기 있는 사람"
+ },
+ "seoul-changdeokgung_cyberpunk": {
+  "base": "gentle",
+  "second": "caring",
+  "src": "생태 조율사 — 맑고 순한 사람"
+ },
+ "seoul-changdeokgung_fantasy": {
+  "base": "drowsy",
+  "second": "elegant",
+  "src": "나른하고 생각에 잠긴 사람"
+ },
+ "seoul-changdeokgung_steampunk": {
+  "base": "curious",
+  "second": "collector",
+  "src": "식물학자 — 호기심 많고 귀여운 사람"
+ },
+ "seoul-cheonggyecheon_cyberpunk": {
+  "base": "bold",
+  "second": "bravado",
+  "src": "화려하게 무대를 이끄는 사람"
+ },
+ "seoul-cheonggyecheon_fantasy": {
+  "base": "shy",
+  "second": "gentle",
+  "src": "물처럼 부드럽고 아련한 사람"
+ },
+ "seoul-cheonggyecheon_steampunk": {
+  "base": "earnest",
+  "second": "curious",
+  "src": "숙녀 발명가 — 작고 야무진 사람"
+ },
+ "seoul-citywall_cyberpunk": {
+  "base": "shy",
+  "second": "caring",
+  "src": "빛의 방어막 관리자 — 수줍은 인상"
+ },
+ "seoul-citywall_fantasy": {
+  "base": "earnest",
+  "second": "wary",
+  "src": "성곽 순찰 기사 — 묵직하고 곧은 사람"
+ },
+ "seoul-citywall_steampunk": {
+  "base": "calm",
+  "second": "tidy",
+  "src": "가스등 문지기 — 키 크고 차분한 사람"
+ },
+ "seoul-gyeongbokgung_cyberpunk": {
+  "base": "shy",
+  "second": "collector",
+  "src": "마지막 궁궐 관리자 — 쓸쓸한 사람"
+ },
+ "seoul-gyeongbokgung_fantasy": {
+  "base": "gentle",
+  "second": "elegant",
+  "src": "달빛 궁궐에서 춤추는 궁중 무희"
+ },
+ "seoul-gyeongbokgung_steampunk": {
+  "base": "bold",
+  "second": "charming",
+  "src": "가스등 궁궐 연회의 안주인 — 화려한 사람"
+ },
+ "seoul-haechi_cyberpunk": {
+  "base": "gentle",
+  "second": "wary",
+  "src": "도시를 지키는 AI … 부드럽고 차분한 사람"
+ },
+ "seoul-haechi_fantasy": {
+  "base": "fiery",
+  "second": "tenacious",
+  "src": "한 번 지키기로 한 것은 끝까지 지킨다"
+ },
+ "seoul-haechi_steampunk": {
+  "base": "calm",
+  "second": "caring",
+  "src": "태엽 해치를 돌보는 수호수지기"
+ },
+ "seoul-hangangbridge_cyberpunk": {
+  "base": "aloof",
+  "second": "tidy",
+  "src": "궤도 관제사 — 시크한 인상"
+ },
+ "seoul-hangangbridge_fantasy": {
+  "base": "gentle",
+  "second": "caring",
+  "src": "나무다리의 수호자 — 푸근한 사람"
+ },
+ "seoul-hangangbridge_steampunk": {
+  "base": "cheerful",
+  "second": "clumsy",
+  "src": "밝고 둥글둥글한 사람"
+ },
+ "seoul-namsantower_cyberpunk": {
+  "base": "cheerful",
+  "second": "nimble",
+  "src": "시원하게 쓸어 올린 활동적인 사람"
+ },
+ "seoul-namsantower_fantasy": {
+  "base": "mischievous",
+  "second": "fiery",
+  "src": "불꽃처럼 가볍고 활달한 사람"
+ },
+ "seoul-namsantower_steampunk": {
+  "base": "earnest",
+  "second": "tenacious",
+  "src": "한 번 받은 신호는 끝까지 이어 주는 사람"
+ },
+ "seoul_cyberpunk": {
+  "base": "aloof",
+  "second": "defiant",
+  "src": "네온 골목의 밤 사람 — 날 선"
+ },
+ "seoul_fantasy": {
+  "base": "haughty",
+  "second": "elegant",
+  "src": "왕도의 여왕 — 단정하고 위엄 있게"
+ },
+ "seoul_steampunk": {
+  "base": "curious",
+  "second": "bold",
+  "src": "비행선 항해사 — 망원경 · 자신 있는 표정"
+ },
+ "seville_cyberpunk": {
+  "base": "bold",
+  "second": "defiant",
+  "src": "플라멩코 아이돌 — 관객을 똑바로 보며 도발하는, 대담한 사람"
+ },
+ "seville_fantasy": {
+  "base": "fiery",
+  "second": "elegant",
+  "src": "그림자 무희 — 플라멩코의 불꽃을 속에 감춘"
+ },
+ "seville_steampunk": {
+  "base": "mischievous",
+  "second": "nimble",
+  "src": "점등수 — 곁눈질이 장난스러운 사람"
+ },
+ "sydney-botanicgarden_cyberpunk": {
+  "base": "drowsy",
+  "second": "caring",
+  "src": "생명 정원의 관리자 — 느리고 관능적인 사람"
+ },
+ "sydney-botanicgarden_fantasy": {
+  "base": "drowsy",
+  "second": "collector",
+  "src": "씨앗지기 — 꿈꾸듯 고요한 사람 · 씨앗 하나도 기록해 둔다"
+ },
+ "sydney-botanicgarden_steampunk": {
+  "base": "curious",
+  "second": "mischievous",
+  "src": "장난기 어린 눈의 호기심 많은 사람"
+ },
+ "sydney-fortdenison_cyberpunk": {
+  "base": "aloof",
+  "second": "wary",
+  "src": "물때 파수꾼 — 속을 알 수 없이 고요한 사람"
+ },
+ "sydney-fortdenison_fantasy": {
+  "base": "aloof",
+  "second": "tenacious",
+  "src": "홀로 섬 탑의 등불을 지키는 — 차갑고 꼿꼿한 사람"
+ },
+ "sydney-fortdenison_steampunk": {
+  "base": "haughty",
+  "second": "tidy",
+  "src": "시보포 포수 — 자부심 높고 콧대 센 사람"
+ },
+ "sydney-therocks_cyberpunk": {
+  "base": "gentle",
+  "second": "collector",
+  "src": "기억 보존가 — 아련하고 다정한 사람"
+ },
+ "sydney-therocks_fantasy": {
+  "base": "bold",
+  "second": "defiant",
+  "src": "고집 세고 정이 많으며 · 시원시원하고 당찬 사람"
+ },
+ "sydney-therocks_steampunk": {
+  "base": "aloof",
+  "second": "glutton",
+  "src": "차 · 양모 · 향신료를 맛보고 값을 매기는 — 위험할 만큼 침착한 사람"
+ },
+ "sydney_cyberpunk": {
+  "base": "earnest",
+  "second": "caring",
+  "src": "새벽 순찰 구조대장 — 날카롭고 굳센 사람"
+ },
+ "sydney_fantasy": {
+  "base": "gentle",
+  "second": "elegant",
+  "src": "돛 궁전의 가희 — 우아하고 따뜻한 사람"
+ },
+ "sydney_steampunk": {
+  "base": "earnest",
+  "second": "bold",
+  "src": "리벳 장인 — 씩씩하고 시원한 사람"
+ },
+ "taipei_cyberpunk": {
+  "base": "bold",
+  "second": "glutton",
+  "src": "야시장 주문을 나르는 하늘 배달부 — 기 세고 당돌한 사람"
+ },
+ "taipei_fantasy": {
+  "base": "aloof",
+  "second": "drowsy",
+  "src": "신비로운 인상에 나른하게 내리뜬 눈"
+ },
+ "taipei_steampunk": {
+  "base": "aloof",
+  "second": "tidy",
+  "src": "우롱차 감별사 — 쌀쌀하고 깐깐한 사람"
+ },
+ "tokyo-rainbowbridge_cyberpunk": {
+  "base": "bold",
+  "second": "caring",
+  "src": "만 위 다리를 지키는 구조대원"
+ },
+ "tokyo-rainbowbridge_fantasy": {
+  "base": "calm",
+  "second": "wary",
+  "src": "빛의 다리를 지키는 수호 기사"
+ },
+ "tokyo-rainbowbridge_steampunk": {
+  "base": "cheerful",
+  "second": "nimble",
+  "src": "줄타기 정비사 — 활달한 사람"
+ },
+ "tokyo-tokyostation_cyberpunk": {
+  "base": "aloof",
+  "second": "nimble",
+  "src": "시간 관제사 — 탄탄하고 날렵한 사람"
+ },
+ "tokyo-tokyostation_fantasy": {
+  "base": "bold",
+  "second": "earnest",
+  "src": "전령관 — 당당한 사람 · 시간에 정확하다"
+ },
+ "tokyo-tokyostation_steampunk": {
+  "base": "calm",
+  "second": "tidy",
+  "src": "여역장 — 풍만하고 성숙한 사람 · 시간에 정확하다"
+ },
+ "tokyo-uenopark_cyberpunk": {
+  "base": "shy",
+  "second": "caring",
+  "src": "벚나무의 기억을 보관하는 숲 관리자"
+ },
+ "tokyo-uenopark_fantasy": {
+  "base": "gentle",
+  "second": "drowsy",
+  "src": "배움과 꽃놀이를 함께 즐기는 느긋하고 다정한 사람"
+ },
+ "tokyo-uenopark_steampunk": {
+  "base": "curious",
+  "second": "collector",
+  "src": "자연과학 박물관의 학예사 — 생각 많은 사람"
+ },
+ "tokyo_cyberpunk": {
+  "base": "shy",
+  "second": "elegant",
+  "src": "사나운 인상대신 아련한 느낌"
+ },
+ "tokyo_fantasy": {
+  "base": "gentle",
+  "second": "earnest",
+  "src": "벚꽃 문을 지키는 무녀 기사 — 곧고 가는 사람"
+ },
+ "tokyo_steampunk": {
+  "base": "cheerful",
+  "second": "charming",
+  "src": "가스등 점등원 — 작고 동그란 사람"
+ },
+ "vancouver_cyberpunk": {
+  "base": "calm",
+  "second": "caring",
+  "src": "빗속과 눈 속에서 말없이 사람을 찾아내는 흔들림 없는 사람"
+ },
+ "vancouver_fantasy": {
+  "base": "fiery",
+  "second": "tenacious",
+  "src": "비와 눈을 맞으며 산과 숲을 지키는 거칠고 곧은 사람"
+ },
+ "vancouver_steampunk": {
+  "base": "bold",
+  "second": "tidy",
+  "src": "수상 비행장 · 증기 시계 — 손 크고 자신만만한 사람"
+ },
+ "venice_cyberpunk": {
+  "base": "haughty",
+  "second": "tenacious",
+  "src": "고물 위에 꼿꼿이 선 도도한 사람 · 노를 저어 나아가는"
+ },
+ "venice_fantasy": {
+  "base": "aloof",
+  "second": "mischievous",
+  "src": "가면장 — 속을 알 수 없는 신비로운 사람"
+ },
+ "venice_steampunk": {
+  "base": "shy",
+  "second": "mischievous",
+  "src": "가면 뒤에서 웃고"
+ },
+ "vienna_cyberpunk": {
+  "base": "drowsy",
+  "second": "caring",
+  "src": "말없이 찬물을 다시 갖다 주는, 느긋하고 나른한 사람"
+ },
+ "vienna_fantasy": {
+  "base": "mischievous",
+  "second": "elegant",
+  "src": "부채 너머로 곁눈질하는 새침하고 장난스러운 사람"
+ },
+ "vienna_steampunk": {
+  "base": "mischievous",
+  "second": "charming",
+  "src": "손님을 객차로 부르는 여우 같고 장난스러운 사람"
+ }
+}
