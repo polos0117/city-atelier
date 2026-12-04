@@ -32,9 +32,9 @@ for (const style of LIVE) {
     assert(/^One figure only; no text/m.test(B[5]) && !/five fingers/.test(B[5]) && /^Avoid: /m.test(B[5]), id + ' 5칸 — 손가락 말 없음 · Avoid(④⑤)');
     assert(!lines.some(l => !/^Avoid: /.test(l) && /(?:^|[.;:] )No [a-z]/.test(l) && !/unless/.test(l)), id + ' 「No …」 금지 문장은 Avoid 로(조건 unless 마디만 남김)');
     assert(!/\b(?:CONCEPT|WORLD|SILHOUETTE|TIME & WEATHER|TRAITS|EXPOSURE|IDENTITY|CITY MOTIF|WORLD MARKS|PROP|SETTING)\b/.test(t) && !/\.\./.test(t) && !/: \./.test(t), id + ' 옛 줄 이름 · 찌꺼기 없음');
-    if (TM.castOf(key + '_' + w)) {   /* 기질 세계컷 — 기본 자세 줄이 base 의 world.<든 것> 반응, 턱 말 · 설계 표정 줄 없음 */
+    if (TM.castOf(key + '_' + w)) {   /* 기질 세계컷 — 기본 자세 줄 그대로에 base 의 world.<든 것> 쥐는 법 · 엷은 표정(2026-12-04 「기본서기도 이전 자세로 해줘」), 턱 말 그대로 · 설계 표정 줄 없음 */
       const pose = (t.match(/^Pose: .*$/m) || [''])[0];
-      assert(pose && !pose.includes(T.WORLD_SHORT.pose) && !t.includes(CHIN) && !/^Expression: /m.test(t) && !/\{held\}|dramatic while her design/.test(t), id + ' 기질 세계컷 자세 줄\n' + pose);
+      assert(pose && pose.startsWith('Pose: ' + T.WORLD_SHORT.pose.replace(/^./, x => x.toUpperCase()) + ', ') && t.includes(CHIN) && !/^Expression: /m.test(t) && !/\{held\}|dramatic while her design/.test(t), id + ' 기질 세계컷 자세 줄\n' + pose);
       tmW++;
     }
     const wc = t.split(/\s+/).length; maxW = Math.max(maxW, wc); assert(wc > 450 && wc < 1150, id + ' 낱말 ' + wc);   /* 상한 950 → 1150(2026-11-20 — 카드마다 실루엣 줄이 붙고 뉴욕 · 서울 판타지가 넘었다, 글은 줄이지 않는다) */
@@ -66,7 +66,7 @@ assert(tmW > 2000, '기질 세계컷 ' + tmW);
     const id = key + '_' + w, r = TM.worldFor(id, held), t = P.build(D, S, key, w, {}), where = id + ' 세계컷 기질';
     assert(r && r.row.trait === TM.castOf(id).base && r.row.sit === 'world.' + held, where + ' — base 의 world.' + held);
     assert.deepEqual(TM.worldFor(id, held), r, where + ' — 늘 같은 반응');
-    const pose = TM.worldPose(r, held, false, hk.noun, hk.placed), tail = TB.lines.world.split('{en}')[1], want = (pose.slice(0, -tail.length)).replace(/^./, x => x.toUpperCase());
+    const pose = TM.worldPose(r, held, false, hk.noun, hk.placed, WS.pose), tail = TB.lines.world.split('{en}')[1], want = (pose.slice(0, -tail.length)).replace(/^./, x => x.toUpperCase());
     assert(t.includes('Pose: ' + want + '.') && (hk.placed ? !want.includes(r.row.grip) : want.includes(r.row.grip)) && want.includes(hk.noun + ' '), where + ' 자세 줄 · 쥐는 법\n' + want);
     for (const v of P.altOf(D, key, w) ? [1, 2] : [1]) {
       const a = P.build(D, S, key, w, { variant: v });
@@ -74,20 +74,21 @@ assert(tmW > 2000, '기질 세계컷 ' + tmW);
       const ex = (b.match(/^Expression: .*\n/m) || [''])[0];
       /* 4판(2026-12-03) — 쥐는 법이 붙으면 Prop 줄의 받침 · 수평 말(stripProp), 눈에 기대는 기질이면 얼굴 줄의 어긋나는 눈 말(worldFace)도 뺀다 */
       const h0 = P.holdOf(P.card(D, key), w), h1 = TM.worldGrips(r, hk) ? TM.stripProp(h0) : h0;
-      let exp = TM.worldFace(b.replace('Pose: ' + WS.pose + '.', 'Pose: ' + want + '.').replace(CHIN, '').replace(ex, ''), r);
+      let exp = TM.worldFace(b.replace('Pose: ' + WS.pose + '.', 'Pose: ' + want + '.').replace(ex, ''), r);
       if (h1 !== h0) exp = exp.split(h0).join(h1);
       assert.equal(a, exp, where + ' 안 ' + v + ' — 나머지는 글자 그대로');
       assert(a.split(/\s+/).length <= b.split(/\s+/).length + 15 && a.split(/\s+/).length < 1150, where + ' 낱말 ' + a.split(/\s+/).length + ' / ' + b.split(/\s+/).length);
       assert.equal(P.build(D, S, key, w, { variant: v, shot: { pose: 'stride' } }), chose, where + ' — 고른 자세는 그대로');
       assert(!bl.some(x => x[1].includes('her tool')), where + ' — 기질이 없으면 옛 글');
       const L = P.worldLines(D, S, key, w, { variant: v }), out = L.find(x => x[0] === 'output')[1];
-      assert(out.includes(want + '; the environment may be rich') && !L.some(x => x[0] === 'expr'), where + ' — 긴 판 OUTPUT 줄 · 설계 표정 없음');
+      const wantL = TM.worldPose(r, held, false, hk.noun, hk.placed, T.POSE_DEFAULT).slice(0, -tail.length).replace(/^./, x => x.toUpperCase());
+      assert(out.includes(wantL + '; the environment may be rich') && wantL.startsWith('Standing, card-ready pose, ') && !L.some(x => x[0] === 'expr'), where + ' — 긴 판 OUTPUT 줄 · 설계 표정 없음');
     }
   }
   /* 4판(2026-12-03 다시 그리기 — 하노이 국수 그릇: 자세는 엉덩이 높이인데 Prop 줄 「a warming ring glowing softly beneath it」 이 손바닥 위 수평으로 붙들었다) */
   {
     const t = P.build(D, S, 'hanoi', 'cyberpunk', {}), CAST = TM.castAll();
-    assert(TM.castOf('hanoi_cyberpunk').base === 'drowsy' && /Prop: in one hand she holds a steaming bowl [^;]*resting across it; her other hand is free\./.test(t) && !/beneath it/.test(t) && /her bowl dangling at her hip [^.]*rim tipped toward the ground/.test(t), '하노이 사이버펑크 — Prop 받침 말 빼기 · 기울어진 그릇\n' + t);
+    assert(TM.castOf('hanoi_cyberpunk').base === 'drowsy' && /Prop: in one hand she holds a steaming bowl [^;]*resting across it; her other hand is free\./.test(t) && !/beneath it/.test(t) && /her bowl held loosely at her hip, softly drowsy eyes\./.test(t), '하노이 사이버펑크 — Prop 받침 말 빼기 · 기울어진 그릇\n' + t);
     TM.use({ cast: {} }); assert(/a warming ring glowing softly beneath it/.test(P.build(D, S, 'hanoi', 'cyberpunk', {})), '기질이 없으면 Prop 줄 그대로'); TM.use({ cast: CAST });
   }
   /* 든 것 — 머리 명사가 무기면 weapon(창 · 검 …), 등불 · 지팡이 · 부채는 tool. 무기를 든 사람이 있다 */
