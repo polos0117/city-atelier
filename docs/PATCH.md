@@ -7,8 +7,9 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
-## 2026-12-04 · gpt · 부에노스아이레스 판타지 3번 선택과 일상 묶음
-- docs/runs/2026-12-04-buenosaires-fantasy.md — 대표컷·일상 11장·직업컷의 커밋, 생성 검수와 화면비 확인 기록.
+## 2026-12-04 · gpt · 부에노스아이레스 스팀펑크 4번 선택과 일상컷 등록
+- city-atelier-img-2/img/buenosaires_steampunk_kr_drawn_rim_dewy_r2_f*.webp — 사용자가 고른 4번(2안) 세계컷, 일상컷 11장과 필레테 칠장이 전용컷 1장을 생성·검수해 등록했다.
+- city-atelier-img/records/buenosaires/steampunk* — 선택한 설계 ours2, 참고 이미지 해시, 일상 계획, 자유 설계 지시문, 코스프레와 검수 결과를 기록했다. 구도·동작 차이는 기록하고 원본을 유지했다.
 
 ## 2026-12-04 · claude · 기질 세계컷 가볍게 — 몸 자세는 기질 전 그대로, 쥐는 법 · 엷은 표정만
 - tools/temper-table.py · data/temper.json · lib/temper.js(네 공방 같은 파일) — 사용자 「기질은 세계컷에서 자세랑 표정을 너무 과하게 안넣는게 나을것 같아. 아님 기질 넣기전으로 바꾸거나」 · 「기본서기도 이전 자세로 해줘. 정면보는 포즈말고」: 세계컷 행 60개를 `{pose}, {held}, 표정 한마디` 로 바꿨다 — 몸 자세는 그 공방이 기질 전에 쓰던 기본 자세 글(worldPose basePose), 기질은 허리~가슴 높이 쥐는 법과 엷은 표정만. 구도 줄 턱 말(chin neither raised nor tucked)도 다시 둔다. lib/prompt-city.js — 같은 바탕 자세, 낱말 상한 1150을 기질 때문에 넘으면 표정 마디를 빼고 그래도 넘으면 기질 전 글. tests/prompt-sections.cjs 고침. ?v=worldlight1.
