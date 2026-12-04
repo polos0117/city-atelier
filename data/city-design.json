@@ -23793,6 +23793,9 @@
               },
               "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→long_legged_curvy, hair cloud_updo→braided_pigtails, hair_color silver_white→ocean_blue, bangs parted→choppy, face_shape round→diamond, eyes droopy_soft→deep_set, brows low_heavy→straight_short, nose small_button→straight_narrow, lips thin_long→wide_smile, eye_color rose→forest_green, impression languid→seductive, skin_tone deep_brown→bronze, eye_size medium→small, eye_tilt down→up, mark blush→gloss, sil priestess→harlequin, 의상 디테일 slashed_puffs · single_pauldron",
               "made": "2026-11-29"
+            },
+            "pick": {
+              "fantasy": 2
             }
           },
           "hold": {
@@ -23880,6 +23883,9 @@
               },
               "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→athletic_hourglass, hair ribbon_low_tail→slicked_back, hair_color coral_pink→permanganate, bangs straight→parted, face_shape long→baby_face, eyes round_large→almond_wide, brows angled_sharp→straight_thick, nose broad_soft→snub, lips small_bow→downturned, eye_color navy→dichroic, impression cute→dreamy, skin_tone fair→deep_brown, eye_size large→medium, eye_tilt up→level, mark freckles→winged_liner, eye_detail -→aegyo_sal, sil detective_cape→engineer, 의상 디테일 ribbon_lacing · lace_headband · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→heart",
               "made": "2026-11-29"
+            },
+            "pick": {
+              "steampunk": 2
             }
           },
           "hold": {
