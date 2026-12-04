@@ -7,6 +7,10 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-04 · gpt · 아바나 판타지 5번 선택과 13장 등록
+- docs/runs/2026-12-04-havana-fantasy.md — GPT 설계 1의 5번 대표컷, 일상컷 11장·방파제 악사 직업컷의 생성과 검수·main 반영 내역을 기록했다.
+- city-atelier-img/records/havana/fantasy*kr_drawn_rim_dewy_r2* — 참고 원본 해시·자유 설계·코스프레·검수 결과를 저장하고, 기존 판 계획은 보존했다.
+
 ## 2026-12-04 · gpt · 부에노스아이레스 사이버펑크 6번 선택과 13장 등록
 - docs/runs/2026-12-04-buenosaires-cyberpunk.md — GPT 설계 2의 6번 대표컷, 일상컷 11장·공기 정원지기 직업컷과 생성·검수·main 반영 내역을 기록했다.
 - city-atelier-img/records/buenosaires/cyberpunk* — 참고 원본 해시, 장면 계획, 채운 자유 설계, 코스프레와 검수 결과를 저장했다. 옛 판 계획은 화풍을 붙인 별도 파일로 보존했다.
