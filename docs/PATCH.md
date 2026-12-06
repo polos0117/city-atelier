@@ -7,6 +7,10 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-06 · claude · core v15 — 나이 baby_faced(동안)
+- 사용자 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘. 다른 공방도 마찬가지야」
+- lib/prompt-spec.js — 나이 표에 baby_faced(동안) · core v15 블록, lib/look-spec.js core v15 블록, 페이지 ?v=core15. 나이 재분배는 다음 칸
+
 ## 2026-12-06 · claude · core v14 — 나이 nineteen(열아홉 성인)
 - 사용자 「성인 나이 지시에 nineteen years old adult 도 만들어줘」
 - lib/prompt-spec.js — 나이 표에 nineteen · core v14 블록, lib/look-spec.js core v14 블록, tools/city-design.py AGES 에 nineteen(검사가 받는다 — 있던 설계 그대로), prompt.html ?v=core14
