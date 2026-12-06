@@ -13,6 +13,8 @@
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]]   우리 2안(2026-11-29) — 인자 없으면 그림 없는 사람(기본 화풍 새 판에 그림 없는 — 옛 판에서 그린 사람도) 가운데 2안이 없는 사람 모두, 카드(· 세계)를 주면 그 사람에게(그린 사람도 — 다시 그릴 때, 사용자가 부탁할 때만)
     python -I -X utf8 tools/city-design.py pick <카드> <세계> <1|2>   고른 안 적기(등록 때 — 2안을 골라 올렸으면 2). worlds.<세계>.look.pick = {<세계>: 2}, 1 이면 지운다
     python -I -X utf8 tools/city-design.py picks [--check] [--repos <그림 저장소 폴더>,…]   그림 저장소 기록(generation.design ours1 · ours2 · gpt1 · gpt2)에서 세계마다 고른 안을 look.pick 에 — 그림 등록 워크플로가 돌린다(GPT 세션은 설계표를 손대지 않는다)
+    python -I -X utf8 tools/city-design.py ages [--rebalance]   나이(2026-12-06) — 무리(도시 · 랜드마크 × 세계)마다 열아홉 · 동안 · 20대 초 · 중반을 AGE_SHARE 몫으로. 기본은 빈 칸 · 표 밖 나이(새 사람)만 가장 모자란 값으로,
+        --rebalance 는 모두(그린 사람도 — AGE_QUOTE) 지금 나이 차례 + 해시로 줄 세워 몫대로 자른다. 다시 돌리면 바뀜 0. check 는 몫에서 한 명 넘게 벗어나면 알림
     python -I -X utf8 tools/city-design.py hair [<카드> [<세계>]] [--only2]   가르마 · 머리 길이(2026-11-29, core v10) — 인자 없으면 그림 없는 사람 모두의 1안 · 2안에서 빈 칸만(옛 판에서 그린 사람은 2안만), 카드(· 세계)를 주면 그 사람에게(그린 사람도 — 사용자가 부탁할 때만, --only2 면 2안만)
 
 가르마 · 머리 길이(2026-11-29 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고 다른 공방도 같이 작업해줘.」):
@@ -66,7 +68,12 @@ HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
 URL = re.compile(r"^https?://\S+$")
 HANGUL = re.compile(r"[가-힣]")
 LOOK = {"face": ("face_shape", "eyes", "brows", "nose", "lips", "eye_color"), "silhouette": ("body", "hair", "hair_color")}
-AGES = ("nineteen", "early_20s", "mid_20s")   # 나이 — 20대 초 · 중반만(2026-11-23), 열아홉 성인(core v14 — 2026-12-06 사용자 「nineteen years old adult 도 만들어줘」, 손으로 고를 때만)
+# 나이 — 어린 쪽만(2026-11-23 사용자 「그냥 다 동안이나 20대초중반으로 맞춰주면 안되나」): 열아홉 성인(core v14) · 동안(core v15) · 20대 초 · 중반.
+# 차례는 어린 쪽부터(ages 가 이 차례로 나눈다). 몫은 AGE_SHARE — 2026-12-06 사용자 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」
+AGES = ("nineteen", "baby_faced", "early_20s", "mid_20s")
+AGE_KO = {"nineteen": "열아홉(성인)", "baby_faced": "동안", "early_20s": "20대 초반", "mid_20s": "20대 중반"}
+AGE_SHARE = {"nineteen": 25, "baby_faced": 25, "early_20s": 25, "mid_20s": 25}   # 무리(도시 · 랜드마크 × 세계)마다 % — 합 100
+AGE_QUOTE = "사용자 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」(2026-12-06 — 그린 사람도, 새 화풍으로 다시 그린다)"
 FACE_DESIGN = {"face": ("age", "impression", "skin_tone", "eye_size", "eye_tilt", "mark", "expr", "cheeks", "eye_spacing", "eye_detail"), "silhouette": ("bangs", "parting", "hair_length")}   # 광대 · 눈 간격 · 눈매 디테일(2026-11-29 core v9) · 가르마 · 머리 길이(core v10)
 FACE_KEYS = ("face_shape", "eyes", "brows", "nose", "lips")
 FACE_DIFF_MIN = 3
@@ -462,7 +469,7 @@ def check(doc):
                         errs.append("%s look.%s.%s 값은 소문자 열쇠 — %r" % (wh, grp, f, val))
             if not (lk.get("why") or "").strip():
                 errs.append(wh + " look.why 가 비었다")
-            # 나이는 20대 초 · 중반만(2026-11-23 사용자 「그냥 다 동안이나 20대초중반으로 맞춰주면 안되나」)
+            # 나이는 어린 쪽만(2026-11-23 사용자 「그냥 다 동안이나 20대초중반으로 맞춰주면 안되나」 · 2026-12-06 열아홉 · 동안) — 몫은 아래 age_warns(알림)
             if (lk.get("face") or {}).get("age") not in AGES:
                 errs.append("%s look.face.age 는 %s 가운데 하나 — %r" % (wh, " · ".join(AGES), (lk.get("face") or {}).get("age")))
             if people in NO_FRECKLES and ((lk.get("face") or {}).get("mark") == "freckles" or "주근깨" in (lk.get("why") or "") or "freckl" in json.dumps(body, ensure_ascii=False).lower()):
@@ -629,6 +636,7 @@ def check(doc):
                     " — 그린 설계라 둔다(사용자가 부탁하면 child --drawn — 그 칸만)" if drawn else " — python -I -X utf8 tools/city-design.py child"))
     if undecided:
         warns.append("설계 미정(worlds {}) 도시 %d곳" % undecided)
+    warns += age_warns(doc)   # 나이 몫(2026-12-06)
     ye, yw = yellow_errors(doc)   # 눈 색 노란 계열 몫(2026-12-02)
     errs += ye
     warns += yw
@@ -1607,6 +1615,121 @@ def picks(check=False, repos=None):
     print("고른 안 맞추기%s — %s" % (" (대조만)" if check else "", " · ".join(out) or "바뀐 것 없음"))
 
 
+# ── 나이 나누기(2026-12-06) ─────────────────────────────────────────────────────────
+# 무리 = 도시 사람 · 랜드마크 사람 × 세계(여섯). 무리마다 AGES 를 AGE_SHARE 몫으로 — 그린 사람도(AGE_QUOTE).
+# ages --rebalance: 지금 나이 차례(AGES — 어린 쪽부터, 모르는 값 · 빈 칸은 맨 뒤)로 줄 세우고 같은 나이는 카드 · 세계 열쇠 해시로, 앞에서부터 몫대로 자른다.
+#   같은 설계표에 다시 돌리면 바뀜 0(이미 그 차례 · 그 몫이라).
+# ages(기본): 빈 칸 · AGES 밖 나이(새 사람)만 — 그 무리에서 몫보다 가장 모자란 값(같으면 어린 쪽)을 준다. 남은 그대로.
+# 나이를 바꾸면 look.why 의 나이 말(「20대 초반」 꼴 · 옛 값의 AGE_KO)도 새 값 AGE_KO 로 바꾼다(생성기 「왜 이 외형인가」).
+AGE_WHY = re.compile(r"20대 ?(?:초반|중반|후반)")
+
+
+def age_groups(doc):
+    """{(도시|랜드마크, 세계): [(카드 열쇠, 세계 몸)]}"""
+    out = {}
+    for c in doc.get("cities") or []:
+        for card in [c] + (c.get("landmarks") or []):
+            kind = "city" if card is c else "landmark"
+            key = c["key"] if card is c else c["key"] + "-" + card["key"]
+            for w, body in (card.get("worlds") or {}).items():
+                if isinstance(body, dict) and isinstance(body.get("look"), dict):
+                    out.setdefault((kind, w), []).append((key, body))
+    return out
+
+
+def age_quota(n):
+    """n 명을 AGES 몫으로 — 앞에서부터 자른 수(큰 나머지 차례, 같으면 어린 쪽)"""
+    raw = [n * AGE_SHARE[a] / 100.0 for a in AGES]
+    q = [int(r) for r in raw]
+    for i in sorted(range(len(AGES)), key=lambda i: (-(raw[i] - q[i]), i))[:n - sum(q)]:
+        q[i] += 1
+    return dict(zip(AGES, q))
+
+
+def age_rank(body):
+    a = ((body.get("look") or {}).get("face") or {}).get("age")
+    return AGES.index(a) if a in AGES else len(AGES)
+
+
+def age_why(body, old, new):
+    lk = body["look"]
+    why = lk.get("why") or ""
+    m = AGE_WHY.search(why)
+    if not m and old in AGE_KO and AGE_KO[old] in why:
+        i = why.index(AGE_KO[old])
+        m = (i, i + len(AGE_KO[old]))
+    elif m:
+        m = m.span()
+    if m:
+        lk["why"] = why[:m[0]] + AGE_KO[new] + why[m[1]:]
+
+
+def age_plan(doc, rebalance=False):
+    """[(무리, 카드, 세계 몸, 옛 나이, 새 나이)] — 바꿀 것만"""
+    out = []
+    for (kind, w), rows in sorted(age_groups(doc).items()):
+        if rebalance:
+            rows = sorted(rows, key=lambda r: (age_rank(r[1]), hkey(r[0] + "|" + w + "|age")))
+            q, i = age_quota(len(rows)), 0
+            for a in AGES:
+                for key, body in rows[i:i + q[a]]:
+                    old = body["look"]["face"].get("age")
+                    if old != a:
+                        out.append(((kind, w), key, body, old, a))
+                i += q[a]
+        else:
+            use = {a: 0 for a in AGES}
+            for _, body in rows:
+                if body["look"]["face"].get("age") in use:
+                    use[body["look"]["face"]["age"]] += 1
+            for key, body in sorted(rows, key=lambda r: hkey(r[0] + "|" + w + "|age")):
+                old = body["look"]["face"].get("age")
+                if old in AGES:
+                    continue
+                n = sum(use.values()) + 1
+                a = min(AGES, key=lambda a: (use[a] - n * AGE_SHARE[a] / 100.0, AGES.index(a)))
+                use[a] += 1
+                out.append(((kind, w), key, body, old, a))
+    return out
+
+
+def age_count(doc):
+    return {g: {a: sum(1 for _, b in rows if b["look"]["face"].get("age") == a) for a in AGES} for g, rows in sorted(age_groups(doc).items())}
+
+
+def age_warns(doc):
+    """무리마다 몫에서 한 명 넘게 벗어나면 알림(새 사람은 ages · 다시 나누기는 ages --rebalance)"""
+    out = []
+    for (kind, w), cnt in age_count(doc).items():
+        n = sum(cnt.values())
+        off = [a for a in AGES if abs(cnt[a] - n * AGE_SHARE[a] / 100.0) > 1.0]
+        if off:
+            out.append("나이 몫이 어긋났다 — %s %s %s(몫 %s) — python -I -X utf8 tools/city-design.py ages [--rebalance]" % (
+                "도시" if kind == "city" else "랜드마크", w, " · ".join("%s %d" % (AGE_KO[a], cnt[a]) for a in AGES),
+                " · ".join("%d%%" % AGE_SHARE[a] for a in AGES)))
+    return out
+
+
+def ages_make(rebalance=False):
+    doc = load()
+    before = age_count(doc)
+    plan = age_plan(doc, rebalance)
+    for _, key, body, old, new in plan:
+        body["look"]["face"]["age"] = new
+        age_why(body, old, new)
+    errs = check(doc)[0]
+    assert not errs, "나이를 나눈 뒤 검사기가 걸린다:\n" + "\n".join(errs)
+    if plan:
+        with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    after = age_count(doc)
+    print("나이 %s — 바뀜 %d명" % ("다시 나누기(--rebalance)" if rebalance else "새 사람 채우기", len(plan)))
+    for g in after:
+        print("  %s %-9s 앞 %s → 뒤 %s" % ("도시" if g[0] == "city" else "랜드마크", g[1],
+                                       " ".join("%s %d" % (a, before[g].get(a, 0)) for a in AGES), " ".join("%s %d" % (a, after[g][a]) for a in AGES)))
+    return plan
+
+
 check_fn = check
 
 
@@ -1639,6 +1762,9 @@ def main(argv):
     if len(argv) >= 2 and argv[1] == "hair":
         pos = [a for a in argv[2:] if not a.startswith("--")]
         hair_make(pos[0] if pos else None, pos[1] if len(pos) > 1 else None, "--only2" in argv[2:])
+        return 0
+    if len(argv) >= 2 and argv[1] == "ages":
+        ages_make("--rebalance" in argv[2:])
         return 0
     if len(argv) >= 2 and argv[1] == "picks":
         picks("--check" in argv[2:], argv[argv.index("--repos") + 1].split(",") if "--repos" in argv else None)

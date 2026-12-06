@@ -252,4 +252,20 @@ for _k, _w2, _b, _p in [p for p in cd.people_of(doc) if (p[0], p[1]) not in _l2]
 # 고치기 수(child_moves) — 값 적은 차례(표식 → 애교살 → 눈 크기 → 코 → 인상 → 눈 모양 → 체형)
 _mv = cd.child_moves({"impression": "cute", "eye_size": "large", "nose": "snub", "mark": "blush", "eye_detail": "aegyo_sal"}, {"body": "petite_curvy"}, "t")
 assert [m[1] for m in sorted(_mv)] == ["blush", "aegyo_sal", "eyes", "nose", "impression", "petite"] and all(o not in cd.CHILD_IMP for o in sum(cd.CHILD_IMP_TO.values(), ())), "child_moves"
-print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림 · 노란 눈 몫 · 아이 같은 값 겹침" % len(cases))
+# 나이 나누기(2026-12-06) — 무리(도시 · 랜드마크 × 세계)마다 넷을 몫대로 · 다시 돌리면 바뀜 0 · 새 사람은 가장 모자란 값 · 동안 · 열아홉은 오류 아님
+assert cd.AGES == ("nineteen", "baby_faced", "early_20s", "mid_20s") and sum(cd.AGE_SHARE.values()) == 100 and set(cd.AGE_KO) == set(cd.AGES), "나이 표"
+assert not cd.age_plan(copy.deepcopy(doc), True) and not cd.age_plan(copy.deepcopy(doc)) and not cd.age_warns(doc), "나이 몫 — ages --rebalance 를 다시 돌리면 바뀜 0"
+assert len(cd.age_groups(doc)) == 6 and all(max(c.values()) - min(c.values()) <= 1 for c in cd.age_count(doc).values()), "무리 여섯 · 몫 고르게"
+assert cd.age_quota(45) == {"nineteen": 12, "baby_faced": 11, "early_20s": 11, "mid_20s": 11} and sum(cd.age_quota(53).values()) == 53, "age_quota"
+_d = copy.deepcopy(doc)
+_new = [b for k, b in cd.age_groups(_d)[("city", "fantasy")] if k == "honolulu"][0]
+_was = _new["look"]["face"].pop("age")
+_p = cd.age_plan(_d)
+assert len(_p) == 1 and _p[0][1] == "honolulu" and _p[0][4] in cd.AGES and cd.age_count(doc)[("city", "fantasy")][_p[0][4]] - (_was == _p[0][4]) == min(c - (a == _was) for a, c in cd.age_count(doc)[("city", "fantasy")].items()), "새 사람은 가장 모자란 나이"
+assert cd.age_warns({"cities": [dict(c, landmarks=[]) for c in copy.deepcopy(doc)["cities"]]}) == [] and cd.age_warns(json.loads(json.dumps(doc).replace('"nineteen"', '"mid_20s"'))), "몫 알림"
+_b = {"look": {"why": "흰 피부, 20대 초반, 차가운 미소"}}
+cd.age_why(_b, "early_20s", "baby_faced")
+assert _b["look"]["why"] == "흰 피부, 동안, 차가운 미소", "why 나이 말"
+cd.age_why(_b, "baby_faced", "nineteen")
+assert _b["look"]["why"] == "흰 피부, 열아홉(성인), 차가운 미소", "why 나이 말(새 값에서 다시)"
+print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림 · 노란 눈 몫 · 아이 같은 값 겹침 · 나이 몫" % len(cases))
