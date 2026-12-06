@@ -7,6 +7,11 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-06 · gpt · 마라케시 사이버펑크 대표 1 · 세계컷과 일상 묶음
+- city-atelier-img-2/img/marrakech_cyberpunk_kr_drawn_rim_dewy_r2_f*.webp — 선택한 우리 1안 세계컷 1장 · 일상컷 11장 · 선인장지기 90번을 생성·검수해 새 파일로 등록. 기존 그림은 보존
+- city-atelier-img/records/marrakech/cyberpunk*.kr_drawn_rim_dewy_r2-ui.json — 기준 이미지 해시 · 생성 지시문 · 자유 설계 · 코스프레 · 화면비 · 검수 차이를 기록. 구도·소품 차이는 보존하고 노출검열 사유 재생성 없음
+- city-atelier-img/records/marrakech/cyberpunk-casual-plan.kr_drawn_rim_dewy_r2.json — 옛 화풍 계획을 보존하고 새 판 계획을 별도 기록
+
 ## 2026-12-06 · claude · 나이 넷 다시 나누기 — 열아홉 · 동안 · 20대 초 · 중반 25%씩(그린 사람도)
 - 사용자 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」 — 새 화풍으로 다 다시 그리니 그린 사람도 같이. 어린 쪽만 규칙(2026-11-23)은 그대로
 - tools/city-design.py — AGES 에 baby_faced(넷 — 어린 쪽부터 nineteen · baby_faced · early_20s · mid_20s) · AGE_KO(「열아홉(성인)」 · 「동안」 · 「20대 초반」 · 「20대 중반」) · AGE_SHARE 25%씩, 새 명령 `ages [--rebalance]`(무리 = 도시 · 랜드마크 × 세계 여섯, --rebalance 는 지금 나이 차례 + 카드 · 세계 해시로 줄 세워 몫대로 · 기본은 빈 칸 · 표 밖 나이만 가장 모자란 값으로 · 다시 돌리면 바뀜 0 · look.why 나이 말도), check 가 몫에서 한 명 넘게 벗어나면 알림
