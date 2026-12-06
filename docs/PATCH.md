@@ -7,6 +7,11 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-06 · gpt · 레이캬비크 사이버펑크 대표 2 · 세계컷과 일상 묶음
+- docs/runs/2026-12-06-reykjavik-cyberpunk.md — 선택한 2번 세계컷과 일상 11장·직업컷 90번의 생성·검수·등록 결과. 기존 그림과 옛 판 계획 보존, 노출검열을 이유로 재생성하지 않음
+- city-atelier-img-2/img/reykjavik_cyberpunk_kr_drawn_rim_dewy_r2_f*.webp — 세계컷·일상컷 총 13장 등록, 썸네일 자동 작업 성공
+- city-atelier-img/records/reykjavik/cyberpunk*.kr_drawn_rim_dewy_r2*.json — 참고 이미지 해시·화면비·자유 설계·코스프레·검수 차이 및 새 판 계획 기록
+
 ## 2026-12-06 · gpt · 마라케시 사이버펑크 대표 1 · 세계컷과 일상 묶음
 - city-atelier-img-2/img/marrakech_cyberpunk_kr_drawn_rim_dewy_r2_f*.webp — 선택한 우리 1안 세계컷 1장 · 일상컷 11장 · 선인장지기 90번을 생성·검수해 새 파일로 등록. 기존 그림은 보존
 - city-atelier-img/records/marrakech/cyberpunk*.kr_drawn_rim_dewy_r2-ui.json — 기준 이미지 해시 · 생성 지시문 · 자유 설계 · 코스프레 · 화면비 · 검수 차이를 기록. 구도·소품 차이는 보존하고 노출검열 사유 재생성 없음
