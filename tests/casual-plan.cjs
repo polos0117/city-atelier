@@ -187,8 +187,8 @@ try {
   bad({ cosplay: { ...a[iC].cosplay, cut: 'knit' } }, /재단 knit 이 옷/, '코스프레 재단 ≠ 옷', iC);
   bad({ cosplay: { ...a[iC].cosplay, source: 'game', game: 'no_game' } }, /게임 no_game 이 목록에 없다/, '없는 게임', iC);
   bad({ situ: 'wet' }, /상황 노출은 보통 컷 · 성인 캐릭터 코스프레 컷에만/, '노출 갈래 필수 컷에 상황', iX);
-  bad({ cosplay: { source: 'anime', game: 'evangelion', character: 'Rei Ayanami', cut: 'street', round: 1 }, item: 'gc_street', situ: 'wet' }, /수위 낮춤 캐릭터 Rei Ayanami 코스프레엔 상황 노출 없음/, '수위 낮춤 코스프레에 상황', iC);
-  bad({ cosplay: { source: 'anime', game: 'evangelion', character: 'Rei Ayanami', cut: 'bikini', round: 1 }, item: 'gc_bikini' }, /덮는 재단/, '수위 낮춤 캐릭터에 노출 재단', iC);
+  assert(!C.cosModest({ source: 'anime', game: 'evangelion', character: 'Rei Ayanami', cut: 'street' }), '레이 코스튬 제한 없음: street');
+  assert(!C.cosModest({ source: 'anime', game: 'evangelion', character: 'Rei Ayanami', cut: 'bikini' }), '레이 코스튬 제한 없음: bikini');
   bad({ cosplay: { source: 'anime', game: 'no_work', character: 'X', cut: a[iC].cosplay.cut, round: 1 } }, /애니 · 만화 코스프레의 작품 no_work 이 목록에 없다/, '없는 작품', iC);
   bad({ gnot: 'x' }, /갈래 자유가 피할 옷/, '갈래 자유 gnot', a.findIndex(c => c.gfree));
   card.world = 'steampunk';

@@ -1,6 +1,7 @@
+require('./cosplay-catalog.cjs');
 /* 일상컷 코스프레(2026-12-01 — 애니 · 만화 번갈아 · 재단 스물넷 · 수위 낮춤 · 상징 소품, tools/casual-plan.cjs · lib/prompt-city.js):
    두 목록 꼴(재단 같음 · 열쇠 안 겹침) · 트리 옷 gc_<재단>(+ 성인판 gc_<재단>_adult) · 옷 특징(노출 · 성인판 allure, 덮는 재단 없음) ·
-   번갈아(카드 열두 × 세 세계 — 두 원천 다, 카드마다 차이 1 이하, 전체 고르게) · 재단 무게(성인 — 덮는 재단 넷에 하나꼴 · 원작 그대로가 덮는 재단 가운데 가장 많이, 수위 낮춤 — 덮는 재단만) ·
+   번갈아(카드 열두 × 세 세계 — 두 원천 다, 카드마다 차이 1 이하, 전체 고르게) · 재단 무게(성인 — 덮는 재단 넷에 하나꼴 · 원작 그대로가 덮는 재단 가운데 가장 많이, 옛 제한 모드 호환) ·
    수영복 버전은 물가만 · 수위 낮춤 묶음(덮는 재단 · 노출 low · 상황 · 도발 자세 없음 · modest_text) · 성인 덮는 재단은 en_adult · 상징 소품 줄 · 원천마다 따로 센 쓴 것 · 옛 기록(source 없음 = 게임).
    node tests/casual-cosplay.cjs */
 'use strict';
@@ -36,12 +37,12 @@ assert.equal(C.cosItem('street', false), 'gc_street_adult'); assert.equal(C.cosI
   for (let i = 0; i < 2000; i++) {
     const x = C.pickCosplay([], r, () => true, () => true, i % 2 ? 'anime' : 'game', ch => !ch.modest);
     adult.anime++; if (C.COS_COVERED.includes(x.cut)) { adult.covered++; adult.coveredBy[x.cut] = (adult.coveredBy[x.cut] || 0) + 1; }
-    const y = C.pickCosplay([], r, () => true, g => g.key === 'evangelion', 'anime', ch => !!ch.modest); mod.n++; if (!C.COS_COVERED.includes(y.cut)) mod.bad++;
+    const y = C.pickCosplay([], r, () => true, g => g.key === 'evangelion', 'anime'); mod.n++; if (C.cosModest(y)) mod.bad++;
   }
   const share = adult.covered / adult.anime, top = Object.entries(adult.coveredBy).sort((a, b) => b[1] - a[1])[0][0];
   assert(share > 0.18 && share < 0.32, '성인 덮는 재단 넷에 하나꼴 — ' + share.toFixed(3));
   assert.equal(top, 'faithful', '덮는 재단 가운데 원작 그대로가 가장 많다 — ' + JSON.stringify(adult.coveredBy));
-  assert.equal(mod.bad, 0, '수위 낮춤 캐릭터는 덮는 재단만');
+  assert.equal(mod.bad, 0, '현재 목록은 제한 캐릭터 없음');
   console.log(`  재단 무게: 성인 덮는 재단 ${(share * 100).toFixed(1)}% · ${JSON.stringify(adult.coveredBy)}`);
 }
 
@@ -68,7 +69,7 @@ assert.equal(C.cosItem('street', false), 'gc_street_adult'); assert.equal(C.cosI
   assert(!C.cosCutOk('swim', 'home_bedroom') && C.cosCutOk('bikini', 'home_bedroom') && !C.cosCutOk('street', all[0]) && C.cosCutOk('micro_bikini', all[0]), '물가 규칙');
 }
 
-/* 5. 묶음 — 수위 낮춤(바이올렛 · 일상) · 수위 낮춤 수영복 · 성인(프리렌 · 일상) */
+/* 5. 기존 제한 캐릭터도 일반 프롬프트 · 재단을 적용한다. */
 {
   const cd = C.cardOf('seoul'), VIOLET = { source: 'anime', game: 'violet_evergarden', character: 'Violet Evergarden', cut: 'street', round: 1 }, FR = { source: 'anime', game: 'frieren', character: 'Frieren', cut: 'street', round: 1 };
   const street = G.cuts.find(c => c.key === 'street');
@@ -78,23 +79,19 @@ assert.equal(C.cosItem('street', false), 'gc_street_adult'); assert.equal(C.cosI
     assert.equal(c.item, C.cosItem(pick.cut, modest), id + ' 옷');
     const rec = C.record(cd, w, c), out = (/\nOutfit: [^\n]*/.exec(rec.prompt) || [''])[0];
     assert(new RegExp('\\nSignature item: whatever the tailoring, keep ' + pick.character + "'s").test(rec.prompt), id + ' 상징 소품 줄');
-    if (modest) {
-      assert(!c.situ && c.axes.skin_exposure === 'low' && !C2.sceneFeatures(T2, c).includes('allure') && !['lip_bite', 'heavy_lidded', 'knowing_smirk'].includes(c.expr), id + ' 수위 낮춤 — 상황 · 노출 · 도발 없음');
-      assert(out.includes(A.modest_text.replace(/\.$/, '')) && out.includes('a faithful cosplay of ' + pick.character), id + ' text.modest + modest_text');
-      if (pick.cut === 'street') assert(out.includes(street.en) && !out.includes(street.en_adult), id + ' 수위 낮춤 + 일상 → en');
-      if (pick.cut === 'swim') assert(C.isWater(c.place), id + ' 수영복 버전은 물가 — ' + c.place);
-      assert(!/glamorous adult outfit/.test(rec.prompt), id + ' 수위 낮춤 코스튬 줄');
-    } else {
-      assert(out.includes(street.en_adult) && !out.includes(street.en) && /a daring adult cosplay of Frieren/.test(out), id + ' 성인 + 일상 → en_adult');
-      assert(C.situKind(c) && C2.sceneFeatures(T2, c).includes('allure'), id + ' 성인 — 상황 · 도발 자세를 받는다');
-    }
+    assert(!modest, id + ' 캐릭터 제한 없음');
+    const cut = G.cuts.find(x => x.key === pick.cut);
+    assert(out.includes(cut.en_adult || cut.en) && out.includes('a daring adult cosplay of ' + pick.character), id + ' 일반 프롬프트');
+    assert(!rec.prompt.includes(A.modest_text.replace(/\.$/, '')), id + ' 제한 문구 없음');
+    if (pick.cut === 'swim') assert(C.isWater(c.place), id + ' 수영복 장소');
+
   }
   /* 수위 낮춤 캐릭터 + 노출 재단 · 상황은 걸린다, 성인 캐릭터 + 상황(맞는 옷)은 된다 */
   cd.world = 'fantasy';
   const base = C.plan(cd, TEN, [], { seed: 3, cosPick: VIOLET }).cuts, i = base.findIndex(C.isCosplay), at = patch => base.map((c, j) => (j === i ? { ...c, ...patch } : c));
-  assert(C.check(at({ situ: 'wet' }), cd, []).some(e => /상황 노출 없음/.test(e)), '수위 낮춤 + 상황');
-  assert(C.check(at({ item: 'gc_street_adult' }), cd, []).some(e => /옷은 gc_street/.test(e)), '수위 낮춤 + 성인판 옷');
-  assert(C.check(at({ axes: { ...base[i].axes, skin_exposure: 'bold' } }), cd, []).some(e => /노출 low/.test(e)), '수위 낮춤 + 노출 bold');
+
+
+
   const noSitu = base.map(c => (c.situ ? (({ situ, ...x }) => x)(c) : c)).map((c, j) => (j === i ? { ...c, cosplay: FR, item: 'gc_street_adult', axes: { ...c.axes, skin_exposure: 'bold' }, situ: 'wind' } : c));
   assert(!C.check(noSitu, cd, []).some(e => /상황 노출은 보통 컷/.test(e)), '성인 코스프레 컷의 상황 노출은 된다');
 }
@@ -117,4 +114,4 @@ assert.equal(C.cosItem('street', false), 'gc_street_adult'); assert.equal(C.cosI
     assert(C.record(cd, 'cyberpunk', old.find(C.isCosplay)).prompt.includes('a daring adult cosplay of Chun-Li from '), '옛 칸 지시문 — 게임 목록');
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
-console.log('PASS 일상컷 코스프레: 두 목록 · 트리 옷 · 옷 특징 · 재단 무게 · 번갈아(카드 열두 × 세 세계) · 수영복 버전 물가 · 수위 낮춤 / 성인 묶음 · en / en_adult · 상징 소품 줄 · 원천마다 쓴 것 · 옛 기록');
+console.log('PASS 일상컷 코스프레: 두 목록 · 트리 옷 · 옷 특징 · 재단 무게 · 번갈아(카드 열두 × 세 세계) · 수영복 버전 물가 · 전체 목록 일반 묶음 · en / en_adult · 상징 소품 줄 · 원천마다 쓴 것 · 옛 기록');
