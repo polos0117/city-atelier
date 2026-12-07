@@ -367,5 +367,38 @@ const cityStart = t => t.split('Start from her city — its food, festivals, tra
 }
 assert(FREE_EV.ofree && FREE_EV.gfree && FREE_EV.checked, '사건 종류 칸은 옷 자유 · 갈래 자유 둘 다 — ' + JSON.stringify(FREE_EV));
 console.log('  기질 — 반응 컷 ' + tmCuts + '(사건 ' + tmEv + ' · 보통 ' + tmPlain + ') · 자유 설계 Temperament ' + tmFree);
+/* 3e. 사건 몸 · 기질 반응(2026-12-07 — 타이베이 판타지 2판 검수: 5번 「미끄러지며 문틀을 잡는」 사건에 앉아 기대기 자세 · 「안 움직이고 고개만」 반응, 4번 「쪼그려 손 내밂」 사건에 바닥 앉기).
+   계획기는 사건 컷의 자세를 사건 몸 갈래로 맞추고(poseBy · eventPose) 지시문에 안 실리는 손 · 다리 · 시선 칸을 비운다. 몸을 쓰는 사건엔 「안 움직임」 반응 행을 안 고른다.
+   사건 컷 REACTION 줄은 사건 동작을 멈추지 않는다는 틀(lines.reaction_event) */
+let poseN = 0;
+{
+  const E = C2.eventRowOf;
+  for (const { res } of samples) for (const c of res.cuts.filter(x => x.event && !x.sfree)) {
+    poseN++;
+    assert.equal(c.poseBy, 'event', c.n + '번 사건 컷 poseBy');
+    for (const k of Object.keys(C2.EVENT_BODY_OFF)) assert(!c[k], c.n + '번 사건 컷 ' + k + ' 칸은 비운다(지시문에 안 실린다)');
+    const fam = C2.eventPose(E(T2, c.event));
+    assert.equal(c.eventPose || '', fam, c.n + '번 eventPose');
+    if (c.reaction && c.reaction.id) {
+      const row = TM.rowById(String(c.reaction.id).split('+')[0]), tags = TM.cutTags(c, { tree2: T2.v2, eventRow: E(T2, c.event), situation: 'event' });
+      assert(!(tags.includes('busy') && TM.stillRow(row)), c.n + '번 몸을 쓰는 사건에 「안 움직임」 반응 ' + row.id);
+    }
+  }
+  assert(poseN >= 5, '사건 컷 견본 ' + poseN);
+  const base = samples.map(x => x.res.cuts.find(c => c.event && !c.sfree)).find(Boolean);
+  for (const [ev, from, fams] of [['mop_skid', 'sit_lean', ['stand', 'walk']], ['stray_follow', 'sit_floor', ['squat', 'half_kneel']]]) {
+    assert.equal(C2.eventPose(E(T2, ev)), ev === 'mop_skid' ? 'move' : 'crouch', ev + ' 몸 갈래');
+    const c = { ...base, event: ev, posture: from, right: 'prop', left: 'prop', use: 'cup_wrap', gaze: 'camera' };
+    C.reposeEvents([c]);
+    assert.equal(c.poseBy, 'event'); assert(!c.right && !c.left && !c.use && !c.gaze, ev + ' 손 · 소품 · 시선 칸 비움');
+    const po = (T2.v2.postures || []).find(x => x.key === c.posture);
+    assert(c.posture === from ? false : (fams.includes(c.posture) || (po && fams.includes(po.family))), ev + ' 자세 ' + from + ' → ' + c.posture);
+  }
+  const still = TM.rowById('aloof.ev.mishap');
+  assert(TM.stillRow(still) && !TM.fits(still, ['stand', 'upright', 'event', 'busy']) && TM.fits(TM.rowById('aloof.face.1'), ['stand', 'upright', 'event', 'busy']), '「안 움직임」 행은 몸 쓰는 사건에 안 맞고 얼굴 행은 맞다');
+  const L = TM.table().lines, rl = TM.reactionLine(TM.compose('aloof.face.1'), TM.dropSides(TM.compose('aloof.face.1'), {}, true));
+  assert(rl.startsWith('REACTION: ') && rl.includes('never stops or replaces it') && rl.endsWith(L.guard), '사건 컷 REACTION 틀 — ' + rl);
+  assert(!TM.reactionLine(TM.compose('aloof.face.1'), TM.dropSides(TM.compose('aloof.face.1'), {}, false)).includes('never stops'), '보통 컷은 그대로');
+}
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(도시 사건 ' + EV.filter(r => r.types).length + ' — 도시 ' + CITIES.length + '곳 둘 이상) · 틀 ' + TP.length + ' · 종류 ' + kinds.length + ' · 묶음 ' + totals.length + '(장면 컷 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') +
   ' · 도시 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ') · 옷 특징 사건 ' + tagEvN + '/' + tagCutN + ' · 거리 섞임 ' + mixN + '/' + multiN + ' · 가까운 사건 ' + closeN + ' · 코스프레 컷 사건 ' + cosEvN + '/' + cosN + ' · 상황 컷 순간 ' + situMoN + '/' + situN + ' · 틀린 칸 잡기 · 쓴 횟수 · 지시문(사건 컷 ' + evPrompts + ' · 자유 설계 ' + freePrompts + ' · 낱말 코스프레 + 사건 ' + cosWords + ' · 상황 + 순간 ' + situWords + ' · 자유 설계 칸 ' + freeWords + ' / 가장 긴 장면 컷 ' + maxWords + ' · 자주 쓴 것 줄 ' + oftenWords + ' / 25 · 자유 설계 칸 사건 옷 자유 ' + FREE_EV.ofree + ' · 갈래 자유 ' + FREE_EV.gfree + ') · 사건 없는 글 = 옛 조립기 ' + same + '장');

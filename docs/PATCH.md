@@ -8,6 +8,14 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-07 · claude · 사건 행동 ↔ 기질 반응 · 계획 자세 충돌 고침
+- 사용자 타이베이 판타지 2판 검수 — 일상컷 5번(바닥에서 미끄러지며 문틀을 잡는 사건인데 반응은 「꼼짝 않고 고개만」, 계획 자세 sit_lean) · 4번(고양이에게 쪼그려 손 내밀기인데 계획 자세 sit_floor). 사건 행동과 기질 반응 · 계획 자세가 부딪히지 않게.
+- lib/temper.js · data/temper.json — 기질 5판(네 공방 같은 사본): 「가만히 · 굳음 · 고개만」 반응(tags.still)은 움직이는 사건 컷(busy — 쪼그림 · 무릎 · 미끄러짐 · 뛰기 … 낱말 넓힘)에 못 붙는다. 사건 컷 REACTION 줄은 「사건이 시키는 행동은 그대로, 기질은 그 행동을 물들일 뿐 멈추거나 대신하지 않는다」(lines.reaction_event).
+- lib/casual-tree-v2.js — eventPose(사건 글에서 그녀 몸의 자세 갈래 — 서기 · 움직임 · 쪼그림 · 무릎 · 앉기 · 눕기 · 헤엄 · 떠 있음, 사물 · 남의 동작은 빼고) · eventRepose(계획 자세가 그 갈래가 아니면 같은 장소 · 옷 · 프레이밍에서 되는 자세로 바꾸고, 사건이 정하는 칸 — 손 · 다리 · 시선 · 몸 돌림 — 을 비우고 poseBy: 'event' · eventPose 를 적는다).
+- tools/casual-plan.cjs — reposeEvents: 기질 앞에 사건 컷 자세를 다시 잡는다. lib/prompt-city.js — 계획 칸에 poseBy · eventPose.
+- tests/casual-events.cjs — 3e: 사건 컷 poseBy · 빈 칸 · eventPose, 움직이는 사건에 「가만히」 반응 없음, mop_skid → 서기 · stray_follow → 쪼그림, 사건 REACTION 줄.
+- docs/IMAGE_AUTOMATION.md §4 — 사건 컷 검수: 손 · 다리 · 시선 · 방향 칸 대신 EVENT · ACTION 과 자세 갈래, 반응은 행동 위 표정 · 태도로만. prompt.html ?v=eventpose1.
+
 ## 2026-12-07 · gpt · 리스본 사이버펑크 대표 2 · 세계컷과 일상 묶음
 - docs/runs/2026-12-07-lisbon-cyberpunk.md — 선택 2번 대표컷, 일상 11장과 타일 복원가 전용컷의 생성·검수·등록 완료 내역을 기록했다.
 
