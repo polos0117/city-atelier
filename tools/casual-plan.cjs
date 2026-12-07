@@ -392,7 +392,7 @@ function lean(r, list, count, key = x => x, factor = () => 1) {
   return list[list.length - 1];
 }
 /* 쓴 횟수 꼴 바로잡기 — 옛 꼴(소품 → 횟수)도 받는다 */
-const EMPTY_USAGE = () => ({ prop: {}, place: {}, item: {}, preset: {}, posture: {}, expr: {}, ofam: {}, path: {}, time: {}, light: {}, cityWeather: {}, combo: {}, moment: {}, event: {}, evkind: {} });   /* 사건 · 사건 종류(2026-11-29 — 틀 사건은 틀 하나로) */
+const EMPTY_USAGE = () => ({ prop: {}, place: {}, item: {}, preset: {}, posture: {}, expr: {}, ofam: {}, path: {}, time: {}, light: {}, cityWeather: {}, combo: {}, moment: {}, event: {}, evkind: {}, shade: {} });   /* shade — 여러 색 shade(2026-12-07) 쓴 수 */   /* 사건 · 사건 종류(2026-11-29 — 틀 사건은 틀 하나로) */
 const usageOf0 = u => (u && (u.place || u.prop || u.preset)) ? { ...EMPTY_USAGE(), ...u } : { ...EMPTY_USAGE(), prop: u || {} };
 /* 새로 더한 옷 계열(쓴 횟수 0)은 다른 계열의 가운데 값에서 시작한다 — 안 그러면 「안 쓴 쪽 먼저」 무게로 모든 묶음에 들어갔다(2026-11-03 동탄룩 72묶음 중 72) */
 const FAMS = (tree.outfits || []).map(o => o.key);
@@ -595,6 +595,8 @@ function check(cuts, card, base = [], others = [], { size = CASUAL_N, noChar = f
     if (!ls && !worldOk(world, placeText(c.place, world))) errs.push(`칸 ${c.n || '?'}: 일반 장소 ${c.place} 의 글에 ${world} 금지 낱말`);
     if (ls && ls.outfits && !ls.outfits.includes(c.ofam)) errs.push(`칸 ${c.n || '?'}: 장면 ${ls.key} 에서 의상 계열 ${c.ofam} 은 안 고른다(장면표 outfits)`);
     if (!worldOk(world, outfitEn(c))) errs.push(`칸 ${c.n || '?'}: 옷 「${outfitEn(c)}」 에 ${world} 금지 낱말`);
+    if (c.shade && !P.shadesOf(c.color).some(x => x.key === c.shade)) errs.push(`칸 ${c.n || '?'}: 옷 색 shade ${c.shade} 는 묶음 ${c.color || '(없음)'} 것이 아니다`);   /* 여러 색 shade(2026-12-07) */
+    else if (c.shade && !worldOk(world, (shadeOfKey(c.shade) || {}).en)) errs.push(`칸 ${c.n || '?'}: 옷 색 shade ${c.shade} 에 ${world} 금지 낱말`);
     if (!herOk(card.city, c.item) || (!c.item && !c.outfit && !famHerOk(card.city, c.ofam))) errs.push(`칸 ${c.n || '?'}: 전통 의상 ${c.item || c.ofam} 은 ${card.city} 것이 아니다(data/city-life.json heritage)`);
     if (c.use && noUse.includes(c.use)) errs.push(`칸 ${c.n || '?'}: 소품 동작 ${c.use} 는 ${world} 에서 안 쓴다(세계 소품 사전 not_uses)`);
     if (c.time && !(TIMES.some(x => x.key === c.time) && (!pr.times || pr.times.includes(c.time)))) errs.push(`칸 ${c.n || '?'}: 시간대 ${c.time} 는 생활 장면표 times · ${where} 밖`);
@@ -659,18 +661,43 @@ function check(cuts, card, base = [], others = [], { size = CASUAL_N, noChar = f
    이미 있는 컷 · 다른 세계 묶음이 쓴 갈래는 뒤로(다 쓰면 다시 처음부터). 장면 고르기(씨앗 r)와 따로 굴려 옛 씨앗의 장면이 그대로다 */
 const ALL_COLORS = (T.CASUAL.colors || []).map(c => c.key), COLORS = ALL_COLORS;
 function outfitEn(c) { const it = C2.item(T2, c.ofam, c.item), fm = C2.family(T2, c.ofam); return (c.outfit || '').trim() || (it && it.en) || (fm && fm.en) || ''; }
-/* 여러 색 묶음 무게(2026-12-07 — 공방 공통 명세 3절): 「이미 쓴 묶음은 뒤로」 순서는 그대로, 남은 pool 안에서만 묶음 weight(없으면 1) 가중 무작위.
-   (pickWeighted — 코스프레 고르기와 같은 함수) 머리색 피하기는 이 공방이 shade 를 안 고르니 해당 없음 */
-const colorWeight = k => Number(((T.CASUAL.colors || []).find(c => c.key === k) || {}).weight) || 1;
+/* 여러 색 반반(2026-12-07 — 공방 공통 명세 2판 5-1): 한 묶음(그 세계의 이미 있는 컷 + 이번 칸)의 색 붙는 컷을 차례로 보며 multi 컷 수가 single 보다 적으면 multi 쪽,
+   많으면 single 쪽, 같으면 난수 반반. 고른 쪽(multi 묶음들 / single 묶음들) 안에서 기존 규칙 그대로 「이미 쓴 묶음(old · others · 이번 묶음) 뒤로 — 다 쓰면 처음부터」,
+   그 쪽이 비면(세계 금지 낱말로 다 걸러짐) 다른 쪽. 처음 판(weight 가중)은 세계별로 62 · 8 · 56% 쏠렸다(첫 세계가 여러 색을 다 쓰고 둘째 세계엔 단색만 남음) */
+const isMultiColor = k => !!((T.CASUAL.colors || []).find(c => c.key === k) || {}).multi;
 function colorize(cuts, old = [], others = [], rc = Math.random, world = '') {
   const COLORS = ALL_COLORS.filter(k => worldOk(world, ((T.CASUAL.colors || []).find(c => c.key === k) || {}).en));   /* 그 세계 금지 낱말이 든 색 이름(denim)은 거른다 */
   const used = new Set([...old, ...others].map(c => c.color).filter(Boolean)), mine = new Set();
+  let nm = old.filter(c => c.color && isMultiColor(c.color)).length, ns = old.filter(c => c.color && !isMultiColor(c.color)).length;
   for (const c of cuts) {
-    if (isCosplay(c) || P.colorFixed(outfitEn(c))) { delete c.color; continue; }   /* 게임 코스프레는 그 캐릭터 색 */
-    let pool = COLORS.filter(k => !used.has(k) && !mine.has(k));
-    if (!pool.length) pool = COLORS.filter(k => !mine.has(k));
-    if (!pool.length) pool = COLORS.slice();
-    c.color = pickWeighted(pool, colorWeight, rc); mine.add(c.color);
+    if (isCosplay(c) || P.colorFixed(outfitEn(c))) { delete c.color; delete c.shade; continue; }   /* 게임 코스프레는 그 캐릭터 색 */
+    const multi = nm < ns ? true : nm > ns ? false : rc() < 0.5;
+    let side = COLORS.filter(k => isMultiColor(k) === multi); if (!side.length) side = COLORS.filter(k => isMultiColor(k) !== multi);
+    let pool = side.filter(k => !used.has(k) && !mine.has(k));
+    if (!pool.length) pool = side.filter(k => !mine.has(k));
+    if (!pool.length) pool = side.slice();
+    c.color = pool[Math.floor(rc() * pool.length)]; mine.add(c.color);
+    if (isMultiColor(c.color)) nm++; else ns++;
+  }
+  return cuts;
+}
+/* 여러 색 shade(2026-12-07 — 명세 2판 5-2, 삼국 shadeize 꼴): shades 를 가진 묶음(새 넷)이면 그 묶음 안 shade 하나를 계획에 적는다(조립은 그 shade en 을 {color} 에).
+   고르는 차례: 그 세계 금지 낱말이 든 shade 는 빼고(block_mustard 의 rust — 스팀펑크) ① 한 묶음(이미 있는 컷 + 이번 칸) 안 같은 shade 두 번 금지 ② 그 사람 그 세계 머리색 갈래(P.hairHue — 못 읽으면 안 피함)를
+   hues 로 피함 ③ 묶음 안 이미 쓴 hue 는 되도록 피함(hues 하나라도 걸리면 뒤로) — 각 단계에서 남는 게 없으면 그 단계는 건너뜀 ④ 이 공방에서 쓴 수(sceneUsage shade — 다른 카드 기록 · 계획)가 적은 것, 같으면 무작위.
+   shades 가 없는 묶음(무늬 · 기존 묶음)은 shade 를 안 적는다. 장면 · 색 묶음과 따로 된 난수 */
+const shadeOfKey = k => { for (const g of T.CASUAL.colors || []) { const x = (g.shades || []).find(y => y.key === k); if (x) return x; } return null; };
+function shadeize(cuts, old = [], hue = '', used = {}, rs = Math.random, world = '') {
+  const mine = new Set(old.map(c => c.shade).filter(Boolean)), hues = new Set();
+  mine.forEach(k => P.shadeHues(shadeOfKey(k)).forEach(h => hues.add(h)));
+  const narrow = (list, f) => { const l = list.filter(f); return l.length ? l : list; };
+  for (const c of cuts) {
+    const all = c.color ? P.shadesOf(c.color).filter(x => worldOk(world, x.en)) : [];
+    if (!all.length) { delete c.shade; continue; }
+    let pool = narrow(all, x => !mine.has(x.key));
+    pool = narrow(pool, x => !hue || !P.shadeHues(x).includes(hue));
+    pool = narrow(pool, x => !P.shadeHues(x).some(h => hues.has(h)));
+    const n = x => used[x.key] || 0, lo = Math.min(...pool.map(n)), best = pool.filter(x => n(x) === lo), got = best[Math.floor(rs() * best.length)];
+    c.shade = got.key; mine.add(got.key); P.shadeHues(got).forEach(h => hues.add(h));
   }
   return cuts;
 }
@@ -1213,7 +1240,7 @@ function plan(card, slots, old, { seed = Date.now(), usage = {}, others = [], re
       cuts.push(got);
     }
     if (cuts.length !== slots.length || check(cuts, card, old, others, opts).filter(e => !MUST.test(e)).length) continue;
-    colorize(cuts, old, others, rng((seed ^ mix ^ 0x27d4eb2f) >>> 0), card.world || ''); denierize(cuts, rng((seed ^ mix ^ 0x165667b1) >>> 0));
+    colorize(cuts, old, others, rng((seed ^ mix ^ 0x27d4eb2f) >>> 0), card.world || ''); shadeize(cuts, old, P.hairHue(D, card.key, card.world || ''), usage.shade || {}, rng((seed ^ mix ^ 0x4cf5ad43) >>> 0), card.world || ''); denierize(cuts, rng((seed ^ mix ^ 0x165667b1) >>> 0));
     /* 옷 꾸밈(2026-11-23 — 공용 모듈 spreadStyles, 사용자 「1,3,4,5,6번까지해서 공통으로 해줘」): 소재 · 입은 모양 · 핏 · 겹쳐 입기 · 장신구를 묶음 안에서 덜 쓴 것부터. 코스프레 · 자유 설계 · 직접 쓴 옷 글은 모듈이 뺀다. 두꺼운 겉옷 · 장갑은 눈 · 겨울일 때만 */
     if (C2.spreadStyles) C2.spreadStyles(T2, cuts.filter(c => !c.sfree), rng((seed ^ mix ^ 0x5bd1e995) >>> 0), old, { ok: en => worldOk(card.world || '', en), cold: sc => /snow|winter|cold|frost|freez/.test([sc.season, sc.weather, sc.cityWeather].join(' ')) });
     /* 상황 노출 — 보통 컷 한 장(얼굴 클로즈업이 아닌, 맞는 상황이 있는 컷)에 늘. 그 세계에 이미 상황 컷이 있으면 없음, 보통 칸이 있는데 맞는 컷이 없으면 다른 묶음으로 */
@@ -1299,7 +1326,7 @@ function sceneUsage(dir, skip) {
     const u = C2.use(T2, sc.use);
     if (u && u.prop !== 'signature') add(out.prop, u.prop);
     add(out.place, sc.place); add(out.item, sc.item); add(out.preset, sc.preset); add(out.posture, sc.posture); add(out.expr, sc.expr); add(out.ofam, sc.ofam);
-    add(out.time, sc.time); add(out.light, sc.light); add(out.cityWeather, sc.cityWeather); if (sc.posture) add(out.combo, comboKey(sc)); add(out.moment, sc.moment); add(out.event, sc.event && evFamily(sc.event)); add(out.evkind, eventKind(sc));   /* 시간대 · 빛 · 날씨(원소 2026-11-18 A — 전체 기록 비율) · 자세 짝(C) · 순간(D) */
+    add(out.time, sc.time); add(out.light, sc.light); add(out.cityWeather, sc.cityWeather); if (sc.posture) add(out.combo, comboKey(sc)); add(out.moment, sc.moment); add(out.shade, sc.shade); add(out.event, sc.event && evFamily(sc.event)); add(out.evkind, eventKind(sc));   /* 시간대 · 빛 · 날씨(원소 2026-11-18 A — 전체 기록 비율) · 자세 짝(C) · 순간(D) */
     if (sc.preset && sc.place) add(out.path, pathKey(sc.preset, sc.place));
   };
   const city = String(skip || '').split('-')[0];   /* 같은 도시 카드(<도시> · <도시>-*) — 안 그린 계획 파일도 센다 */
@@ -1415,7 +1442,7 @@ function main(argv) {
   }
   return 0;
 }
-module.exports = { reposeEvents, temperCuts, temperKey, temperExprOk, temperText, TM, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, OUTFIT_EVENT_RATE, FAM_EVENT_RATE, OUTFIT_CUT_LEAN, OF_TAGS, isItemEvent, isFamEvent, isTagEvent, tagEventsFit, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, momentSituOk, SITU_MOMENT_RATE, MOMENT_RATE, MOMENT_MAX, momentize, isReq, CASUAL_N_OLD, OLD_SIZE_STYLES, casualSize, KINDS_OLD, kindsOf, kindsLeft, isCharEvent, charEventCands, EVENT_N, EVENT_MIN, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EVENT_KINDS, EV_WEATHER_HEAVY, evRow, evFamily, eventKind, eventSubject, eventFits, eventsAt, eventize, eventAmbience, eventKinds, aspectOf, LIFE, PROPS, lifeOf, lifePlaces, lifeAmbience, placeRules, BANNED, worldOk, NOT_USES, famsAt, plainFams, placeCands, openPlaces, GEN, KINDS, kindOf, LIFE_FIRST, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, colorWeight, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES,
+module.exports = { reposeEvents, temperCuts, temperKey, temperExprOk, temperText, TM, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, OUTFIT_EVENT_RATE, FAM_EVENT_RATE, OUTFIT_CUT_LEAN, OF_TAGS, isItemEvent, isFamEvent, isTagEvent, tagEventsFit, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, momentSituOk, SITU_MOMENT_RATE, MOMENT_RATE, MOMENT_MAX, momentize, isReq, CASUAL_N_OLD, OLD_SIZE_STYLES, casualSize, KINDS_OLD, kindsOf, kindsLeft, isCharEvent, charEventCands, EVENT_N, EVENT_MIN, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EVENT_KINDS, EV_WEATHER_HEAVY, evRow, evFamily, eventKind, eventSubject, eventFits, eventsAt, eventize, eventAmbience, eventKinds, aspectOf, LIFE, PROPS, lifeOf, lifePlaces, lifeAmbience, placeRules, BANNED, worldOk, NOT_USES, famsAt, plainFams, placeCands, openPlaces, GEN, KINDS, kindOf, LIFE_FIRST, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, isMultiColor, shadeize, shadeOfKey, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES,
   COSPLAY, ANIME, COS_LISTS, COS_SOURCES, COS_FAM, COS_SWIM, COS_COVERED, COS_WATER_ONLY, COS_ADULT_ITEMS, cosCutW, cosSrc, cosList, cosGame, cosChar, cosModest, cutsFor, isAdultItem, isWater, cosPlace, situKind,
   COSPLAY_ROOTS, cosplayReposOk, isCosplay, cosItem, cutOfItem, cosCutOk, cosplayRow, cosplayUsage, cosplayTally, cosplayOpen, cosplayFull, cosplayAgain, cosplayWeight, pickCosplay, cosplaySource, planCosplay, cosplayKo, normName };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

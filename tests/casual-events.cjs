@@ -359,7 +359,7 @@ const cityStart = t => t.split('Start from her city — its food, festivals, tra
   else for (const { card, w, res } of samples) for (const c0 of res.cuts) {
     if (C.isCosplay(c0)) continue;   /* 코스프레 컷은 2026-12-01 글이 바뀌었다(애니 · 만화 · 상징 소품 줄 · 수위 낮춤 — tests/casual-cosplay.cjs 가 본다) */
     const c = { ...c0 }; delete c.event; delete c.evkind; delete c.temper; delete c.reaction;   /* 기질(2026-12-03)도 옛 조립기에 없다 — 기질 없는 컷은 글자 그대로(3d) */
-    if (c.ostyle) { c.ostyle = { ...c.ostyle }; delete c.ostyle.pattern; } if (['metallic', 'neon', 'dusty', 'deep', 'twotone', 'tonal', 'pop', 'block'].includes(c.color)) delete c.color;   /* 무늬 · 새 색 묶음(2026-11-29 · 여러 색 2026-12-07)은 옛 조립기에 없다 — 빼고 견준다 */
+    if (c.ostyle) { c.ostyle = { ...c.ostyle }; delete c.ostyle.pattern; } if (['metallic', 'neon', 'dusty', 'deep', 'twotone', 'tonal', 'pop', 'block'].includes(c.color)) { delete c.color; delete c.shade; }   /* 무늬 · 새 색 묶음(2026-11-29 · 여러 색 2026-12-07)은 옛 조립기에 없다 — 빼고 견준다 */
     if (/^Coverage: /m.test(P.buildCasual(D, S, card.key, c, opts(w, S)))) continue;
     for (const st of [S, longS]) { assert.equal(since1203(cityStart(P.buildCasual(D, st, card.key, c, opts(w, st)))), since1203(old.buildCasual(D, st, card.key, c, opts(w, st))), `${card.key} ${w} ${c.n}번 사건 없는 글이 옛 조립기와 다르다`); same++; }
     if (!c0.event && !c0.evkind) { const r1 = P.casualRecord(D, S, card.key, c, opts(w), c.n), r0 = old.casualRecord(D, S, card.key, c, opts(w), c.n); delete r1.date; delete r0.date; r1.prompt = since1203(r1.prompt); r0.prompt = since1203(r0.prompt); assert.equal(cityStart(JSON.stringify(r1)), JSON.stringify(r0), '기록도 같다'); }

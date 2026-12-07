@@ -77,6 +77,10 @@ for (const seed of [3, 11, 29]) {
       assert(!c.weather, id + ' 트리 날씨는 안 쓴다');
     });
     { const cs = scene.map(c => c.color).filter(Boolean); assert.equal(new Set(cs).size, cs.length, id + ' 옷 색 갈래 겹침 0'); }
+    /* 여러 색(2026-12-07 명세 2판) — 한 묶음 안 multi · single 반반(차이 하나까지) · shades 를 가진 묶음(새 넷)만 shade, 그 묶음 것 · 그 세계 금지 낱말 없음 · 묶음 안 겹침 0 */
+    { const cs = res.cuts.filter(c => c.color), m = cs.filter(c => C.isMultiColor(c.color)).length; assert(Math.abs(cs.length - 2 * m) <= 1, id + ' multi ' + m + ' / 색 ' + cs.length);
+      for (const c of res.cuts) { const sh = c.color ? TS.CASUAL.colors.find(g => g.key === c.color).shades || [] : []; assert(sh.length ? sh.some(x => x.key === c.shade) && C.worldOk(w, C.shadeOfKey(c.shade).en) : !c.shade, id + ' ' + c.n + '번 shade ' + c.color + '/' + c.shade); }
+      const ss = res.cuts.map(c => c.shade).filter(Boolean); assert.equal(new Set(ss).size, ss.length, id + ' shade 겹침 0'); }
     /* 기록 · 지시문 */
     const mk = D.vocab.markers[w];
     for (const c of res.cuts) {

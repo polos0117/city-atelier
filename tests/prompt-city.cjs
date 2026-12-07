@@ -430,24 +430,48 @@ for (const style of LIVE) for (const w of D.vocab.worlds) {
   assert(!/most revealing|natural cleavage|more scene-appropriate shoulder|skin clearly showing|Situation: right now/i.test(txt), 'playground bold exposure ' + style + ' ' + w + '\n' + txt);
 }
 
-/* 여러 색 조합(2026-12-07 — 공방 공통 명세 · 사용자 「일상컷에 단색 의상이 많은데 이걸 여러 색상을 조합하는 것도 검토해줘」): 이 공방은 shade 를 안 쓴다 — {color} = 묶음 en.
-   (a) multi 묶음이 line 을 가지면 colorLine 대신 그 글, 무늬 · 옛 묶음은 colorLine 그대로 (b) 머리색 피하기는 shade 를 안 고르니 해당 없음 — shade 글 · hues 가 지시문에 안 실린다
-   (c) 옷 이름에 색이 박힌 옷(colorFixed)엔 색 줄이 없다 */
+/* 여러 색 조합(2026-12-07 — 공방 공통 명세 · 사용자 「일상컷에 단색 의상이 많은데 이걸 여러 색상을 조합하는 것도 검토해줘」, 2판 5-2):
+   (a) multi 묶음이 line 을 가지면 colorLine 대신 그 글 — 새 넷은 {color} = shade en(계획의 sc.shade, 없으면 hash 카드|세계|번호 — 같은 입력 같은 글), line 앞말이 {color} 안에 또 나오지 않는다.
+       무늬 · 옛 묶음은 shade 없이 묶음 en + colorLine 그대로
+   (b) 머리색 갈래는 shade hues 로 피한다(hash) · 그 세계 금지 낱말 든 shade(block_mustard 의 rust — 스팀펑크)는 계획에 적혀 있어도 안 싣는다 (c) colorFixed 옷엔 색 줄이 없다 */
 let nMulti = 0;
 {
-  const CL = T.CASUAL, outfitOf = txt => (txt.match(/^Outfit: .*$/m) || [''])[0];
-  const plainOutfit = (w, color) => outfitOf((o => typeof o === 'string' ? o : o.text)(cas(w, { place: 'cafe', ofam: 'everyday', color, frame: 'full_body' }, S.default)));
+  const CL = T.CASUAL, outfitOf = txt => (txt.match(/^Outfit: .*$/m) || [''])[0], txtOf = o => typeof o === 'string' ? o : o.text;
+  const plainOutfit = (w, color, extra = {}, n = 1, city = 'seoul') => outfitOf(txtOf(PC.build({ design: D, styles: S, city, world: w, style: S.default, kind: 'casual', casual: { scene: { place: 'cafe', ofam: 'everyday', color, frame: 'full_body', ...extra }, tree, tree2, life: LIFE, props: PROPS, n } })));
+  const prefixOf = line => line.split('{color}')[0].replace(/^ — /, '').replace(/^in /, '').replace(/ in$/, '').replace(/[,;]\s*$/, '').trim();
   for (const w of D.vocab.worlds) for (const c of CL.colors) {
-    const o = plainOutfit(w, c.key), want = (c.line || CL.colorLine).replace('{color}', c.en);
-    assert(o && o.includes(want.split('{color}')[0]) && o.includes(c.en), w + ' ' + c.key + ' (a) 색 줄\n' + o);
-    if (c.line) assert(!o.includes('the outfit colour reads clearly') && o.includes(c.line.split('{color}')[1].split(';')[0]), w + ' ' + c.key + ' (a) multi line\n' + o);
-    else assert(o.includes(CL.colorLine.split('{color}')[1]), w + ' ' + c.key + ' (a) colorLine 그대로');
-    for (const sh of c.shades || []) assert(!o.includes(sh.en) || c.en.includes(sh.en), w + ' ' + c.key + ' (b) shade 글 안 실림 — ' + sh.key);
-    nMulti += c.multi ? 1 : 0;
+    if (!c.shades) {
+      const o = plainOutfit(w, c.key);
+      assert(o.includes(fill1(c.line || CL.colorLine, c.en)), w + ' ' + c.key + ' (a) 묶음 en + ' + (c.line ? 'line' : 'colorLine') + '\n' + o);
+      continue;
+    }
+    const pre = prefixOf(c.line), stem = pre.replace(/ed$/, '');
+    for (const sh of c.shades) {
+      const o = plainOutfit(w, c.key, { shade: sh.key }), banned = w === 'steampunk' && /\brust\b/.test(sh.en);
+      if (!banned) assert(o.includes(fill1(c.line, sh.en)), w + ' ' + c.key + '/' + sh.key + ' (a) shade en + line\n' + o);
+      else assert(!/\brust\b/.test(o) && c.shades.some(x => x !== sh && o.includes(fill1(c.line, x.en))), w + ' ' + sh.key + ' (b) 금지 낱말 shade 는 다른 shade 로\n' + o);
+      assert(!o.includes(c.en), w + ' ' + sh.key + ' (a) 묶음 en 안 실림');
+      if (stem) assert.equal(o.split(stem).length - 1, 1, w + ' ' + sh.key + ' (a) line 앞말 「' + stem + '」 한 번\n' + o);
+      nMulti++;
+    }
+    const a1 = plainOutfit(w, c.key, {}, 3), a2 = plainOutfit(w, c.key, {}, 3);
+    assert(a1 === a2 && c.shades.some(x => a1.includes(fill1(c.line, x.en))), w + ' ' + c.key + ' (a) hash shade — 같은 입력 같은 글\n' + a1);
+    if (w === 'steampunk') for (let n = 1; n <= 30; n++) assert(!/\brust\b/.test(plainOutfit(w, c.key, {}, n)), 'steampunk hash shade 에 rust 없음 ' + c.key + ' ' + n);
   }
-  const fixed = cas('fantasy', { place: 'cafe', ofam: 'everyday', outfit: 'a black and white striped knit dress', color: 'twotone', frame: 'full_body' }, S.default), ft = typeof fixed === 'string' ? fixed : fixed.text;
-  assert(P.colorFixed('a black and white striped knit dress') && !outfitOf(ft).includes(CL.colors.find(x => x.key === 'twotone').en) && !/clearly contrasting colours/.test(outfitOf(ft)), '(c) colorFixed 옷엔 여러 색 줄 없음\n' + outfitOf(ft));
+  /* (b) 머리색 갈래 피하기(hash) — 그 사람 머리 갈래가 든 shade 는 고르지 않는다(묶음 shade 가 다 그 갈래면 피하지 않음) */
+  let hairChecked = 0;
+  for (const city of DESIGNED.slice(0, 12)) for (const w of D.vocab.worlds) {
+    const hue = P.hairHue(D, city.key, w); if (!hue) continue;
+    for (const c of CL.colors.filter(g => g.shades)) {
+      const free = c.shades.filter(x => !P.shadeHues(x).includes(hue) && !(w === 'steampunk' && /\brust\b/.test(x.en))); if (!free.length) continue;
+      for (let n = 1; n <= 4; n++) { const o = plainOutfit(w, c.key, {}, n, city.key); assert(free.some(x => o.includes(fill1(c.line, x.en))), city.key + ' ' + w + ' ' + c.key + ' 머리 ' + hue + ' 피함\n' + o); hairChecked++; }
+    }
+  }
+  assert(hairChecked > 100, '머리색 피하기 본 수 ' + hairChecked);
+  const fixed = cas('fantasy', { place: 'cafe', ofam: 'everyday', outfit: 'a black and white striped knit dress', color: 'twotone', shade: 'navy_white', frame: 'full_body' }, S.default), ft = txtOf(fixed);
+  assert(P.colorFixed('a black and white striped knit dress') && !/clearly contrasting colours|navy blue and crisp white/.test(outfitOf(ft)), '(c) colorFixed 옷엔 여러 색 줄 없음\n' + outfitOf(ft));
 }
+function fill1(line, color) { return line.replace('{color}', color); }
 
 console.log('PASS 지시문 조립: ' + DESIGNED.map(c => c.ko).join(' · ') + ' × 세 세계 × 화풍 ' + LIVE.length + ' = ' + n + '장 — 표지 · motif · 머리색 · 금지 낱말(Avoid 줄 밖) · 이름 · mecha 던짐 · 설계 미정 ' + undesigned.length + '곳(사본) · 노출 · 고른 칸; ' +
-  '일상컷 ' + nc + '장(' + DESIGNED.map(c => c.ko + ' 생활 장면 ' + LIFE.cities[c.key].scenes.length).join(' · ') + ' × 세 세계 × 화풍) — 그 세계 장면 글 · 소품 · 옷의 결 · 금지 낱말(Avoid 단락 밖) · 휴대폰 사전 · lifeTree · 여러 색 묶음 ' + nMulti + '칸(세계 × multi — line · colorFixed)');
+  '일상컷 ' + nc + '장(' + DESIGNED.map(c => c.ko + ' 생활 장면 ' + LIFE.cities[c.key].scenes.length).join(' · ') + ' × 세 세계 × 화풍) — 그 세계 장면 글 · 소품 · 옷의 결 · 금지 낱말(Avoid 단락 밖) · 휴대폰 사전 · lifeTree · 여러 색 shade ' + nMulti + '칸(세계 × 새 넷 shade — line · 말 겹침 없음 · hash · 머리색 · 금지 낱말 · colorFixed)');

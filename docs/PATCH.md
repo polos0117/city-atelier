@@ -8,6 +8,16 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-07 · claude · 일상컷 여러 색 2판 — multi · single 반반 · 새 넷은 shade
+- tools/casual-plan.cjs — 공통 명세 2판 5-1: weight 가중(세계별 62 · 8 · 56% 쏠림)을 빼고 한 묶음(이미 있는 컷 + 이번 칸) 안 multi · single 반반(적은 쪽 먼저, 같으면 난수) — 그 쪽 안에서 기존 「쓴 묶음 뒤로」, 그 쪽이 비면 다른 쪽. 5-2: shadeize(삼국 꼴) — shades 를 가진 묶음(새 넷)만 shade 를 적는다(그 세계 금지 낱말 든 shade 빼고 — block_mustard 의 rust 는 스팀펑크 → 묶음 안 같은 shade 금지 → 머리색 갈래 hues 로 피함 → 묶음 안 쓴 hue 뒤로 → 쓴 수 적은 것, sceneUsage 에 shade). check 에 「shade 는 그 묶음 것 · 그 세계 금지 낱말 없음」. dry 측정(200 묶음 · 파일 안 씀): 색 붙은 컷 1436 가운데 multi 721 = 50.2%, 짜는 차례별 50 · 50 · 51%, shade 26가지 모두 나옴 · 걸림 0
+- lib/prompt-city.js — 새 넷은 {color} = shade en(계획의 sc.shade, 없으면 hash 카드|세계|번호 — 머리 갈래 · 그 세계 금지 낱말 피함) — 「in two clearly contrasting colours, two clearly contrasting colours …」 같은 말 겹침이 없어졌다. 무늬 · 기존 묶음은 shade 없이 묶음 en 그대로. SCENE_V2 에 shade, casualRecord · PromptCity 가 번호 n 을 넘긴다. hueOf · hairHue · shadeOf … 내보냄. 계획 파일 313 · 기록으로 다시 지은 지시문 5820장 앞 · 뒤 글자 그대로
+- lib/prompt-spec.js — weight 칸을 뺐고 CASUAL.hueRx(삼국 공방 것 그대로 — 머리색 갈래 읽기)를 더했다
+- lib/studio.js — 미리보기 buildCasual 에도 번호 n(hash shade 가 기록과 같게). 생성기엔 shade 고르기 칸이 없다 — 묶음만 고르면 hash shade
+- prompt.html — prompt-spec · prompt-city · studio ?v=multicolor2
+- tests/prompt-city.cjs — 세계 × 새 넷 shade 26: line + shade en · 묶음 en 안 실림 · line 앞말 한 번 · hash 같은 입력 같은 글 · 스팀펑크 rust 없음 · 머리색 갈래 피함(도시 열둘 × 세계) · colorFixed 옷 색 줄 없음
+- tests/casual-plan.cjs — 묶음마다 multi · single 차이 하나까지 · 새 넷만 shade(그 묶음 것 · 금지 낱말 없음) · shade 겹침 0
+- tests/casual-expand.cjs · tests/casual-events.cjs — 무게 칸 없음 · 옛 조립기와 견줄 때 shade 도 뺀다
+
 ## 2026-12-07 · claude · 일상컷 여러 색 조합(투톤 · 톤온톤 · 포인트 · 컬러 블록)
 - lib/prompt-spec.js — 사용자 「일상컷에 단색 의상이 많은데 이걸 여러 색상을 조합하는 것도 검토해줘」 → 「응 진행해줘」(공방 공통 명세). CASUAL.colors 끝에 새 묶음 넷(twotone · tonal · pop · block — multi · weight · line · shades)을 더하고 무늬(pattern)에 multi · weight 를 달았다. 기존 묶음 글은 한 글자도 안 바꿨다. shades(hue · hues)는 명세 그대로 적어 두기만 — 이 공방은 shade 를 안 써서 조립 · 계획기가 아직 안 읽는다(나중에 쓰면 block_mustard 의 rust 는 스팀펑크 금지 낱말이라 세계 거르기가 필요)
 - lib/prompt-city.js — Outfit 줄 색 토막: 묶음에 line 이 있으면 colorLine 대신 그 글, {color} = 묶음 en(+ 무늬 덧말 patWith 그대로). 머리색 피하기(hues)는 shade 를 안 고르는 공방이라 해당 없음. colorFixed · 코스프레 · 자유 설계 칸은 그대로 색 없음. 그림 저장소의 계획 파일 313 · 기록으로 다시 지은 지시문 5820장이 앞 · 뒤 글자 그대로
