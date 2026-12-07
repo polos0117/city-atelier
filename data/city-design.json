@@ -30610,6 +30610,9 @@
               },
               "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→curvy_athletic, hair slicked_back→jellyfish_cut, hair_color turquoise→lithium_crimson, bangs none→side_swept, face_shape round→heart, eyes almond_wide→double_lid, brows low_heavy→arched_thin, nose upturned→straight_narrow, lips thin_long→full_wide, eye_color gold→chlorophyll_green, impression provocative→boyish, skin_tone golden_tan→warm_beige, eye_size large→medium, eye_tilt level→up, mark winged_liner→bare, cheeks -→high, eye_spacing -→wide, eye_detail -→aegyo_sal, sil cyber_idol→jelly_veil, parting deep_side, 의상 디테일 sheer_tights · drone_dock · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): corporate_sleek → jelly_veil",
               "made": "2026-11-29"
+            },
+            "pick": {
+              "cyberpunk": 2
             }
           },
           "hold": {
