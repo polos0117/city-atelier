@@ -8,6 +8,11 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-07 · claude · 세계 의상 변형 · 일상컷 의상 꾸밈 되돌림
+
+- lib/prompt-city.js · lib/studio.js · tools/prompt-pack.cjs · prompt.html · IMAGE_RULES.md — 세계 의상 변형 빼기, data/casual-tree-v2.json · lib/casual-tree-v2.js · tests/casual-expand.cjs — 옛 꾸밈으로
+- 왜 — 사용자 「일상컷, 세계컷 다 되돌리고」. 시험 그림(공방 화풍 · 2.6)에서 마감 문구가 그림에 안 드러나고, 새 꾸밈이 옛 꾸밈(outfit_style — 소재 · 입은 모양 · 핏 · 겹쳐 입기 · 장신구 · 무늬)을 밀어내 새 계획에 안 쓰였다. 위 두 gpt 칸은 기록으로 남긴다. 코스튬 재단 연결(같은 날 06:00)은 그대로
+
 ## 2026-12-07 · gpt · 세계 의상 구성과 마감 선택
 
 - 프롬프트 조립기와 화면 — 세계 의상 변형을 선택하고 원문과 결과를 저장. 기존 설계·노출·인물·옛 기록 유지.
