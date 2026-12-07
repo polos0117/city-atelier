@@ -400,16 +400,16 @@
             "cowl_neck"
           ],
           "palette_alt": {
-            "lead": "black",
+            "lead": "taegeuk blue",
             "rest": [
               "white",
-              "taegeuk blue"
+              "black"
             ],
-            "metal": "silver",
+            "metal": "rose_gold",
             "accent": "taegeuk red",
             "value": "deep",
             "keep": "",
-            "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「black」 · 짙은 톤 · 금속 (없음) → silver(은) · 덧색 「taegeuk red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+            "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 짙은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「taegeuk red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
           }
         },
         "steampunk": {
@@ -1612,16 +1612,16 @@
                 "sweetheart_neck"
               ],
               "palette_alt": {
-                "lead": "taegeuk red",
+                "lead": "taegeuk blue",
                 "rest": [
-                  "taegeuk blue",
+                  "taegeuk red",
                   "black"
                 ],
                 "metal": "silver",
                 "accent": "white",
                 "value": "contrast",
                 "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk red」 · 강한 명암 · 금속 (없음) → silver(은) · 덧색 「white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 강한 명암 · 금속 (없음) → silver(은) · 덧색 「white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
               }
             },
             "steampunk": {
@@ -1920,16 +1920,16 @@
                 "trailing_sleeves"
               ],
               "palette_alt": {
-                "lead": "black",
+                "lead": "taegeuk blue",
                 "rest": [
-                  "white",
-                  "taegeuk red"
+                  "taegeuk red",
+                  "black"
                 ],
-                "metal": "gold",
-                "accent": "taegeuk blue",
+                "metal": "platinum",
+                "accent": "white",
                 "value": "deep",
                 "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「black」 · 짙은 톤 · 금속 (없음) → gold(금) · 덧색 「taegeuk blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 짙은 톤 · 금속 (없음) → platinum(백금) · 덧색 「white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
               }
             },
             "steampunk": {
@@ -2228,16 +2228,16 @@
                 "lowered_hood"
               ],
               "palette_alt": {
-                "lead": "taegeuk red",
+                "lead": "taegeuk blue",
                 "rest": [
                   "white",
                   "black"
                 ],
-                "metal": "rose_gold",
-                "accent": "taegeuk blue",
+                "metal": "silver",
+                "accent": "taegeuk red",
                 "value": "muted",
                 "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk red」 · 차분한 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「taegeuk blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 차분한 톤 · 금속 (없음) → silver(은) · 덧색 「taegeuk red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
               }
             },
             "steampunk": {
@@ -2534,16 +2534,16 @@
                 "gold_scallops"
               ],
               "palette_alt": {
-                "lead": "taegeuk red",
+                "lead": "taegeuk blue",
                 "rest": [
-                  "taegeuk blue",
+                  "taegeuk red",
                   "black"
                 ],
-                "metal": "platinum",
+                "metal": "gold",
                 "accent": "white",
                 "value": "contrast",
                 "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk red」 · 강한 명암 · 금속 (없음) → platinum(백금) · 덧색 「white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 강한 명암 · 금속 (없음) → gold(금) · 덧색 「white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
               }
             },
             "steampunk": {
@@ -2840,16 +2840,16 @@
                 "back_bow"
               ],
               "palette_alt": {
-                "lead": "black",
+                "lead": "taegeuk blue",
                 "rest": [
                   "white",
-                  "taegeuk red"
+                  "black"
                 ],
-                "metal": "rose_gold",
-                "accent": "taegeuk blue",
-                "value": "contrast",
+                "metal": "gold",
+                "accent": "taegeuk red",
+                "value": "muted",
                 "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「black」 · 강한 명암 · 금속 (없음) → rose gold(로즈골드) · 덧색 「taegeuk blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 차분한 톤 · 금속 (없음) → gold(금) · 덧색 「taegeuk red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
               }
             },
             "steampunk": {
@@ -6467,15 +6467,15 @@
                 "laced_thigh_boots"
               ],
               "palette_alt": {
-                "lead": "clear crystal light",
+                "lead": "royal blue",
                 "rest": [
-                  "royal blue"
+                  "clear crystal light"
                 ],
-                "metal": "bronze",
+                "metal": "antique_gold",
                 "accent": "pale limestone cream",
                 "value": "contrast",
                 "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「pale limestone cream」 주색(첫 색) → 2안 주색 「clear crystal light」 · 강한 명암 · 금속 gold → bronze(청동) · 덧색 「pale limestone cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「pale limestone cream」 주색(첫 색) → 2안 주색 「royal blue」 · 강한 명암 · 금속 gold → antique gold(옛 금) · 덧색 「pale limestone cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
               }
             },
             "steampunk": {
@@ -7246,15 +7246,15 @@
             "sailor_collar"
           ],
           "palette_alt": {
-            "lead": "Portland-stone cream",
+            "lead": "white",
             "rest": [
-              "white"
+              "Portland-stone cream"
             ],
-            "metal": "bronze",
+            "metal": "copper",
             "accent": "bridge blue",
             "value": "contrast",
             "keep": "",
-            "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「bridge blue」 주색(첫 색) → 2안 주색 「Portland-stone cream」 · 강한 명암 · 금속 polished brass → bronze(청동) · 덧색 「bridge blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+            "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「bridge blue」 주색(첫 색) → 2안 주색 「white」 · 강한 명암 · 금속 polished brass → copper(구리) · 덧색 「bridge blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
           }
         },
         "cyberpunk": {
@@ -8228,18 +8228,7 @@
               "outfit_detail": [
                 "looped_overskirt",
                 "watch_chains"
-              ],
-              "palette_alt": {
-                "lead": "royal blue",
-                "rest": [
-                  "polished brass"
-                ],
-                "metal": "antique_gold",
-                "accent": "palace cream",
-                "value": "muted",
-                "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「palace cream」 주색(첫 색) → 2안 주색 「royal blue」 · 차분한 톤 · 금속 gilded gold → antique gold(옛 금) · 덧색 「palace cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              ]
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 왕궁 정원 — 먼 미래 거대 도시 한가운데 투명 차양 아래 남은 왕궁과 도시에서 가장 큰 정원, 천 그루 넘는 옛 나무와 들꽃 사이로 빛나는 오솔길이 호수를 돌고, 포틀랜드 돌 정원 앞면의 둥근 돌출창이 빛을 받는다, 정원 연회엔 떠 있는 등불들이 손님들 사이를 떠돈다",
@@ -8798,15 +8787,15 @@
                 "curled_slippers"
               ],
               "palette_alt": {
-                "lead": "crimson sailcloth",
+                "lead": "clear Roman sky blue",
                 "rest": [
                   "honey-gold travertine"
                 ],
-                "metal": "white_gold",
-                "accent": "clear Roman sky blue",
-                "value": "contrast",
+                "metal": "pale_gold",
+                "accent": "crimson sailcloth",
+                "value": "muted",
                 "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「honey-gold travertine」 주색(첫 색) → 2안 주색 「crimson sailcloth」 · 강한 명암 · 금속 burnished gold → white gold(화이트골드) · 덧색 「clear Roman sky blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「honey-gold travertine」 주색(첫 색) → 2안 주색 「clear Roman sky blue」 · 차분한 톤 · 금속 burnished gold → pale gold(옅은 금) · 덧색 「crimson sailcloth」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
               }
             },
             "steampunk": {
@@ -10144,15 +10133,15 @@
                 "ruffle_tiers"
               ],
               "palette_alt": {
-                "lead": "little verdigris green",
+                "lead": "deep harbour blue",
                 "rest": [
-                  "pale granite grey"
+                  "verdigris green"
                 ],
-                "metal": "rose_gold",
-                "accent": "deep harbour blue",
-                "value": "contrast",
+                "metal": "pale_gold",
+                "accent": "pale granite grey",
+                "value": "deep",
                 "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「burnished gold」 주색(첫 색) → 2안 주색 「little verdigris green」 · 강한 명암 · 금속 burnished gold → rose gold(로즈골드) · 덧색 「deep harbour blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「burnished gold」 주색(첫 색) → 2안 주색 「deep harbour blue」 · 짙은 톤 · 금속 burnished gold → pale gold(옅은 금) · 덧색 「pale granite grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
               }
             },
             "steampunk": {
@@ -10251,15 +10240,15 @@
                 "sailor_collar"
               ],
               "palette_alt": {
-                "lead": "touch of verdigris green",
+                "lead": "cream",
                 "rest": [
-                  "polished brass"
+                  "verdigris green"
                 ],
-                "metal": "brass",
-                "accent": "cream",
-                "value": "light",
+                "metal": "bronze",
+                "accent": "polished brass",
+                "value": "contrast",
                 "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「new-penny copper」 주색(첫 색) → 2안 주색 「touch of verdigris green」 · 밝은 톤 · 금속 new-penny copper → brass(놋쇠) · 덧색 「cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「new-penny copper」 주색(첫 색) → 2안 주색 「cream」 · 강한 명암 · 금속 new-penny copper → bronze(청동) · 덧색 「polished brass」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
               }
             },
             "cyberpunk": {
@@ -10602,15 +10591,15 @@
                 "button_spats"
               ],
               "palette_alt": {
-                "lead": "touch of brownstone red",
+                "lead": "snow white",
                 "rest": [
-                  "deep evergreen"
+                  "brownstone red"
                 ],
-                "metal": "antique_gold",
-                "accent": "snow white",
-                "value": "light",
+                "metal": "rose_gold",
+                "accent": "deep evergreen",
+                "value": "muted",
                 "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep evergreen」 주색(첫 색) → 2안 주색 「touch of brownstone red」 · 밝은 톤 · 금속 polished brass → antique gold(옛 금) · 덧색 「snow white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep evergreen」 주색(첫 색) → 2안 주색 「snow white」 · 차분한 톤 · 금속 polished brass → rose gold(로즈골드) · 덧색 「deep evergreen」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
               }
             },
             "cyberpunk": {
@@ -10965,7 +10954,7 @@
               "palette_alt": {
                 "lead": "warm cream marble",
                 "rest": [
-                  "touch of wine red"
+                  "wine red"
                 ],
                 "metal": "bronze",
                 "accent": "deep bottle green",
@@ -15559,16 +15548,7 @@
               "outfit_detail_alt": [
                 "feather_pins",
                 "lowered_hood"
-              ],
-              "palette_alt": {
-                "lead": "pearl white",
-                "rest": [],
-                "metal": "white_gold",
-                "accent": "deep night-sea blue",
-                "value": "muted",
-                "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「moonlit silver」 주색(첫 색) → 2안 주색 「pearl white」 · 차분한 톤 · 금속 moonlit silver → white gold(화이트골드) · 덧색 「deep night-sea blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              ]
             },
             "steampunk": {
               "ko": "가스등 동화 부산의 쇠 · 놋쇠 이층 현수교 — 리벳 박힌 탑 둘에서 내려온 굵은 줄마다 유리 가스등이 줄지어 달리고, 해 질 녘 등불지기가 하나씩 불을 켜면 만 위에 금빛 등불 곡선이 그려지며, 아래층으론 놋쇠 증기 전차가 흰 김을 끌고 건넌다",
@@ -16190,15 +16170,15 @@
                 "laced_thigh_boots"
               ],
               "palette_alt": {
-                "lead": "sea-foam white",
+                "lead": "sea-cliff grey",
                 "rest": [
-                  "sea-cliff grey"
+                  "sea-foam white"
                 ],
-                "metal": "bronze",
+                "metal": "rose_gold",
                 "accent": "dark evergreen",
-                "value": "contrast",
+                "value": "light",
                 "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「dark evergreen」 주색(첫 색) → 2안 주색 「sea-foam white」 · 강한 명암 · 금속 gleam of lighthouse gold → bronze(청동) · 덧색 「dark evergreen」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「dark evergreen」 주색(첫 색) → 2안 주색 「sea-cliff grey」 · 밝은 톤 · 금속 lighthouse gold → rose gold(로즈골드) · 덧색 「dark evergreen」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
               }
             },
             "steampunk": {
@@ -16396,16 +16376,16 @@
                 "temple_implants"
               ],
               "palette_alt": {
-                "lead": "rescue-orange light",
+                "lead": "cliff-rock grey",
                 "rest": [
-                  "cliff-rock grey",
+                  "rescue-orange light",
                   "sea-foam white"
                 ],
                 "metal": "platinum",
                 "accent": "deep sea blue",
-                "value": "muted",
+                "value": "deep",
                 "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep sea blue」 주색(첫 색) → 2안 주색 「rescue-orange light」 · 차분한 톤 · 금속 (없음) → platinum(백금) · 덧색 「deep sea blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep sea blue」 주색(첫 색) → 2안 주색 「cliff-rock grey」 · 짙은 톤 · 금속 (없음) → platinum(백금) · 덧색 「deep sea blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
               }
             }
           }
@@ -19627,15 +19607,15 @@
                 "gauge_choker"
               ],
               "palette_alt": {
-                "lead": "warm gaslight amber",
+                "lead": "deep tea-brown",
                 "rest": [
-                  "deep tea-brown"
+                  "warm gaslight amber"
                 ],
                 "metal": "copper",
                 "accent": "honey sandstone",
-                "value": "muted",
+                "value": "deep",
                 "keep": "",
-                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「honey sandstone」 주색(첫 색) → 2안 주색 「warm gaslight amber」 · 차분한 톤 · 금속 polished brass → copper(구리) · 덧색 「honey sandstone」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+                "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「honey sandstone」 주색(첫 색) → 2안 주색 「deep tea-brown」 · 짙은 톤 · 금속 polished brass → copper(구리) · 덧색 「honey sandstone」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
               }
             },
             "cyberpunk": {
@@ -31885,15 +31865,15 @@
             "high_low_hem"
           ],
           "palette_alt": {
-            "lead": "glint of carnival purple",
+            "lead": "live-oak moss grey-green",
             "rest": [
-              "live-oak moss grey-green"
+              "carnival purple"
             ],
-            "metal": "pale_gold",
+            "metal": "antique_gold",
             "accent": "wrought-iron black",
             "value": "contrast",
             "keep": "",
-            "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「wrought-iron black」 주색(첫 색) → 2안 주색 「glint of carnival purple」 · 강한 명암 · 금속 old gold → pale gold(옅은 금) · 덧색 「wrought-iron black」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+            "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「wrought-iron black」 주색(첫 색) → 2안 주색 「live-oak moss grey-green」 · 강한 명암 · 금속 old gold → antique gold(옛 금) · 덧색 「wrought-iron black」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
           }
         },
         "steampunk": {

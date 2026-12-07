@@ -315,5 +315,16 @@ _pb = [
     _pal_break("1안 덧색", _acc(lambda pl, pa, src, a: cd.pal_hues(a) & cd.pal_hues(cd.pal_accent_one(src)))),   # 1안 끝 with 마디 덧색과 같은 갈래
     _pal_break("색 갈래를 못 읽는다", lambda pl, pa, src: next(((a, pa["metal"], l) for l in pl["leads"] for a in pl["items"] if a not in (l, pl["metal_item"]) and not cd.pal_hues(a)), None)),   # clear crystal light
 ]
+# 2안 주색 자리(2026-12-07 — 1안 덧색 자리 색 · palette why 가 바탕에 두지 말라 한 갈래는 주색 X)
+assert cd.pal_parse("deep evergreen, polished brass and snow white, with a touch of brownstone red")["accent_only"] == ["brownstone red"] and "black" in cd.pal_parse("white, taegeuk red and taegeuk blue, with black accents")["accent_only"], "1안 덧색 자리 읽기"
+_sp = cd.pal_plan("white, taegeuk red and taegeuk blue, with black accents", "fantasy")
+assert _sp["leads"] == ["taegeuk blue"], "서울 판타지 2안 주색은 태극 파랑만(흰은 1안 첫 색) — %s" % _sp["leads"]
+_pb.append(_pal_break("덧색 자리 색", lambda pl, pa, src: next(((a, pa["metal"], l) for l in pl["accent_only"] if l in pl["items"] and not cd.pal_metal(l) and l != pl["first"]
+                                                       for a in pl["items"] if a not in (l, pl["metal_item"]) and not cd.pal_hue_errs(pl, l, pa["metal"], a, src)), None)))   # 「with black accents」 의 black 이 주색
+_pb.append(_pal_break("주색이 되면 안 되는 갈래", lambda pl, pa, src: next(((a, pa["metal"], l) for l in pl["items"] if pl["ban"] and pl["ban"] in cd.pal_hues(l) and l != pl["first"] and l not in pl["accent_only"]
+                                                       for a in pl["items"] if a not in (l, pl["metal_item"]) and not cd.pal_hue_errs(pl, l, pa["metal"], a, src)), None)))   # 서울 판타지 태극 빨강 주색
+_d = copy.deepcopy(doc)
+sw(_d, "fantasy")["palette"]["en"] = "white, taegeuk red and taegeuk blue, with black trim"
+assert any("PAL_LEAD_BAN 열쇠" in e for e in cd.check(_d)[0]), "palette 글을 고치면 주색 금지 열쇠가 걸린다"
 print("  2안 색 망가뜨린 표 — " + " · ".join(_pb))
 print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림 · 노란 눈 몫 · 아이 같은 값 겹침 · 나이 몫 · 2안 색 덧색 갈래(망가뜨린 %d가지)" % (len(cases), len(_pb)))

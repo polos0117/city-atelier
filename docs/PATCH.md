@@ -8,6 +8,14 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-07 · claude · 2안 주색 자리 · 머리 덮는 실루엣 고침
+
+- tools/city-design.py — 2안 주색은 1안 덧색 자리 색(끝 「with …」 · 「X accents」 — pal_parse accent_only)이 못 되고, PAL_LEAD_BAN(palette why 가 바탕에 두지 말라 한 갈래 — 서울 판타지 빨강 · 로마 콜로세움 판타지 빨강)도 못 된다(고르는 쪽 pal_plan · 검사 pal_errors · 열쇠가 palette 글과 안 맞으면 오류). 「with a touch of / a little / a glint of」 앞말이 색 이름에 남던 것 고침. palette --fix(검사에 걸린 사람만 다시)
+- data/city-design.json — palette --fix 19명(주색 걸림 18 · 앞말 고침으로 rest 가 바뀐 그랜드 센트럴 스팀펑크 1). 서울 판타지 2안 아홉 모두 주색 taegeuk blue(흰은 1안 첫 색, 검정은 덧색 자리, 빨강 금지), 짝이 없어 1안 색 줄로 둔 사람 둘 더(런던 버킹엄 스팀펑크 · 부산 광안대교 판타지 — 금속 아닌 색이 1안 첫 색과 덧색 자리뿐). 고른 그림이 2안인 사람 · 그린 1안 바뀜 0
+- lib/prompt-spec.js — aviatrix 「brass flying goggles pushed up on her head, her hair loose」(가죽 비행 모자 뺌), hennin_maiden 고깔 「worn far back on her head with her hair showing in front」 — 머리를 다 덮지 않게(삼국 · 원소와 같게), ko 도 같이. prompt.html ?v=sil38b
+- tests/city-design.py — 망가뜨린 표 둘(덧색 자리 색 주색 · 서울 판타지 빨강 주색) · 주색 금지 열쇠가 palette 글과 어긋나면 걸림, AGENTS.md 8 — 규칙 한 줄
+- 왜 — 도시 검토: 서울 판타지 palette 「with black accents」 의 검정이 2안 주색(서울 · 성곽 · 북촌), 태극 빨강 주색(한강 다리 · 창덕궁 · 청계천)이 사용자 2026-11-20 「판타지 쪽 색상이 너무 붉은색이라 중국 느낌」 → 「빨/청에 검정이랑 흰색으로 포인트 — 태극기처럼」 과 어긋남. 머리를 덮는 새 실루엣은 헤어 설계가 안 보임
+
 ## 2026-12-07 · claude · 세계컷 실루엣 서른여덟 · 2안 색 구성
 
 - lib/prompt-spec.js — 실루엣 세계마다 27 → 38(판타지 mermaid_gown · peplos_goddess · musketeer · hennin_maiden · mail_hauberk · rider_habit · pilgrim_cloak · stag_crown · fan_cape · pannier_gown · spiral_ribbons, 스팀펑크 hobble_hat · gigot_sleeves · balloon_skirt · stilt_legs · veil_promenade · flapper_fringe · dandy_suit · aviatrix · parasol_rig · painter_smock · brass_train, 사이버펑크 puffer_cocoon · chrome_tail · halo_collar · wide_flare · pod_dress · jelly_veil · hover_skater · cable_rig · neon_poncho · light_cage · disc_tutu — 옷 덩어리 모양이 다른 것만), OUTFIT_DETAILS not_with 에 새 실루엣, 2안 색 표 PALETTE_ALT(명도 넷 · 금속 열넷 · near · none)

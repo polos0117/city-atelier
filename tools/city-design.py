@@ -1893,6 +1893,13 @@ PAL_DARK = re.compile(r"\b(?:deep|dark|night|black|midnight|indigo|navy|prussian
 PAL_LIGHT = re.compile(r"\b(?:white|cream|ivory|pearl|snow|pale|light|marble|limestone|travertine|blossom|pastel|silver)\b", re.I)
 
 
+# 2안 주색이 되면 안 되는 갈래(2026-12-07 — palette why 가 그 색을 바탕에 두지 말라고 한 자리. keep 「only …」 말이 아니라 why 글에만 있는 것). 열쇠는 palette 글 그대로(글을 고치면 check 가 건다)
+PAL_LEAD_BAN = {
+    "white, taegeuk red and taegeuk blue, with black accents": ("red", "서울 판타지 — 사용자 2026-11-20 「판타지 쪽 색상이 너무 붉은색이라 중국 느낌」 → 「의상색을 빨/청에 검정이랑 흰색으로 포인트 — 태극기처럼」: 주색은 파랑 · 흰, 빨강은 둘째 색 · 덧색으로"),
+    "honey-gold travertine, burnished gold and crimson sailcloth under a clear Roman sky blue": ("red", "로마 콜로세움 판타지 — palette why 「붉은 금빛으로만 몰리지 않게」: 진홍 주색에 금이면 붉은 금빛 옷"),
+}
+
+
 def pal_metal(item):
     """palette 낱말 하나 → 금속 갈래(gold · silver · brass · bronze · copper · chrome) 또는 None(색)"""
     t = (item or "").strip()
@@ -1928,8 +1935,9 @@ def pal_parse(text):
     if tail:
         keep = (keep + "; " + tail) if keep else tail
     mi = _pal_items(main)
-    mn = [re.sub(r"^(?:a touch of|a little|a glint of|a gleam of|fine|soft)\s+", "", x).replace(" accents", "").strip() for x in _pal_items(minor)]
-    return {"items": mi + [x for x in mn if x], "first": mi[0] if mi else "", "keep": keep}
+    mn = [re.sub(r"^(?:a\s+)?(?:touch of|little|glint of|gleam of|fine|soft)\s+", "", x).replace(" accents", "").strip() for x in _pal_items(minor)]
+    acc = [x for x in mn if x] + [re.sub(r"\s+accents?$", "", x) for x in mi if re.search(r"\saccents?$", x)]   # 1안 덧색 자리(끝 with 마디 · 「X accents」) — 2안 주색이 못 된다
+    return {"items": mi + [x for x in mn if x], "first": mi[0] if mi else "", "keep": keep, "accent_only": acc}
 
 
 def pal_src(doc, key, w):
@@ -1953,7 +1961,8 @@ def pal_plan(text, w):
     metal_item = next((x for x in p["items"] if pal_metal(x)), None)
     fam = pal_metal(metal_item) if metal_item else None
     metals = [k for k in (PA["near"][fam] if fam else [m for m in PA["none"].get(w, []) if m != PA["implied"].get(w)])]
-    leads = [x for x in p["items"] if not pal_metal(x) and x != p["first"]]
+    ban = PAL_LEAD_BAN.get((text or "").strip(), ("", ""))[0]
+    leads = [x for x in p["items"] if not pal_metal(x) and x != p["first"] and x not in p["accent_only"] and not (ban and ban in pal_hues(x))]
     text_l = (text or "").lower()
 
     def values(lead):
@@ -1967,7 +1976,7 @@ def pal_plan(text, w):
         if "saturated" in text_l:
             out = [v for v in out if v != "muted"]
         return out
-    return dict(p, metal_item=metal_item, fam=fam, metals=metals, leads=leads, values=values)
+    return dict(p, metal_item=metal_item, fam=fam, metals=metals, leads=leads, values=values, ban=ban)
 
 
 def pal_rest(plan, lead, accent):
@@ -2058,7 +2067,11 @@ def pal_errors(doc):
             continue
         plan = pal_plan(src, w)
         lead, acc = pa.get("lead"), pa.get("accent")
-        if lead not in plan["leads"]:
+        if lead in plan["accent_only"]:
+            errs.append("%s 2안 주색 %r 는 1안 palette 의 덧색 자리 색(포인트로만 — %s)" % (wh, lead, src))
+        elif plan["ban"] and plan["ban"] in pal_hues(lead or ""):
+            errs.append("%s 2안 주색 %r 가 주색이 되면 안 되는 갈래(%s) — %s" % (wh, lead, PAL_HUE_KO[plan["ban"]], PAL_LEAD_BAN[src.strip()][1]))
+        elif lead not in plan["leads"]:
             errs.append("%s 2안 주색 %r 가 그 palette(%s)의 금속 아닌 색이 아니거나 1안 첫 색(%s)과 같다" % (wh, lead, src, plan["first"]))
         if acc not in plan["items"] or acc in (lead, plan["metal_item"]):
             errs.append("%s 2안 덧색 %r 가 그 palette 의 다른 색이 아니다(주색 · 바꾼 금속은 안 된다)" % (wh, acc))
@@ -2074,6 +2087,10 @@ def pal_errors(doc):
             errs += ["%s 2안 %s — 덧색은 2안 안에서 다른 갈래로(palette --redo)" % (wh, e) for e in pal_hue_errs(plan, lead, pa.get("metal"), acc, src)]
         tup = (lead, pa.get("value"), pa.get("metal"), acc)
         groups.setdefault((w, src), {}).setdefault(tup, []).append(wh)
+    srcs = {pal_src(doc, k, w) for k, w, _, _ in people_of(doc)}
+    for t in PAL_LEAD_BAN:
+        if t not in srcs:
+            errs.append("PAL_LEAD_BAN 열쇠 %r 가 지금 어느 palette 글과도 안 맞는다 — palette 를 고쳤으면 열쇠도" % t)
     for (w, src), tups in groups.items():
         for tup, who in tups.items():
             if len(who) > 1:
@@ -2207,6 +2224,13 @@ def main(argv):
         alt_make(pos[0] if pos else None, pos[1] if len(pos) > 1 else None, "--redo" in argv[2:])
         return 0
     if len(argv) >= 2 and argv[1] == "palette":
+        if "--fix" in argv[2:]:   # 검사에 걸린 palette_alt 만 다시(2026-12-07)
+            d0 = load()
+            ppl = {(k, w) for k, w, _, _ in people_of(d0)}
+            bad = {tuple(e.split(" ")[:2]) for e in pal_errors(d0)[0]} & ppl
+            print("검사에 걸린 2안 색 구성 %d명 다시: %s" % (len(bad), ", ".join(sorted("%s %s" % b for b in bad))))
+            palette_make(True, only=bad)
+            return 0
         palette_make("--redo" in argv[2:])
         return 0
     if len(argv) >= 2 and argv[1] == "sils":
