@@ -76,6 +76,16 @@ AGE_SHARE = {"nineteen": 25, "baby_faced": 25, "early_20s": 25, "mid_20s": 25}  
 AGE_QUOTE = "사용자 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」(2026-12-06 — 그린 사람도, 새 화풍으로 다시 그린다)"
 FACE_DESIGN = {"face": ("age", "impression", "skin_tone", "eye_size", "eye_tilt", "mark", "expr", "cheeks", "eye_spacing", "eye_detail"), "silhouette": ("bangs", "parting", "hair_length")}   # 광대 · 눈 간격 · 눈매 디테일(2026-11-29 core v9) · 가르마 · 머리 길이(core v10)
 FACE_KEYS = ("face_shape", "eyes", "brows", "nose", "lips")
+# 어두운 피부엔 도톰한 입술 · 붉은 립 없음(2026-12-07 사용자 「어두운톤 계열 피부일때는 도톰한입술과 붉은 립스틱 느낌은 안하는게 좋을거 같아 … 다른 곳도 마찬가지」) — 네 공방 같은 규칙
+DARK_SKIN = ("bronze", "deep_brown")
+DARK_NO_LIPS = ("full_wide", "heart_full", "plush_pout", "m_lip")
+DARK_NO_MARK = ("red_lip", "dark_lip")
+def dark_lip_errs(face):
+    if (face or {}).get("skin_tone") not in DARK_SKIN: return []
+    out = []
+    if face.get("lips") in DARK_NO_LIPS: out.append("도톰한 입술(%s)" % face["lips"])
+    if face.get("mark") in DARK_NO_MARK: out.append("붉은 립(%s)" % face["mark"])
+    return out
 FACE_DIFF_MIN = 3
 NO_FRECKLES = ("Korean", "Japanese", "Chinese", "Thai", "Taiwanese", "Vietnamese", "Indian")   # 동양 쪽은 주근깨 없음(사용자 2026-11-22 「설계에 동양쪽은 주근깨 안나오게 해줘」 · 타이베이 2026-11-27 · 하노이 · 자이푸르 2026-11-29)
 # 이 공방에선 안 쓰는 얼굴형(2026-12-01 사용자 「아기얼굴형은 도시랑 삼국지에선 빼자. 화풍이 반실사쪽인데 너무 이상하게 나온다.」) —
@@ -472,6 +482,10 @@ def check(doc):
             # 나이는 어린 쪽만(2026-11-23 사용자 「그냥 다 동안이나 20대초중반으로 맞춰주면 안되나」 · 2026-12-06 열아홉 · 동안) — 몫은 아래 age_warns(알림)
             if (lk.get("face") or {}).get("age") not in AGES:
                 errs.append("%s look.face.age 는 %s 가운데 하나 — %r" % (wh, " · ".join(AGES), (lk.get("face") or {}).get("age")))
+            for v, fc in ((1, lk.get("face") or {}), (2, dict(lk.get("face") or {}, **(((lk.get("alt") or {}).get("face")) or {})))):
+                if v == 2 and not lk.get("alt"): continue
+                for e in dark_lip_errs(fc):
+                    errs.append("%s %d안 어두운 피부(%s)에 %s — 보통 · 얇은 입술, 누드 · 연한 입술로" % (wh, v, fc.get("skin_tone"), e))
             if people in NO_FRECKLES and ((lk.get("face") or {}).get("mark") == "freckles" or "주근깨" in (lk.get("why") or "") or "freckl" in json.dumps(body, ensure_ascii=False).lower()):
                 errs.append(wh + " 동양 쪽(%s) 사람에 주근깨 — 다른 표시(mark)로" % people)
             # 옷의 꼴 — 세계별 실루엣 한 칸(2026-11-20 사용자 「안에 입는옷은 다 똑같아보이는데」 → 「응 바꿔줘」). 열쇠는 lib/prompt-spec.js 의 그 세계 *_SILHOUETTES
@@ -998,7 +1012,11 @@ def _alt_one(doc, V, key, w, body, ppl, salt):
     ey = face["eyes"]
     face["eye_size"] = choose("size", [k for k in fd["eye_size"] if k != f1.get("eye_size") and not any(a == "eye_size" and v == k and ey in sh for a, v, sh in CLASH)])
     face["eye_tilt"] = choose("tilt", [k for k in fd["eye_tilt"] if k != f1.get("eye_tilt") and not any(a == "eye_tilt" and v == k and ey in sh for a, v, sh in CLASH)])
-    face["mark"] = choose("mark", [k for k in fd["mark"] if k != f1.get("mark") and not (ppl in NO_FRECKLES and k in ("freckles", "sun_kissed"))])
+    face["mark"] = choose("mark", [k for k in fd["mark"] if k != f1.get("mark") and not (ppl in NO_FRECKLES and k in ("freckles", "sun_kissed"))
+                                   and not (face["skin_tone"] in DARK_SKIN and k in DARK_NO_MARK)])
+    if face["skin_tone"] in DARK_SKIN and face.get("lips") in DARK_NO_LIPS:   # 피부가 정해진 뒤 — 어두운 피부엔 도톰한 입술 없이
+        face["lips"] = choose("lips", [k for k in en["lips"] if k != f1.get("lips") and ok_text("lips", k) and k not in DARK_NO_LIPS and k != "wide_smile"],
+                              prefer=lambda k: k not in taken("face", "lips"))
     if None in face.values() or None in sil.values():
         return None
     # 가르마 · 머리 길이(2026-11-29) — 2안의 헤어스타일 · 앞머리로 따로. 안 맞으면 1안 값을 물려받지 않게 빈 글('')
@@ -1253,7 +1271,8 @@ def reshape():
                     for axis in ("brows", "nose", "lips"):
                         was = box.get(axis)
                         vals = [v for v in sorted(V["en"][axis]) if v != merged(body, n)["face"].get(axis) and (n == 1 or v != f1.get(axis))
-                                and not banned_in(V["en"][axis][v], ban) and not (axis == "lips" and v == "wide_smile")]
+                                and not banned_in(V["en"][axis][v], ban) and not (axis == "lips" and v == "wide_smile")
+                                and not (axis == "lips" and v in DARK_NO_LIPS and merged(body, n)["face"].get("skin_tone") in DARK_SKIN)]
                         vals.sort(key=lambda v: hkey("%s|%s|%d|reshape|%s|%s" % (key, w, n, axis, v)))
                         for v in vals:
                             box[axis] = v

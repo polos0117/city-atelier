@@ -100,3 +100,7 @@ node tools/prompt-snapshot.cjs diff … --undrawn --show 40     # 바뀐 쪽 셈
 - **2안 다시 짓기 전에** 고른 안을 확인 — `look.pick` 이 2인 사람(`--redo` 가 건너뜀)이 생겼는지 `git pull` 뒤에.
 - **새 기본 화풍 판** — 옛 판 줄을 글자 하나 안 바꾸고 옮기고 열쇠만 새로(`data/style.json`), 옛 판 그림 · 이름은 지우지 않는다. 「그린 사람」 셈이 새 판 기준으로 바뀐다.
 - **GPT 세션은 설계표 · 세계컷 글 원본을 손대지 않는다**(일상컷 칸은 고친다) — 고른 안은 등록 워크플로(`picks`), 글을 고쳐야 하면 Claude 세션이 한다(`AGENTS.md` 「GPT 세션이 손대면 안 되는 파일」).
+
+## 어두운 피부 입술
+
+어두운 피부엔 도톰한 입술 · 붉은 립 없음(2026-12-07 사용자 「어두운톤 계열 피부일때는 도톰한입술과 붉은 립스틱 느낌은 안하는게 좋을거 같아 … 다른 곳도 마찬가지」): 피부 `bronze` · `deep_brown` 이면 입술은 `full_wide` · `heart_full` · `plush_pout` · `m_lip` 말고, 표시(mark)는 `red_lip` · `dark_lip` 말고. 1안 · 2안 모두 — 새 값 · 2안을 지을 때도 지킨다. 규칙은 `tools/city-design.py` 의 `DARK_SKIN` · `DARK_NO_LIPS` · `DARK_NO_MARK`, 검사기가 막는다.
