@@ -89,9 +89,10 @@ function cosplayOf(r, gc = GC0, an = AN0) {
   const source = ((gn && gn.source) || (sc && sc.source)) === 'anime' ? 'anime' : 'game', L = source === 'anime' ? an : gc;
   const game = (gn && gn.game) || (sc && sc.game) || '';
   const character = filled(gn) ? str(gn.character) : filled(sc) ? str(sc.character) : '';
-  const cut = (gn && gn.cut) || (sc && sc.cut) || String(s.item || '').replace(/^gc_/, '').replace(/_adult$/, '');
+  const cut = (gn && gn.cut) || (sc && sc.cut) || String(s.item || '').replace(/^gc_/, '').replace(/_adult$/, '').split('__')[0];
   const gm = (L.games || []).find(g => g.key === game) || {};
-  return { source, game, gameKo: gm.ko || null, character: character || null, characterKo: character ? characterKo(L, game, character) : null,
+  const chosen = (sc && sc.outfit) || (gn && gn.outfit);
+  return { ...(chosen ? { outfit: chosen.key, outfitKo: chosen.ko } : {}), source, game, gameKo: gm.ko || null, character: character || null, characterKo: character ? characterKo(L, game, character) : null,
     cut: cut || null, cutKo: (by(L.cuts, cut) || by(gc.cuts, cut) || {}).ko || null, by: filled(sc) ? 'planner' : 'gpt', round: Number((sc && sc.round) || 1) };
 }
 

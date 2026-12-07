@@ -49,7 +49,7 @@ for (const seed of [3, 11, 29]) {
     { const c = cos[0], cs = c.cosplay, g = cosL(cs).games.find(x => x.key === cs.game);
       assert(['game', 'anime'].includes(cs.source), id + ' 코스프레 원천 ' + cs.source);
       assert(g && String(cs.character).trim() && (g.many ? g.characters.some(x => x.name === cs.character) : cs.character === g.character), id + ' 코스프레 게임 · 캐릭터 ' + cs.game + '/' + cs.character);
-      assert(C.cutOfItem(c.item) === cs.cut && c.item === C.cosItem(cs.cut, C.cosModest(cs)) && COSP.cuts.some(x => x.key === cs.cut), id + ' 코스프레 재단 = 옷');
+      assert(C.cutOfItem(c.item) === cs.cut && c.item === (cs.outfit ? cs.outfit.key : C.cosItem(cs.cut, C.cosModest(cs))) && COSP.cuts.some(x => x.key === cs.cut), id + ' 코스프레 재단 = 옷');
       assert(c.frame !== 'face_close' && !c.color && !c.denier && (!c.situ || !C.cosModest(cs)), id + ' 코스프레 컷엔 클로즈업 · 색 · 데니어 없음 · 상황은 성인 캐릭터만');
       const rec = C.record(card, w, c);
       assert(rec.prompt.includes(cs.character) && rec.prompt.includes(g.en) && rec.prompt.includes('\n\nCostume: ') && rec.prompt.includes('\nSignature item: '), id + ' 코스프레 지시문(캐릭터 · 게임 · 코스튬 줄 · 상징 소품 줄)');

@@ -28,7 +28,7 @@ for (const c of G.cuts) {
   assert.equal(f.includes('allure'), !c.modest_ok, 'gc_' + c.key + ' allure 는 노출 재단만');
   if (c.en_adult) { assert(items.has('gc_' + c.key + '_adult') && C2.features(T2, C.COS_FAM, 'gc_' + c.key + '_adult').includes('allure'), '성인판 gc_' + c.key + '_adult(allure)'); assert.equal(C.cutOfItem('gc_' + c.key + '_adult'), c.key); }
 }
-assert.deepEqual(C.cutsFor({ modest: true }), C.COS_COVERED, 'modest 는 덮는 재단만'); assert.equal(C.cutsFor({}).length, 24, '성인은 스물넷');
+assert.deepEqual(C.cutsFor({ modest: true }), C.COS_COVERED, 'modest 는 덮는 재단만'); assert.equal(C.cutsFor({}).length, 21, '새 재단 21개(수영복 통합)');
 assert.equal(C.cosItem('street', false), 'gc_street_adult'); assert.equal(C.cosItem('street', true), 'gc_street'); assert.equal(C.cosItem('faithful', false), 'gc_faithful', '원작 그대로는 성인판이 없다');
 
 /* 2. 재단 무게 — 빈 기록에서 2000 번 */
