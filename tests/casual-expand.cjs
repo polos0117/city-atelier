@@ -4,7 +4,7 @@
    1. 사건 종류 열다섯(새 여섯) · 공통 사건 52 · 틀 스물 · 옷 특징 조건(outfit · not_outfit — 공용 모듈 eventOutfitOk)
    2. 새 갈래 여섯(15 ~ 17벌 — 시대 · 장소에서 닿는다 · 옷 특징 기본값 · 새 옷은 start_median) · 얇은 갈래 +5
    3. 옷 결 — 소재 +5 · 핏 +3 · 무늬 축(line color · 민무늬 무게 — 묶음에서 민무늬가 가장 많다 · 무늬 옷엔 축째 없음 · styleText 에 안 실림 · patternText)
-   4. 옷 색 — 메탈릭 · 네온 · 더스티 · 딥 다크(구체 색이 있는 공방은 여섯씩, hue 는 hues 안)
+   4. 옷 색 — 메탈릭 · 네온 · 더스티 · 딥 다크(구체 색이 있는 공방은 여섯씩, hue 는 hues 안) · 여러 색 조합 넷(2026-12-07 — multi · weight · line · shades hues)
    5. 인물 · 세계 사건(2026-11-30 — 이 공방은 그 여성의 도시 문화): 도시마다 도시 사건 다섯 이상(가운데 값 이상) · 새 줄은 꼴이 다 차고(주변 반응 world 까지) 그 도시 생활 장면에서만,
       다른 도시 카드엔 안 걸림 · 계획기 묶음마다 도시 사건 꼭 한 장(2026-11-30 오후 「인물 사건은 필수로」 — 오전엔 한 장까지) · 같은 카드 세 세계가 서로 다른 도시 사건 · 묶음 규칙(check) 그대로
    6. 개인 사건 늘리기(2026-11-30): 도시마다 도시 사건 여덟 이상 · 새 줄 도시마다 셋 · 종류 고루 · 사는 세계 모두에서 고를 수 있음 · 카드 × 세계 후보 여섯 이상 · 열쇠 겹침 0 */
@@ -105,10 +105,18 @@ const out = {};
   const list = SPEC.OUTFIT_COLORS || (SPEC.CASUAL || {}).colors, hues = (SPEC.CASUAL || {}).hues || ['pink', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'brown', 'black', 'white', 'grey'];
   for (const k of ['metallic', 'neon', 'dusty', 'deep']) {
     const c = by(list, k); assert(c && HAN.test(c.ko) && !HAN.test(c.en), '색 ' + k);
-    if (list.some(x => x.shades && x.shades.length)) assert(c.shades.length === 6 && c.shades.every(s => s.key && HAN.test(s.ko) && !HAN.test(s.en) && hues.includes(s.hue)), '구체 색 ' + k);
+    if (list.some(x => !x.multi && x.shades && x.shades.length)) assert(c.shades.length === 6 && c.shades.every(s => s.key && HAN.test(s.ko) && !HAN.test(s.en) && hues.includes(s.hue)), '구체 색 ' + k);
   }
   const ks = list.flatMap(c => (c.shades || []).map(s => s.key)); assert.equal(new Set(ks).size, ks.length, '구체 색 열쇠 겹침');
-  out.colors = list.length;
+  /* 여러 색 조합(2026-12-07 — 공방 공통 명세) — 새 묶음 넷(투톤 · 톤온톤 · 포인트 · 컬러 블록) + 무늬가 multi · weight, 새 넷은 line({color}) · shades(hue = hues 첫 갈래 · hues 는 hue 표 안) */
+  const MULTI_NEW = { twotone: 8, tonal: 6, pop: 7, block: 5 };
+  assert.equal(list.filter(c => c.multi).map(c => c.key).sort().join(), ['pattern', ...Object.keys(MULTI_NEW)].sort().join(), 'multi 묶음 = 무늬 + 새 넷');
+  for (const c of list) assert(c.multi ? c.weight > 1 : !c.weight, '무게는 multi 묶음만 — ' + c.key);
+  for (const [k, n] of Object.entries(MULTI_NEW)) {
+    const c = by(list, k); assert(c && HAN.test(c.ko) && !HAN.test(c.en) && /\{color\}/.test(c.line) && /^ — /.test(c.line), '여러 색 묶음 ' + k);
+    assert(c.shades.length === n && c.shades.every(s => s.key && HAN.test(s.ko) && !HAN.test(s.en) && s.hues.length && s.hues.every(h => hues.includes(h)) && s.hue === s.hues[0]), '여러 색 shade ' + k);
+  }
+  out.colors = list.length; out.multi = list.filter(c => c.multi).length;
 }
 
 /* 5. 인물 · 세계 사건 — 도시 사건(types: [도시]) */
@@ -182,4 +190,4 @@ const out = {};
   out.personal = '도시마다 ' + Math.min(...CITIES.map(k => per[k].length)) + ' 이상(새 ' + fresh.length + ' — ' + Object.keys(byKind).length + '종류) · 카드 × 세계 ' + cards + ' 모두 후보 ' + minCands + ' 이상';
 }
 
-console.log('PASS 일상컷 확장: 사건 ' + out.events + '(종류 ' + out.kinds + ' — ' + out.byKind + ') · 틀 ' + out.tp + ' · 갈래 ' + out.branches + '(옷 ' + out.items + ' — ' + NEW_FAMS.map(k => k + ' ' + out[k]).join(' · ') + ') · 소재 ' + out.material + ' · 핏 ' + out.fit + ' · 무늬(400컷) ' + out.pattern + ' · 색 묶음 ' + out.colors + ' · 도시 사건 ' + out.city + ' · 개인 사건 ' + out.personal);
+console.log('PASS 일상컷 확장: 사건 ' + out.events + '(종류 ' + out.kinds + ' — ' + out.byKind + ') · 틀 ' + out.tp + ' · 갈래 ' + out.branches + '(옷 ' + out.items + ' — ' + NEW_FAMS.map(k => k + ' ' + out[k]).join(' · ') + ') · 소재 ' + out.material + ' · 핏 ' + out.fit + ' · 무늬(400컷) ' + out.pattern + ' · 색 묶음 ' + out.colors + '(여러 색 ' + out.multi + ')' + ' · 도시 사건 ' + out.city + ' · 개인 사건 ' + out.personal);

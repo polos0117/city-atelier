@@ -8,6 +8,16 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-07 · claude · 일상컷 여러 색 조합(투톤 · 톤온톤 · 포인트 · 컬러 블록)
+- lib/prompt-spec.js — 사용자 「일상컷에 단색 의상이 많은데 이걸 여러 색상을 조합하는 것도 검토해줘」 → 「응 진행해줘」(공방 공통 명세). CASUAL.colors 끝에 새 묶음 넷(twotone · tonal · pop · block — multi · weight · line · shades)을 더하고 무늬(pattern)에 multi · weight 를 달았다. 기존 묶음 글은 한 글자도 안 바꿨다. shades(hue · hues)는 명세 그대로 적어 두기만 — 이 공방은 shade 를 안 써서 조립 · 계획기가 아직 안 읽는다(나중에 쓰면 block_mustard 의 rust 는 스팀펑크 금지 낱말이라 세계 거르기가 필요)
+- lib/prompt-city.js — Outfit 줄 색 토막: 묶음에 line 이 있으면 colorLine 대신 그 글, {color} = 묶음 en(+ 무늬 덧말 patWith 그대로). 머리색 피하기(hues)는 shade 를 안 고르는 공방이라 해당 없음. colorFixed · 코스프레 · 자유 설계 칸은 그대로 색 없음. 그림 저장소의 계획 파일 313 · 기록으로 다시 지은 지시문 5820장이 앞 · 뒤 글자 그대로
+- tools/casual-plan.cjs — colorize: 「이미 쓴 묶음은 뒤로」 순서는 그대로, 남은 pool 안에서만 묶음 weight 가중 무작위(pickWeighted — 코스프레 고르기와 같은 함수, 무게가 다 1이면 옛 고르기와 같은 칸). 그 세계 금지 낱말 거르기(worldOk)는 묶음 en 으로 그대로 — 새 넷의 en 엔 걸리는 낱말 없음
+- lib/prompt-spec.js — weight 는 명세 기본 2 → 8. dry 측정(plan() 만 부름 · 파일 안 씀, 도시 · 랜드마크 카드 × 세 세계 200 묶음): 색 붙은 컷 1436 가운데 multi 가 weight 2 ≈ 35% · 4 39% · 8 42.1% · 16 43.7%. 묶음 갈래가 열여섯이고 다른 세계 묶음이 쓴 갈래를 뒤로 미는 순서 때문에 무게를 올려도 48% 근처가 끝이라 8 로 두었다(40 ~ 55% 안). 짜는 차례별로 1 · 2 · 3번째 세계 62% · 8% · 56% — 둘째 세계는 첫 세계가 쓴 여러 색 묶음이 뒤로 밀려 적다
+- prompt.html — prompt-spec · prompt-city ?v=multicolor
+- tests/prompt-city.cjs — (a) 세계 × 열여섯 묶음: multi line 이 붙고 옛 묶음 · 무늬는 colorLine 그대로 (b) shade 글이 지시문에 안 실림(머리색 피하기 해당 없음) (c) colorFixed 옷엔 여러 색 줄 없음
+- tests/casual-expand.cjs — multi 묶음 = 무늬 + 새 넷 · 무게는 multi 만 · 새 넷 line · shades(hues 는 hue 표 안, hue = hues 첫 갈래). 구체 색 여섯 단언은 multi 아닌 묶음에 shade 가 있는 공방만
+- tests/casual-events.cjs — 옛 조립기와 견줄 때 새 묶음 넷도 색을 빼고 견준다(옛 조립기에 없다)
+
 ## 2026-12-07 · claude · 2안 주색 자리 · 머리 덮는 실루엣 고침
 
 - tools/city-design.py — 2안 주색은 1안 덧색 자리 색(끝 「with …」 · 「X accents」 — pal_parse accent_only)이 못 되고, PAL_LEAD_BAN(palette why 가 바탕에 두지 말라 한 갈래 — 서울 판타지 빨강 · 로마 콜로세움 판타지 빨강)도 못 된다(고르는 쪽 pal_plan · 검사 pal_errors · 열쇠가 palette 글과 안 맞으면 오류). 「with a touch of / a little / a glint of」 앞말이 색 이름에 남던 것 고침. palette --fix(검사에 걸린 사람만 다시)
