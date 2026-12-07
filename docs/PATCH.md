@@ -8,6 +8,12 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-07 · claude · 기질 덧손 되풀이 없음(공용 lib/temper.js 맞춤)
+
+- 왜 — pkm e0acc75: 둘째 기질의 덧손(accent) 행이 한 줄뿐이라 한 묶음에 같은 덧손이 두 번 붙었다(300 묶음 중 35). 「한 묶음 안 같은 행 되풀이 없음」 규칙 위반
+- lib/temper.js — pkm 사본 그대로(이미 쓴 덧손이면 안 붙임, R() 차례 그대로). 네 공방(pkm · sam · element · city) 사본이 다시 같다. prompt.html ?v=accentonce1
+- 기록 · 계획 지시문은 그대로(고르는 쪽만). tests/casual-events.cjs 통과
+
 ## 2026-12-07 · claude · 일상컷 여러 색 2판 — multi · single 반반 · 새 넷은 shade
 - tools/casual-plan.cjs — 공통 명세 2판 5-1: weight 가중(세계별 62 · 8 · 56% 쏠림)을 빼고 한 묶음(이미 있는 컷 + 이번 칸) 안 multi · single 반반(적은 쪽 먼저, 같으면 난수) — 그 쪽 안에서 기존 「쓴 묶음 뒤로」, 그 쪽이 비면 다른 쪽. 5-2: shadeize(삼국 꼴) — shades 를 가진 묶음(새 넷)만 shade 를 적는다(그 세계 금지 낱말 든 shade 빼고 — block_mustard 의 rust 는 스팀펑크 → 묶음 안 같은 shade 금지 → 머리색 갈래 hues 로 피함 → 묶음 안 쓴 hue 뒤로 → 쓴 수 적은 것, sceneUsage 에 shade). check 에 「shade 는 그 묶음 것 · 그 세계 금지 낱말 없음」. dry 측정(200 묶음 · 파일 안 씀): 색 붙은 컷 1436 가운데 multi 721 = 50.2%, 짜는 차례별 50 · 50 · 51%, shade 26가지 모두 나옴 · 걸림 0
 - lib/prompt-city.js — 새 넷은 {color} = shade en(계획의 sc.shade, 없으면 hash 카드|세계|번호 — 머리 갈래 · 그 세계 금지 낱말 피함) — 「in two clearly contrasting colours, two clearly contrasting colours …」 같은 말 겹침이 없어졌다. 무늬 · 기존 묶음은 shade 없이 묶음 en 그대로. SCENE_V2 에 shade, casualRecord · PromptCity 가 번호 n 을 넘긴다. hueOf · hairHue · shadeOf … 내보냄. 계획 파일 313 · 기록으로 다시 지은 지시문 5820장 앞 · 뒤 글자 그대로
