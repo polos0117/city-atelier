@@ -25,7 +25,8 @@ description: 도시 공방 세계컷 설계를 넓힐 때 쓴다 — 새 설계 
 ## 2. 이 공방 표 · 한국어 이름 · 고르는 도구 · 검사기
 | 무엇 | 파일 · 자리 |
 |---|---|
-| 실루엣 | `lib/prompt-spec.js` `FANTASY_ / STEAMPUNK_ / CYBERPUNK_SILHOUETTES`(지금 세계마다 27) |
+| 실루엣 | `lib/prompt-spec.js` `FANTASY_ / STEAMPUNK_ / CYBERPUNK_SILHOUETTES`(지금 세계마다 38 — 2026-12-07 열하나 더함). 새 실루엣을 2안에 고르게 나누기는 `python -I -X utf8 tools/city-design.py sils [--dry]`(그림 없는 2안 · 고른 그림이 2안 아닌 사람만, 1안은 `SIL_1AN` 손으로 고른 것만) |
+| 2안 색 구성 | `lib/prompt-spec.js` `PALETTE_ALT`(명도 넷 · 금속 열넷 · near · none), 설계표 `worlds.<세계>.palette_alt`, 조립 `lib/prompt-city.js` `paletteText` 하나. 짓기 `python -I -X utf8 tools/city-design.py palette [--redo]`(고른 그림이 2안인 사람 빼고), 검사 `pal_errors` — 덧색은 2안 주색 · 둘째 색 · 금속 · 1안 덧색(끝 with 마디)과 다른 색 갈래(`PAL_HUES`) |
 | 의상 디테일 | `lib/prompt-spec.js` `OUTFIT_PARTS`(부위 8) · `OUTFIT_DETAILS`(세계마다 48 — `not_with` 실루엣 · `skin` 은 노출 bold 만) |
 | 머리 갈래(GPT 주문) | `lib/prompt-spec.js` `WORLD_FREE.hairFamilies` — 새 헤어스타일을 갈래 `keys` 에 |
 | 지시문 줄 · GPT 칸 글 | `lib/prompt-spec.js` `WORLD_SHORT` · `WORLD_FREE.fill` · 칸 꼴, 조립은 `lib/prompt-city.js`(`variantBody` · `hairPhrase` · `detailsOf`) |

@@ -654,6 +654,9 @@ def check(doc):
     ye, yw = yellow_errors(doc)   # 눈 색 노란 계열 몫(2026-12-02)
     errs += ye
     warns += yw
+    pe, pw = pal_errors(doc)   # 2안 색 구성(2026-12-07)
+    errs += pe
+    warns += pw
     miss = sorted(length_free() - set(LENGTH_FIT))
     if miss:
         warns.append("길이 낱말이 없는 헤어스타일 %s 가 LENGTH_FIT 에 없다 — 길이를 안 붙인다(맞는 길이를 적어 둔다)" % " · ".join(miss))
@@ -808,7 +811,7 @@ def vocab():
     js = ("const vm=require('vm'),fs=require('fs'),path=require('path');const R=process.argv[1];const c={window:{}};vm.createContext(c);"
           "for(const f of ['lib/prompt-spec.js','lib/look-spec.js'])vm.runInContext(fs.readFileSync(path.join(R,f),'utf8'),c);"
           "const T=c.window.AtelierSpec,FD={};for(const k of ['impression','skin_tone','eye_size','eye_tilt','mark','cheeks','eye_spacing','eye_detail','bangs','parting','hair_length'])FD[k]=T.FACE_DESIGN[k];"
-          "process.stdout.write(JSON.stringify({en:T.VOCAB_EN,fd:FD,fam:T.WORLD_FREE.hairFamilies.map(f=>({key:f.key,keys:f.keys})),det:T.OUTFIT_DETAILS,parts:T.OUTFIT_PARTS.map(p=>p.key)}))")
+          "process.stdout.write(JSON.stringify({en:T.VOCAB_EN,fd:FD,fam:T.WORLD_FREE.hairFamilies.map(f=>({key:f.key,keys:f.keys})),det:T.OUTFIT_DETAILS,parts:T.OUTFIT_PARTS.map(p=>p.key),pal:T.PALETTE_ALT}))")
     if not _VOCAB:   # 한 번만 읽는다(check 가 가르마 · 길이에 여러 번 부른다)
         _VOCAB.append(json.loads(subprocess.run(["node", "-e", js, ROOT], capture_output=True, text=True, encoding="utf-8", check=True).stdout))
     return _VOCAB[0]
@@ -1120,7 +1123,8 @@ def over_cap(doc, who, variant=2):
           "c.window.AtelierTemper=require(path.join(R,'lib','temper.js'));"   # 기질(2026-12-03) — 세계컷 기본 자세가 반응 줄이라 낱말을 생성기 그대로 센다
           "const P=c.window.AtelierPrompt,D=JSON.parse(fs.readFileSync(F,'utf8')),S=JSON.parse(fs.readFileSync(path.join(R,'data/style.json'),'utf8'));"
           "const L=Object.keys(S.styles).filter(k=>!S.styles[k].retired);"
-          "process.stdout.write(JSON.stringify(JSON.parse(Wh).filter(([k,w])=>L.some(st=>P.build(D,S,k,w,{style:st,variant:+V}).split(/\\s+/).length>=+CAP))))")
+          "const n=x=>x.split(/\\s+/).length;"   # 기질 짧은 자세(_tform 1)도 상한 안 — 넘으면 build 가 기질 전 글로 물러나 기질 세계컷 자세 줄이 빠진다(tests/prompt-sections.cjs)
+          "process.stdout.write(JSON.stringify(JSON.parse(Wh).filter(([k,w])=>L.some(st=>n(P.build(D,S,k,w,{style:st,variant:+V}))>=+CAP||n(P.build(D,S,k,w,{style:st,variant:+V,_tform:1}))>=+CAP))))")
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as fo:
         json.dump(doc, fo, ensure_ascii=False)
         tmp = fo.name
@@ -1134,7 +1138,7 @@ def over_cap(doc, who, variant=2):
 def strip_alt(body):
     """2안을 통째로 뺀다(look.alt · sil_alt · card_ko.look_alt · outfit_detail_alt) — look.pick 은 건드리지 않는다"""
     body["look"].pop("alt", None)
-    for f in ("sil_alt", "outfit_detail_alt"):
+    for f in ("sil_alt", "outfit_detail_alt", "palette_alt"):
         body.pop(f, None)
     (body.get("card_ko") or {}).pop("look_alt", None)
 
@@ -1207,6 +1211,8 @@ def alt_make(only_key=None, only_world=None, redo=False):
         salts[(key, w)] = (find(key, w, body, ppl, salt + 1, cap=True), body, ppl)
         print("  낱말 상한 — %s %s 씨앗 %d → %d" % (key, w, salt, salts[(key, w)][0]))
     made = ["%s %s(씨앗 %d)" % (k, w, v[0]) for (k, w), v in salts.items()]
+    if salts:   # 새 2안에 색 구성도(2026-12-07 — tools/city-design.py palette 와 같은 고르기)
+        palette_make(only=set(salts), doc=doc, write=False)
     errs = check(doc)[0]
     assert not errs, "2안을 넣은 뒤 검사기가 걸린다:\n" + "\n".join(errs)
     with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
@@ -1752,6 +1758,432 @@ def ages_make(rebalance=False):
 check_fn = check
 
 
+# ── 실루엣 나누기(2026-12-07) ───────────────────────────────────────────────────────
+# 사용자 「실루엣을 많이 늘려줘」 — 세계마다 실루엣 스물일곱 → 서른여덟(lib/prompt-spec.js *_SILHOUETTES). 새 실루엣이 설계에 실제로 나오게 나눈다.
+# 2안: 새 판에 그림 없는 사람(drawn_set() 밖)이고 고른 안이 2가 아닌 사람의 sil_alt 를 — 세계마다 실루엣 수(1안 · 2안 합)가 고르게 될 때까지(가장 많은 것과 가장 적은 것 차이 1 이하)
+#   가장 많이 쓰인 실루엣의 자리를 가장 적게 쓰인 실루엣으로 옮긴다(1안 실루엣과 같지 않게 · 같은 도시 무리 같은 세계에서 이미 쓴 것은 뒤로, 같으면 해시).
+#   2안 의상 디테일이 새 실루엣과 부딪치면(not_with) 그 2안 디테일만 다시 고른다(1안 디테일과 안 겹치게). 2안 why 의 「sil a→b」 · 「의상 디테일 …」 도 새 값으로.
+# 1안: 그림이 하나도 없는 사람만 손으로 고른 것(SIL_1AN) — 1안 motif 글이 옷 꼴을 말해서(가죽 비행 재킷 · 연미복 …) 해시로 바꾸면 motif 와 어긋난다. 새 실루엣이 motif 에 맞는 사람만.
+SIL_DATE = "2026-12-07"
+SIL_QUOTE = "사용자 「실루엣을 많이 늘려줘」"
+SIL_1AN = {   # (카드, 세계): (새 실루엣, 까닭) — 그림이 하나도 없는 사람만
+    ("london-buckingham", "fantasy"): ("pannier_gown", "왕궁의 크림 · 금빛 궁정 드레스라 양옆으로 넓게 뻗는 파니에 궁정 드레스가 motif(몸판 · 긴 끌림 자락의 궁정 드레스)와 맞는다"),
+}
+
+
+def _sil_why(why, old, new, dts_old, dts_new):
+    why = re.sub(r"sil ([a-z_]+)→" + re.escape(old) + r"\b", lambda m: "sil %s→%s" % (m.group(1), new), why)
+    if dts_old != dts_new:
+        why = why.replace("의상 디테일 " + " · ".join(dts_old), "의상 디테일 " + " · ".join(dts_new))
+    return why + " · 실루엣 새 표로 옮김(%s — %s): %s → %s%s" % (SIL_DATE, SIL_QUOTE, old, new, (", 의상 디테일 %s → %s" % (" · ".join(dts_old), " · ".join(dts_new))) if dts_old != dts_new else "")
+
+
+def sil_spread(dry=False):
+    doc = load()
+    assert not check(doc)[0], "검사기가 먼저 통과해야 한다"
+    drawn_any, drawn_new = drawn_set(any_edition=True), drawn_set()
+    markers = ((doc.get("vocab") or {}).get("markers")) or {}
+    rows = {w: detail_rows(w) for w in WORLDS}
+    moved1, moved2, kept = [], [], []
+    detail_use_init(doc)
+    # 1안 — 손으로 고른 것만
+    for key, w, body, _ in people_of(doc):
+        if (key, w) not in SIL_1AN:
+            continue
+        new, why = SIL_1AN[(key, w)]
+        if (key, w) in drawn_any or body.get("sil") == new:
+            kept.append("%s %s 1안(그림 있음 · 이미 같음)" % (key, w))
+            continue
+        old, dts = body["sil"], list(body.get("outfit_detail") or [])
+        body["sil"] = new
+        if body.get("sil_alt") == new:
+            raise SystemExit("%s %s — 2안 실루엣이 이미 %s" % (key, w, new))
+        if dts and any(new in (rows[w][k].get("not_with") or []) for k in dts):
+            nd = pick_details(w, new, set(body.get("outfit_detail_alt") or []), (markers.get(w) or {}).get("banned_en") or [], "%s|%s|sil1" % (key, w))
+            assert nd, (key, w)
+            detail_count(w, dts, -1)
+            detail_count(w, nd)
+            body["outfit_detail"] = nd
+        body["look"]["why"] = body["look"]["why"] + " · 실루엣 새 표로 옮김(%s — %s): %s → %s(%s)" % (SIL_DATE, SIL_QUOTE, old, new, why)
+        moved1.append((key, w, old, new))
+    # 2안 — 고르게
+    for w in WORLDS:
+        ban = (markers.get(w) or {}).get("banned_en") or []
+        count = {k: 0 for k in SIL_KEYS[w]}
+        group = {}
+        for key, ww, body, _ in people_of(doc):
+            if ww != w:
+                continue
+            for f in ("sil", "sil_alt"):
+                if body.get(f):
+                    count[body[f]] += 1
+                    group.setdefault(key.split("-")[0], []).append(body[f])
+        movable = [(key, body) for key, ww, body, _ in people_of(doc) if ww == w and body.get("sil_alt") and (key, w) not in drawn_new and pick_of(body, w) != 2]
+        done = set()
+        while True:
+            lo = min(count.values())
+            hi = max([count[b["sil_alt"]] for k, b in movable if k not in done] or [lo])
+            if hi - lo <= 1:
+                break
+            best = None
+            for k, b in movable:
+                if k in done or count[b["sil_alt"]] != hi:
+                    continue
+                for t in [x for x in SIL_KEYS[w] if count[x] == lo]:
+                    if t == b.get("sil"):
+                        continue
+                    dts = list(b.get("outfit_detail_alt") or [])
+                    clash = any(t in (rows[w][d].get("not_with") or []) for d in dts)
+                    nd = pick_details(w, t, set(b.get("outfit_detail") or []), ban, "%s|%s|sil2" % (k, w)) if clash else dts
+                    if not nd:
+                        continue
+                    rank = (t in group.get(k.split("-")[0], []), clash, hkey("%s|%s|spread|%s" % (k, w, t)))
+                    if best is None or rank < best[0]:
+                        best = (rank, k, b, t, nd)
+            if best is None:
+                print("  %s — 더 옮길 자리가 없다(차이 %d)" % (w, hi - lo))
+                break
+            _, k, b, t, nd = best
+            old, dts = b["sil_alt"], list(b.get("outfit_detail_alt") or [])
+            b["sil_alt"] = t
+            if nd != dts:
+                detail_count(w, dts, -1)
+                detail_count(w, nd)
+                b["outfit_detail_alt"] = nd
+            b["look"]["alt"]["why"] = _sil_why(b["look"]["alt"]["why"], old, t, dts, nd)
+            count[old] -= 1
+            count[t] += 1
+            group.setdefault(k.split("-")[0], []).append(t)
+            done.add(k)
+            moved2.append((k, w, old, t))
+    # 낱말 상한 — 넘는 사람은 되돌린다
+    over1 = over_cap(doc, [(k, w) for k, w, _, _ in moved1], variant=1)
+    over2 = over_cap(doc, [(k, w) for k, w, _, _ in moved2])
+    if over1 or over2:
+        raise SystemExit("낱말 상한을 넘는다 — 1안 %s · 2안 %s" % (over1, over2))
+    errs = check(doc)[0]
+    assert not errs, "실루엣을 옮긴 뒤 검사기가 걸린다:\n" + "\n".join(errs[:20])
+    if not dry:
+        with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    for w in WORLDS:
+        c = {}
+        for key, ww, body, _ in people_of(doc):
+            if ww == w:
+                for f in ("sil", "sil_alt"):
+                    if body.get(f):
+                        c[body[f]] = c.get(body[f], 0) + 1
+        new = SIL_KEYS[w][27:]
+        print("%s — 1안 %d · 2안 %d 옮김 · 실루엣 수 %d~%d · 새 실루엣 %s" % (w, sum(1 for x in moved1 if x[1] == w), sum(1 for x in moved2 if x[1] == w), min(c.get(k, 0) for k in SIL_KEYS[w]), max(c.values()), " ".join("%s %d" % (k, c.get(k, 0)) for k in new)))
+    print("실루엣 나누기%s — 1안 %d · 2안 %d%s" % (" (대조만)" if dry else "", len(moved1), len(moved2), (" · 둠: " + ", ".join(kept)) if kept else ""))
+    return moved1, moved2
+
+# ── 2안 색 구성(2026-12-07) ─────────────────────────────────────────────────────────
+# 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」(삼국 공방 PALETTE — 계열 · shade · 금속 · 덧색, 「2안 팔레트는 세 칸 모두 1안과 달라야 한다」 를 도시 꼴로).
+# 1안은 그대로(그 사람의 palette 글 + 「— one of these as her accent colour」). 2안 = 같은 palette(pal_src — 세계 palette > 랜드마크는 부모 세계 palette > 도시 palette, lib/prompt-city.js row 와 같다)의 색을 다시 짠 것:
+#   lead(주색 — 금속 아닌 그 palette 색, 1안 첫 색과 다름) · rest(남은 색, palette 차례 그대로) · metal(PALETTE_ALT.metals 열쇠 — 1안 palette 의 첫 금속 갈래의 near, 금속이 없으면 그 세계 none(기본 금속 implied 빼고)) ·
+#   accent(덧색 — 그 palette 의 다른 색 하나, 주색 · 바꾼 금속이 아님) · value(명도 — 주색이 어두운 색이면 밝은 톤 X, 밝은 색이면 짙은 톤 X) · keep(「only …」 자리 말 · 「;」 뒤 말 — 1안 글 그대로).
+# 같은 palette 를 쓰는 사람(그 세계 · 같은 글)끼리 (lead, value, metal, accent) 짝은 겹치지 않고, 주색 · 명도 · 금속은 적게 쓰인 것부터(같으면 카드 · 세계 해시).
+# 고른 그림이 2안인 사람(look.pick = 2)은 건드리지 않는다(그 그림과 설계가 맞아야). 그 밖의 2안은 다 받는다(1안 지시문은 글자 그대로).
+PAL_DATE = "2026-12-07"
+PAL_QUOTE = "사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
+PAL_METAL = re.compile(r"(?:^|[\s-])(gold(?: leaf)?|gilt|silver|brass|bronze|copper|chrome|steel|platinum|pewter)$", re.I)
+PAL_NOT_METAL = re.compile(r"stone|sand|travertine|dawn|orange|marble|grey|sun-gold", re.I)   # 금빛 돌 · 새벽빛 · 은회색처럼 금속 낱말로 끝나도 색인 것
+PAL_DARK = re.compile(r"\b(?:deep|dark|night|black|midnight|indigo|navy|prussian|ink|evergreen|mahogany|wine|dusk|basalt)\b|night-|blue-black", re.I)
+PAL_LIGHT = re.compile(r"\b(?:white|cream|ivory|pearl|snow|pale|light|marble|limestone|travertine|blossom|pastel|silver)\b", re.I)
+
+
+def pal_metal(item):
+    """palette 낱말 하나 → 금속 갈래(gold · silver · brass · bronze · copper · chrome) 또는 None(색)"""
+    t = (item or "").strip()
+    if PAL_NOT_METAL.search(t):
+        return None
+    m = PAL_METAL.search(t)
+    if not m:
+        return None
+    n = m.group(1).lower()
+    return {"gold leaf": "gold", "gilt": "gold", "platinum": "silver", "pewter": "silver", "steel": "chrome"}.get(n, n)
+
+
+def _pal_items(s):
+    out = []
+    for p in re.split(r",\s*(?:and\s+)?|\s+and\s+|\s+(?:on|against|under)\s+", s or ""):
+        p = re.sub(r"^(?:a|the)\s+", "", p.strip())
+        if p:
+            out.append(p)
+    return out
+
+
+def pal_parse(text):
+    """palette 글 → { items(차례대로 — 첫 덩이 + with 뒤 덧색), first(1안 첫 색), keep(자리 말 — 그대로 싣는다) }"""
+    t = (text or "").strip().rstrip(".")
+    keep, tail = "", ""
+    i = t.find(";")
+    if i >= 0:
+        t, tail = t[:i], t[i + 1:].strip()
+    m = re.search(r",?\s+with\s+", t)
+    main, minor = (t[:m.start()], t[m.end():]) if m else (t, "")
+    if minor and re.search(r"\bonly\b| of the |shifting", minor):
+        keep, minor = "with " + minor, ""
+    if tail:
+        keep = (keep + "; " + tail) if keep else tail
+    mi = _pal_items(main)
+    mn = [re.sub(r"^(?:a touch of|a little|a glint of|a gleam of|fine|soft)\s+", "", x).replace(" accents", "").strip() for x in _pal_items(minor)]
+    return {"items": mi + [x for x in mn if x], "first": mi[0] if mi else "", "keep": keep}
+
+
+def pal_src(doc, key, w):
+    """그 사람의 palette 글 — 세계 palette > (랜드마크) 부모 도시 세계 palette > 도시 palette"""
+    ck, _, lk = key.partition("-")
+    c = next((x for x in doc["cities"] if x["key"] == ck), None)
+    if c is None:
+        return ""   # 망가진 표 — 다른 검사가 건다
+    if lk:
+        lw = ((next((x for x in c.get("landmarks") or [] if x["key"] == lk), None) or {}).get("worlds") or {}).get(w) or {}
+        if (lw.get("palette") or {}).get("en"):
+            return lw["palette"]["en"]
+    cw = (c.get("worlds") or {}).get(w) or {}
+    return ((cw.get("palette") or {}).get("en")) or (c.get("palette") or {}).get("en") or ""
+
+
+def pal_plan(text, w):
+    """palette 글 → 고를 거리 { items, keep, first, metal_item(바꿀 금속 낱말 또는 None), leads, metals, values(주색마다) }"""
+    PA = vocab()["pal"]
+    p = pal_parse(text)
+    metal_item = next((x for x in p["items"] if pal_metal(x)), None)
+    fam = pal_metal(metal_item) if metal_item else None
+    metals = [k for k in (PA["near"][fam] if fam else [m for m in PA["none"].get(w, []) if m != PA["implied"].get(w)])]
+    leads = [x for x in p["items"] if not pal_metal(x) and x != p["first"]]
+    text_l = (text or "").lower()
+
+    def values(lead):
+        out = [v["key"] for v in PA["values"]]
+        if PAL_DARK.search(lead):
+            out = [v for v in out if v != "light"]
+        elif PAL_LIGHT.search(lead):
+            out = [v for v in out if v != "deep"]
+        if "midtones" in text_l:
+            out = [v for v in out if v not in ("light", "deep")]
+        if "saturated" in text_l:
+            out = [v for v in out if v != "muted"]
+        return out
+    return dict(p, metal_item=metal_item, fam=fam, metals=metals, leads=leads, values=values)
+
+
+def pal_rest(plan, lead, accent):
+    return [x for x in plan["items"] if x not in (lead, accent, plan["metal_item"])]
+
+
+# 색 갈래(2026-12-07 신수 공방 사용자 「응 그렇게 고쳐줘」 — 공방 공통): 2안 덧색(accent)이 2안 주색 · 둘째 색(rest) · 금속과 같은 갈래면 한 덩어리로 묻힌다
+# (진홍 옷에 짙은 빨강 덧색, 흰 셔츠에 진주 흰 덧색, 금 장식에 노랑 덧색, 갈색 가죽에 황갈 바늘땀). 금 · 놋쇠 = 노랑, 로즈골드 = 분홍, 구리 = 주황, 청동 = 갈색, 은 · 크롬 무리는 갈래 없음.
+# 갈래를 못 읽는 덧색(clear crystal light 같은 것)은 덧색으로 쓰지 않고, tan · beige · ochre 무리는 갈색으로 읽는다.
+# 1안 덧색 = palette 끝 「with …」 마디(「black accents」 · 「vermilion only on the gates」 — 「;」 뒤 말은 빼고) — 2안 덧색은 그 갈래도 피한다.
+PAL_HUES = {k: re.compile(r"\b(?:" + v + r")\b", re.I) for k, v in {
+    "white": r"white|ivory|cream|pearl|snow|snowcap|alabaster",
+    "black": r"black|ink|onyx|obsidian|jet|charcoal",
+    "grey": r"grey|gray|slate|ash|smoke",
+    "red": r"red|vermilion|crimson|scarlet|ruby|wine|burgundy|cinnabar|maroon|oxblood",
+    "orange": r"orange|amber|terracotta|rust|persimmon|coral|apricot|tangerine|marigold",
+    "yellow": r"yellow|saffron|honey|mustard|lemon|citrine|gold|golden|gilded|sulphur|ginkgo",
+    "brown": r"brown|tan|khaki|beige|tawny|umber|chestnut|sepia|camel|taupe|ochre|mocha|mahogany|tea|bronze",
+    "green": r"green|jade|emerald|sage|moss|leaf|olive|pine|forest|malachite|celadon|mint|matcha|verdigris|evergreen",
+    "teal": r"teal|aqua|aquamarine|turquoise|cyan|seafoam",
+    "blue": r"blue|azure|sapphire|lapis|navy|cobalt|indigo|cerulean|ultramarine|midnight",
+    "purple": r"violet|lilac|lavender|plum|purple|amethyst|orchid|mauve|thistle",
+    "pink": r"pink|rose|magenta|blush|fuchsia|peony",
+}.items()}
+PAL_HUES_STUFF = {k: re.compile(r"\b(?:" + v + r")\b", re.I) for k, v in {   # 돌 · 흙 낱말 — 색 낱말이 없을 때만(「red marble」 은 빨강, 「warm pale marble」 은 흰)
+    "white": r"marble|limestone|travertine|foam", "brown": r"sand|sandstone|earth", "red": r"brick",
+}.items()}
+PAL_METAL_HUE = {"gold": "yellow", "antique_gold": "yellow", "pale_gold": "yellow", "brass": "yellow", "rose_gold": "pink", "copper": "orange", "bronze": "brown"}   # 1안 금속 갈래 · 2안 금속 열쇠 → 색 갈래(나머지 없음)
+PAL_HUE_KO = {"white": "흰", "black": "검정", "grey": "회색", "red": "빨강", "orange": "주황", "yellow": "노랑", "brown": "갈색", "green": "초록", "teal": "청록", "blue": "파랑", "purple": "보라", "pink": "분홍"}
+
+
+def pal_hues(item):
+    """palette 낱말(또는 마디) 하나 → 색 갈래 모음. 금속 낱말은 그 금속 갈래로(은 · 크롬은 없음)"""
+    t = (item or "").strip()
+    fam = pal_metal(t)
+    if fam:
+        m = PAL_METAL.search(t)
+        return ({PAL_METAL_HUE[fam]} if fam in PAL_METAL_HUE else set()) | pal_hues(t[:m.start()])
+    t = re.sub(r"rose-window", "", t, flags=re.I)   # 장미창(성당 창) — 분홍 아님
+    return {k for k, r in PAL_HUES.items() if r.search(t)} or {k for k, r in PAL_HUES_STUFF.items() if r.search(t)}
+
+
+def pal_accent_one(text):
+    """1안 덧색 마디 — palette 끝 「with …」(「;」 뒤 말은 뺀다). 없으면 ''"""
+    t = (text or "").strip().rstrip(".").split(";")[0]
+    m = re.search(r",?\s+with\s+", t)
+    return t[m.end():] if m else ""
+
+
+def pal_hue_errs(plan, lead, metal, accent, text):
+    """2안 덧색 갈래 규칙 — 어긋난 까닭 목록(빈 목록이면 통과)"""
+    ga = pal_hues(accent)
+    if not ga:
+        return ["덧색 %r 의 색 갈래를 못 읽는다(덧색으로 안 쓴다)" % accent]
+    out = []
+    near = pal_hues(lead) | {PAL_METAL_HUE[metal]} if metal in PAL_METAL_HUE else pal_hues(lead)
+    for x in pal_rest(plan, lead, accent):
+        near |= pal_hues(x)
+    same = ga & near
+    if same:
+        out.append("덧색 %r 가 2안 주색 · 둘째 색 · 금속과 같은 갈래(%s)" % (accent, " · ".join(PAL_HUE_KO[h] for h in sorted(same))))
+    one = ga & pal_hues(pal_accent_one(text))
+    if one:
+        out.append("덧색 %r 가 1안 덧색(with %s)과 같은 갈래(%s)" % (accent, pal_accent_one(text), " · ".join(PAL_HUE_KO[h] for h in sorted(one))))
+    return out
+
+
+def pal_errors(doc):
+    """2안 색 구성 검사 — 꼴 · 그 palette 와 맞음 · 1안과 다름 · 같은 palette 안 짝 겹침. 2안이 있는데 palette_alt 가 없으면(고른 그림이 2안인 사람 말고) 알림"""
+    errs, warns, PA = [], [], vocab()["pal"]
+    mkeys, vkeys = {m["key"] for m in PA["metals"]}, {v["key"] for v in PA["values"]}
+    groups = {}
+    for key, w, body, _ in people_of(doc):
+        wh, pa = "%s %s" % (key, w), body.get("palette_alt")
+        has_alt = isinstance((body.get("look") or {}).get("alt"), dict)
+        if pa is None:
+            if has_alt and pick_of(body, w) != 2 and pal_pick(doc, key, w, body, {}, {})[2]:   # 덧색 갈래 규칙에 맞는 짝이 아예 없으면 1안 색 줄 그대로(알림 없음)
+                warns.append(wh + " 2안 색 구성(palette_alt)이 없다 — python -I -X utf8 tools/city-design.py palette")
+            continue
+        if not has_alt:
+            errs.append(wh + " palette_alt 는 2안(look.alt)이 있을 때만")
+            continue
+        if not isinstance(pa, dict):
+            errs.append(wh + " palette_alt 는 { lead, rest, metal, accent, value, keep, why }")
+            continue
+        src = pal_src(doc, key, w)
+        if not src:
+            continue
+        plan = pal_plan(src, w)
+        lead, acc = pa.get("lead"), pa.get("accent")
+        if lead not in plan["leads"]:
+            errs.append("%s 2안 주색 %r 가 그 palette(%s)의 금속 아닌 색이 아니거나 1안 첫 색(%s)과 같다" % (wh, lead, src, plan["first"]))
+        if acc not in plan["items"] or acc in (lead, plan["metal_item"]):
+            errs.append("%s 2안 덧색 %r 가 그 palette 의 다른 색이 아니다(주색 · 바꾼 금속은 안 된다)" % (wh, acc))
+        if pa.get("metal") not in mkeys or pa.get("metal") not in plan["metals"]:
+            errs.append("%s 2안 금속 %r 는 1안 palette 금속(%s)의 가까운 다른 금속(%s) 가운데 하나" % (wh, pa.get("metal"), plan["metal_item"] or "없음 — 그 세계", " · ".join(plan["metals"])))
+        if pa.get("value") not in vkeys or (lead in plan["leads"] and pa.get("value") not in plan["values"](lead)):
+            errs.append("%s 2안 명도 %r 가 표에 없거나 주색과 어긋난다" % (wh, pa.get("value")))
+        if pa.get("rest") != pal_rest(plan, lead, acc) or (pa.get("keep") or "") != plan["keep"]:
+            errs.append("%s palette_alt 의 rest · keep 가 지금 palette 글과 안 맞는다 — palette 를 고쳤으면 python -I -X utf8 tools/city-design.py palette --redo" % wh)
+        if not (pa.get("why") or "").strip():
+            errs.append(wh + " palette_alt.why 가 비었다")
+        if acc in plan["items"] and lead in plan["leads"]:
+            errs += ["%s 2안 %s — 덧색은 2안 안에서 다른 갈래로(palette --redo)" % (wh, e) for e in pal_hue_errs(plan, lead, pa.get("metal"), acc, src)]
+        tup = (lead, pa.get("value"), pa.get("metal"), acc)
+        groups.setdefault((w, src), {}).setdefault(tup, []).append(wh)
+    for (w, src), tups in groups.items():
+        for tup, who in tups.items():
+            if len(who) > 1:
+                errs.append("같은 palette(%s) 2안 색 구성 짝 %s 가 겹친다 — %s" % (src, " · ".join(tup), ", ".join(who)))
+    return errs, warns
+
+
+def pal_pick(doc, key, w, body, use, taken, salt=0, skip=()):
+    """한 사람의 2안 색 구성 후보(차례대로) — 적게 쓰인 주색 · 명도 · 금속 · 덧색 먼저, 같으면 해시. skip 은 앞에서 버린 짝"""
+    src = pal_src(doc, key, w)
+    plan = pal_plan(src, w)
+    g = (w, src)
+    cands = []
+    for lead in plan["leads"]:
+        for val in plan["values"](lead):
+            for mt in plan["metals"]:
+                for acc in plan["items"]:
+                    if acc in (lead, plan["metal_item"]) or pal_hue_errs(plan, lead, mt, acc, src):
+                        continue
+                    tup = (lead, val, mt, acc)
+                    if tup in taken.get(g, set()) or tup in skip:
+                        continue
+                    u = lambda f, v: use.get((g, f, v), 0)
+                    cands.append(((u("lead", lead), u("value", val), u("metal", mt), u("accent", acc), hkey("%s|%s|pal%d|%s" % (key, w, salt, "|".join(tup)))), tup))
+    cands.sort()
+    return plan, src, [t for _, t in cands]
+
+
+def pal_count(use, g, tup, d=1):
+    for f, v in zip(("lead", "value", "metal", "accent"), tup):
+        use[(g, f, v)] = use.get((g, f, v), 0) + d
+
+
+def palette_make(redo=False, only=None, doc=None, write=True):
+    """2안 색 구성 짓기 — 2안이 있고 고른 그림이 2안이 아닌 사람 가운데 palette_alt 가 없는 사람(redo 면 모두 다시). only = {(카드, 세계)} 면 그 사람만"""
+    doc = doc or load()
+    PA = vocab()["pal"]
+    vko = {v["key"]: v["ko"] for v in PA["values"]}
+    mko = {m["key"]: m["ko"] for m in PA["metals"]}
+    todo, skipped = [], []
+    for key, w, body, _ in people_of(doc):
+        if not isinstance((body.get("look") or {}).get("alt"), dict) or (only is not None and (key, w) not in only):
+            continue
+        if pick_of(body, w) == 2:
+            skipped.append("%s %s" % (key, w))
+            continue
+        if redo or not isinstance(body.get("palette_alt"), dict):
+            body.pop("palette_alt", None)
+            todo.append((key, w, body))
+    use, taken = {}, {}
+    for key, w, body, _ in people_of(doc):
+        pa = body.get("palette_alt")
+        if isinstance(pa, dict):
+            g = (w, pal_src(doc, key, w))
+            tup = (pa.get("lead"), pa.get("value"), pa.get("metal"), pa.get("accent"))
+            taken.setdefault(g, set()).add(tup)
+            pal_count(use, g, tup)
+    todo.sort(key=lambda x: hkey("%s|%s|palorder" % (x[0], x[1])))
+    made, cands, none = {}, {}, []
+
+    def put(key, w, body, tup, plan, src):
+        lead, val, mt, acc = tup
+        body["palette_alt"] = {"lead": lead, "rest": pal_rest(plan, lead, acc), "metal": mt, "accent": acc, "value": val, "keep": plan["keep"],
+                               "why": "우리 2안 색 구성(%s, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「%s」 주색(첫 색) → 2안 주색 「%s」 · %s · 금속 %s → %s(%s) · 덧색 「%s」. %s" % (
+                                   PAL_DATE, plan["first"], lead, vko[val], plan["metal_item"] or "(없음)", PA["metals"][[m["key"] for m in PA["metals"]].index(mt)]["en"], mko[mt], acc, PAL_QUOTE)}
+        g = (w, src)
+        taken.setdefault(g, set()).add(tup)
+        pal_count(use, g, tup)
+
+    for key, w, body in todo:
+        plan, src, cs = pal_pick(doc, key, w, body, use, taken)
+        if not cs and not pal_pick(doc, key, w, body, {}, {})[2]:
+            none.append("%s %s" % (key, w))   # 덧색 갈래 규칙(주색 · 둘째 색 · 금속 · 1안 덧색과 다른 갈래)에 맞는 덧색이 그 palette 에 없다 — 2안도 1안 색 줄
+            continue
+        if not cs:
+            raise SystemExit("%s %s — 2안 색 구성 후보가 없다(palette: %s)" % (key, w, src))
+        put(key, w, body, cs[0], plan, src)
+        made[(key, w)] = body
+    # 낱말 상한 — 넘는 사람은 더 짧은 짝(낱말 수 적은 것부터)으로
+    over = over_cap(doc, list(made)) if made else []
+    for key, w in over:
+        body = made[(key, w)]
+        old = body.pop("palette_alt")
+        g = (w, pal_src(doc, key, w))
+        tup0 = (old["lead"], old["value"], old["metal"], old["accent"])
+        taken[g].discard(tup0)
+        pal_count(use, g, tup0, -1)
+        plan, src, cs = pal_pick(doc, key, w, body, use, taken, skip={tup0})
+        cs.sort(key=lambda t: len(" ".join([t[0], t[3]] + pal_rest(plan, t[0], t[3])).split()))
+        for tup in cs:
+            put(key, w, body, tup, plan, src)
+            if not over_cap(doc, [(key, w)]):
+                print("  낱말 상한 — %s %s 짧은 짝으로" % (key, w))
+                break
+            taken[g].discard(tup)
+            pal_count(use, g, tup, -1)
+            body.pop("palette_alt")
+        else:
+            raise SystemExit("%s %s — 낱말 상한 안의 2안 색 구성이 없다" % (key, w))
+    if write:
+        errs = check(doc)[0]
+        assert not errs, "2안 색 구성을 넣은 뒤 검사기가 걸린다:\n" + "\n".join(errs[:20])
+        with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+        print("2안 색 구성%s — %d명 · 고른 그림이 2안이라 건너뜀 %d명%s" % (" 다시 짓기" if redo else "", len(made), len(skipped), (": " + ", ".join(skipped)) if skipped else ""))
+        if none:
+            print("  덧색 갈래 규칙에 맞는 짝이 없어 1안 색 줄 그대로 %d명: %s" % (len(none), ", ".join(none)))
+    return made, skipped
+
+
 def load():
     with open(os.path.join(ROOT, "data", "city-design.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -1773,6 +2205,12 @@ def main(argv):
     if len(argv) >= 2 and argv[1] == "alt":
         pos = [a for a in argv[2:] if not a.startswith("--")]
         alt_make(pos[0] if pos else None, pos[1] if len(pos) > 1 else None, "--redo" in argv[2:])
+        return 0
+    if len(argv) >= 2 and argv[1] == "palette":
+        palette_make("--redo" in argv[2:])
+        return 0
+    if len(argv) >= 2 and argv[1] == "sils":
+        sil_spread("--dry" in argv[2:])
         return 0
     if len(argv) >= 2 and argv[1] == "detail":
         pos = [a for a in argv[2:] if not a.startswith("--")]

@@ -8,6 +8,16 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-07 · claude · 세계컷 실루엣 서른여덟 · 2안 색 구성
+
+- lib/prompt-spec.js — 실루엣 세계마다 27 → 38(판타지 mermaid_gown · peplos_goddess · musketeer · hennin_maiden · mail_hauberk · rider_habit · pilgrim_cloak · stag_crown · fan_cape · pannier_gown · spiral_ribbons, 스팀펑크 hobble_hat · gigot_sleeves · balloon_skirt · stilt_legs · veil_promenade · flapper_fringe · dandy_suit · aviatrix · parasol_rig · painter_smock · brass_train, 사이버펑크 puffer_cocoon · chrome_tail · halo_collar · wide_flare · pod_dress · jelly_veil · hover_skater · cable_rig · neon_poncho · light_cage · disc_tutu — 옷 덩어리 모양이 다른 것만), OUTFIT_DETAILS not_with 에 새 실루엣, 2안 색 표 PALETTE_ALT(명도 넷 · 금속 열넷 · near · none)
+- lib/prompt-city.js — 2안 색 줄을 paletteText 하나로(palette_alt 가 있으면 「mainly … ; <금속> trim and a touch of … — <명도>」, 1안 꼬리 없음), paletteAltText · paletteOf 내보냄. 1안 지시문은 글자 그대로(snapshot --drawn --variant 1 --expect-none 통과, 안 그린 1안은 런던 버킹엄 판타지만)
+- data/city-design.json — 새 실루엣 나누기: 1안 런던 버킹엄 판타지 crown_regalia → pannier_gown(motif 궁정 드레스와 맞음 · 그림 없음), 2안 131명(판타지 43 · 스팀펑크 44 · 사이버펑크 44 — 새 실루엣 각 4, 세계마다 실루엣 수 4~9), 세비야 · 시드니 더록스 스팀펑크 2안은 낱말 상한 때문에 맞바꿈. 2안 색 구성 palette_alt 253명(고른 그림이 2안인 38명 건너뜀, 덧색 갈래 규칙에 맞는 짝이 없는 3명 — 부산 사이버펑크 · 감천 사이버펑크 · 이화원 스팀펑크 — 은 1안 색 줄)
+- tools/city-design.py — sils(2안 실루엣 고르게) · palette [--redo](2안 색 구성 — 같은 palette 안 · 주색 · 명도 · 금속 · 덧색 짝이 같은 palette 안에서 안 겹치게) · 검사 pal_errors, 덧색 색 갈래 규칙(PAL_HUES — 2안 주색 · 둘째 색 · 금속 · 1안 끝 with 마디 덧색과 다른 갈래, 못 읽는 덧색은 안 씀), over_cap 은 기질 짧은 자세 판도 잰다
+- tests/city-design.py — 2안 색 망가뜨린 표 다섯(주색 · 둘째 색 · 금속 · 1안 덧색 같은 갈래, 못 읽는 덧색), tests/prompt-city.cjs — 실루엣 38 · 2안 색 줄
+- AGENTS.md · .claude/skills/design-expand/SKILL.md — 실루엣 38 · 2안 색 구성 규칙 · 명령, prompt.html — ?v=sil38
+- 왜 — 사용자 「실루엣을 많이 늘려줘」 · 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」, 덧색 갈래는 신수 공방 사용자 「응 그렇게 고쳐줘」(공방 공통)
+
 ## 2026-12-07 · claude · 세계 의상 변형 · 일상컷 의상 꾸밈 되돌림
 
 - lib/prompt-city.js · lib/studio.js · tools/prompt-pack.cjs · prompt.html · IMAGE_RULES.md — 세계 의상 변형 빼기, data/casual-tree-v2.json · lib/casual-tree-v2.js · tests/casual-expand.cjs — 옛 꾸밈으로

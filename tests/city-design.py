@@ -268,4 +268,52 @@ cd.age_why(_b, "early_20s", "baby_faced")
 assert _b["look"]["why"] == "흰 피부, 동안, 차가운 미소", "why 나이 말"
 cd.age_why(_b, "baby_faced", "nineteen")
 assert _b["look"]["why"] == "흰 피부, 열아홉(성인), 차가운 미소", "why 나이 말(새 값에서 다시)"
-print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림 · 노란 눈 몫 · 아이 같은 값 겹침 · 나이 몫" % len(cases))
+# 2안 색 구성(2026-12-07) — 진짜 표: 덧색 갈래 규칙 걸림 0 · 고른 그림이 2안인 사람엔 없음 · 같은 palette 안 짝 겹침 없음
+assert not [e for e in cd.check(doc)[0] if "덧색" in e or "palette_alt" in e or "2안 색 구성" in e], "진짜 표 2안 색 구성 오류 0"
+assert not [(k, w) for k, w, b, _ in cd.people_of(doc) if cd.pick_of(b, w) == 2 and "palette_alt" in b], "고른 그림이 2안이면 palette_alt 없음"
+assert cd.pal_hues("polished brass") == {"yellow"} and cd.pal_hues("new-penny copper") == {"orange"} and cd.pal_hues("warm tower bronze") == {"brown"} and cd.pal_hues("moon silver") == set(), "금속 갈래"
+assert cd.pal_hues("red marble") == {"red"} and cd.pal_hues("warm pale marble") == {"white"} and cd.pal_hues("ochre") == {"brown"} and cd.pal_hues("clear crystal light") == set() and cd.pal_hues("rose-window red") == {"red"}, "색 갈래 읽기"
+assert cd.pal_accent_one("white, taegeuk red and taegeuk blue, with black accents") == "black accents" and cd.pal_accent_one("a, b; with c") == "", "1안 덧색 마디(; 뒤 말 빼고)"
+
+
+def _pal_break(want, fit):
+    """palette_alt 가 있는 첫 사람의 덧색 · 금속을 fit(plan, pa, src) 가 주는 값으로 — rest 는 맞춰 둬서 갈래 오류만 남게. want 는 기대 오류 조각"""
+    d = copy.deepcopy(doc)
+    for k, w, b, _ in cd.people_of(d):
+        pa = b.get("palette_alt")
+        if not isinstance(pa, dict):
+            continue
+        src = cd.pal_src(d, k, w)
+        plan = cd.pal_plan(src, w)
+        got = fit(plan, pa, src)
+        if not got:
+            continue
+        pa["accent"], pa["metal"] = got[:2]
+        pa["lead"] = got[2] if len(got) > 2 else pa["lead"]
+        pa["rest"] = cd.pal_rest(plan, pa["lead"], pa["accent"])
+        es = [e for e in cd.check(d)[0] if e.startswith("%s %s " % (k, w))]
+        assert any(want in e for e in es), "%s %s 망가뜨린 2안 색(%s)이 안 걸린다: %s" % (k, w, want, es)
+        return "%s %s" % (k, w)
+    raise AssertionError("망가뜨릴 사람이 없다 — " + want)
+
+
+def _acc(test):
+    def fit(plan, pa, src):
+        for a in plan["items"]:
+            if a not in (pa["lead"], plan["metal_item"]) and test(plan, pa, src, a):
+                return a, pa["metal"]
+    return fit
+
+
+_pb = [
+    _pal_break("2안 주색 · 둘째 색 · 금속과 같은 갈래", lambda pl, pa, src: next(((a, pa["metal"], l) for l in pl["leads"] for a in pl["items"]
+                                                                          if a not in (l, pl["metal_item"]) and cd.pal_hues(a) & cd.pal_hues(l)), None)),   # 진홍 옷에 짙은 빨강 덧색(주색을 같은 갈래로)
+    _pal_break("2안 주색 · 둘째 색 · 금속과 같은 갈래", lambda pl, pa, src: next(((a, pa["metal"], l) for l in pl["leads"] for a in pl["items"] if a not in (l, pl["metal_item"])
+                                                                          and not cd.pal_hues(a) & cd.pal_hues(l) and any(cd.pal_hues(a) & cd.pal_hues(x) for x in cd.pal_rest(pl, l, a))), None)),   # 흰 셔츠에 진주 흰 덧색(둘째 색과 같은 갈래)
+    _pal_break("2안 주색 · 둘째 색 · 금속과 같은 갈래", lambda pl, pa, src: next(((a, m) for a in pl["items"] if a not in (pa["lead"], pl["metal_item"])
+                                                                          and not cd.pal_hue_errs(pl, pa["lead"], None, a, src) for m in pl["metals"] if cd.PAL_METAL_HUE.get(m) in cd.pal_hues(a)), None)),   # 금 장식에 노랑 덧색(구리에 주황 · 청동에 갈색)
+    _pal_break("1안 덧색", _acc(lambda pl, pa, src, a: cd.pal_hues(a) & cd.pal_hues(cd.pal_accent_one(src)))),   # 1안 끝 with 마디 덧색과 같은 갈래
+    _pal_break("색 갈래를 못 읽는다", lambda pl, pa, src: next(((a, pa["metal"], l) for l in pl["leads"] for a in pl["items"] if a not in (l, pl["metal_item"]) and not cd.pal_hues(a)), None)),   # clear crystal light
+]
+print("  2안 색 망가뜨린 표 — " + " · ".join(_pb))
+print("PASS 설계표 검사기: 진짜 표 통과 · 망가뜨린 %d가지 다 걸림 · 노란 눈 몫 · 아이 같은 값 겹침 · 나이 몫 · 2안 색 덧색 갈래(망가뜨린 %d가지)" % (len(cases), len(_pb)))

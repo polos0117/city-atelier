@@ -388,7 +388,12 @@ for (const w of T.WORLDS.map(x => x.key)) { const t = PC.build({ design: D, styl
     assert(R.length === 48 && new Set(R.map(r => r.key)).size === 48 && parts.every(p => R.filter(r => r.part === p).length === 6), w + ' 디테일 표 — 부위 여덟 × 여섯');
     for (const r of R) { assert(r.ko && r.en && !/[가-힣]/.test(r.en) && (r.not_with || []).every(k => T.SILHOUETTES[w].some(x => x.key === k)), w + ' ' + r.key + ' 꼴');
       assert(!(D.vocab.markers[w].banned_en || []).some(b => word(b, 'i').test(r.en)), w + ' ' + r.key + ' 금지 낱말'); } }
-  assert(T.SILHOUETTES.fantasy.length === 27 && T.SILHOUETTES.steampunk.length === 27 && T.SILHOUETTES.cyberpunk.length === 27, '실루엣 세계마다 스물일곱(2026-11-29 여덟 더함)');
+  assert(T.SILHOUETTES.fantasy.length === 38 && T.SILHOUETTES.steampunk.length === 38 && T.SILHOUETTES.cyberpunk.length === 38, '실루엣 세계마다 서른여덟(2026-11-29 여덟 · 2026-12-07 열하나 더함)');
+  /* 2안 색 구성(2026-12-07) — 2안에 palette_alt 가 있으면 색 줄이 그것 하나(1안 꼬리 없음), 1안은 palette 글 그대로 */
+  { const k = D.cities.find(c => c.worlds && Object.values(c.worlds).some(b => b.palette_alt)), w = Object.keys(k.worlds).find(x => k.worlds[x].palette_alt), pa = k.worlds[w].palette_alt;
+    const t2 = P.paletteOf(D, k.key, w, 2), t1 = P.paletteOf(D, k.key, w, 1);
+    assert(t2 === P.paletteAltText(pa) && t2.startsWith('mainly ' + pa.lead) && t2.includes(pa.accent) && t1 !== t2 && !t1.startsWith('mainly '), '2안 색 줄 — ' + k.key + ' ' + w + ': ' + t2);
+    assert(P.paletteAltText({ lead: 'x' }) === '', '꼴이 모자란 palette_alt 는 빈 글(1안 색 줄로)'); }
   let nD = 0, nNo = 0;
   for (const k of P.cards(D)) for (const w of P.worldsOf(D, k)) for (const v of P.altOf(D, k, w) ? [1, 2] : [1]) {
     const b = P.variantBody(P.card(D, k).city.worlds[w], w, v), t = P.build(D, S, k, w, { variant: v }), id = k + ' ' + w + ' ' + v + '안 의상 디테일';
