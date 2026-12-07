@@ -31125,6 +31125,9 @@
               },
               "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→hourglass, hair giant_twin_tails→wavy_bob, hair_color bright_gold→lavender, bangs curtain→straight, face_shape square_soft→long, eyes narrow_upturned→double_lid, brows angled_sharp→faint, nose straight_narrow→aquiline, lips wide_smile→m_lip, eye_color emerald→tyrian_purple, impression fierce→decadent, skin_tone golden_tan→porcelain, eye_size medium→large, eye_tilt up→level, mark scar→smoky, cheeks -→lean, eye_spacing -→wide, sil full_plate→mail_hauberk, 의상 디테일 armored_greaves · brooch_mantle · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): winged → mail_hauberk",
               "made": "2026-11-29"
+            },
+            "pick": {
+              "fantasy": 2
             }
           },
           "hold": {
