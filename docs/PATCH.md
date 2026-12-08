@@ -8,6 +8,11 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-08 · gpt · 자이푸르 스팀펑크 2판 — 대표 4번과 일상 묶음
+- city-atelier-img-3/img/jaipur_steampunk_kr_drawn_rim_dewy_r2_f*.webp — 사용자가 고른 4번(우리 2안)을 보존해 세계컷 1장과 같은 원본을 첨부한 일상 11장·시간지기 직업컷 90번을 등록. 원본 PNG·다른 후보는 올리지 않음
+- city-atelier-img/records/jaipur/steampunk* — 계획·실제 크기·참고 그림 해시·생성 및 검수 기록. 자유 설계 두 컷의 채운 지시문과 코스프레 선택을 보존. 일상 11장 묶음 검사 통과, 계획과 달라진 자세·디테일은 기록하고 재생성하지 않음
+- data/img.json · data/casual-index.json · data/city-design.json — 그림 등록 워크플로가 도감·일상 색인·우리 2안 선택을 자동 반영. 수동 수정 없음
+
 ## 2026-12-08 · claude · 그림 저장소 셋째 city-atelier-img-3 연결
 - 사용자 「img-2 구조 똑같이 세워서 저장소 연결 변경해줘」 — 새 그림은 셋째 city-atelier-img-3(2 번)에, 둘째 city-atelier-img-2 는 이제 닫힘(이미 있는 이름의 교체만). 기록 · 잠금은 그대로 첫 저장소. 원소 공방 넷째 연결(2026-12-03)과 같은 꼴
 - lib/img.js — BASES 끝에 city-atelier-img-3(2 번)
