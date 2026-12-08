@@ -8,6 +8,9 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-09 · gpt · 뉴올리언스 스팀펑크 6번 선택과 일상컷
+- docs/runs/2026-12-09-neworleans-steampunk.md — 대표컷 6번과 일상 11장·전용컷의 생성·검수·등록 기록.
+
 ## 2026-12-08 · gpt · 자이푸르 스팀펑크 2판 — 대표 4번과 일상 묶음
 - city-atelier-img-3/img/jaipur_steampunk_kr_drawn_rim_dewy_r2_f*.webp — 사용자가 고른 4번(우리 2안)을 보존해 세계컷 1장과 같은 원본을 첨부한 일상 11장·시간지기 직업컷 90번을 등록. 원본 PNG·다른 후보는 올리지 않음
 - city-atelier-img/records/jaipur/steampunk* — 계획·실제 크기·참고 그림 해시·생성 및 검수 기록. 자유 설계 두 컷의 채운 지시문과 코스프레 선택을 보존. 일상 11장 묶음 검사 통과, 계획과 달라진 자세·디테일은 기록하고 재생성하지 않음
