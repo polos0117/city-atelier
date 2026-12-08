@@ -6,7 +6,7 @@
 생성 전, 올리기 전, 이름을 붙이기 전, 멈춘 작업을 다시 잇기 전에 읽는다. 등록은 올리면 자동이다 — 4절.
 **사람이 지켜보지 않는 GPT 세션은 [docs/IMAGE_AUTOMATION.md](docs/IMAGE_AUTOMATION.md) 를 같이 읽는다**(잠금 · 지시문 묶음 · 일상컷 계획기 · 검수). GPT 세션은 글 원본 · 설계표(`data/city-design.json` · `data/style.json` · `lib/prompt-spec.js` · `lib/look-spec.js` 의 세계컷 칸 — 칸 단위, 일상컷 칸 `CASUAL` · `FREE_DESIGN` … 은 고쳐도 된다)를 손대지 않는다 — 고치면 가드 워크플로가 그 칸만 되돌린다(`AGENTS.md` 11절 · push 전 `node tools/guard-check.cjs`).
 
-> 그림 저장소는 둘이다 — `polos0117/city-atelier-img`(0 번, 2026-11-20 — 약 1 GB 로 찼다, **닫힘: 이미 있는 이름의 교체만**) · `polos0117/city-atelier-img-2`(1 번, 2026-11-28 열림 — **새 그림은 여기**, 사용자 「도시공방 이미지 저장소 바꿔줘. 2번으로」). 기록 · 잠금 · 배경 · 화풍 비교 · 지구본 모형은 첫 저장소 그대로. 기본 화풍은 `kr_drawn_rim_dewy_r2`(`data/style.json`, 모델 `gpt-image-2.6-sunburst` — 2026-11-29 `kr_drawn_rim_dewy` 의 2판, 아래 1절 「기본 화풍 새 판」).
+> 그림 저장소는 셋이다 — `polos0117/city-atelier-img`(0 번, 2026-11-20 — 약 1 GB 로 찼다, **닫힘: 이미 있는 이름의 교체만**) · `polos0117/city-atelier-img-2`(1 번, 2026-11-28 — **닫힘: 교체만**) · `polos0117/city-atelier-img-3`(2 번, 2026-12-08 열림 — **새 그림은 여기**, 사용자 「img-2 구조 똑같이 세워서 저장소 연결 변경해줘」). 기록 · 잠금 · 배경 · 화풍 비교 · 지구본 모형은 첫 저장소 그대로. 기본 화풍은 `kr_drawn_rim_dewy_r2`(`data/style.json`, 모델 `gpt-image-2.6-sunburst` — 2026-11-29 `kr_drawn_rim_dewy` 의 2판, 아래 1절 「기본 화풍 새 판」).
 
 ## 1. 반드시 지킬 것
 
@@ -68,12 +68,13 @@
 
 ## 3. 파일 이름과 자리
 
-새 그림(webp)은 **둘째 그림 저장소 `city-atelier-img-2` 의 `img/`** 에 올린다(코드 저장소에는 두지 않는다 — 2026-11-28 부터). 첫 저장소 `city-atelier-img` 의 `img/` 는 닫혔다 — 이미 있는 이름의 교체만 받고, 새 이름이 오면 등록이 멈춘다. 같은 이름을 두 저장소에 두지 않는다.
+새 그림(webp)은 **셋째 그림 저장소 `city-atelier-img-3` 의 `img/`** 에 올린다(코드 저장소에는 두지 않는다 — 2026-12-08 부터, 그 앞 2026-11-28 ~ 12-07 은 둘째). 첫 저장소 `city-atelier-img` · 둘째 `city-atelier-img-2` 의 `img/` 는 닫혔다 — 이미 있는 이름의 교체만 받고, 새 이름이 오면 등록이 멈춘다. 같은 이름을 두 저장소에 두지 않는다.
 
 | 저장소 | 번호 | 받는 것 |
 |---|---|---|
 | `city-atelier-img` | 0(닫힘) | 옛 그림의 교체 · 기록(`records/`) · 잠금(`records/automation/claims/`) · 배경(`backgrounds/`) · 화풍 비교(`style-test/compare/`) · 지구본 모형(`models/globe/`) |
-| `city-atelier-img-2` | 1(열림) | 새 그림 `img/` 전부 |
+| `city-atelier-img-2` | 1(닫힘) | 2026-11-28 ~ 12-07 그림의 교체 |
+| `city-atelier-img-3` | 2(열림) | 새 그림 `img/` 전부(2026-12-08 — 사용자 「img-2 구조 똑같이 세워서 저장소 연결 변경해줘」) |
 
 주소는 `https://polos0117.github.io/<저장소>/img/<파일>`, 썸네일은 `…/img/thumb/<파일>`(긴 변 512 · webp 72 — `tools/make-thumbs.py`, `lib/img.js` 의 `BASES` · `IMG.imgURL` · `IMG.thumbURL`). 어느 파일이 몇 번에 있는지는 등록기가 `data/img.json` 의 `where` 에 적는다(0 번은 안 적는다 — 옛 주소 그대로).
 저장소가 차면(900 MB 를 넘으면 썸네일 워크플로가 경고) 다음 것을 더한다 — `lib/img.js` 의 `BASES` · `tools/register-images.py` 의 `SHARDS` · `EXTRA_DIRS` · 등록 워크플로 · `.gitignore` 를 같이 고친다(`node tests/img-shards.cjs` 가 맞춰 본다).
@@ -99,14 +100,14 @@
 
 ## 4. 등록 — 올리면 자동이다
 
-1. 결과를 사람에게 보여 주고 "올릴까?" 를 묻는다(세계 그림은 여섯 장 가운데 고른 장만 — 1절). 세계 그림 기록에 고른 장의 설계 `generation.design` — `ours1`(시트 1 · 2) · `ours2`(3 · 4) · `gpt1`(5) · `gpt2`(6) — 를 적는다. 고른 안은 **그림 등록 워크플로가 적는다** — 「고른 안」 단계(`python3 tools/city-design.py picks --repos img-repo,img-repo-2`)가 기록의 `generation.design` 을 읽어 설계표 `look.pick` 을 맞추고 되커밋한다(2안이면 `{<세계>: 2}`, 1안 · GPT 면 지움 — 사용자 2026-11-29 「워크플로에서 자동으로 고치게해줘. gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」). **GPT 세션은 설계표를 손대지 않는다.** 사람이 지켜보는 세션은 워크플로를 기다리거나 `python3 -I -X utf8 tools/city-design.py picks`(옆 그림 저장소) · `pick <카드> <세계> <1|2>` 로 맞춘다. 그 뒤 지시문 조립 · 일상컷 계획기 · 생성기 · 도시 무대가 그 세계는 고른 안을 읽는다 — 2안을 골랐으면 일상컷 계획은 등록(고른 안) 뒤에 짠다. 옛 기록의 `ours` · `gpt_free` 는 그대로 둔다.
-2. webp 로 바꿔 **`city-atelier-img-2` 의 `img/`** 에(옛 그림 교체면 그 파일이 있는 저장소에), 기록은 **첫 저장소** `city-atelier-img` 의 `records/` 에 일반 push 한다 — 그림 저장소 먼저. 썸네일은 만들지 않는다.
+1. 결과를 사람에게 보여 주고 "올릴까?" 를 묻는다(세계 그림은 여섯 장 가운데 고른 장만 — 1절). 세계 그림 기록에 고른 장의 설계 `generation.design` — `ours1`(시트 1 · 2) · `ours2`(3 · 4) · `gpt1`(5) · `gpt2`(6) — 를 적는다. 고른 안은 **그림 등록 워크플로가 적는다** — 「고른 안」 단계(`python3 tools/city-design.py picks --repos img-repo,img-repo-2,img-repo-3`)가 기록의 `generation.design` 을 읽어 설계표 `look.pick` 을 맞추고 되커밋한다(2안이면 `{<세계>: 2}`, 1안 · GPT 면 지움 — 사용자 2026-11-29 「워크플로에서 자동으로 고치게해줘. gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」). **GPT 세션은 설계표를 손대지 않는다.** 사람이 지켜보는 세션은 워크플로를 기다리거나 `python3 -I -X utf8 tools/city-design.py picks`(옆 그림 저장소) · `pick <카드> <세계> <1|2>` 로 맞춘다. 그 뒤 지시문 조립 · 일상컷 계획기 · 생성기 · 도시 무대가 그 세계는 고른 안을 읽는다 — 2안을 골랐으면 일상컷 계획은 등록(고른 안) 뒤에 짠다. 옛 기록의 `ours` · `gpt_free` 는 그대로 둔다.
+2. webp 로 바꿔 **`city-atelier-img-3` 의 `img/`** 에(옛 그림 교체면 그 파일이 있는 저장소에), 기록은 **첫 저장소** `city-atelier-img` 의 `records/` 에 일반 push 한다 — 그림 저장소 먼저. 썸네일은 만들지 않는다.
 3. 그림 저장소의 `썸네일` 워크플로(`.github/workflows/thumbs.yml`)가 코드 저장소의 `tools/make-thumbs.py` 로 `img/thumb/` 를 만들어 되커밋하고, Actions 비밀 `CODE_REPO_TOKEN` 으로 코드 저장소에 `repository_dispatch`(`images-updated`)를 보내 `그림 등록` 을 깨운다.
    뒤받침으로 `그림 등록` 은 한 시간마다(매시 41분 — GitHub 시간표는 자주 밀리고 빠진다) 스스로도 돈다. 기다리기 싫으면 코드 저장소 Actions 의 Run workflow.
 4. `그림 등록`(`.github/workflows/register-images.yml`)이 그림 저장소를 옆에 받아 `tools/register-images.py` 로 파일 이름을 읽어 `data/img.json` 에 적고 등록한 날(`added`)을 남겨 되커밋한다. 이름 꼴(3절)이 틀린 파일이 하나라도 있으면 아무것도 쓰지 않고 실패한다.
 5. `썸네일` 실행이 초록인지(「코드 저장소 깨우기」 단계에 「깨웠다」 notice), `그림 등록` 커밋이 생겼는지 본다.
 
-`data/img.json` 을 손으로 고치지 않는다. 자리에서 직접 돌리려면 두 그림 저장소를 옆에 받고 `ln -s ../city-atelier-img/img img` · `ln -s ../city-atelier-img-2/img img-2` 뒤 `python3 tools/register-images.py --check` · `python3 tools/register-images.py`.
+`data/img.json` 을 손으로 고치지 않는다. 자리에서 직접 돌리려면 세 그림 저장소를 옆에 받고 `ln -s ../city-atelier-img/img img` · `ln -s ../city-atelier-img-2/img img-2` · `ln -s ../city-atelier-img-3/img img-3` 뒤 `python3 tools/register-images.py --check` · `python3 tools/register-images.py`.
 
 ## 5. 중단과 재개
 

@@ -8,6 +8,17 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-08 · claude · 그림 저장소 셋째 city-atelier-img-3 연결
+- 사용자 「img-2 구조 똑같이 세워서 저장소 연결 변경해줘」 — 새 그림은 셋째 city-atelier-img-3(2 번)에, 둘째 city-atelier-img-2 는 이제 닫힘(이미 있는 이름의 교체만). 기록 · 잠금은 그대로 첫 저장소. 원소 공방 넷째 연결(2026-12-03)과 같은 꼴
+- lib/img.js — BASES 끝에 city-atelier-img-3(2 번)
+- tools/register-images.py — SHARDS · EXTRA_DIRS 에 city-atelier-img-3 · img-3(열린 저장소는 번호가 가장 큰 것 — 이제 셋째)
+- tools/city-design.py — IMG_REPOS 에 셋째(고른 안 맞추기가 셋째 기록도 읽는다)
+- .github/workflows/register-images.yml — 셋째를 img-repo-3 로 받아 img-3 로 잇는다(못 받아도 등록은 돈다, 빈 img/ · records/ 는 만들어 둔다), 일상컷 색인 · 고른 안도 셋째까지
+- .gitignore — /img-3
+- index.html · prompt.html — lib/img.js ?v=14
+- IMAGE_RULES.md(머리 · 3절 표 · 올리는 곳 · 자리에서 돌리기) · AGENTS.md · README.md · docs/IMAGE_AUTOMATION.md — 새 그림은 city-atelier-img-3
+- city-atelier-img-3 — README · .nojekyll · .gitignore · 썸네일 워크플로(img-2 와 같은 꼴, 이름만) · img/thumb/.gitkeep
+
 ## 2026-12-07 · gpt · 세비야 판타지 대표 3번·일상 생성 기록
 - docs/runs/2026-12-07-seville-fantasy.md — 대표컷 선택, 일상 11장과 직업컷, 검수·반영 기록.
 

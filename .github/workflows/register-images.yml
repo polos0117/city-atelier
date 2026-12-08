@@ -1,6 +1,6 @@
 name: 그림 등록
 
-# 그림 저장소(city-atelier-img · city-atelier-img-2 — 2026-11-28 부터 둘째가 열림)의 img/ 를 읽어 data/img.json 에 적고(records 로 일상컷 색인 data/casual-index.json 도 · 세계 그림의 고른 안 look.pick 도 data/city-design.json 에, 2026-11-29) 되커밋한다.
+# 그림 저장소(city-atelier-img · city-atelier-img-2 · city-atelier-img-3 — 2026-12-08 부터 셋째가 열림)의 img/ 를 읽어 data/img.json 에 적고(records 로 일상컷 색인 data/casual-index.json 도 · 세계 그림의 고른 안 look.pick 도 data/city-design.json 에, 2026-11-29) 되커밋한다.
 # 깨우는 길은 셋이다(원소 공방과 같다).
 #   repository_dispatch — 그림 저장소의 썸네일 워크플로가 끝나면서 보낸다(토큰이 있을 때).
 #   schedule            — 뒤받침. GitHub 시간표는 자주 밀리고 빠진다(원소 공방에서 8시간에 1번 돈 적이 있다).
@@ -46,11 +46,20 @@ jobs:
           repository: polos0117/city-atelier-img-2
           path: img-repo-2
 
+      # 셋째 저장소(2026-12-08 부터 열림 — 새 그림은 여기, 둘째는 교체만). 못 받아도 등록은 돈다
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: polos0117/city-atelier-img-3
+          path: img-repo-3
+
       # 그림이 아직 없으면 폴더도 없다 — 빈 폴더를 만들어 두고 잇는다
       - name: 그림 자리 잇기
         run: |
           mkdir -p img-repo/img && ln -s img-repo/img img && ls img | head -20
           if [ -d img-repo-2/img ]; then ln -s img-repo-2/img img-2 && ls img-2 | head -5; else echo "city-atelier-img-2 없음 — 새 그림은 첫 저장소로"; fi
+          # 셋째는 막 열려 img/ · records/ 가 비어 있을 수 있다 — 빈 폴더를 만들어 둔다(일상컷 색인이 records/ 없는 저장소를 보면 멈춘다)
+          if [ -d img-repo-3 ]; then mkdir -p img-repo-3/img img-repo-3/records && ln -s img-repo-3/img img-3 && ls img-3 | head -5; else echo "city-atelier-img-3 없음"; fi
 
       - uses: actions/setup-python@v5
         with:
@@ -75,7 +84,7 @@ jobs:
       # 저장소가 없으면 쓰지 않는다(반쪽 색인 막기). 줄이 같으면 파일을 안 바꾼다. 깨져도 등록(img.json)은 그대로 커밋한다
       - name: 일상컷 색인
         continue-on-error: true
-        run: node tools/casual-index.cjs --repos img-repo,img-repo-2 && node tests/casual-index.cjs
+        run: node tools/casual-index.cjs --repos img-repo,img-repo-2,img-repo-3 && node tests/casual-index.cjs
 
       # 자료·등록기·화면이 같은 말을 하는지 — 깨지면 커밋하지 않는다
       - name: 검사
@@ -89,7 +98,7 @@ jobs:
       - name: 고른 안
         continue-on-error: true
         run: |
-          python3 tools/city-design.py picks --repos img-repo,img-repo-2
+          python3 tools/city-design.py picks --repos img-repo,img-repo-2,img-repo-3
           python3 tools/city-design.py check > /dev/null || git checkout -- data/city-design.json
 
       - name: 되커밋

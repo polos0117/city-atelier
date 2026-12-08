@@ -1574,7 +1574,7 @@ def pick_set(key, world, n):
     print("%s %s — %d안" % (key, world, n))
 
 
-IMG_REPOS = ["city-atelier-img", "city-atelier-img-2"]   # tools/register-images.py SHARDS 와 같은 차례 — 기록(records/)은 첫 저장소에
+IMG_REPOS = ["city-atelier-img", "city-atelier-img-2", "city-atelier-img-3"]   # tools/register-images.py SHARDS 와 같은 차례 — 기록(records/)은 첫 저장소에
 REC_WORLD = re.compile(r"^(fantasy|steampunk|cyberpunk)\.([a-z0-9_]+)-ui\.json$")
 
 
