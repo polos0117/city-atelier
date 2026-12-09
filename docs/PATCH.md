@@ -8,6 +8,16 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-09 · claude · 세계컷 가슴 재단(언더붑 · 사이드붑)
+- 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」 — 우리 설계 1안 · 2안마다 가슴 재단 하나(cleavage 기본 · underboob · sideboob). 노출 줄의 「(natural )cleavage」 마디만 바꾸고 다른 줄은 글자 그대로. 일상컷 옷 목록은 건드리지 않음
+- lib/prompt-spec.js — CHEST(언더붑 · 사이드붑 영어 글 — 공방 공통 짧은 판) · CHEST_KEYS
+- lib/prompt-city.js — chestCut(쉼표 · 세미콜론 · 줄표로 나눈 첫 cleavage 마디를 바꾸고 꼬리는 살림), exposureLine 이 그 안의 chest 로 바꿔 씀(긴 판 · 짧은 판 · 칸 꼴 · GPT 칸 채우기 주문이 다 이 줄을 탄다), variantBody 가 2안 chest_alt 를 끼움(1안 값을 물려받지 않음)
+- data/city-design.json — worlds.<세계>.chest(1안) · chest_alt(2안). tools/city-design.py chest 로 나눔: underboob 60 · sideboob 59 · cleavage 188, 그림 있는 1안 234 · 고른 그림이 2안인 47명은 비움(글자 그대로). 낱말 상한(1150)을 넘긴 셋은 cleavage
+- tools/city-design.py — chest 명령(세계마다 다섯에 하나씩 · 같은 사람 1안 · 2안이 같은 non-cleavage 아님 · 다시 돌리면 바뀜 0) · check 에 chest_errors(값 · 2안 있을 때만 · 노출 글에 cleavage 가 있어야 바꿈) · merged 에 chest
+- lib/studio.js · lib/words.js — 생성기 설계 단계에 「가슴 재단 — 언더붑/사이드붑」 한 줄
+- tests/prompt-city.cjs — chestCut 꼴 · 설계마다 노출 줄만 바뀜 · GPT 주문에 바뀐 노출 줄
+- AGENTS.md — 규칙 한 줄 · 명령
+
 ## 2026-12-09 · gpt · 뉴올리언스 스팀펑크 6번 선택과 일상컷
 - docs/runs/2026-12-09-neworleans-steampunk.md — 대표컷 6번과 일상 11장·전용컷의 생성·검수·등록 기록.
 

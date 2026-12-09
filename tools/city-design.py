@@ -11,6 +11,7 @@
     python -I -X utf8 tools/city-design.py detail [<카드> [<세계>]]   의상 디테일 1안(2026-11-29) — 그림이 하나도 없는 사람(어느 판에도) 가운데 outfit_detail 이 없는 사람 모두(2안 짓기 전에)
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]] [--redo]   --redo 는 받을 사람의 2안을 다 빼고 다시 짓는다(2026-11-29 세계컷 확장 — 고른 안이 2인 사람은 건너뜀)
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]]   우리 2안(2026-11-29) — 인자 없으면 그림 없는 사람(기본 화풍 새 판에 그림 없는 — 옛 판에서 그린 사람도) 가운데 2안이 없는 사람 모두, 카드(· 세계)를 주면 그 사람에게(그린 사람도 — 다시 그릴 때, 사용자가 부탁할 때만)
+    python -I -X utf8 tools/city-design.py chest   세계컷 가슴 재단(2026-12-09) — 칸이 빈 1안(그림 하나도 없는 사람) · 2안(고른 안이 2 아닌 사람)에 cleavage · underboob · sideboob 를 세계마다 다섯에 하나씩(CHEST_SHARE). 다시 돌리면 바뀜 0
     python -I -X utf8 tools/city-design.py pick <카드> <세계> <1|2>   고른 안 적기(등록 때 — 2안을 골라 올렸으면 2). worlds.<세계>.look.pick = {<세계>: 2}, 1 이면 지운다
     python -I -X utf8 tools/city-design.py picks [--check] [--repos <그림 저장소 폴더>,…]   그림 저장소 기록(generation.design ours1 · ours2 · gpt1 · gpt2)에서 세계마다 고른 안을 look.pick 에 — 그림 등록 워크플로가 돌린다(GPT 세션은 설계표를 손대지 않는다)
     python -I -X utf8 tools/city-design.py ages [--rebalance]   나이(2026-12-06) — 무리(도시 · 랜드마크 × 세계)마다 열아홉 · 동안 · 20대 초 · 중반을 AGE_SHARE 몫으로. 기본은 빈 칸 · 표 밖 나이(새 사람)만 가장 모자란 값으로,
@@ -291,7 +292,7 @@ CLASH = (("eye_size", "small", ("round_large", "almond_wide", "doe", "double_lid
 def merged(body, v=1):
     """세계 몸 → 그 안(1안 · 2안)의 { face, silhouette, sil }. lib/prompt-city.js variantBody 와 같은 합치기 — 2안의 빈 글('')은 그 칸을 지운다"""
     lk = (body or {}).get("look") or {}
-    out = {"face": dict(lk.get("face") or {}), "silhouette": dict(lk.get("silhouette") or {}), "sil": (body or {}).get("sil")}
+    out = {"face": dict(lk.get("face") or {}), "silhouette": dict(lk.get("silhouette") or {}), "sil": (body or {}).get("sil"), "chest": (body or {}).get("chest")}
     if v != 2 or not isinstance(lk.get("alt"), dict):
         return out
     for g in ("face", "silhouette"):
@@ -301,6 +302,7 @@ def merged(body, v=1):
             else:
                 out[g][k] = val
     out["sil"] = body.get("sil_alt") or body.get("sil")
+    out["chest"] = body.get("chest_alt")   # 가슴 재단 2안(2026-12-09) — 1안 chest 를 물려받지 않는다
     return out
 
 
@@ -657,6 +659,7 @@ def check(doc):
     pe, pw = pal_errors(doc)   # 2안 색 구성(2026-12-07)
     errs += pe
     warns += pw
+    errs += chest_errors(doc)   # 가슴 재단(2026-12-09)
     miss = sorted(length_free() - set(LENGTH_FIT))
     if miss:
         warns.append("길이 낱말이 없는 헤어스타일 %s 가 LENGTH_FIT 에 없다 — 길이를 안 붙인다(맞는 길이를 적어 둔다)" % " · ".join(miss))
@@ -811,7 +814,7 @@ def vocab():
     js = ("const vm=require('vm'),fs=require('fs'),path=require('path');const R=process.argv[1];const c={window:{}};vm.createContext(c);"
           "for(const f of ['lib/prompt-spec.js','lib/look-spec.js'])vm.runInContext(fs.readFileSync(path.join(R,f),'utf8'),c);"
           "const T=c.window.AtelierSpec,FD={};for(const k of ['impression','skin_tone','eye_size','eye_tilt','mark','cheeks','eye_spacing','eye_detail','bangs','parting','hair_length'])FD[k]=T.FACE_DESIGN[k];"
-          "process.stdout.write(JSON.stringify({en:T.VOCAB_EN,fd:FD,fam:T.WORLD_FREE.hairFamilies.map(f=>({key:f.key,keys:f.keys})),det:T.OUTFIT_DETAILS,parts:T.OUTFIT_PARTS.map(p=>p.key),pal:T.PALETTE_ALT}))")
+          "process.stdout.write(JSON.stringify({en:T.VOCAB_EN,fd:FD,fam:T.WORLD_FREE.hairFamilies.map(f=>({key:f.key,keys:f.keys})),det:T.OUTFIT_DETAILS,parts:T.OUTFIT_PARTS.map(p=>p.key),pal:T.PALETTE_ALT,chest:T.CHEST_KEYS}))")
     if not _VOCAB:   # 한 번만 읽는다(check 가 가르마 · 길이에 여러 번 부른다)
         _VOCAB.append(json.loads(subprocess.run(["node", "-e", js, ROOT], capture_output=True, text=True, encoding="utf-8", check=True).stdout))
     return _VOCAB[0]
@@ -2201,6 +2204,93 @@ def palette_make(redo=False, only=None, doc=None, write=True):
     return made, skipped
 
 
+# ── 세계컷 가슴 재단(2026-12-09) ─────────────────────────────────────────────────────
+# CHEST_QUOTE. 설계표 worlds.<세계>.chest(1안) · chest_alt(2안 — 2안이 있을 때만) = cleavage(비우면 이것) · underboob · sideboob(lib/prompt-spec.js CHEST · CHEST_KEYS).
+# 조립기 lib/prompt-city.js exposureLine 이 그 세계 노출 글(vocab.wear.<세계>.<단계>)의 「(natural )cleavage」 마디만 chestCut 으로 바꾼다 — 그 글이 없으면 못 바꾸므로 check 가 오류.
+# chest: 고른 그림이 있는 설계는 건드리지 않는다 — 1안은 그림이 하나도 없는 사람(화풍 아무거나, drawn_set(any_edition=True))만, 2안은 고른 안이 2(look.pick)가 아닌 사람만.
+#   그 밖에 칸이 빈(chest · chest_alt 열쇠가 없는) 안을 카드 · 세계 · 안 차례로 세며 세계마다 「몫 대비 가장 적게 쓰인 것」(CHEST_SHARE — 다섯에 하나씩) — 같은 사람 1안 · 2안이 같은
+#   non-cleavage 가 되지 않게, 낱말 상한(WORD_CAP)을 넘기면 cleavage. 고른 값은 cleavage 도 적어 두어 다시 돌리면 바뀜 0(난수 없음).
+CHEST_DATE = "2026-12-09"
+CHEST_QUOTE = "사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」"
+CHEST_SHARE = {"underboob": 1, "sideboob": 1, "cleavage": 3}   # 다섯에 하나씩
+CHEST_CUE = "cleavage"   # 조립기 chestCut 은 「(natural )cleavage」 든 첫 마디를 바꾼다
+
+
+def chest_errors(doc):
+    """가슴 재단 검사 — 값은 CHEST_KEYS · chest_alt 는 2안이 있을 때만 · 1안 · 2안이 같은 non-cleavage 아님 · non-cleavage 면 그 세계 노출 글에 「cleavage」(바꿀 마디)"""
+    errs, keys = [], vocab().get("chest") or []
+    wear = (doc.get("vocab") or {}).get("wear") or {}
+    for key, w, body, _ in people_of(doc):
+        wh, has_alt = "%s %s" % (key, w), isinstance((body.get("look") or {}).get("alt"), dict)
+        if "chest_alt" in body and not has_alt:
+            errs.append(wh + " chest_alt 는 2안(look.alt)이 있을 때만")
+        vals = []
+        for f, tag in (("chest", "1안"), ("chest_alt", "2안")):
+            if f not in body:
+                continue
+            v = body[f]
+            if v not in keys:
+                errs.append("%s %s 가슴 재단 %s=%r 는 %s 가운데 하나" % (wh, tag, f, v, " · ".join(keys)))
+                continue
+            if v != "cleavage":
+                vals.append(v)
+                if CHEST_CUE not in ((wear.get(w) or {}).get("bold") or ""):
+                    errs.append("%s %s 가슴 재단 %s 인데 %s 노출 글(vocab.wear.%s.bold)에 %r 가 없어 바꾸지 못한다" % (wh, tag, v, w, w, CHEST_CUE))
+        if len(vals) == 2 and vals[0] == vals[1]:
+            errs.append("%s 1안 · 2안 가슴 재단이 둘 다 %s — 같은 non-cleavage 는 한 안만" % (wh, vals[0]))
+    return errs
+
+
+def chest_make():
+    """가슴 재단 나누기 — 칸이 빈 안만(위 규칙). 고른 값 수 · 건너뛴 수를 적는다"""
+    doc = load()
+    any_drawn, _ = locks()
+    use = {}   # {(세계, 값): 수} — 적어 둔 값 모두(그린 사람 것도)
+    for key, w, body, _ in people_of(doc):
+        for f in ("chest", "chest_alt"):
+            if f in body:
+                use[(w, body[f])] = use.get((w, body[f]), 0) + 1
+    made, skipped = [], {"1안 그림 있음": 0, "2안 고름": 0}
+    for key, w, body, _ in people_of(doc):
+        has_alt = isinstance((body.get("look") or {}).get("alt"), dict)
+        for f, n in (("chest", 1), ("chest_alt", 2)):
+            if n == 2 and not has_alt:
+                continue
+            if n == 1 and (key, w) in any_drawn:
+                skipped["1안 그림 있음"] += 1
+                continue
+            if n == 2 and pick_of(body, w) == 2:
+                skipped["2안 고름"] += 1
+                continue
+            if f in body:
+                continue
+            other = body.get("chest_alt" if n == 1 else "chest")
+            cands = [v for v in CHEST_SHARE if v == "cleavage" or v != other]
+            v = min(cands, key=lambda v: ((use.get((w, v), 0) + 1) / CHEST_SHARE[v], list(CHEST_SHARE).index(v)))
+            body[f] = v
+            use[(w, v)] = use.get((w, v), 0) + 1
+            if v != "cleavage":
+                made.append((key, w, n, f, v))
+    # 낱말 상한 — 넘으면 그 안은 cleavage
+    for n in (1, 2):
+        who = [(k, w) for k, w, nn, _, _ in made if nn == n]
+        for k, w in over_cap(doc, who, n):
+            body = [b for kk, ww, b, _ in people_of(doc) if (kk, ww) == (k, w)][0]
+            f = "chest" if n == 1 else "chest_alt"
+            print("  낱말 상한 — %s %s %d안 %s → cleavage" % (k, w, n, body[f]))
+            body[f] = "cleavage"
+    errs = check(doc)[0]
+    assert not errs, "가슴 재단을 넣은 뒤 검사기가 걸린다:\n" + "\n".join(errs[:20])
+    with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+        fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    cnt = {}
+    for key, w, body, _ in people_of(doc):
+        for f in ("chest", "chest_alt"):
+            if f in body:
+                cnt[body[f]] = cnt.get(body[f], 0) + 1
+    print("가슴 재단 — %s · 건너뜀(고른 그림 있는 설계) %s" % (" · ".join("%s %d" % (k, cnt.get(k, 0)) for k in CHEST_SHARE), " · ".join("%s %d" % kv for kv in skipped.items())))
+
+
 def load():
     with open(os.path.join(ROOT, "data", "city-design.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -2232,6 +2322,9 @@ def main(argv):
             palette_make(True, only=bad)
             return 0
         palette_make("--redo" in argv[2:])
+        return 0
+    if len(argv) >= 2 and argv[1] == "chest":
+        chest_make()
         return 0
     if len(argv) >= 2 and argv[1] == "sils":
         sil_spread("--dry" in argv[2:])

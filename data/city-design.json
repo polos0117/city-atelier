@@ -410,7 +410,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 짙은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「taegeuk red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 판타지 서울 — 황금빛 하늘 아래 남산 놋쇠 계류탑에 비행선이 매이고, 옛 돌 성문은 뒤에 큰 건물 없이 하늘과 산을 등지고 서며, 빛나는 한강 증기선 나루에 놋쇠 시계탑이 서고 증기 유람선이 미끄러지며, 유리 돔 온실과 가스등 거리에 흰 증기가 구름처럼 떠돈다",
@@ -598,7 +599,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 밝은 톤 · 금속 palace gold → rose gold(로즈골드) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       },
       "landmarks": [
@@ -710,7 +712,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 밝은 톤 · 금속 (없음) → pale gold(옅은 금) · 덧색 「taegeuk red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 판타지 서울의 옛 성문 앞 — 놋쇠 태엽 해치 한 쌍이 궁궐 문을 지키고, 그 속 톱니가 도는 태엽실과 가스등 도시를 내려다보는 불 감시탑이 이어진다",
@@ -808,7 +811,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 차분한 톤 · 금속 palace gold → white gold(화이트골드) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤의 먼 미래 도시 서울을 지켜보는 수호 AI의 영역 — 아콜로지 첨탑에서 하늘에 거대한 홀로그램 해치를 띄우고, 도시 보안 중추의 서버홀과 층층 광장의 인파를 그 빛이 내려다본다",
@@ -904,7 +908,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 차분한 톤 · 금속 palace gold → white gold(화이트골드) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -1016,7 +1021,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 차분한 톤 · 금속 (없음) → pale gold(옅은 금) · 덧색 「taegeuk red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "steampunk": {
               "ko": "가스등 궁궐 연회의 경복궁 — 황금빛 저녁 아래 가스 샹들리에가 켜진 연못 위 누각의 무도회, 놋쇠 등이 늘어선 정전 앞마당, 궁 안의 유리 온실",
@@ -1111,7 +1117,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 밝은 톤 · 금속 palace gold → white gold(화이트골드) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "유리 돔 속에 남은 마지막 궁궐 — 두 세기 뒤의 먼 미래 서울, 아콜로지 탑 사이 거대한 유리 돔 안에 곡선 기와지붕의 정전 앞마당과 연못 누각이 섬처럼 남아 홀로그램 단청이 빛난다",
@@ -1207,7 +1214,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 강한 명암 · 금속 palace gold → rose gold(로즈골드) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             }
           }
         },
@@ -1318,7 +1326,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 밝은 톤 · 금속 (없음) → antique gold(옛 금) · 덧색 「white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             },
             "steampunk": {
               "ko": "산마루 전신탑의 전파 등대지기 — 가스등 판타지 서울의 남쪽 산꼭대기에서 불꽃이 튀는 놋쇠 전신 기둥이 소식을 쏘아 보내고, 놋쇠 키와 종이 테이프가 돌아가는 신호실, 가스등 도시 위의 철제 통로",
@@ -1413,7 +1422,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 짙은 톤 · 금속 palace gold → bronze(청동) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "cyberpunk": {
               "ko": "궤도 엘리베이터 첨탑의 승강 칸 — 두 세기 뒤의 먼 미래 서울, 남산 송신탑이 다시 지어진 궤도 엘리베이터 첨탑에서 빛의 줄을 따라 승강 칸이 구름 위로 오르고, 첨탑 꼭대기의 도킹 링과 도시를 내려다보는 정비 통로",
@@ -1509,7 +1519,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 강한 명암 · 금속 palace gold → antique gold(옛 금) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             }
           }
         },
@@ -1622,7 +1633,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 강한 명암 · 금속 (없음) → silver(은) · 덧색 「white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "증기 철교의 기관차 기관사 — 가스등 판타지 서울의 한강 위, 증기 기관차가 철 트러스 다리를 건너고 황금빛 저녁 대들보 위, 다리 아래 나루터에서 증기선이 오간다",
@@ -1720,7 +1732,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 차분한 톤 · 금속 palace gold → rose gold(로즈골드) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             },
             "cyberpunk": {
               "ko": "층층 자기부상 아치의 궤도 관제실 — 두 세기 뒤의 먼 미래 서울, 한강 위로 층층이 걸친 자기부상 아치의 꼭대기 관제 부스와 층 사이 유리 통로, 아래로 빛의 강이 흐른다",
@@ -1818,7 +1831,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 강한 명암 · 금속 palace gold → bronze(청동) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -1930,7 +1944,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 짙은 톤 · 금속 (없음) → platinum(백금) · 덧색 「white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "성벽 위 가스등 문지기 — 가스등 판타지 서울의 해 질 녘 성벽, 놋쇠 쇠창살 문을 단 옛 돌 성문, 가스등 도시를 내려다보는 성벽 길",
@@ -2028,7 +2043,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 짙은 톤 · 금속 palace gold → rose gold(로즈골드) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "빛의 방어막이 오르는 옛 성곽 선 — 두 세기 뒤의 먼 미래 서울, 옛 성벽 자리를 따라 빛의 방어막이 솟고, 옛 성문 터의 관제 노드에서 탑들 사이 아롱대는 막을 살핀다",
@@ -2126,7 +2142,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 짙은 톤 · 금속 palace gold → bronze(청동) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -2238,7 +2255,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 차분한 톤 · 금속 (없음) → silver(은) · 덧색 「taegeuk red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "유리 온실 정자의 식물학자 — 가스등 판타지 서울의 궁궐 뒤 정원, 네모난 연꽃 연못 위 놋쇠 · 유리 정자와 둥근 소나무 섬, 언덕 위 가스등 켜진 이층 누각, 흰 증기가 감도는 단풍 골짜기와 샘물 바위",
@@ -2335,7 +2353,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 강한 명암 · 금속 palace gold → antique gold(옛 금) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "숲 골짜기의 생태 조율사 — 두 세기 뒤의 먼 미래 서울, 아콜로지 타워들 사이에 손대지 않고 남긴 숲 골짜기, 빛나는 연꽃이 뜬 네모난 연못과 둥근 소나무 섬, 단풍 위로 걸린 빛의 산책로",
@@ -2432,7 +2451,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 차분한 톤 · 금속 palace gold → pale gold(옅은 금) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -2544,7 +2564,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 강한 명암 · 금속 (없음) → gold(금) · 덧색 「white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "steampunk": {
               "ko": "물길 수문의 숙녀 발명가 — 가스등 판타지 서울 한가운데를 흐르는 맑은 물길, 돌 둑에 박힌 놋쇠 물레방아와 작은 수문, 가스등 줄지은 징검다리, 흰 증기 속 옛 돌다리",
@@ -2640,7 +2661,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 강한 명암 · 금속 palace gold → bronze(청동) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "물길 빛축제의 연출가 — 두 세기 뒤의 먼 미래 서울, 아콜로지 타워 협곡 바닥을 흐르는 맑은 물길, 물 위로 떠오르는 빛의 등불 축제, 덩굴에 감겨 남은 옛 고가 교각 셋",
@@ -2738,7 +2760,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 짙은 톤 · 금속 palace gold → white gold(화이트골드) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             }
           }
         },
@@ -2850,7 +2873,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white」 주색(첫 색) → 2안 주색 「taegeuk blue」 · 차분한 톤 · 금속 (없음) → gold(금) · 덧색 「taegeuk red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             },
             "steampunk": {
               "ko": "기와지붕 위를 나는 골목 전령 — 가스등 판타지 서울 두 궁궐 사이 비탈 마을, 해 질 녘 겹겹 기와지붕과 가스등 켜진 오르막 돌담 골목, 용마루 위 놋쇠 소포 기둥, 흰 증기",
@@ -2947,7 +2971,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 밝은 톤 · 금속 palace gold → pale gold(옅은 금) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "cyberpunk": {
               "ko": "옛 골목의 기억 보관인 — 두 세기 뒤의 먼 미래 서울, 아콜로지 타워 발치에 남은 기와지붕 언덕, 빛나는 유리 기와와 공방 골목, 골목 위에 떠오르는 옛 동네의 빛 지도",
@@ -3044,7 +3069,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Seoul red (dancheong red)」 주색(첫 색) → 2안 주색 「Namsan pine green」 · 밝은 톤 · 금속 palace gold → pale gold(옅은 금) · 덧색 「Seoul red (dancheong red)」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             }
           }
         }
@@ -3203,7 +3229,8 @@
             "value": "contrast",
             "keep": "with vermilion only on the gates",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sakura pink」 주색(첫 색) → 2안 주색 「deep indigo」 · 강한 명암 · 금속 moon silver → pewter(백랍) · 덧색 「sakura pink」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 긴자 벽돌 거리 — 황금빛 저녁 아래 붉은 벽돌 2~3층 상점가와 아케이드가 늘어선 가스등 거리, 벚나무 · 소나무 가로수, 네거리의 큰 시계탑, 놋쇠 궤도를 미끄러지는 말이 끄는 궤도 마차, 만 위로 떠가는 비행선과 언덕 위 붉고 흰 놋쇠 격자 계류탑",
@@ -3301,7 +3328,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「tower vermilion」 주색(첫 색) → 2안 주색 「cherry-blossom pink」 · 밝은 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「ginkgo yellow」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 도쿄만 — 만 위에 떠 있는 아콜로지 섬들이 빛나는 자기부상 고리로 이어지고, 시부야 스크램블 교차로는 겹겹이 쌓인 빛의 광장으로 다시 지어졌으며, 하늘엔 거대한 도리이와 벚꽃 홀로그램, 강가의 옛 송신탑(스카이트리)은 구름까지 빛을 쏘아 올리는 빛기둥 탑이 되었다",
@@ -3400,7 +3428,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「tower vermilion」 주색(첫 색) → 2안 주색 「ginkgo yellow」 · 강한 명암 · 금속 (없음) → gunmetal(건메탈) · 덧색 「cherry-blossom pink」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       },
       "landmarks": [
@@ -3519,7 +3548,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「warm brick red」 주색(첫 색) → 2안 주색 「deep indigo」 · 짙은 톤 · 금속 silver → pale gold(옅은 금) · 덧색 「ivory」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 도쿄역 — 황금빛 저녁 아래 양 끝에 큰 돔을 인 긴 붉은 벽돌 역사, 황거 해자까지 곧게 뻗은 가스등 길, 아치 유리 지붕 아래 기다리는 놋쇠 증기 기관차, 역 안의 큰 호텔",
@@ -3618,7 +3648,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「tower vermilion」 주색(첫 색) → 2안 주색 「ginkgo yellow」 · 차분한 톤 · 금속 (없음) → copper(구리) · 덧색 「tower vermilion」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 도쿄역 — 대륙 진공관 열차망의 거대한 곡면 유리 환승 허브 한가운데에 두 돔의 붉은 벽돌 역사가 유산의 문으로 남고, 층층의 승강장에 빛의 열차가 소리 없이 닿으며, 빛의 정원길이 궁의 숲으로 뻗는다",
@@ -3717,7 +3748,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「tower vermilion」 주색(첫 색) → 2안 주색 「cherry-blossom pink」 · 밝은 톤 · 금속 (없음) → titanium(티타늄) · 덧색 「ginkgo yellow」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -3826,7 +3858,8 @@
                 "value": "muted",
                 "keep": "with vermilion only on the gates",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sakura pink」 주색(첫 색) → 2안 주색 「deep indigo」 · 차분한 톤 · 금속 moon silver → pale gold(옅은 금) · 덧색 「sakura pink」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 도쿄만의 놋쇠 현수교 — 황금빛 저녁 아래 흰 철탑의 2층 현수교 아래층으로 증기 궤도 전차가 미끄러지고, 양옆 산책길, 케이블을 따라 낮의 햇빛을 모은 놋쇠 거울 등이 어두워지면 빨강 · 하양 · 초록으로 켜진다",
@@ -3926,7 +3959,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「tower vermilion」 주색(첫 색) → 2안 주색 「cherry-blossom pink」 · 강한 명암 · 금속 (없음) → bronze(청동) · 덧색 「ginkgo yellow」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 도쿄만의 빛의 다리 — 옛 흰 탑 현수교를 살려 다시 지은 다리, 햇빛을 마시는 스마트 섬유 케이블이 밤마다 빨강 · 하양 · 초록으로 빛나고, 층층 다리판으로 자기부상 캡슐과 사람이 오가며, 탑 위엔 구조 드론이 쉰다",
@@ -4026,7 +4060,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「tower vermilion」 주색(첫 색) → 2안 주색 「cherry-blossom pink」 · 차분한 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「tower vermilion」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -4135,7 +4170,8 @@
                 "value": "deep",
                 "keep": "with vermilion only on the gates",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sakura pink」 주색(첫 색) → 2안 주색 「deep indigo」 · 짙은 톤 · 금속 moon silver → white gold(화이트골드) · 덧색 「sakura pink」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "steampunk": {
               "ko": "가스등 우에노 공원 — 황금빛 저녁 아래 긴 둑길이 가로지르는 넓은 연꽃 연못, 가스등 아래 떠가는 나룻배, 벚나무 길, 나무 사이 미술관과 자연과학 박물관의 큰 전당 — 광물 · 눌린 식물 · 놋쇠 기구가 든 유리 진열장",
@@ -4234,7 +4270,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「tower vermilion」 주색(첫 색) → 2안 주색 「ginkgo yellow」 · 짙은 톤 · 금속 (없음) → antique gold(옛 금) · 덧색 「cherry-blossom pink」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 우에노 — 먼 미래 도시 속 부드러운 기후 돔 아래 살아 있는 초록 보호숲으로 남은 옛 공원, 빛나는 습지로 되살린 연꽃 연못, 벚나무마다 기억을 보관해 어느 철에나 빛의 꽃이 피고, 옛 박물관들은 나무 아래 하나의 빛의 보관소가 되었다",
@@ -4334,7 +4371,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「tower vermilion」 주색(첫 색) → 2안 주색 「ginkgo yellow」 · 짙은 톤 · 금속 (없음) → platinum(백금) · 덧색 「tower vermilion」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             }
           }
         }
@@ -4503,7 +4541,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「imperial vermilion」 주색(첫 색) → 2안 주색 「glazed-tile yellow」 · 차분한 톤 · 금속 (없음) → platinum(백금) · 덧색 「temple-of-heaven blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         },
         "steampunk": {
           "ko": "가스등 동화 베이징 — 부드러운 금빛 저녁, 회색 벽돌 사합원이 늘어선 좁은 후퉁 골목마다 붉은 옻칠 대문, 가스등과 붉은 비단 등롱이 나란히 켜지고, 골목 끝엔 높은 두 층 고루와 그 뒤 녹색 유리기와의 회색 벽 종루, 버드나무 사이로 깨끗한 흰 김을 뿜는 놋쇠 증기 인력거, 궁궐 호수엔 놋쇠 외륜을 돌리는 흰 대리석 배 누각, 하늘엔 비단 연과 등롱 모양 기구의 비행선이 멀리 궁성의 금빛 지붕 위를 떠간다",
@@ -4618,7 +4657,8 @@
             "value": "contrast",
             "keep": "with lacquer red only on the drums and gates",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「porcelain cobalt blue」 주색(첫 색) → 2안 주색 「porcelain white」 · 강한 명암 · 금속 polished brass → rose gold(로즈골드) · 덧색 「porcelain cobalt blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 베이징 — 먼 미래 거대 도시, 한가운데 주홍 담과 금빛 지붕의 옛 궁성이 고스란히 남아 빛나고 그것을 꿰는 남북 축선은 몇십 리 뻗은 빛의 띠가 되며, 둘레의 동심원 순환로는 조용한 비행 차량이 빛의 고리로 도는 하늘길이 되어 고리마다 흰 도자기 · 옥빛 유리의 먼 미래 탑들이 솟고, 세 겹 짙은 푸른 지붕의 둥근 전각은 떠 있는 정원 위에서 빛나며, 북쪽 산등성이엔 옛 성벽이 그대로 남아 망루마다 주홍 빛 신호를 다음 능선으로 건넨다, 맑고 깊은 밤하늘",
@@ -4717,7 +4757,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「imperial vermilion」 주색(첫 색) → 2안 주색 「glazed-tile yellow」 · 짙은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「imperial vermilion」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         }
       },
       "landmarks": [
@@ -4829,7 +4870,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「imperial vermilion」 주색(첫 색) → 2안 주색 「temple-of-heaven blue」 · 강한 명암 · 금속 (없음) → antique gold(옛 금) · 덧색 「imperial vermilion」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 베이징의 궁성 — 황금빛 저녁, 해자를 따라 놋쇠 가스등이 켜진 주홍 담과 금빛 지붕, 금박 자동인형 시계들이 째깍이는 시계 전각, 놋쇠와 옻칠의 궁중 시계 공방, 마당 위로 흐르는 흰 김",
@@ -4936,7 +4978,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「palace vermilion」 주색(첫 색) → 2안 주색 「ivory silk」 · 밝은 톤 · 금속 polished brass → copper(구리) · 덧색 「gold」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 베이징 한가운데 봉인된 박물관 섬 — 주홍 담과 금빛 지붕의 옛 궁성이 맑은 공기 돔 아래 고스란히 빛나고, 마당 아래엔 보물을 고치는 유물 병원, 해자 둘레엔 흰 도자기 · 옥빛 유리의 먼 미래 탑들",
@@ -5035,7 +5078,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「imperial vermilion」 주색(첫 색) → 2안 주색 「temple-of-heaven blue」 · 강한 명암 · 금속 (없음) → platinum(백금) · 덧색 「glazed-tile yellow」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -5152,7 +5196,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「lake jade」 주색(첫 색) → 2안 주색 「lotus pink」 · 강한 명암 · 금속 moonlit silver → pewter(백랍) · 덧색 「lake jade」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 베이징의 호수 정원 — 황금빛 저녁, 물가에 작은 옻칠 가게들이 늘어선 운하 상점가, 가스등과 붉은 비단 등롱, 열일곱 아치 긴 흰 다리 아래 깨끗한 흰 김을 뿜는 놋쇠 증기선, 누각을 인 언덕 아래 금빛으로 빛나는 넓은 호수",
@@ -5249,7 +5294,8 @@
               "outfit_detail_alt": [
                 "tool_holster",
                 "peek_petticoat"
-              ]
+              ],
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 베이징의 큰 저수지가 된 호수 정원 — 먼 남쪽에서 온 맑은 물이 수정 수로로 쏟아지고, 열일곱 아치 긴 다리는 아래에서 은은히 빛나며, 떠 있는 연꽃 정원 너머 누각 언덕 뒤로 흰 도자기 · 옥빛 유리 탑들",
@@ -5358,7 +5404,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「lake jade」 주색(첫 색) → 2안 주색 「porcelain white」 · 밝은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「soft aqueduct blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -5477,7 +5524,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「wall-stone grey」 주색(첫 색) → 2안 주색 「autumn crimson」 · 차분한 톤 · 금속 beacon gold → rose gold(로즈골드) · 덧색 「wall-stone grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 베이징 북쪽 산 고개 — 황금빛 저녁, 망루에서 망루로 산등성이를 넘는 긴 총안 성벽, 가파른 골짜기를 갈지자로 오르는 작은 산악 철도, 성벽 아래 돌 굴로 깨끗한 흰 김을 뿜으며 들어가는 놋쇠 증기 기관차, 가스등 켜진 작은 돌 역",
@@ -5583,7 +5631,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「slate grey」 주색(첫 색) → 2안 주색 「autumn red」 · 강한 명암 · 금속 polished brass → bronze(청동) · 덧색 「slate grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 베이징 북쪽 산 — 옛 총안 성벽은 그대로 산등성이를 넘고, 그 너머엔 지평선까지 이어진 살아 있는 숲띠와 봄 모래바람을 막는 아른거리는 바람 방패, 산마루를 따라 흰 도자기 · 옥빛 유리의 가는 바람 탑들, 맑고 깊은 밤하늘",
@@ -5690,7 +5739,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「wall-brick grey」 주색(첫 색) → 2안 주색 「living jade green」 · 강한 명암 · 금속 (없음) → gunmetal(건메탈) · 덧색 「wall-brick grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         }
@@ -5852,7 +5902,8 @@
             "value": "contrast",
             "keep": "with rose-window ruby only in the glass",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「cathedral-glass sapphire」 주색(첫 색) → 2안 주색 「pale limestone cream」 · 강한 명암 · 금속 gilded gold → rose gold(로즈골드) · 덧색 「cathedral-glass sapphire」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         },
         "steampunk": {
           "ko": "가스등 벨 에포크 파리 — 부드러운 금빛 저녁, 둥글게 감긴 연철 발코니와 가파른 푸른 회색 망사르드 지붕을 인 크림빛 돌 저택의 대로, 강 위로 따뜻한 청동빛 철 격자 탑이 솟아 굽은 다리를 따라 놋쇠 승강기가 오르고 꼭대기엔 비행선이 매였다, 가스등이 빛나는 유리 지붕 아케이드, 펼쳐지는 식물 줄기처럼 휘어 오른 초록 청동 철 · 유리 지하철도 입구, 돌다리 아래 물레바퀴 증기선, 높은 언덕 위 흰 돔 대성당과 금빛 공기 속 흰 증기",
@@ -5949,7 +6000,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「zinc-roof blue-grey」 주색(첫 색) → 2안 주색 「rose-window red」 · 차분한 톤 · 금속 wrought-iron bronze → brass(놋쇠) · 덧색 「zinc-roof blue-grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 파리 — 크림빛 돌 · 푸른 회색 지붕의 옛 도시는 거대한 투명 차양 아래 유산의 섬으로 고스란히 남고 강 너머로 흰 유리의 먼 미래 탑들이 솟는다, 철 격자 탑은 그대로 둔 채 천천히 도는 빛의 고리를 둘러 조용한 비행 차량이 머물고, 강은 빛의 띠가 되어 물과 함께 오르내리되 가라앉지 않는 떠 있는 유리 부두 · 정원 구역을 띄운다, 개선문을 둘러싼 열두 대로는 하늘에서 보면 빛의 별, 대성당 장미창은 안에서 빛나는 거대한 빛의 꽃, 맑은 남빛 밤하늘",
@@ -6158,7 +6210,8 @@
                 "value": "contrast",
                 "keep": "with ruby, white and sapphire only in the beacon's light",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「gilded gold」 주색(첫 색) → 2안 주색 「deep night blue」 · 강한 명암 · 금속 gilded gold → rose gold(로즈골드) · 덧색 「warm tower bronze」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             },
             "steampunk": {
               "ko": "가스등 벨 에포크 파리의 만국박람회 날 저녁 — 금빛 하늘 아래 따뜻한 청동빛 철 격자 탑의 난간마다 가스등 수백 개가 켜지고, 곡선 다리를 따라 놋쇠 이층 승강기가 오르며, 꼭대기 등대가 빨강 · 하양 · 파랑 세 줄기 빛을 박람회장 위로 쏜다",
@@ -6255,7 +6308,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「zinc-roof blue-grey」 주색(첫 색) → 2안 주색 「rose-window red」 · 짙은 톤 · 금속 wrought-iron bronze → rose gold(로즈골드) · 덧색 「zinc-roof blue-grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 파리 — 옛 철 격자 탑은 그대로 남아 거대한 송신 안테나가 되고, 철골마다 감긴 빛의 실이 도시와 궤도 너머까지 정확한 시각 신호를 고리 모양 빛 물결로 보낸다, 첫 층엔 떠 있는 빛의 얼음판, 꼭대기엔 옛 실험실 자리의 신호실, 강 너머 흰 유리 탑들",
@@ -6354,7 +6408,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「zinc-roof blue-grey」 주색(첫 색) → 2안 주색 「rose-window red」 · 밝은 톤 · 금속 wrought-iron bronze → rose gold(로즈골드) · 덧색 「zinc-roof blue-grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             }
           }
         },
@@ -6476,7 +6531,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「pale limestone cream」 주색(첫 색) → 2안 주색 「royal blue」 · 강한 명암 · 금속 gold → antique gold(옛 금) · 덧색 「pale limestone cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 파리의 강가 궁전 미술관 — 강을 따라 길게 뻗은 대회랑에 그림이 바닥부터 천장까지 액자끼리 맞닿아 걸리고 놋쇠 바퀴 사다리가 레일을 따라 미끄러지며, 크림빛 돌 안뜰 한가운데엔 놋쇠 틀에 유리판을 끼운 거대한 피라미드가 가스등에 빛난다",
@@ -6572,7 +6628,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「zinc-roof blue-grey」 주색(첫 색) → 2안 주색 「rose-window red」 · 밝은 톤 · 금속 wrought-iron bronze → antique gold(옛 금) · 덧색 「zinc-roof blue-grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 파리 — 크림빛 돌 궁전은 안뜰을 두른 채 그대로 남고, 유리 피라미드는 빛을 아래로 쏟는 거대한 빛의 우물이 되어 그 밑 끝없는 지하 보존고에서 옛 그림들이 빛의 판으로 되살아나 떠 있고, 거울 연못 너머 강 건너로 흰 유리 탑들이 남빛 밤하늘에 솟는다",
@@ -6670,7 +6727,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「zinc-roof blue-grey」 주색(첫 색) → 2안 주색 「rose-window red」 · 강한 명암 · 금속 wrought-iron bronze → brass(놋쇠) · 덧색 「zinc-roof blue-grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             }
           }
         },
@@ -6790,7 +6848,8 @@
                 "value": "muted",
                 "keep": "with red marble only in narrow bands",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「ivory marble」 주색(첫 색) → 2안 주색 「deep emerald velvet」 · 차분한 톤 · 금속 gold leaf → pale gold(옅은 금) · 덧색 「ivory marble」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 파리의 오페라 극장 무대 뒤 — 무대 위 높은 장치 다리에 밧줄 · 놋쇠 도르래 · 평형추가 늘어서고, 객석 위 돔 안으로 청동 · 수정 샹들리에를 끌어 올려 닦는 자리, 무대 아래엔 흰 증기가 피어오르는 깊은 돌 물탱크가 가스등에 어른거린다",
@@ -6886,7 +6945,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「zinc-roof blue-grey」 주색(첫 색) → 2안 주색 「rose-window red」 · 강한 명암 · 금속 wrought-iron bronze → copper(구리) · 덧색 「zinc-roof blue-grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 파리 — 금빛 옛 오페라 극장은 그대로 남아 발레의 집이 되고, 청동 · 수정 샹들리에는 살아 있는 빛의 결정으로 다시 켜지며, 흰 대리석 대계단엔 빛으로 된 무용수들이 두 갈래로 내려오고, 돔 아래 연습실 둥근 창 너머로 흰 유리 탑들이 남빛 밤하늘에 빛난다",
@@ -6982,7 +7042,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「zinc-roof blue-grey」 주색(첫 색) → 2안 주색 「rose-window red」 · 짙은 톤 · 금속 wrought-iron bronze → copper(구리) · 덧색 「zinc-roof blue-grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         }
@@ -7147,7 +7208,8 @@
             "value": "muted",
             "keep": "with ruby red only in the jewels",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Prussian blue」 주색(첫 색) → 2안 주색 「Portland-stone ivory」 · 차분한 톤 · 금속 burnished gold → white gold(화이트골드) · 덧색 「Prussian blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 런던 — 부드러운 금빛 저녁, 강 위로 옅은 돌과 푸른 · 흰 철 장식의 고딕 쌍탑 도개교가 서서 두 도로 날개를 높이 들어 돛대 높은 범선을 지나보내고 다리 밑 기관실에선 깨끗한 흰 증기가 피어오른다, 강 위쪽엔 고딕 궁전의 시계탑이 네 문자판을 안에서 가스등으로 따뜻하게 밝히고, 검은 철 난간과 반들거리는 현관문의 크림빛 테라스 집들, 돌 강둑을 따라 선 가스등, 2층이 트인 작은 빨간 증기 승합차, 줄무늬 기구의 비행선, 강 위엔 등불에 금빛으로 물든 부드러운 안개가 옅게 깔린다",
@@ -7255,7 +7317,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「bridge blue」 주색(첫 색) → 2안 주색 「white」 · 강한 명암 · 금속 polished brass → copper(구리) · 덧색 「bridge blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 런던 — 밀물 드는 강 위의 먼 미래 거대 도시, 고딕 궁전과 시계탑은 거대한 투명 차양 아래 유산의 섬으로 고스란히 남아 네 문자판이 여전히 빛나고, 흉벽을 두른 흰 옛 요새도 그대로 둔 채 천천히 맥박 치는 붉은 빛 고리가 감싼다, 강 너머엔 흰 유리와 살아 있는 초록 테라스의 먼 미래 탑들, 쌍탑 도개교엔 빛의 띠가 감겨 소리 없이 나는 배를 위해 날개를 들고, 강 아래쪽엔 은빛 조개껍데기 같은 거대한 홍수 수문들이 물살 속에 줄지어 선다, 빛의 길을 따라 미끄러지는 조용한 비행 차량, 맑고 깊은 남빛 밤하늘과 물 위의 은빛 옅은 안개",
@@ -7354,7 +7417,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「postbox red」 주색(첫 색) → 2안 주색 「Thames grey」 · 차분한 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「Portland-stone cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       },
       "landmarks": [
@@ -7463,7 +7527,8 @@
                 "value": "light",
                 "keep": "with ruby red only in the jewels",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Prussian blue」 주색(첫 색) → 2안 주색 「Portland-stone ivory」 · 밝은 톤 · 금속 burnished gold → bronze(청동) · 덧색 「Prussian blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "steampunk": {
               "ko": "가스등 시계탑의 대시계 방 — 부드러운 금빛 저녁, 모래빛 돌 시계탑 안 거대한 놋쇠 톱니 시계 장치가 천천히 돌고, 문자판 넷은 안쪽 가스등으로 따뜻하게 빛나며, 긴 진자 끝 작은 받침엔 옛 구리 동전 몇 닢이 쌓여 시간을 맞춘다, 창밖엔 강과 비행선",
@@ -7572,7 +7637,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Prussian blue」 주색(첫 색) → 2안 주색 「warm gaslight amber」 · 차분한 톤 · 금속 gilded gold → bronze(청동) · 덧색 「Prussian blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 시계탑 — 먼 미래 런던의 투명 차양 아래 유산의 섬으로 남은 고딕 시계탑, 떠 있는 복원 발판과 작은 드론 떼가 오팔 유리 조각 하나하나와 금박 테를 처음 모습 그대로 되살리고, 자정에 대종이 울리면 소리가 빛의 고리가 되어 거대 도시로 번진다",
@@ -7672,7 +7738,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「postbox red」 주색(첫 색) → 2안 주색 「Thames grey」 · 짙은 톤 · 금속 (없음) → platinum(백금) · 덧색 「postbox red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -7792,7 +7859,9 @@
                 "value": "contrast",
                 "keep": "with ruby red only in the jewels",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Prussian blue」 주색(첫 색) → 2안 주색 「Portland-stone ivory」 · 강한 명암 · 금속 burnished gold → rose gold(로즈골드) · 덧색 「Prussian blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "sideboob",
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 다리 사이를 나는 수상 비행기 — 부드러운 금빛 저녁, 푸른 · 흰 철 장식의 쌍탑 도개교가 두 날개를 들고, 놋쇠와 범포의 작은 수상 비행기가 들린 날개와 높은 통로 사이로 낮게 빠져나간다, 다리의 가스등이 켜지고 강엔 증기선과 범선, 하늘엔 줄무늬 기구의 비행선",
@@ -7896,7 +7965,9 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「bridge blue」 주색(첫 색) → 2안 주색 「white」 · 밝은 톤 · 금속 polished brass → rose gold(로즈골드) · 덧색 「bridge blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "underboob",
+              "chest_alt": "sideboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 쌍탑 다리 — 빛의 띠가 감긴 쌍탑 도개교가 소리 없이 나는 배를 위해 날개를 들고, 바닥이 유리인 높은 통로에선 소리가 빛이 되어 통로를 따라 오가며, 발밑 유리 너머로 강과 빛의 길이 아득하다",
@@ -8004,7 +8075,9 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「postbox red」 주색(첫 색) → 2안 주색 「Portland-stone cream」 · 강한 명암 · 금속 (없음) → titanium(티타늄) · 덧색 「Thames grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "underboob",
+              "chest_alt": "sideboob"
             }
           }
         },
@@ -8121,7 +8194,9 @@
                 "value": "contrast",
                 "keep": "with ruby red only in the jewels",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Prussian blue」 주색(첫 색) → 2안 주색 「Portland-stone ivory」 · 강한 명암 · 금속 burnished gold → pale gold(옅은 금) · 덧색 「Prussian blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 왕궁의 증기 황금 마차 — 부드러운 금빛 저녁, 깃발이 늘어선 의식의 대로를 따라 로코코 금박 마차가 말 없이 흰 증기를 뿜으며 굴러가고, 왕궁 앞마당의 금빛 철문이 열리며, 마구간 대신 놋쇠 등이 걸린 마차 차고엔 금빛 마차들이 반들거린다",
@@ -8228,7 +8303,9 @@
               "outfit_detail": [
                 "looped_overskirt",
                 "watch_chains"
-              ]
+              ],
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 왕궁 정원 — 먼 미래 거대 도시 한가운데 투명 차양 아래 남은 왕궁과 도시에서 가장 큰 정원, 천 그루 넘는 옛 나무와 들꽃 사이로 빛나는 오솔길이 호수를 돌고, 포틀랜드 돌 정원 앞면의 둥근 돌출창이 빛을 받는다, 정원 연회엔 떠 있는 등불들이 손님들 사이를 떠돈다",
@@ -8335,7 +8412,9 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「postbox red」 주색(첫 색) → 2안 주색 「Portland-stone cream」 · 밝은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「Thames grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             }
           }
         }
@@ -8677,7 +8756,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「travertine cream」 주색(첫 색) → 2안 주색 「terracotta」 · 짙은 톤 · 금속 imperial gold → rose gold(로즈골드) · 덧색 「travertine cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       },
       "landmarks": [
@@ -8796,7 +8876,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「honey-gold travertine」 주색(첫 색) → 2안 주색 「clear Roman sky blue」 · 차분한 톤 · 금속 burnished gold → pale gold(옅은 금) · 덧색 「crimson sailcloth」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "steampunk": {
               "ko": "가스등 원형 투기장의 저녁 공연 — 세 층 트래버틴 아치에 가스등 줄을 두른 콜로세움이 증기 무대 극장이 되고, 놋쇠 윈치로 당기는 큰 돛천 차양 아래 그림 무대 장치가 바닥 아래 아치 통로에서 증기 승강기로 솟아오른다",
@@ -8892,7 +8973,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「travertine cream」 주색(첫 색) → 2안 주색 「terracotta」 · 짙은 톤 · 금속 imperial gold → antique gold(옛 금) · 덧색 「travertine cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 로마 — 콜로세움은 허물지 않은 유산으로 계단식 아콜로지 언덕 사이에 남아, 무너진 바깥벽 절반을 빛의 아치가 채우고 바닥 아래 아치 통로가 열려 은은히 빛난다. 밤마다 유적을 비추는 빛이 흰빛에서 금빛으로 바뀌는 순간(어디선가 한 목숨을 살린 날 — 지금 로마의 풍습)을 도시가 함께 올려다본다",
@@ -8989,7 +9071,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「travertine cream」 주색(첫 색) → 2안 주색 「terracotta」 · 강한 명암 · 금속 imperial gold → bronze(청동) · 덧색 「travertine cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             }
           }
         },
@@ -9118,7 +9201,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「travertine cream」 주색(첫 색) → 2안 주색 「fresh spring green」 · 차분한 톤 · 금속 gold → bronze(청동) · 덧색 「azalea pink」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "sideboob",
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 꽃시장의 스페인 계단 — 해 질 녘 금빛 아래 크림빛 큰 계단 발치에 줄무늬 차양의 작은 꽃 노점이 늘어서고, 놋쇠 물관과 작은 증기 펌프가 돌배 모양 분수에 물을 대며, 계단엔 아잘레아 화분과 저녁 산책 나온 사람들, 언덕의 우산 소나무 위로 비행선",
@@ -9226,7 +9311,9 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「travertine cream」 주색(첫 색) → 2안 주색 「terracotta」 · 강한 명암 · 금속 imperial gold → bronze(청동) · 덧색 「travertine cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "underboob",
+              "chest_alt": "sideboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 로마 — 스페인 계단은 옛 모습 그대로 남아 밤마다 계단식 야외 극장이 되고, 광장 위에 뜬 빛의 화면 아래 관객이 계단에 앉는다. 계단 가장자리엔 빛으로 된 아잘레아가 피고, 발치의 돌배 분수는 물빛 청록으로 빛나며, 언덕 위 테라스 너머로 계단식 아콜로지 언덕이 빛난다",
@@ -9331,7 +9418,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「travertine cream」 주색(첫 색) → 2안 주색 「terracotta」 · 차분한 톤 · 금속 imperial gold → pale gold(옅은 금) · 덧색 「travertine cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "sideboob",
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -9448,7 +9537,9 @@
                 "value": "contrast",
                 "keep": "with terracotta only on the rooftops",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「travertine cream」 주색(첫 색) → 2안 주색 「fountain turquoise」 · 강한 명암 · 금속 imperial gold → rose gold(로즈골드) · 덧색 「travertine cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "여름 물 축제의 가스등 나보나 광장 — 팔월 주말마다 광장을 물로 채우던 옛 축제처럼 놋쇠 수문이 열려 길쭉한 타원 광장이 얕은 호수가 되고, 작은 외륜 증기선들이 가스등과 바로크 궁전 정면이 비친 물 위를 미끄러지며, 오벨리스크 바위 분수가 물 위로 솟는다",
@@ -9554,7 +9645,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「travertine cream」 주색(첫 색) → 2안 주색 「terracotta」 · 차분한 톤 · 금속 imperial gold → pale gold(옅은 금) · 덧색 「travertine cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 로마 — 나보나 광장은 바로크 궁전 정면이 빛으로 되살아난 채 남고, 광장 바닥엔 옛 경기장의 타원을 따라 빛의 트랙이 돌아 밤마다 옛 제전 경기처럼 빛의 경주가 열린다. 가장자리 유리 바닥 아래엔 발굴된 경기장 아치가 빛나고, 겨울밤엔 빛나는 노점이 장을 이루며, 오벨리스크 분수의 네 물줄기는 물빛 청록으로 흐른다",
@@ -9661,7 +9754,9 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「travertine cream」 주색(첫 색) → 2안 주색 「terracotta」 · 밝은 톤 · 금속 imperial gold → white gold(화이트골드) · 덧색 「travertine cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             }
           }
         }
@@ -9825,7 +9920,8 @@
             "value": "muted",
             "keep": "with apple red only on her scepter",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「verdigris green」 주색(첫 색) → 2안 주색 「ivory」 · 차분한 톤 · 금속 burnished gold → bronze(청동) · 덧색 「verdigris green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         },
         "steampunk": {
           "ko": "가스등 뉴욕 브라운스톤 거리 — 늦은 오후 금빛 아래 높은 현관 계단과 말린 무쇠 난간의 브라운스톤 연립 주택 거리, 높은 아치 창의 화려한 무쇠 상점가, 대로 위 무쇠 고가 철로를 달리는 작은 증기 기차, 놋쇠 케이블을 건 돌탑 다리 아래 물레바퀴 연락선, 항구에 횃불을 든 구릿빛 녹청 거상, 계단처럼 물러나며 솟은 높은 돌탑 꼭대기의 놋쇠 비행선 계류탑",
@@ -9932,7 +10028,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「brownstone red」 주색(첫 색) → 2안 주색 「verdigris green」 · 강한 명암 · 금속 polished brass → copper(구리) · 덧색 「brownstone red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 뉴욕 — 섬 전체가 계단처럼 물러나는 관과 햇살 무늬 빛의 첨탑을 인 1마일 높이 아콜로지 숲이 되어 빛나는 하늘 다리로 이어지고, 옛 돌다리는 층층 자기부상 데크 아래 은은히 빛나는 유산 다리로 남았으며, 섬 한가운데 공원은 빛의 돔 아래 계단식 숲 협곡이 되었고, 항구 수호상의 횃불은 구름까지 빛줄기를 쏘는 등대로 다시 지어졌다. 탑 사이로 노란 빛의 하늘 택시 길",
@@ -10142,7 +10239,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「burnished gold」 주색(첫 색) → 2안 주색 「deep harbour blue」 · 짙은 톤 · 금속 burnished gold → pale gold(옅은 금) · 덧색 「pale granite grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             },
             "steampunk": {
               "ko": "가스등 시대의 구리 거상 작업장 — 늦은 오후 금빛 아래, 갓 두드린 구리판이 새 동전처럼 붉은 갈색으로 반짝이는 유리 지붕 작업장, 쇠 뼈대 속 두 줄 나선 계단으로 오르는 섬의 구리 거상, 섬과 부두를 오가는 놋쇠 증기 연락선",
@@ -10249,7 +10347,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「new-penny copper」 주색(첫 색) → 2안 주색 「cream」 · 강한 명암 · 금속 new-penny copper → bronze(청동) · 덧색 「polished brass」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤의 자유의 섬 — 떠 있는 탑과 빛나는 하늘 다리가 둘러싼 항구 한가운데, 녹청 구리 거상은 옅게 빛나는 보존막 속에 옛 모습 그대로 서 있고, 보존 드론이 떠다니며, 섬 박물관의 봉인된 유리 홀엔 옛 횃불이 남아 있다",
@@ -10358,7 +10457,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「verdigris green」 주색(첫 색) → 2안 주색 「deep night blue」 · 차분한 톤 · 금속 bright copper → rose gold(로즈골드) · 덧색 「verdigris green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             }
           }
         },
@@ -10483,7 +10583,9 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「spring leaf green」 주색(첫 색) → 2안 주색 「soft lake blue」 · 밝은 톤 · 금속 pale silver → pewter(백랍) · 덧색 「spring leaf green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 겨울 공원 — 해 질 녘 놋쇠 가스등 아래 꽁꽁 언 호수의 스케이트, 고리 무늬 무쇠 활 다리, 수천 장 무늬 타일 천장의 아치 회랑, 눈 덮인 숲 사이 마찻길을 도는 놋쇠 증기 마차 행렬",
@@ -10600,7 +10702,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep evergreen」 주색(첫 색) → 2안 주색 「snow white」 · 차분한 톤 · 금속 polished brass → rose gold(로즈골드) · 덧색 「deep evergreen」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "sideboob",
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤의 숲 공원 — 1마일 아콜로지에 둘러싸인 진짜 숲과 호수가 빛의 돔 아래 남았고, 높은 바위 위 옛 돌 성은 돔 안 구름과 비를 짓는 기상 관측소가 되어 나무 위로 부드러운 비를 내린다",
@@ -10713,7 +10817,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「rain grey」 주색(첫 색) → 2안 주색 「deep forest green」 · 차분한 톤 · 금속 (없음) → platinum(백금) · 덧색 「rain grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "sideboob",
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -10839,7 +10945,9 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「turquoise」 주색(첫 색) → 2안 주색 「warm pale marble」 · 밝은 톤 · 금속 burnished gold → antique gold(옛 금) · 덧색 「turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "underboob"
             },
             "steampunk": {
               "ko": "가스등 증기 열차 대합실 — 놋쇠 지붕을 얹은 둥근 안내소가 가운데 선 대리석 큰 홀, 네 단 가스 샹들리에가 걸리고 큰 창에 청동 창살을 댄 대기실, 아치 아래로 흰 증기를 뿜으며 플랫폼에 드는 놋쇠 증기 기관차",
@@ -10961,7 +11069,9 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「polished brass」 주색(첫 색) → 2안 주색 「warm cream marble」 · 강한 명암 · 금속 polished brass → bronze(청동) · 덧색 「deep bottle green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤의 큰 역 — 1마일 아콜로지 발치에 통째로 남은 옛 대리석 홀, 청록 천장은 금빛 별자리가 천천히 흐르는 살아 있는 하늘이 되어 자기부상 · 궤도 셔틀 노선의 출발을 비추고, 옛 타일 아치 회랑은 조용한 유산 회랑으로 은은히 빛난다",
@@ -11077,7 +11187,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「turquoise light」 주색(첫 색) → 2안 주색 「white marble」 · 차분한 톤 · 금속 warm gold → bronze(청동) · 덧색 「deep night blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             }
           }
         }
@@ -11245,7 +11357,8 @@
             "value": "deep",
             "keep": "with coral red only in the tulips",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Iznik turquoise」 주색(첫 색) → 2안 주색 「cobalt blue」 · 짙은 톤 · 금속 burnished gold → pale gold(옅은 금) · 덧색 「Iznik turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         },
         "steampunk": {
           "ko": "가스등 동화 이스탄불 — 부드러운 금빛 저녁, 깨끗한 흰 김을 뿜는 외륜 연락선들이 유럽과 아시아 사이 해협을 건너고, 금빛 물길 위 긴 두 층 다리엔 위 난간에 낚싯줄이 늘어서고 아래층엔 등불 켠 찻집들, 언덕 위엔 높은 원뿔 지붕을 인 둥근 돌탑이 서서 꼭대기 회랑에서 비단 · 놋쇠 날개의 비행사들이 바람을 타고 떠오른다, 물가엔 칠한 목조 저택들, 건너편엔 돔과 가는 첨탑의 옛 도시가 빛나고, 하늘엔 줄무늬 기구의 비행선, 가파른 계단 골목엔 가스등과 구멍 뚫린 놋쇠 등불",
@@ -11435,7 +11548,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Iznik turquoise」 주색(첫 색) → 2안 주색 「cobalt blue」 · 차분한 톤 · 금속 (없음) → platinum(백금) · 덧색 「Iznik turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         }
       },
       "design_note": "설계 상태: 시안(claude, 2026-11-21) — 시험 그림 전. 사용자 「남은 도시도 설계해줘」(이스탄불 차례), 베이징 · 런던 · 파리 · 로마 · 뉴욕 · 도쿄 꼴을 따랐다. 세 사람 모두 튀르키예인 성인 여성 — 피부 · 얼굴은 look 이 정하고(판타지 따뜻한 베이지 · 스팀펑크 금빛 도는 밝은 피부 · 사이버펑크 올리브빛) 인종 낱말은 쓰지 않는다. 얼굴 칸 다섯은 세 세계끼리 모두 다르고, 서울 · 도쿄 · 베이징 · 파리 · 런던 · 로마 · 뉴욕 사람(랜드마크 포함) 누구와도 셋 이상 다르다. 체형은 셋 다 굴곡형(풍만 voluptuous · 탄탄한 굴곡 curvy_athletic · 늘씬 글래머 busty_slender — 사용자 2026-11-20), 머리색 셋(튤립 빨강 bright_red · 납빛 회색 lead_silver · 한쪽 빨강 한쪽 파랑으로 물든 은회색 pole_tipped)은 다른 도시가 아직 안 쓴 색이고, 헤어스타일 짧은 머리 short_crop 도 처음 쓴다. 이야기 줄기는 「두 대륙에 걸친 도시 — 해협을 건너는 길」: 판타지는 해협 입구 작은 섬 탑의 등불, 스팀펑크는 갈라타 탑에서 날개로 해협을 건넌 이야기, 사이버펑크는 두 대륙을 잇는 빛의 다리와 두 빛깔로 갈린 옷 · 머리. 아야 소피아 · 블루 모스크는 예배하는 곳이라 돔 · 반쪽 돔이 층층이 흘러내리는 꼴과 이즈니크 타일 꽃무늬만 디자인 모양으로 빌렸다 — 종교 글씨 · 서예 · 기도 · 종교 옷은 싣지 않았고, 장면도 예배당 안이 아니라 테라스 · 궁전 누각 · 바깥 하늘선이다. 사실 근거: 아야 소피아 — 537년 완공, 펜던티브 위 큰 돔이 아치 창 40개 위에 얹혀 빛 때문에 떠 있는 듯 보인다, 높이 55.6m · 지름 약 31m, 동서로 반쪽 돔(https://en.wikipedia.org/wiki/Hagia_Sophia), 블루 모스크 — 1609~1617년, 가운데 큰 돔을 네 반쪽 돔이 둘러싸고 첨탑 여섯, 안은 수천 장의 이즈니크 타일과 푸른 꽃무늬(https://en.wikipedia.org/wiki/Sultan_Ahmed_Mosque), 이즈니크 도자기 — 코발트 · 청록에 뒤에 녹색 · 연보라, 16세기 중반부터 볼 레드(산호빛 빨강), 무늬는 톱니진 긴 사즈 잎과 로제트, 튤립 · 카네이션 · 장미 · 히아신스(https://en.wikipedia.org/wiki/%C4%B0znik_pottery), 보스포루스 — 흑해와 마르마라해를 잇고 서쪽 기슭은 유럽 · 동쪽 기슭은 아시아의 시작, 도시가 두 기슭에 걸친다(https://en.wikipedia.org/wiki/Bosporus), 1973년 첫 다리 전까지 두 쪽을 잇는 길은 배뿐, 1837년 첫 증기 연락선(외륜선)(https://en.wikipedia.org/wiki/Ferries_in_Istanbul · https://en.wikipedia.org/wiki/Bosphorus_Bridge), 갈라타 탑 — 1348년 제노바인이 세운 둥근 돌탑에 원뿔 지붕(지금 것은 납을 입힌 철근 콘크리트), 17세기 이야기로 한 사람이 날개를 달고 탑 꼭대기에서 남서풍을 타고 해협 건너 위스퀴다르까지 날았다고 전한다(https://en.wikipedia.org/wiki/Galata_Tower · https://en.wikipedia.org/wiki/Hez%C3%A2rfen_Ahmed_%C3%87elebi), 처녀의 탑 — 해협 남쪽 입구 위스퀴다르 앞 작은 섬, 1721년 불탄 뒤 다시 지어 등대로 썼다(https://en.wikipedia.org/wiki/Maiden%27s_Tower), 톱카프 궁전 — 짙은 남빛에 금별을 박은 천장 · 푸른 · 흰 · 청록 타일 벽 · 카펫의 방, 이즈니크 타일 서고(https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace), 카프탄 — 오스만 시대 궁정에서 공들여 지어 손님에게 내리던 긴 겉옷(https://en.wikipedia.org/wiki/Kaftan), 갈라타 다리 — 금각만을 건너는 다리, 난간의 낚시꾼(https://en.wikipedia.org/wiki/Galata_Bridge). 상징은 넷에 「처녀의 탑」 하나를 더해 다섯(검사기 상한) — 판타지 세계 · 장면과 등불지기 직업, 사이버펑크 장면이 싣는다. 화면 상징 한 줄이 40자 안에 들게 블루 모스크 줄의 ko 를 「블루 모스크(술탄 아흐메트 모스크) — …」 로 앞뒤만 바꿨다(뜻 · en · src 그대로). 처녀의 탑 전설의 뱀 · 탑 꼭대기 청동 새 장식 같은 생물은 쓰지 않았고(지시문 Avoid 의 living creature), 갈매기도 근거를 못 찾아 넣지 않았다. 그랜드 바자르의 모자이크 등불 가게는 근거를 못 찾아 생활 장면에 넣지 않았다. 지시문에 상표 · 실존 인물 이름은 쓰지 않는다(날아간 이 · 술탄 · 건축가 · 구단 · 항공사 이름도 생김새로 — 아야 소피아는 「the oldest and greatest dome」, 블루 모스크는 「a domed hall with six slender minarets」, 갈라타 탑은 「a round stone tower crowned with a tall conical cap」, 처녀의 탑은 「a small white tower on an islet」). 판타지만 세계 palette(palette.why). 판타지 일상컷 세계 줄은 공용(서양 신화 세계)이 동서가 만나는 이스탄불과 어긋나 own_vocab.casual_world 를 따로 둔다. 사이버펑크 세계 글 · 장면엔 비를 박지 않았다(날씨는 생활 장면표).",
@@ -11550,7 +11664,8 @@
                 "value": "contrast",
                 "keep": "with coral red only in the tulips",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Iznik turquoise」 주색(첫 색) → 2안 주색 「ivory」 · 강한 명암 · 금속 burnished gold → white gold(화이트골드) · 덧색 「cobalt blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 이스탄불의 물길 — 부드러운 금빛 저녁, 북쪽 숲에서 옛 도시로 물을 끌어오는 긴 돌 수도교의 아치를 따라 놋쇠 관과 밸브 바퀴가 이어지고, 땅 밑 기둥 숲 저수조엔 나무 보행로를 따라 가스등이 켜지며, 고요한 물가의 놋쇠 수위계와 펌프가 깨끗한 흰 김을 뿜는다",
@@ -11648,7 +11763,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Iznik turquoise」 주색(첫 색) → 2안 주색 「Ottoman red」 · 밝은 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「cobalt blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 이스탄불의 땅 밑 — 먼 미래 거대 도시 아래 기둥 숲 저수조는 옛 모습 그대로 남아 도시의 물과 기억을 품은 빛의 전당이 되고, 대리석 기둥 수백 개와 벽돌 둥근 천장 위로 옛 도시의 기억이 천천히 빛으로 흐르며, 거울 같은 물 위엔 맑은 유리 보행로가 떠 있다",
@@ -11747,7 +11863,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Iznik turquoise」 주색(첫 색) → 2안 주색 「Ottoman red」 · 밝은 톤 · 금속 (없음) → titanium(티타늄) · 덧색 「cobalt blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             }
           }
         },
@@ -11868,7 +11985,9 @@
                 "value": "muted",
                 "keep": "with coral red only in the tulips",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Iznik turquoise」 주색(첫 색) → 2안 주색 「ivory」 · 차분한 톤 · 금속 burnished gold → bronze(청동) · 덧색 「cobalt blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 이스탄불의 덮인 시장 — 부드러운 금빛 저녁, 작은 벽돌 돔 스무 칸을 인 옛 비단 전당은 카펫 경매장이 되어 둘둘 만 카펫이 가스 샹들리에 아래 쌓이고, 아치 천장의 덮인 거리엔 구멍 뚫린 놋쇠 등불과 가스등이 켜지며, 밤이 오면 시장의 큰 돌문들이 놋쇠 태엽 경첩으로 천천히 닫힌다",
@@ -11974,7 +12093,9 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Iznik turquoise」 주색(첫 색) → 2안 주색 「Ottoman red」 · 짙은 톤 · 금속 (없음) → bronze(청동) · 덧색 「Iznik turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "sideboob",
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 이스탄불의 덮인 시장 — 먼 미래 거대 도시 한가운데 아치 천장의 덮인 거리 미로가 옛 모습 그대로 남아 투명한 빛의 차양 아래 놓이고, 가게마다 떠 있는 빛 등불과 작은 진열 드론이 비단 · 카펫 · 보석을 비추며 인파가 흐르고, 옛 보석 전당의 벽돌 돔 아래선 빛줄기로 보석을 감정한다",
@@ -12079,7 +12200,9 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Iznik turquoise」 주색(첫 색) → 2안 주색 「cobalt blue」 · 강한 명암 · 금속 (없음) → gunmetal(건메탈) · 덧색 「Ottoman red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -12200,7 +12323,9 @@
                 "value": "light",
                 "keep": "with coral red only in the tulips",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Iznik turquoise」 주색(첫 색) → 2안 주색 「cobalt blue」 · 밝은 톤 · 금속 burnished gold → antique gold(옛 금) · 덧색 「ivory」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "underboob",
+              "chest_alt": "sideboob"
             },
             "steampunk": {
               "ko": "가스등 동화 이스탄불의 해협 궁전 — 부드러운 금빛 저녁, 해협 기슭에 흰 궁전이 길게 서고, 의식의 홀 거대한 수정 샹들리에와 수정 계단에 가스 불꽃이 하나씩 켜지며, 궁전 아래엔 놋쇠 가스 관 · 밸브 · 압력계가 이어진 가스실, 궁전 문 앞 물가 광장엔 화려한 시계탑, 해협엔 흰 김을 뿜는 외륜 연락선",
@@ -12310,7 +12435,9 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Iznik turquoise」 주색(첫 색) → 2안 주색 「cobalt blue」 · 강한 명암 · 금속 (없음) → antique gold(옛 금) · 덧색 「Ottoman red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 이스탄불 해협 기슭의 궁전 — 먼 미래 거대 도시 사이로 흰 궁전이 옛 모습 그대로 물가에 남아 두 대륙의 손님을 맞는 외교의 전당이 되고, 금박 돔 아래 거대한 수정 샹들리에엔 빛 데이터 알갱이가 반짝이며, 해협 쪽 흰 기둥 문 앞으로 소리 없는 수중익선이 사절을 내려 준다",
@@ -12415,7 +12542,9 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Iznik turquoise」 주색(첫 색) → 2안 주색 「Ottoman red」 · 짙은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「Iznik turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "underboob"
             }
           }
         }
@@ -12573,7 +12702,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sandstone gold」 주색(첫 색) → 2안 주색 「Nile blue」 · 차분한 톤 · 금속 (없음) → silver(은) · 덧색 「sandstone gold」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 카이로 — 따뜻한 호박빛 저녁, 비스듬한 큰 흰 돛배들과 깨끗한 흰 김을 뿜는 반들거리는 놋쇠 외륜선들이 나일을 오가고, 강 건너 고원엔 세 피라미드가 마지막 햇빛에 금빛으로 빛나며 그 곁으로 줄무늬 기구의 비행선이 떠가고, 옛 도시엔 별 모양 구멍을 뚫고 루비 · 에메랄드 · 호박빛 유리를 끼운 놋쇠 등불 수백 개가 걸린 지붕 덮인 시장 골목, 골목 위로 내민 나무 격자 발코니, 옛 돌을 비추는 가스등, 하늘을 향한 천 개의 가는 첨탑과 돔, 그 위로 언덕 위 성채의 큰 돔",
@@ -12672,7 +12802,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sandstone gold」 주색(첫 색) → 2안 주색 「Nile blue」 · 강한 명암 · 금속 (없음) → copper(구리) · 덧색 「papyrus green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 카이로 — 나일을 따라 펼쳐진 먼 미래 거대 도시, 강은 빛나는 물길로 도시를 가르고 소리 없는 수중익선과 비행 차량이 그 위를 오가며, 서쪽 고원의 세 피라미드는 지금 그대로 서서 저마다 천천히 도는 빛 고리를 두르고 가장 큰 피라미드 꼭대기에선 옅은 빛줄기가 별을 향해 오른다, 흰 돌과 유리를 계단식으로 쌓아 올린 먼 미래 탑들이 연꽃 · 파피루스 무늬로 빛나며 창마다 빛으로 다시 짠 격자 가리개를 두르고, 천 개 첨탑의 옛 도시는 거대한 투명 차양 아래 돔과 가는 첨탑 그대로 금빛으로 빛난다, 별이 가득한 맑고 깊은 남빛 밤하늘",
@@ -12878,7 +13009,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sandstone gold」 주색(첫 색) → 2안 주색 「papyrus green」 · 강한 명암 · 금속 (없음) → rose gold(로즈골드) · 덧색 「Nile blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 카이로의 나일 돌 나루 — 호박빛 저녁, 반들거리는 놋쇠 증기 바지선들이 흰 석회암 큰 돌을 싣고 깨끗한 흰 김을 뿜으며 강을 건너고, 고원 발치 돌 나루에선 놋쇠 증기 기중기가 흰 돌을 들어 올리며, 그 너머 세 피라미드가 금빛으로 빛난다",
@@ -12977,7 +13109,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sandstone gold」 주색(첫 색) → 2안 주색 「papyrus green」 · 짙은 톤 · 금속 (없음) → antique gold(옛 금) · 덧색 「Nile blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 카이로의 고원, 깊은 시간의 보관소 — 지금 그대로 선 세 피라미드 위로 잃어버린 흰 석회암 껍데기가 반투명한 빛으로 다시 그려지고, 큰 회랑 안엔 스캔 빛줄기가 돌 하나하나를 따라 흐르며, 작은 왕비 피라미드들 사이로 보존 드론의 빛이 오간다",
@@ -13078,7 +13211,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sandstone gold」 주색(첫 색) → 2안 주색 「Nile blue」 · 강한 명암 · 금속 (없음) → platinum(백금) · 덧색 「sandstone gold」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             }
           }
         },
@@ -13198,7 +13332,9 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sandstone gold」 주색(첫 색) → 2안 주색 「papyrus green」 · 밝은 톤 · 금속 (없음) → platinum(백금) · 덧색 「sandstone gold」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "underboob"
             },
             "steampunk": {
               "ko": "가스등 동화 카이로의 스핑크스 발굴 터 — 호박빛 저녁, 어깨까지 모래에 묻힌 큰 돌 스핑크스 둘레에서 반들거리는 놋쇠 증기 모래 펌프가 흰 김을 뿜으며 모래를 퍼내고, 바닥 둘레엔 새 석회암 블록을 맞춰 넣는 놋쇠 비계와 가스등이 이어진다",
@@ -13305,7 +13441,9 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sandstone gold」 주색(첫 색) → 2안 주색 「Nile blue」 · 밝은 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「sandstone gold」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 카이로의 밤 고원 — 지금 그대로 엎드린 큰 돌 스핑크스 위로 빛이 바랜 옛 칠을 되살려 얼굴엔 따뜻한 빨강, 몸엔 노랑과 파랑이 은은히 떠오르고, 동쪽으로는 빛 격자를 두른 먼 미래 도시가 맑고 깊은 남빛 하늘 아래 펼쳐진다",
@@ -13410,7 +13548,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sandstone gold」 주색(첫 색) → 2안 주색 「Nile blue」 · 차분한 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「papyrus green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -13528,7 +13668,9 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sandstone gold」 주색(첫 색) → 2안 주색 「Nile blue」 · 짙은 톤 · 금속 (없음) → antique gold(옛 금) · 덧색 「papyrus green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "sideboob",
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 카이로의 강 섬 격자 탑 — 호박빛 저녁, 나일 가운데 섬에서 놋쇠와 흰 돌 격자 탑이 연꽃 줄기처럼 솟고, 꼭대기엔 태엽으로 천천히 도는 놋쇠 · 유리 연꽃 온실, 격자 속을 오르내리는 놋쇠 승강 칸, 아래 강엔 흰 돛배와 외륜선이 오간다",
@@ -13637,7 +13779,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sandstone gold」 주색(첫 색) → 2안 주색 「papyrus green」 · 차분한 톤 · 금속 (없음) → bronze(청동) · 덧색 「sandstone gold」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "underboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 카이로의 강 섬 빛 탑 — 나일 가운데 섬에서 연꽃 줄기 같은 격자 탑이 밤마다 온 격자의 빛 무늬를 바꾸며 도시에 빛 공연을 펼치고, 꼭대기 둥근 데크 아래로 빛나는 물길과 비행 차량, 계단식 흰 탑들이 펼쳐진다",
@@ -13745,7 +13889,9 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sandstone gold」 주색(첫 색) → 2안 주색 「papyrus green」 · 짙은 톤 · 금속 (없음) → titanium(티타늄) · 덧색 「Nile blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "underboob"
             }
           }
         }
@@ -13910,7 +14056,8 @@
             "value": "muted",
             "keep": "with rainforest green only in the embroidery",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Atlantic turquoise」 주색(첫 색) → 2안 주색 「sunset orange」 · 차분한 톤 · 금속 burnished gold → bronze(청동) · 덧색 「Atlantic turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 리우 — 따뜻한 황금빛 오후, 청록 만에서 솟은 둥근 화강암 봉우리와 그 곁 낮은 봉우리 사이 가는 줄 위로 반들거리는 놋쇠 · 나무 곤돌라가 미끄러지고 역마다 큰 놋쇠 줄바퀴가 돌며, 옛 동네를 가로지르는 흰 두 층 아치 수도교 위로 작은 열린 전차가 건너가고, 연철 발코니의 파스텔 집들이 초록 우림 언덕을 오르며, 해변엔 검고 흰 돌 물결을 깐 굽은 산책로와 흰 모래 위 줄무늬 해수욕 천막, 만에는 깨끗한 흰 김을 뿜는 놋쇠 테 외륜선, 봉우리 곁엔 줄무늬 기구의 비행선, 바닷가를 따라 가스등",
@@ -14009,7 +14156,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Atlantic turquoise」 주색(첫 색) → 2안 주색 「sunset orange」 · 차분한 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「rainforest green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 리우 — 우림의 산과 바다 사이 먼 미래 거대 도시, 만의 둥근 화강암 봉우리들은 지금 그대로 서서 저마다 천천히 도는 빛 고리를 두르고 그 사이를 투명한 곤돌라가 빛의 실을 타고 오가며, 흰 세라믹과 유리의 가는 탑들이 초록 언덕에서 곡선 테라스로 솟아 테라스마다 우림 정원이 넘치고, 가장 높은 봉우리엔 두 팔 벌린 거대한 석상이 지금 그대로 은은한 빛 속에 서며, 긴 초승달 해변엔 검고 흰 물결 산책로가 빛으로 다시 깔려 물결치고, 빛의 수레와 북잡이들이 흐르는 넓은 빛의 행진 대로, 청록 만 위 빛의 길을 따라 소리 없는 비행 차량, 맑은 밤하늘",
@@ -14213,7 +14361,8 @@
                 "value": "contrast",
                 "keep": "with rainforest green only in the embroidery",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Atlantic turquoise」 주색(첫 색) → 2안 주색 「sunset orange」 · 강한 명암 · 금속 burnished gold → pale gold(옅은 금) · 덧색 「Atlantic turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 리우의 바위 봉우리 — 황금빛 오후, 청록 만 어귀의 둥근 화강암 봉우리 벽에 비단 밧줄이 드리우고, 낮은 봉우리에서 꼭대기로 놋쇠 · 나무 곤돌라가 오르며, 봉우리 곁으로 비행선이 지난다",
@@ -14313,7 +14462,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Atlantic turquoise」 주색(첫 색) → 2안 주색 「rainforest green」 · 짙은 톤 · 금속 (없음) → bronze(청동) · 덧색 「sunset orange」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 지금 그대로 지켜 둔 봉우리 — 빛 고리를 두른 거대 도시 리우의 만 어귀, 자연 기념물로 지켜 온 둥근 화강암 봉우리와 낮은 언덕의 우림을 흰 세라믹 측량 드론과 은은한 길잡이 빛이 지킨다",
@@ -14412,7 +14562,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Atlantic turquoise」 주색(첫 색) → 2안 주색 「rainforest green」 · 강한 명암 · 금속 (없음) → rose gold(로즈골드) · 덧색 「Atlantic turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             }
           }
         },
@@ -14527,7 +14678,9 @@
                 "value": "deep",
                 "keep": "with rainforest green only in the embroidery",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Atlantic turquoise」 주색(첫 색) → 2안 주색 「sunset orange」 · 짙은 톤 · 금속 burnished gold → white gold(화이트골드) · 덧색 「Atlantic turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "underboob",
+              "chest_alt": "sideboob"
             },
             "steampunk": {
               "ko": "가스등 동화 리우의 해수욕 해변 — 황금빛 오후, 흰 모래 초승달 해변을 따라 흰 칠 나무 · 놋쇠 구조대 망루가 서고, 줄무늬 해수욕 천막과 검고 흰 돌 물결 산책로, 가스등, 바다엔 흰 김을 뿜는 외륜선",
@@ -14636,7 +14789,9 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Atlantic turquoise」 주색(첫 색) → 2안 주색 「rainforest green」 · 강한 명암 · 금속 (없음) → antique gold(옛 금) · 덧색 「sunset orange」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 빛의 초승달 해변 — 거대 도시 리우의 긴 초승달 해변, 모래 위에 빛의 선을 그린 풋발리 코트가 줄지어 밤새 공이 오가고, 검고 흰 물결 산책로는 빛으로 다시 깔려 물결치며, 새해 밤엔 바다 위로 빛의 불꽃이 핀다",
@@ -14742,7 +14897,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Atlantic turquoise」 주색(첫 색) → 2안 주색 「sunset orange」 · 차분한 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「rainforest green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -14861,7 +15018,9 @@
                 "value": "light",
                 "keep": "with rainforest green only in the embroidery",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Atlantic turquoise」 주색(첫 색) → 2안 주색 「sunset orange」 · 밝은 톤 · 금속 burnished gold → rose gold(로즈골드) · 덧색 「Atlantic turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 리우의 아치 위 전차 — 황금빛 오후, 옛 동네를 가로지르는 흰 두 층 아치 수도교 위로 옆이 트인 작은 전차가 트롤리 막대를 달고 건너가, 연철 발코니 파스텔 집들의 언덕 동네로 오르고, 시내 쪽 종점은 옛 사무 건물 위층에 있다",
@@ -14968,7 +15127,9 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Atlantic turquoise」 주색(첫 색) → 2안 주색 「sunset orange」 · 밝은 톤 · 금속 (없음) → copper(구리) · 덧색 「Atlantic turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "underboob",
+              "chest_alt": "sideboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 라파의 밤 — 거대 도시 리우 한가운데 지금 그대로 지켜 둔 흰 두 층 아치 아래, 빛의 무대와 음악이 흘러나오는 밤거리가 이어지고, 아치 위로는 소리 없는 빛의 전차가 언덕 동네로 미끄러진다",
@@ -15077,7 +15238,9 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Atlantic turquoise」 주색(첫 색) → 2안 주색 「rainforest green」 · 짙은 톤 · 금속 (없음) → titanium(티타늄) · 덧색 「sunset orange」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "underboob"
             }
           }
         }
@@ -15337,7 +15500,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep harbour blue」 주색(첫 색) → 2안 주색 「sea-foam white」 · 강한 명암 · 금속 (없음) → antique gold(옛 금) · 덧색 「deep harbour blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 부산 — 먼 미래의 항구 거대 도시, 수평선까지 뻗은 떠 있는 항구에서 거대하고 가는 갠트리 팔들이 빛나는 화물 꼬투리를 소리 없이 들어 올려 색색의 계단 탑으로 쌓고, 가파른 산비탈은 하늘빛 · 복숭아 · 민트 · 레몬빛으로 은은히 빛나는 큐브 집들의 계단 마을로 다시 지어져 빛의 승강기와 빛의 골목이 잇고, 만을 건너는 이층 다리는 빛깔이 흐르는 빛의 띠가 되었으며, 긴 초승달 해변은 지금 그대로 남아 뒤로 가는 흰 탑들이 서고, 짙푸른 항구 위 빛의 길을 따라 소리 없는 비행 차량, 맑은 밤하늘",
@@ -15435,7 +15599,8 @@
           "outfit_detail_alt": [
             "strip_panels",
             "mesh_sleeves"
-          ]
+          ],
+          "chest_alt": "sideboob"
         }
       },
       "design_note": "설계 상태: 시안(claude, 2026-11-22) — 시험 그림 전. 사용자 「다음 도시들 5개정도 만들어줘. 우선은 도시만. 부산 포함해서」(다섯 도시를 나눠 설계 — 랜드마크 없이 도시만), 리우 · 카이로 · 이스탄불 · 베이징 · 런던 꼴을 따랐다. 세 사람 모두 한국인 성인 여성 — 서울과 같은 나라라 서울 세 사람(남빛 긴 생머리 · 큰 키 곡선 · 태극 망토 갑옷 / 구리빛 핑거웨이브 · 날씬 · 해치 나침반 항해사 / 청록 비대칭 단발 · 마른 몸 · 송신탑 비옷)과 머리 · 몸 · 실루엣 · 무늬가 하나도 겹치지 않게 짰고, 서울의 해치 · 단청 · 태극 · 성곽 · 한강 무늬는 쓰지 않았다. 피부 · 얼굴은 look 이 정한다(판타지 따뜻한 베이지 warm_beige · 스팀펑크 흰 피부 fair · 사이버펑크 금빛 도는 밝은 피부 golden_tan), 인종 낱말은 쓰지 않고 얼굴 점은 입술 · 볼 · 화장으로만(동양 쪽 — 사용자 2026-11-22). 얼굴 칸 다섯은 세 세계끼리 모두 다르고, 서울 · 도쿄 · 베이징 · 파리 · 런던 · 로마 · 뉴욕 · 이스탄불 · 카이로 · 리우 사람(랜드마크 포함) 누구와도 셋 이상 다르다. 체형은 셋 다 굴곡형(모래시계 hourglass · 작은 풍만 petite_voluptuous · 근육 곡선 strong_curvy — 사용자 2026-11-20), 머리색 셋(끝이 불꽃처럼 달아오른 텅스텐 잿빛 tungsten_ember · 라벤더 neodymium_lavender · 계단진 무지갯빛 비스무트 bismuth_rainbow)은 다른 도시가 아직 안 쓴 색이고, 헤어스타일은 조합으로 갈랐다(비녀 올림머리 · 일자 앞머리 단발 · 울프컷). 사이버펑크 실루엣 sky_courier 는 처음 쓴다. 서울과 달리 부산은 「바다로 열린 항구 · 여름과 축제의 도시」 로 읽히게: 판타지는 광안대교 · 해운대 초승달 해변 · 동백섬 · 감천 계단 마을 · 용두산 흰 탑 · 태종대 절벽 등대를 하이판타지 항구 왕도로, 스팀펑크는 증기 전차 · 영도대교 도개교 · 자갈치 어시장 홀 · 온천 마을을, 사이버펑크는 떠 있는 항구 · 빛나는 큐브 계단 마을 · 빛의 다리를. 이야기 줄기는 「바다 도시의 밤하늘 · 길 · 짐을 다루는 손」: 판타지는 가을 광안리 불꽃축제를 옮긴 광안 만 불꽃 마법사, 스팀펑크는 1915년 부산진 — 동래 온천 사이를 다닌 증기 전차의 차장, 사이버펑크는 세계 여섯째 컨테이너 항구를 두 세기 뒤로 옮긴 떠 있는 항구의 크레인 지휘자. 도시 상징은 옷 · 장신구 한두 가지로만 — 판타지는 시화 동백꽃을 밤바다 비단에 수놓아 꽃술이 불꽃 불티로 터지게 + 광안대교 줄처럼 불빛 사슬이 드리운 동백 금 비녀(한국 결의 비녀), 스팀펑크는 증기 전차 모표의 차장 모자 + 놋쇠 전차 표 띠 · 깃의 동백, 사이버펑크는 감천문화마을의 색칠한 계단 집과 항구 화물처럼 쌓인 파스텔 빛 판의 조끼 · 하네스 + 광안대교 밤빛 같은 어깨 빛 띠. 건물 · 다리 자체를 입히지 않았다. 용두산의 부산타워는 송신 장비가 없는 120미터 탑이지만 공용 금지 낱말(observation tower 등)에 걸리지 않게 「a slender white tower with a gilded crown」 · 「a slender tower with a brass dome」 처럼 생김새로만 두었다. 해동용궁사 · 범어사 같은 예배 장소, 용두산 이름의 용 · 시조 갈매기 · 시어 고등어 같은 동물 형상, 자갈치 축제 구호(「오이소 보이소 사이소」)처럼 그림 속 글이 되는 말, 상표(롯데 · 신세계 등) · 구단 · 실존 인물(최치원 · 이순신 등)은 싣지 않았다. 사실 근거: 부산 — 한국 둘째 도시, 부산항은 한국에서 가장 바쁘고 세계 여섯째 컨테이너 항구, 「한국의 여름 수도」 · 여섯 해변, 1924년 전기화 전까지 한국에서 유일하게 증기 궤도 전차를 쓴 도시 · 1915년 부산진 — 동래 온천 전차, 동래 온천은 한국에서 가장 오래된 온천, 시화 동백 · 동백섬은 동백과 솔이 우거진 섬, 기후(늦여름 태풍 · 10~11월 맑음 · 겨울 바람 · 눈은 한 해 나흘쯤)(https://en.wikipedia.org/wiki/Busan), 해운대 해수욕장 — 부산에서 가장 이름난 해변, 2008년 파라솔 7,937개로 기네스 기록, 모래 축제 · 부산국제영화제(https://en.wikipedia.org/wiki/Haeundae_Beach), 광안대교 — 해운대구와 수영구를 잇는 이층 현수교, 전체 7,420미터(https://en.wikipedia.org/wiki/Gwangan_Bridge), 광안리 — 광안대교가 건너는 반달 꼴 해변, 바닷가에 카페 · 술집 · 식당(https://en.wikipedia.org/wiki/Gwangalli_Beach), 부산국제불꽃축제 — 해마다 가을 광안리 해변에서 부산 바다와 광안대교를 배경으로(https://en.wikipedia.org/wiki/Busan_International_Fireworks_Festival), 감천문화마을 — 가파른 산비탈에 층층이 오른 거리 · 미로 같은 골목 · 밝게 칠한 집, 「부산의 마추픽추」(https://en.wikipedia.org/wiki/Gamcheon_Culture_Village), 자갈치시장 — 한국에서 가장 큰 어시장, 「자갈치 아지매」 라 불리는 여성 상인들(https://en.wikipedia.org/wiki/Jagalchi_Market), 부산타워 — 용두산공원의 120미터 탑, 송신 장비 없음(https://en.wikipedia.org/wiki/Busan_Tower · https://en.wikipedia.org/wiki/Yongdusan_Park), 태종대 — 영도 남쪽 끝 바다를 향한 절벽 · 등대(https://en.wikipedia.org/wiki/Taejongdae), 영도대교 — 1934년 지은 도개교, 2013년 되살림(https://en.wikipedia.org/wiki/Yeongdo_Bridge), 부산항(https://en.wikipedia.org/wiki/Port_of_Busan), 부산국제영화제 · 영화의전당 — 아시아에서 손꼽히는 영화제, 큰 지붕 · 작은 지붕 천장에 LED 수만 개, 야외 극장(https://en.wikipedia.org/wiki/Busan_International_Film_Festival · https://en.wikipedia.org/wiki/Busan_Cinema_Center). 지시문에 상표 · 실존 인물 이름은 쓰지 않는다(다리 · 해변 · 시장 이름도 지시문엔 생김새로 — 「a vast double-decked bridge」 · 「a long glass-and-iron fish market hall」). 판타지는 세계 palette(밤바다 남빛 · 월석 은빛, 동백 빨강은 꽃에만 · 금은 불티에만 — 빨강 · 금이 겹치면 중국풍으로 읽혀서)와 own_vocab.casual_world(공용 「서양 신화 세계」 대신 짙푸른 만의 항구 신화 세계 — 처마 끝이 들린 잿빛 기와 · 솔 · 돛천 · 동백), 사이버펑크도 세계 palette(항구 남빛 · 흰 빛 + 감천 파스텔 — 동백 빨강이 오늘의 빨강 네온으로 끌려서). 판타지 · 스팀펑크 글엔 cable car 대신 gondola(공용 금지 낱말 car).",
@@ -15548,7 +15713,8 @@
               "outfit_detail_alt": [
                 "feather_pins",
                 "lowered_hood"
-              ]
+              ],
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 부산의 쇠 · 놋쇠 이층 현수교 — 리벳 박힌 탑 둘에서 내려온 굵은 줄마다 유리 가스등이 줄지어 달리고, 해 질 녘 등불지기가 하나씩 불을 켜면 만 위에 금빛 등불 곡선이 그려지며, 아래층으론 놋쇠 증기 전차가 흰 김을 끌고 건넌다",
@@ -15645,7 +15811,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep harbour blue」 주색(첫 색) → 2안 주색 「sea-foam white」 · 밝은 톤 · 금속 (없음) → bronze(청동) · 덧색 「camellia red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 부산 만의 빛 다리 — 옛 이층 현수교를 그대로 살려 줄 하나하나를 빛 섬유로 다시 짜, 밤마다 수만 가지 빛깔이 음악처럼 흐르고, 탑 꼭대기 유리 조정실에서 그 빛을 지으며, 만 건너 초승달 해변과 흰 탑들이 빛난다",
@@ -15751,7 +15918,8 @@
                 "value": "contrast",
                 "keep": "with slowly shifting violet, aqua and rose",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep night-sea blue」 주색(첫 색) → 2안 주색 「clear white light」 · 강한 명암 · 금속 (없음) → platinum(백금) · 덧색 「deep night-sea blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -15873,7 +16041,8 @@
                 "value": "contrast",
                 "keep": "clear midtones, no pastel filter",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「saturated turquoise」 주색(첫 색) → 2안 주색 「ochre」 · 강한 명암 · 금속 (없음) → gold(금) · 덧색 「coral」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "steampunk": {
               "ko": "가스등 동화 부산의 산비탈 계단 마을 — 파스텔 작은 집들이 층층이 오르고, 미로 같은 골목 사이로 놋쇠 도르래 바구니와 작은 경사 승강기가 짐과 사람을 실어 오르내리며, 골목마다 가스등과 깨끗한 흰 김, 저 아래 붐비는 항구가 빛난다",
@@ -15972,7 +16141,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep harbour blue」 주색(첫 색) → 2안 주색 「camellia red」 · 차분한 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「deep harbour blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 감천 산비탈 — 은은히 빛나는 큐브 집들의 계단 마을 지붕마다 빛나는 꽃의 공중 정원이 덮이고, 빛의 골목 사이로 물방울 같은 정원 드론이 오가며, 산비탈 전체가 계절마다 빛깔을 바꾸는 살아 있는 벽화가 된다",
@@ -16060,7 +16230,8 @@
               "outfit_detail_alt": [
                 "platform_boots",
                 "open_back"
-              ]
+              ],
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -16179,7 +16350,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「dark evergreen」 주색(첫 색) → 2안 주색 「sea-cliff grey」 · 밝은 톤 · 금속 lighthouse gold → rose gold(로즈골드) · 덧색 「dark evergreen」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             },
             "steampunk": {
               "ko": "가스등 동화 부산 섬 끝 절벽 — 상록 숲이 덮인 절벽 끝에 흰 돌과 놋쇠의 태엽 등대가 서서 커다란 유리 렌즈를 돌리고, 절벽 밑 돌 나루엔 작은 증기 유람선이 흰 김을 뿜으며 닿고, 맑은 바다 위로 비행선이 지난다",
@@ -16278,7 +16450,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep harbour blue」 주색(첫 색) → 2안 주색 「camellia red」 · 짙은 톤 · 금속 (없음) → copper(구리) · 덧색 「sea-foam white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 부산 섬 끝 절벽 — 상록 숲은 그대로 지켜지고, 바위 절벽 속에 해양 구조 기지가 들어서 옛 흰 등대 곁 가는 유리 신호탑이 파도 위로 빛줄기를 보내며, 절벽 아래 떠 있는 구조 선착장에서 구조 드론과 빛나는 구조정이 거친 바다로 나간다",
@@ -16386,7 +16559,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep sea blue」 주색(첫 색) → 2안 주색 「cliff-rock grey」 · 짙은 톤 · 금속 (없음) → platinum(백금) · 덧색 「deep sea blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         }
@@ -16544,7 +16718,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「gilded palace gold」 주색(첫 색) → 2안 주색 「glazed roof-tile green」 · 밝은 톤 · 금속 gilded palace gold → antique gold(옛 금) · 덧색 「glazed roof-tile orange」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 방콕 — 따뜻한 황금빛 오후의 강의 도시, 넓은 강엔 놋쇠 테를 두른 나무 수상 버스들이 주황 · 노랑 · 초록 깃발을 달고 깨끗한 흰 김을 뿜으며 나루마다 서고, 아래는 흰 돌 기둥 회랑의 서양식 몸채인데 위는 초록 · 주황 기와 지붕과 금빛 층층 첨탑 셋을 얹은 궁전 홀이 처음 켠 전등빛으로 따뜻하게 빛나며, 골목엔 줄무늬 차양을 단 놋쇠 증기 삼륜 택시들이 통통거리며 달리고, 운하엔 기둥 집들과 놋쇠 수문, 차이나타운 거리엔 금방들 위 놋쇠 등과 김 오르는 노점 솥, 강 위 하늘엔 줄무늬 기구의 비행선",
@@ -16641,7 +16816,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「gilded palace gold」 주색(첫 색) → 2안 주색 「glazed roof-tile orange」 · 차분한 톤 · 금속 gilded palace gold → rose gold(로즈골드) · 덧색 「glazed roof-tile green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 방콕 — 강 삼각주 위 먼 미래 거대 도시, 넓은 강은 그대로 흐르고 그 위로 빛의 운하들이 층층이 하늘까지 올라가 투명한 물길 위를 날렵한 긴 꼬리 배들이 미끄러지며, 물 위엔 둥근 수상 정원 마을들이 떠 있고, 옛 궁전은 흰 성벽 · 초록 주황 지붕 · 금빛 첨탑 그대로 부드러운 유리 차양 아래 지켜지며, 흰 세라믹 · 유리의 가는 탑들 테라스마다 열대 정원이 넘치고, 물 위에 뜬 야시장들이 반짝이며, 맑은 밤하늘 아래 조용한 비행 차량 길",
@@ -16872,7 +17048,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep leaf green」 주색(첫 색) → 2안 주색 「clear lake blue」 · 짙은 톤 · 금속 gold → pale gold(옅은 금) · 덧색 「pale flower ivory」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 방콕의 첫 공공 공원 — 옛 박람회장 터에 놓인 너른 정원, 호수엔 놋쇠 외륜을 단 작은 보트들이 깨끗한 흰 김을 끌며 떠다니고, 호숫가엔 붉은 옻칠과 놋쇠의 겹처마 정자 시계탑, 나무 그늘 길엔 가스등과 아침 체조하는 사람들, 정원 가장자리엔 높은 창의 공공 도서관과 무도장",
@@ -16970,7 +17147,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「gilded palace gold」 주색(첫 색) → 2안 주색 「glazed roof-tile green」 · 강한 명암 · 금속 gilded palace gold → white gold(화이트골드) · 덧색 「glazed roof-tile orange」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 방콕의 숲 심장 — 먼 미래 거대 도시의 유리 · 세라믹 탑들 한가운데 통째로 남은 너른 공원, 호수와 큰 나무 그늘은 그대로이고, 살아 있는 풀과 빛으로 엮은 높은 녹지 다리가 숲 지붕 위를 지나 이웃 공원까지 이어지며, 새벽마다 수많은 사람이 공원 둘레 길을 달리고, 호숫가 정자 시계탑은 옛 모습 그대로",
@@ -17067,7 +17245,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「gilded palace gold」 주색(첫 색) → 2안 주색 「glazed roof-tile green」 · 강한 명암 · 금속 gilded palace gold → pale gold(옅은 금) · 덧색 「glazed roof-tile orange」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             }
           }
         },
@@ -17183,7 +17362,9 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「gilded palace gold」 주색(첫 색) → 2안 주색 「glazed roof-tile green」 · 짙은 톤 · 금속 gilded palace gold → pale gold(옅은 금) · 덧색 「glazed roof-tile orange」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "underboob"
             },
             "steampunk": {
               "ko": "가스등 동화 방콕의 주말 큰 장 — 줄무늬 천막 지붕이 미로처럼 이어진 골목마다 놋쇠 골동품 · 태엽 장난감 · 유약 도자기 · 가죽 장정 옛 책 · 화분이 빼곡하고, 장터 한가운데 반들거리는 놋쇠 시계탑이 서며, 먹거리 노점 솥마다 깨끗한 흰 김이 오른다",
@@ -17287,7 +17468,9 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「gilded palace gold」 주색(첫 색) → 2안 주색 「glazed roof-tile green」 · 밝은 톤 · 금속 gilded palace gold → antique gold(옛 금) · 덧색 「glazed roof-tile orange」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 방콕의 주말 큰 장 — 먼 미래 거대 도시 한가운데 여전히 주말마다 열리는 미로 장터, 안에서 은은히 빛나는 반투명 천막 지붕이 끝없이 이어지고, 노점마다 손으로 고친 옛 옷 · 도자기 · 화초 · 수공예품이 빼곡하며, 이웃 공원 숲 너머로 흰 세라믹 · 유리의 정원 탑들, 장터 한가운데 옛 시계탑",
@@ -17391,7 +17574,9 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「gilded palace gold」 주색(첫 색) → 2안 주색 「glazed roof-tile orange」 · 밝은 톤 · 금속 gilded palace gold → bronze(청동) · 덧색 「glazed roof-tile green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "sideboob",
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -17510,7 +17695,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「gilded palace gold」 주색(첫 색) → 2안 주색 「glazed roof-tile orange」 · 차분한 톤 · 금속 gilded palace gold → rose gold(로즈골드) · 덧색 「glazed roof-tile green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "sideboob",
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 방콕의 날개탑 교차로 — 서양의 큰길을 본떠 넓힌 의식 대로 한가운데 원형 교차로, 흰 돌 날개 넷이 금빛 그릇과 문서함을 얹은 둥근 탑을 에워싸고, 그 둘레를 놋쇠 증기 삼륜 택시 · 마차 · 자전거가 깨끗한 흰 김을 끌며 돌고, 날개 밑동 분수와 대로의 놋쇠 가스등이 황금빛 오후에 반짝인다",
@@ -17615,7 +17802,9 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「gilded palace gold」 주색(첫 색) → 2안 주색 「glazed roof-tile orange」 · 짙은 톤 · 금속 gilded palace gold → bronze(청동) · 덧색 「glazed roof-tile green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "underboob",
+              "chest_alt": "sideboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 방콕의 날개탑 광장 — 먼 미래 거대 도시의 옛 의식 대로는 정원과 부드러운 빛의 넓은 보행 대로가 되고 아래 터널로 조용한 열차가 지나며, 그 한가운데 흰 날개 넷과 금빛 그릇 · 문서함을 얹은 둥근 탑의 기념탑이 옛 모습 그대로 서고, 밤마다 복원가들이 받침의 낡은 돋을새김을 가는 빛줄기로 살핀다",
@@ -17719,7 +17908,9 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「gilded palace gold」 주색(첫 색) → 2안 주색 「glazed roof-tile green」 · 짙은 톤 · 금속 gilded palace gold → antique gold(옛 금) · 덧색 「glazed roof-tile orange」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             }
           }
         }
@@ -17961,7 +18152,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Mediterranean blue」 주색(첫 색) → 2안 주색 「sun-warmed sandstone gold」 · 강한 명암 · 금속 (없음) → antique gold(옛 금) · 덧색 「mosaic turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 바르셀로나 — 언덕과 지중해 사이 먼 미래 거대 도시, 모서리를 깎은 옛 격자 블록은 파도처럼 물결치는 흰 세라믹 · 유리 정원 탑으로 다시 지어져 빛의 발코니가 연철처럼 휘감기고, 옛 구역의 좁은 돌골목은 투명 차양 아래 지금 그대로, 언덕의 모자이크 공원도 지금 그대로 서서 깨진 타일 모자이크가 은은히 빛나며, 탑 사이 떠 있는 광장마다 빨간 셔츠 · 검은 띠의 사람들이 아홉 층 사람 탑을 쌓고 군중이 둘러서며, 옛 가로수 산책로는 항구로 흐르는 빛의 강, 긴 해변과 바다 위 빛의 길을 따라 소리 없는 비행 차량, 맑은 밤하늘",
@@ -18058,7 +18250,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Mediterranean blue」 주색(첫 색) → 2안 주색 「mosaic turquoise」 · 짙은 톤 · 금속 (없음) → titanium(티타늄) · 덧색 「Mediterranean blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         }
       },
       "design_note": "설계 상태: 시안(claude, 2026-11-22) — 시험 그림 전. 사용자 「다음 도시들 5개정도 만들어줘. 우선은 도시만. 부산 포함해서」(다섯 도시 병렬 설계 가운데 바르셀로나, 랜드마크 없이 도시만), 리우 · 카이로 · 이스탄불 · 런던 꼴을 따랐다. 세 사람 모두 스페인인 성인 여성 — 피부는 지중해 쪽으로 자연스럽게 셋이 다르게(판타지 올리브빛 olive · 스팀펑크 따뜻한 베이지 warm_beige · 사이버펑크 금빛 도는 밝은 피부 golden_tan) look 이 정하고, 인종 낱말은 쓰지 않는다. 얼굴 칸 다섯은 세 세계끼리 모두 다르다. 체형은 셋 다 굴곡형(버들 곡선 willowy_curvy · 모래시계 hourglass · 근육 곡선 strong_curvy — 사용자 2026-11-20), 머리색 셋(지중해 물빛의 맑은 푸른 rain_blue · 무쇠빛 검정 cast_iron_black · 옅은 파랑 · 장밋빛이 어리는 알루미늄 은빛 anodized_silver)은 그때까지 다른 도시가 안 쓴 색이고, 헤어스타일은 열쇠가 다 쓰여 조합으로 갈랐다(반묶음 · 핑거 웨이브 · 옆 땋은 머리). 실루엣 street_samurai(사이버펑크)는 처음 쓴다(넓은 띠가 카스텔의 검은 파이샤). 이야기 줄기는 「깨진 조각을 모아 하나로 빛나게 쌓는 도시의 손」: 판타지는 깨진 유약 타일 조각을 빛으로 이어 붙여 언덕 공원의 물결 모자이크를 짓는 트렌카디스 모자이크 마도 장인, 스팀펑크는 1929년 박람회 때 처음 켠 몬주익 큰 빛의 분수에서 색유리 등으로 물줄기에 빛을 입히는 분수 빛 기관사, 사이버펑크는 사람 탑이 오르는 동안 그랄라로 「토크 데 카스텔스」를 불어 탑 안 사람들에게 높이를 알리는 그랄라 신호수를 두 세기 뒤 하늘 광장으로 옮긴 사람. 도시 상징은 옷 · 장신구 한두 가지로만 — 판타지는 트렌카디스 모자이크 가슴판 · 팔찌와 바다빛 물결 자락 + 연철 발코니처럼 휘감긴 금 세공 관, 스팀펑크는 모데르니스메 연철 발코니 세공의 몸판 · 크리놀린 테 + 분수 물줄기 같은 색유리 귀걸이, 사이버펑크는 카스텔의 넓은 검은 띠(파이샤) · 바르셀로나 카스텔 팀의 빨간 셔츠 · 흰 물방울무늬 빨간 반다나. 사람을 건물로 꾸미지 않았다. 사실 근거: 트렌카디스 — 깨진 타일 · 도자기 조각을 시멘트로 붙인 모자이크(https://en.wikipedia.org/wiki/Trencad%C3%ADs), 모데르니스메 — 카탈루냐 아르누보, 바르셀로나에 1885~1950 모데르니스타 건축(https://en.wikipedia.org/wiki/Modernisme · https://en.wikipedia.org/wiki/Barcelona), 물결치는 돌 파사드 · 휘감긴 연철 발코니 — 모데르니스타 집의 생김새(https://en.wikipedia.org/wiki/Casa_Mil%C3%A0), 구엘 공원 — 언덕 남쪽 비탈, 큰 테라스를 두른 물결치는 긴 벤치 · 그 아래 기둥 홀의 모자이크 · 나무 줄기 같은 기둥 · 두 채의 문지기 집, 시민은 무료(https://en.wikipedia.org/wiki/Park_G%C3%BCell), 에이샴플라 — 곧은 긴 거리와 모서리를 깎은 정사각 블록(팔각 블록)의 격자, 모데르니스타 건물들(https://en.wikipedia.org/wiki/Eixample), 카스텔 — 사람 탑, 2010 유네스코 무형유산, 흰 바지 · 검은 띠(파이샤) · 팀 색 셔츠(바르셀로나 팀은 빨강) · 흰 물방울무늬 빨간 반다나, 수백 명의 바닥(pinya), 높이는 사람 아홉 · 열 층, 「토크 데 카스텔스」 음악(https://en.wikipedia.org/wiki/Castell), 그랄라 — 카탈루냐 겹리드 숌, 카스텔 쌓고 풀 때 불어 탑 안 사람들에게 단계를 알린다(https://en.wikipedia.org/wiki/Gralla_(instrument)), 라 메르세 — 바르셀로나 큰 축제, 카스텔이 중심(https://en.wikipedia.org/wiki/La_Merc%C3%A8), 몬주익 마법 분수 — 1929년 국제박람회 때, 3620개 물줄기, 빛 쇼(1980년대부터 음악), 팔라우 나시오날 아래(https://en.wikipedia.org/wiki/Magic_Fountain_of_Montju%C3%AFc), 람블라 — 1.2킬로미터 가로수 보행로, 꽃 가판 · 거리 공연가 · 카페(https://en.wikipedia.org/wiki/La_Rambla,_Barcelona), 고딕 지구 — 옛 도시의 가장 오래된 곳, 로마 성벽 흔적(https://en.wikipedia.org/wiki/Gothic_Quarter,_Barcelona). 화면 상징 한 줄은 「트렌카디스 · 구엘 공원 · 카스텔 · 람블라 거리」(다섯째 상징 고딕 지구는 장면 · 생활 장면이 쓴다). 지시문에 상표 · 실존 인물 이름은 쓰지 않는다 — 건축가(가우디 등) · 공원 이름이 된 후원자(구엘) · 분수 설계자 · 구단 · 경기장 · 상표 이름도. 공원은 「the mosaic park on the hill」, 건축은 「Modernista balconies」 · 「broken-tile mosaic」 처럼 생김새로. 예배 장소(사그라다 파밀리아 · 대성당)와 종교 상은 싣지 않았고, 산 조르디의 날은 성인 이름 · 용 전설 없이 「책과 장미의 날」 로만(빨간 장미 + 밀 이삭). 동물(공원의 도마뱀 분수 · 벤치의 바다뱀 꼴)은 싣지 않았다. 세계 palette · own_vocab 은 따로 두지 않았다(서양 도시라 공용 「서양 신화 세계」 그대로, 도시 palette 는 강조색 하나로만 실린다). heritage 는 [] — 전통 의상 표에 스페인 · 카탈루냐 문화가 없다.",
@@ -18174,7 +18367,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Mediterranean blue」 주색(첫 색) → 2안 주색 「mosaic turquoise」 · 강한 명암 · 금속 (없음) → platinum(백금) · 덧색 「sun-warmed sandstone gold」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 바르셀로나의 음악당 — 옛 골목의 붉은 벽돌 · 쇠 · 유리 음악 궁전, 꽃 타일 기둥 위 가스 촛대가 켜지고, 노란 유리 난간 기둥의 대리석 대계단과 유약 도자기 별 천장의 현관, 무대 위 놋쇠 파이프 오르간의 바람통 · 밸브 사이로 흰 김이 피어오른다",
@@ -18273,7 +18467,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Mediterranean blue」 주색(첫 색) → 2안 주색 「mosaic turquoise」 · 밝은 톤 · 금속 (없음) → copper(구리) · 덧색 「Mediterranean blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 바르셀로나의 음악당 — 흰 세라믹 정원 탑들 사이 옛 음악당은 붉은 벽돌 · 모자이크 · 색유리 그대로 남아, 낮엔 금빛 태양 색유리 천장으로만 빛을 받고, 밤엔 안에서 부른 노래가 부드러운 빛의 물결이 되어 유리벽 밖 탑들까지 번진다",
@@ -18372,7 +18567,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Mediterranean blue」 주색(첫 색) → 2안 주색 「sun-warmed sandstone gold」 · 강한 명암 · 금속 (없음) → platinum(백금) · 덧색 「Mediterranean blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             }
           }
         },
@@ -18489,7 +18685,9 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Mediterranean blue」 주색(첫 색) → 2안 주색 「mosaic turquoise」 · 짙은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「Mediterranean blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "underboob"
             },
             "steampunk": {
               "ko": "가스등 동화 바르셀로나의 큰 시장 — 가로수 산책로 옆 높은 연철 · 유리 지붕 아래 유리 등이 켜진 긴 통로, 좌판마다 놋쇠 저울과 추가 반짝이고 향신료 자루 · 과일 탑이 쌓이며, 생선 홀엔 얼음 위로 서늘한 흰 김이 흐른다",
@@ -18596,7 +18794,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Mediterranean blue」 주색(첫 색) → 2안 주색 「mosaic turquoise」 · 차분한 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「sun-warmed sandstone gold」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "underboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 바르셀로나의 큰 시장 — 옛 쇠 지붕은 그대로 남아 부드러운 빛의 덮개에 싸이고, 좌판엔 정원 탑에서 그날 아침 딴 과일과 은은히 빛나는 찬 진열대 위 해산물이 반짝이며, 지붕 위 빛의 길로 조용한 배달 드론이 흰 세라믹 탑마다 날아오른다",
@@ -18704,7 +18904,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Mediterranean blue」 주색(첫 색) → 2안 주색 「mosaic turquoise」 · 차분한 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「sun-warmed sandstone gold」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -18822,7 +19024,9 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Mediterranean blue」 주색(첫 색) → 2안 주색 「sun-warmed sandstone gold」 · 밝은 톤 · 금속 (없음) → silver(은) · 덧색 「mosaic turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "sideboob",
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 바르셀로나 만국박람회 개막날 — 넓은 산책로 위 무어 부흥 양식의 붉은 벽돌 정문엔 돌 월계관이 둘러지고, 가스등 늘어선 길 끝 공원엔 놋쇠 · 유리 전시관과 쇠 · 유리 산업 궁전이 빛나며, 하늘엔 줄무늬 기구 비행선, 길엔 가장 좋은 옷을 입은 군중",
@@ -18933,7 +19137,9 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Mediterranean blue」 주색(첫 색) → 2안 주색 「sun-warmed sandstone gold」 · 짙은 톤 · 금속 (없음) → bronze(청동) · 덧색 「mosaic turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "sideboob",
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 바르셀로나의 손님맞이 문 — 붉은 벽돌 개선문은 지금 그대로 빛의 넓은 산책로 머리에 남아, 바다 건너와 궤도에서 온 여행자들이 조용한 비행 차량에서 내려서는 도시의 맞이 문이 되고, 밤이면 빛으로 비춘 월계관이 아치를 두르며, 문 너머로 초록 공원과 흰 세라믹 정원 탑들",
@@ -19039,7 +19245,9 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Mediterranean blue」 주색(첫 색) → 2안 주색 「sun-warmed sandstone gold」 · 밝은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「mosaic turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "underboob"
             }
           }
         }
@@ -19190,7 +19398,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「harbour blue」 주색(첫 색) → 2안 주색 「sail white」 · 강한 명암 · 금속 (없음) → platinum(백금) · 덧색 「jacaranda violet」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 시드니 — 맑고 푸른 아침, 화강암 탑 넷 사이로 거대한 강철 외아치 다리가 막 칠한 백랍빛 회색으로 빛나고 줄지어 박힌 리벳과 놋쇠 난간이 햇살을 받으며, 반들거리는 나무 · 놋쇠의 양쪽 머리 외륜 증기 페리들이 깨끗한 흰 김을 뿜으며 사암 부두 사이를 오가고, 곶 위엔 돛 같은 조개 지붕의 흰 노래 전당, 흰 철 레이스 발코니의 테라스 하우스들이 언덕을 오르며, 줄무늬 기구의 비행선이 물굽이 위를 떠가고, 부두를 따라 가스등, 지평선엔 먼 산이 부드러운 푸른 줄로",
@@ -19292,7 +19501,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「harbour blue」 주색(첫 색) → 2안 주색 「sail white」 · 밝은 톤 · 금속 (없음) → bronze(청동) · 덧색 「jacaranda violet」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 시드니 — 먼 미래의 항구 도시, 큰 강철 아치 다리와 곶 위 흰 돛 조개 지붕의 노래 전당은 지금 그대로 서서 조개 지붕 위로 느린 빛무늬가 흐르고, 흰 세라믹 · 유리의 가는 탑들이 물굽이를 따라 층층이 서서 매달린 정원마다 보랏빛 자카란다가 피며, 투명한 유리 페리들이 짙푸른 항구 위 빛나는 물길을 소리 없이 미끄러지고, 바다 쪽엔 금빛 초승달 해변 위로 구조 드론들이 빨강 · 노랑 빛 깃발 사이 파도 위에 떠 있고 남쪽 끝엔 바위를 깎은 바다 수영장이 빛나며, 물 위 빛의 길을 따라 소리 없는 비행 차량, 맑은 하늘 아래 먼 산은 푸른 안개",
@@ -19507,7 +19717,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「honey sandstone gold」 주색(첫 색) → 2안 주색 「warm lantern amber」 · 짙은 톤 · 금속 (없음) → gold(금) · 덧색 「deep harbour blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 시드니의 옛 항구 동네 — 사암 보세 창고들이 부두에 줄지어 서고, 놋쇠 기중기가 흰 김을 뿜으며 차 상자와 양모 꾸러미를 들어 올리며, 철 레이스 발코니의 테라스 집들이 계단 골목을 오르고, 바위를 깎은 길을 따라 가스등이 밝다",
@@ -19616,7 +19827,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「honey sandstone」 주색(첫 색) → 2안 주색 「deep tea-brown」 · 짙은 톤 · 금속 polished brass → copper(구리) · 덧색 「honey sandstone」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 시드니의 보존 지구 — 흰 세라믹 탑들 사이에 옛 사암 골목 · 창고 · 테라스 집이 손대지 않은 채 남고, 돌벽마다 옛 거리의 장면이 빛으로 되살아나며, 주말 장터의 빛 노점이 골목을 채우고, 그 너머로 큰 강철 아치 다리가 빛난다",
@@ -19714,7 +19926,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「harbour blue」 주색(첫 색) → 2안 주색 「jacaranda violet」 · 밝은 톤 · 금속 (없음) → platinum(백금) · 덧색 「sail white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             }
           }
         },
@@ -19830,7 +20043,9 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「harbour blue」 주색(첫 색) → 2안 주색 「jacaranda violet」 · 밝은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「harbour blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "underboob",
+              "chest_alt": "sideboob"
             },
             "steampunk": {
               "ko": "가스등 동화 시드니의 항구 식물원 — 놋쇠 뼈대의 거대한 피라미드 유리 온실이 흰 김 오르는 난방관 속에 열대 숲을 품고, 키 큰 나무 서랍장에 눌린 식물 표본을 모은 표본관, 큰 무화과 가로수 길, 물굽이를 따라 사암 방파제",
@@ -19934,7 +20149,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「harbour blue」 주색(첫 색) → 2안 주색 「jacaranda violet」 · 차분한 톤 · 금속 (없음) → copper(구리) · 덧색 「sail white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "underboob",
+              "chest_alt": "sideboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 시드니의 항구 식물원 — 흰 세라믹 탑들 사이에도 초록 그대로 남은 정원, 빛을 머금은 꽃잎 유리 돔이 열대 숲을 덮고, 옛 야자 숲과 무화과는 은은한 생체 빛으로 숨 쉬며, 잎맥 같은 빛길이 비탈을 따라 물굽이로 내려간다",
@@ -20043,7 +20260,9 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「harbour blue」 주색(첫 색) → 2안 주색 「jacaranda violet」 · 짙은 톤 · 금속 (없음) → titanium(티타늄) · 덧색 「harbour blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -20171,7 +20390,9 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「honey sandstone gold」 주색(첫 색) → 2안 주색 「deep dusk-harbour blue」 · 강한 명암 · 금속 (없음) → silver(은) · 덧색 「honey sandstone gold」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 시드니의 항구 섬 요새 — 사암 둥근 탑과 굴뚝이 줄지은 낮은 막사, 탑 지붕엔 놋쇠 등대, 오후 1시마다 테라스의 놋쇠 시보포가 깨끗한 흰 연기를 올리면 항구의 배들이 크로노미터를 맞추고, 섬 둘레를 외륜 증기 페리가 흰 김을 뿜으며 돈다",
@@ -20278,7 +20499,9 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「harbour blue」 주색(첫 색) → 2안 주색 「jacaranda violet」 · 짙은 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「harbour blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 시드니 항구 한가운데 — 옛 사암 둥근 탑과 낮은 성벽은 그대로 서고, 섬 둘레로 투명한 방조 장벽이 물 아래에서 빛나며, 여기서 두 세기 넘게 잰 바다 높이가 탑을 감싼 빛의 고리로 흐르고, 유리 페리와 비행 차량이 짙푸른 물 위를 지난다",
@@ -20386,7 +20609,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「harbour blue」 주색(첫 색) → 2안 주색 「sail white」 · 차분한 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「jacaranda violet」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "underboob"
             }
           }
         }
@@ -20544,7 +20769,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「marigold orange」 주색(첫 색) → 2안 주색 「lake turquoise」 · 짙은 톤 · 금속 (없음) → gold(금) · 덧색 「vivid magenta pink」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 멕시코시티 — 따뜻한 황금빛 오후, 아르누보 곡선과 유리 · 쇠 지붕의 흰 대리석 예술궁전이 포플러와 분수의 공원을 마주하고, 가스등 가로수 큰길의 로터리엔 금빛으로 빛나는 꼭대기의 높은 기둥, 숲 언덕 위 성 지붕엔 놋쇠 망원경 돔이 반짝이며, 떠 있는 꽃밭 운하엔 아치 차양의 칠한 꽃배와 깨끗한 흰 김을 뿜는 작은 놋쇠 증기정, 골목마다 알록달록한 오린 종이 깃발 줄, 줄무늬 기구의 비행선이 떠가고 멀리 눈 덮인 두 화산",
@@ -20653,7 +20879,8 @@
             "value": "muted",
             "keep": "with marigold only in small touches",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white marble」 주색(첫 색) → 2안 주색 「iridescent stained-glass blue」 · 차분한 톤 · 금속 polished brass → bronze(청동) · 덧색 「gold」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 멕시코시티 — 눈 덮인 화산들이 둘러선 높은 고원 골짜기의 먼 미래 거대 도시, 말랐던 옛 호수를 되살려 그 물 위로 흰 세라믹 · 유리의 가는 탑들이 곡선의 빛 둑길로 이어지고, 금잔화 · 진분홍 꽃이 핀 층층의 떠 있는 정원들이 호수 위를 천천히 떠다니며, 아르누보 곡선의 흰 대리석 궁전은 지금 그대로 은은한 빛 속에 서고, 금빛 꼭대기의 높은 기둥도 지금 그대로 빛의 가로수 대로 한가운데 서 있으며, 탑 사이로 소리 없는 비행 차량과 하늘 배달부들이 오가고 오린 빛의 깃발이 공중에 떠 흐르는 맑은 밤하늘",
@@ -20859,7 +21086,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「marigold orange」 주색(첫 색) → 2안 주색 「lake turquoise」 · 밝은 톤 · 금속 (없음) → silver(은) · 덧색 「marigold orange」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "steampunk": {
               "ko": "가스등 동화 멕시코시티의 숲 언덕 성 — 황금빛 해 질 녘, 오래된 삼나무 숲 언덕 꼭대기의 옅은 돌 성, 정원 망루 꼭대기엔 놋쇠 망원경 돔이 열리고 난간마다 놋쇠 기상 기구 · 나침반 기둥이 반짝이며, 색유리 창 회랑, 성문에서 곧은 가스등 가로수 큰길이 도시 한가운데로 뻗고 비행선이 언덕 위를 지난다",
@@ -20959,7 +21187,8 @@
                 "value": "deep",
                 "keep": "with marigold only in small touches",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white marble」 주색(첫 색) → 2안 주색 「iridescent stained-glass blue」 · 짙은 톤 · 금속 polished brass → antique gold(옛 금) · 덧색 「white marble」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "underboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤의 숲 언덕 성 — 되살린 호수 위 흰 탑 도시를 내려다보는 언덕 꼭대기, 옅은 돌의 성은 지금 그대로 맑은 유리 보호막 안에서 도시의 기억 보관소가 되었고, 회랑의 색유리 창마다 성의 지난 시대가 빛의 그림으로 겹쳐 흐르며, 옥상 정원은 하늘 정원이 되고, 성에서 곧은 빛의 가로수 대로가 도시 한가운데로 뻗는다",
@@ -21058,7 +21287,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「marigold orange」 주색(첫 색) → 2안 주색 「vivid magenta pink」 · 밝은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「marigold orange」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             }
           }
         },
@@ -21179,7 +21409,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「marigold orange」 주색(첫 색) → 2안 주색 「vivid magenta pink」 · 차분한 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「lake turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "sideboob",
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 멕시코시티의 큰 광장 — 겨울 저녁, 너른 네모 광장에 깨끗한 흰 김을 뿜는 놋쇠 냉각 기관으로 얼린 큰 스케이트장, 광장 작은 정원엔 레이스 같은 지붕의 쇠 음악당, 가장자리엔 놋쇠 증기 전차 정거장, 둘레의 긴 돌 궁전과 아치 회랑에 가스등이 줄지어 켜진다",
@@ -21288,7 +21520,9 @@
                 "value": "light",
                 "keep": "with marigold only in small touches",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white marble」 주색(첫 색) → 2안 주색 「iridescent stained-glass blue」 · 밝은 톤 · 금속 polished brass → rose gold(로즈골드) · 덧색 「gold」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "sideboob",
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 멕시코시티의 큰 광장 — 흰 탑들 한가운데 지금 그대로 남은 너른 네모 광장, 공연 밤엔 수십만이 빛의 차양 아래 모이고, 군중 위로 떠 있는 빛의 무대와 작은 빛 드론 떼가 흐르며, 분홍 돌 바닥은 발밑에서 은은히 빛난다",
@@ -21397,7 +21631,9 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「marigold orange」 주색(첫 색) → 2안 주색 「vivid magenta pink」 · 짙은 톤 · 금속 (없음) → titanium(티타늄) · 덧색 「lake turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -21517,7 +21753,9 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「marigold orange」 주색(첫 색) → 2안 주색 「vivid magenta pink」 · 강한 명암 · 금속 (없음) → pale gold(옅은 금) · 덧색 「lake turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 멕시코시티의 우체국 궁전 — 따뜻한 황금빛 오후, 밝은 흰 돌 겉벽에 반짝이는 놋쇠 세공, 정문엔 레이스 같은 쇠 차양과 놋쇠 등, 안에는 대리석 바닥과 선반, 유리 돔 아래 두 갈래로 올라 엇갈리는 큰 계단, 벽마다 놋쇠 공기 우편관이 깨끗한 흰 김과 함께 편지 통을 쏘아 보낸다",
@@ -21625,7 +21863,9 @@
                 "value": "contrast",
                 "keep": "with marigold only in small touches",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「white marble」 주색(첫 색) → 2안 주색 「iridescent stained-glass blue」 · 강한 명암 · 금속 polished brass → copper(구리) · 덧색 「white marble」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤의 우체국 궁전 — 흰 탑 도시 한복판에 밝은 돌 겉벽과 놋쇠 세공이 지금 그대로 남아, 도시의 모든 메시지가 지나는 빛의 중추가 되었다: 두 갈래로 올라 엇갈리는 큰 계단을 따라 빛의 메시지 줄기가 흐르고, 대리석 선반엔 아직 종이 손편지가 쌓이며, 둥근 천장 위로 배달 드론이 드나든다",
@@ -21732,7 +21972,9 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「marigold orange」 주색(첫 색) → 2안 주색 「lake turquoise」 · 차분한 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「vivid magenta pink」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest": "cleavage",
+              "chest_alt": "underboob"
             }
           }
         }
@@ -21889,7 +22131,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「golden-field ochre」 주색(첫 색) → 2안 주색 「clear sky blue」 · 강한 명암 · 금속 (없음) → gold(금) · 덧색 「pale granite white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         },
         "steampunk": {
           "ko": "가스등 동화 대전 — 나라 한가운데 큰 철도 분기점의 맑은 오후, 놋쇠 돔과 긴 유리 지붕을 인 큰 역사에서 두 갈래 큰 철길이 만나고 갈라지며, 거대한 놋쇠 전차대 위에선 반짝이는 증기 기관차가 깨끗한 흰 김 속에 천천히 방향을 돌리고, 플랫폼의 작은 국수 가게엔 김이 오르며, 버들 늘어진 강 건너 초록 언덕엔 발명가 마을의 놋쇠 돔 연구소 · 유리 온실 · 망원경 돔들, 지붕 위로 비행선, 강가엔 가스등",
@@ -21990,7 +22233,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「golden-field ochre」 주색(첫 색) → 2안 주색 「clear sky blue」 · 짙은 톤 · 금속 (없음) → bronze(청동) · 덧색 「pale granite white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 대전 — 먼 미래의 과학 도시, 산들이 둘러선 큰 분지 한가운데 거대한 고리 모양 핵융합로가 작은 인공 태양을 품고 온 도시를 은은한 금빛으로 밝히며, 연구 단지는 초록 언덕 사이 가는 흰 곡선 탑과 유리 돔들로 다시 지어졌고, 굽이치는 세 강 위엔 빛의 다리들, 초고속 자기부상 노선들이 빛줄기처럼 분지를 가로질러 도시로 모였다 다시 갈라지며, 맑은 밤하늘엔 위성들이 빛점으로 지나간다",
@@ -22195,7 +22439,8 @@
                 "value": "deep",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「golden-field ochre」 주색(첫 색) → 2안 주색 「clear sky blue」 · 짙은 톤 · 금속 (없음) → silver(은) · 덧색 「golden-field ochre」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             },
             "steampunk": {
               "ko": "가스등 동화 대박람회 — 맑은 오후, 흰 화강암 아랫단에 놋쇠 원뿔을 인 큰 빛의 탑을 가운데 두고 여러 나라의 유리 · 쇠 전시관들이 넓은 큰길을 따라 늘어선 박람회장, 놋쇠 승강기가 탑 기둥을 타고 허리의 둥근 전망 단까지 오르고, 색색 비단 깃이 날리며, 작은 증기 열차가 전시관 사이로 손님을 나르고, 광장엔 큰 분수, 하늘엔 매인 비행선",
@@ -22293,7 +22538,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「golden-field ochre」 주색(첫 색) → 2안 주색 「clear sky blue」 · 밝은 톤 · 금속 (없음) → antique gold(옛 금) · 덧색 「pale granite white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤의 큰 빛의 탑 — 먼 미래 과학 도시의 큰 광장 한가운데 그대로 남은 탑, 밤마다 화강암 아랫단과 기둥이 빛의 악보처럼 천천히 물들고 원뿔 끝은 밤하늘로 부드러운 빛줄기를 올리며, 강 건너 아치 다리는 물결치는 빛의 띠가 되어 탑에 응답하고, 광장 바닥 분수는 물과 빛으로 춤추며, 빛의 길을 따라 소리 없는 비행 차량, 맑은 밤하늘",
@@ -22393,7 +22639,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「golden-field ochre」 주색(첫 색) → 2안 주색 「pale granite white」 · 밝은 톤 · 금속 (없음) → titanium(티타늄) · 덧색 「golden-field ochre」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "sideboob"
             }
           }
         },
@@ -22506,7 +22753,8 @@
                 "value": "light",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「golden-field ochre」 주색(첫 색) → 2안 주색 「pale granite white」 · 밝은 톤 · 금속 (없음) → platinum(백금) · 덧색 「clear sky blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 온천 거리 — 맑고 서늘한 오후, 흰 타일과 윤나는 나무의 큰 목욕장에 땅속 깊은 샘물을 끌어 올리는 놋쇠 관 · 압력계 · 밸브가 반짝이고, 유리 천장 아래 깊은 탕마다 깨끗한 흰 김이 오르며, 따뜻한 물길엔 작은 물레방아, 흰 꽃나무 거리엔 가스등",
@@ -22604,7 +22852,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「golden-field ochre」 주색(첫 색) → 2안 주색 「pale granite white」 · 차분한 톤 · 금속 (없음) → copper(구리) · 덧색 「clear sky blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 온천 지구 — 땅속 깊은 샘물이 투명한 관을 따라 빛나며 공중 정원 층층으로 오르고, 층마다 매끈한 흰 돌 족욕 못과 온천 못에 은은한 빛 김이 서리며, 옛 흰 꽃나무 거리는 그대로 남아 꽃잎이 빛 사이로 흩날리고, 소리 없는 비행 차량이 맑은 저녁 하늘을 지난다",
@@ -22702,7 +22951,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「golden-field ochre」 주색(첫 색) → 2안 주색 「pale granite white」 · 강한 명암 · 금속 (없음) → gunmetal(건메탈) · 덧색 「clear sky blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         },
@@ -22814,7 +23064,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「golden-field ochre」 주색(첫 색) → 2안 주색 「pale granite white」 · 차분한 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「clear sky blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "steampunk": {
               "ko": "가스등 동화 큰 둑 — 맑은 오후, 흰 돌과 반짝이는 놋쇠로 지은 거대한 둑이 넓고 푸른 호수를 막고 수문마다 깨끗한 흰 물보라를 쏟아 내며, 둑 위엔 큰 놋쇠 수문 바퀴들과 작은 계기 탑, 둑 아래엔 반짝이는 터빈이 도는 놋쇠 돔 발전소, 호수엔 외륜선, 호숫가엔 벚꽃",
@@ -22912,7 +23163,8 @@
                 "value": "contrast",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「golden-field ochre」 주색(첫 색) → 2안 주색 「pale granite white」 · 강한 명암 · 금속 (없음) → gunmetal(건메탈) · 덧색 「golden-field ochre」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             },
             "cyberpunk": {
               "ko": "두 세기 뒤 대청호 — 맑게 지켜진 넓은 호수에서 빛의 수로가 먼 도시들로 물을 나르고, 호숫가 벚꽃길은 그대로 남아 곁으로 은은히 빛나는 순찰 길이 나란히 흐르며, 둑은 빛의 띠를 두른 흰 곡선 벽이 되었고, 물밑 잠긴 마을들은 은은한 빛으로 기억된다",
@@ -23011,7 +23263,8 @@
                 "value": "muted",
                 "keep": "",
                 "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「golden-field ochre」 주색(첫 색) → 2안 주색 「clear sky blue」 · 차분한 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「pale granite white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-              }
+              },
+              "chest_alt": "cleavage"
             }
           }
         }
@@ -23165,7 +23418,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「lagoon jade」 주색(첫 색) → 2안 주색 「Venetian red」 · 밝은 톤 · 금속 burnished gold leaf → pale gold(옅은 금) · 덧색 「lagoon jade」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 베네치아 — 반들거리는 놋쇠 가스등을 줄줄이 단 운하와 레이스 아치 궁전들, 놋쇠 굴뚝의 작은 증기 수상 버스들이 깨끗한 흰 김을 뿜으며 검은 곤돌라 곁으로 큰 운하를 오가고, 유리 등을 매단 가게 회랑의 높은 돌다리, 반짝이는 물 건너편 유리섬엔 높은 놋쇠 굴뚝을 인 유리 화로 공방들이 호박빛으로 빛나며, 높은 창마다 색유리 샹들리에, 부두엔 놋쇠 조수계와 태엽 조수 종, 푸른 저녁 초록 물 위로 따뜻한 가스등 빛이 흔들린다",
@@ -23591,7 +23845,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Golden-City gold」 주색(첫 색) → 2안 주색 「terracotta rooftop red」 · 차분한 톤 · 금속 Golden-City gold → pale gold(옅은 금) · 덧색 「Vltava river green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 프라하 — 굽이도는 강 위 먼 미래 도시, 붉은 지붕 · 고딕 탑 · 파스텔 박공의 옛 시가는 커다란 투명 차양 아래 지금 그대로, 옛 돌다리도 그대로 서고 그 곁으로 가는 빛의 다리들이 강을 건너며, 능선의 긴 성 궁전은 밤에 은은히 빛나고, 먼 언덕엔 컷 크리스털처럼 새긴 연기빛 유리 · 옅은 도자 계단 탑들, 강 위 떠 있는 검은 무대마다 빛의 실에 매달린 큰 마리오네트가 춤추고, 물 위 빛의 길로 소리 없는 비행 차량, 맑은 밤하늘",
@@ -24260,7 +24515,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「bauhinia purple-red」 주색(첫 색) → 2안 주색 「deep jade green」 · 짙은 톤 · 금속 harbour-lantern gold → pale gold(옅은 금) · 덧색 「bauhinia purple-red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 홍콩 — 바다에서 구름 위까지 자란 먼 미래 수직 도시, 흰 세라믹 · 유리 탑들이 가파른 초록 봉우리를 따라 오르고 층마다 공중 정원과 빛의 다리로 이어지며, 항구 위로는 대나무 살 부채꼴 돛이 붉은 빛의 막이 된 하늘 정크선들이 떠서 건너고, 그 아래 물 위엔 옛 초록 · 흰 페리가 그대로 오가며, 이층 전차는 높은 테라스 사이 빛의 띠를 따라 미끄러지고, 능선마다 양자형화 숲이 은은히 빛나며, 맑은 밤하늘 아래 조용한 비행 차량 길",
@@ -24357,7 +24613,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「bauhinia purple-red」 주색(첫 색) → 2안 주색 「deep jade green」 · 강한 명암 · 금속 harbour-lantern gold → white gold(화이트골드) · 덧색 「bauhinia purple-red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       },
       "design_note": "설계 상태: 시안(claude, 2026-11-25) — 시험 그림 전. 사용자 「도시도 몇 개 더 추가해줘.」(베네치아 · 프라하 · 두바이 · 홍콩 · 샌프란시스코 — 이 칸은 홍콩, 랜드마크 없음), 방콕 · 리우 · 카이로 꼴을 따랐다. 세 사람 모두 중국인(홍콩 사람) 성인 여성 — people.en 은 Chinese(주근깨 검사가 걸리게), 피부 · 얼굴은 셋이 자연스럽게 다르게(판타지 흰 피부 fair · 스팀펑크 금빛 도는 밝은 피부 golden_tan · 사이버펑크 도자기 피부 porcelain) look 이 정하고 인종 낱말은 쓰지 않는다. 주근깨는 넣지 않았다(동양 쪽 규칙). 얼굴 칸 다섯은 세 세계끼리 모두 다르고(다른 도시 · 랜드마크 207명과는 가장 가까운 사람과 칸 둘이 다르다 — 셋 이상 다른 꼴은 넷만 남아 성격에 맞는 쪽을 골랐다), 체형은 셋 다 굴곡형(모래시계 hourglass · 작은 굴곡 petite_curvy · 가슴 풍성한 가는 몸 busty_slender), 머리색 셋 가운데 bromine_red 는 아무 도시도 안 쓴 색, permanganate · boron_green 은 두 번씩 쓰였지만 머리 모양 · 체형이 겹치지 않는다. 인상은 드문 셋(나른 languid · 매서움 fierce · 도발 provocative). 이야기 줄기는 「향기로운 항구 · 대나무 비계 · 건너는 배」: 이름 「홍콩(香港)」은 「향기로운 항구」 — 북쪽 주룽 해안의 향 공장과 애버딘 항구에 쌓아 두고 내보내던 향에서 왔다는 설(https://en.wikipedia.org/wiki/Hong_Kong), 그 향은 이 땅의 침향나무(Aquilaria sinensis — 향과 약에 쓰는 침향을 내는 나무, 홍콩의 향 산업은 사라졌다, https://en.wikipedia.org/wiki/Aquilaria_sinensis)에서 → 판타지는 부둣가 누각의 침향 조향사, 홍콩은 지금도 대나무 비계로 건물을 감싸 올리고 대나무 가설 극장을 짓는 솜씨가 무형 문화유산이다(https://en.wikipedia.org/wiki/Bamboo_scaffolding) → 스팀펑크는 가스등 시대의 대나무 비계 장인, 정크선의 대나무 살 돛(https://en.wikipedia.org/wiki/Junk_(ship))과 1888년부터 항구를 건너는 페리(https://en.wikipedia.org/wiki/Star_Ferry) → 사이버펑크는 두 세기 뒤 붉은 빛 돛을 펼친 하늘 정크선 선장. 도시 상징은 옷 · 장신구 한두 가지로만 — 판타지는 도시 꽃 양자형화(홍콩 난초나무 — 자줏빛 붉은 다섯 꽃잎, 끝이 갈라진 하트 모양 「총명한 잎」, 1880년 홍콩에서 처음 나온 나무, https://en.wikipedia.org/wiki/Bauhinia_%C3%97_blakeana)의 금관 · 수와 토로 항구의 옛 진주(송나라 때 가장 성했던 따이포 바다의 진주 채취, https://en.wikipedia.org/wiki/Tai_Po) 줄, 스팀펑크는 비계를 묶는 검은 끈 같은 멜빵 · 대나무 마디 같은 놋쇠 띠 + 1884년부터 항구 돛대에 걸던 붉은 원통 · 원뿔 · 공 폭풍 신호(https://en.wikipedia.org/wiki/Hong_Kong_tropical_cyclone_warning_signals)를 줄인 고글 장식, 사이버펑크는 정크선 부채꼴 돛을 옮긴 코트 어깨 + 양자형화 빛 무늬. 사람을 건물 · 조각상으로 꾸미지 않았다. 사실 근거: 위도 · 경도 22.30 · 114.20(https://en.wikipedia.org/wiki/Hong_Kong — 22°18′N 114°12′E), 세계에서 고층 빌딩이 가장 많은 도시 · 산이 많고 평지가 적음(https://en.wikipedia.org/wiki/Hong_Kong), 깊고 잔잔한 항구 · 해마다 음력 설 둘째 날 밤 불꽃놀이(https://en.wikipedia.org/wiki/Victoria_Harbour), 페리 1888년 · 하루 7만 명(https://en.wikipedia.org/wiki/Star_Ferry), 1888년부터 산을 오르는 아시아 첫 강삭 철도(https://en.wikipedia.org/wiki/Peak_Tram), 1904년부터 이층 전차 · 1925년 초록 옷 · 세계 최대 이층 전차 무리(https://en.wikipedia.org/wiki/Hong_Kong_Tramways), 아케이드를 단 상가 주택 통라우(https://en.wikipedia.org/wiki/Tong_lau). 피한 것: 사원(만모 · 웡타이신 · 틴하우)과 큰 불상 · 중추절 불 용춤(용 형상)은 싣지 않았고 동물도 쓰지 않았다(금붕어 거리 · 경마도 뺐다). 지시문에 상표 · 사유 건물 · 실존 인물 이름은 쓰지 않는다 — 페리 회사 이름(Star Ferry) · 산 전차 이름(Peak Tram · Peak Tower) · 은행 탑 · 호텔 · 유람 정크선 이름 · 배우 이름 등, 「Victoria」 가 NAMES 에 있어 항구는 「the harbour」, 산은 「the peak」 로만. 판타지 · 스팀펑크엔 공용 금지 낱말 skyscraper · car 가 있어 「pavilion towers」 · 「shophouses」 · 「carriage」 로 쓴다. 판타지만 own_vocab.casual_world(공용 「서양 신화 세계」 대신 남쪽 항구 신화 세계 — 붉은 옻칠 나무 · 흰 화강암 · 초록 유약 기와 · 자개 · 금빛 향 안개). heritage 는 china(치파오 · 한푸 — 홍콩의 치파오 문화).",
@@ -24517,7 +24774,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「international orange」 주색(첫 색) → 2안 주색 「deep bay blue」 · 짙은 톤 · 금속 (없음) → antique gold(옛 금) · 덧색 「fog silver-grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         },
         "steampunk": {
           "ko": "가스등 동화 샌프란시스코 — 안개 낀 만 위 가파른 언덕들의 맑은 아침, 놋쇠 종을 단 작은 나무 케이블카가 레일 사이 홈 속에서 웅웅 도는 줄을 붙잡고 깎아지른 길을 오르고, 돌출창과 레이스 같은 나무 장식을 단 높은 나무 집들이 밝은 빛깔로 줄지어 서며, 공원엔 흰 유리 돔의 꽃 온실이 빛나고, 물가엔 네 면 시계를 인 시계탑의 긴 페리 회관이 서며, 만엔 외륜선과 흰 돛, 언덕 위엔 비행선이 매여 있고, 흰 증기와 안개가 언덕을 흐르며 놋쇠 가스등이 빛난다",
@@ -24616,7 +24874,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「international orange」 주색(첫 색) → 2안 주색 「deep bay blue」 · 차분한 톤 · 금속 (없음) → antique gold(옛 금) · 덧색 「fog silver-grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤의 샌프란시스코 — 언덕들은 유리와 살아 있는 정원의 계단 탑으로 자랐고, 주홍빛 큰 다리는 지금도 인터내셔널 오렌지로 칠한 두 층의 빛 다리로 다시 지어져 빛나는 줄 사이로 안개가 흐르며, 탑과 탑 사이엔 안개를 거두는 거대한 반짝이는 그물이 걸리고, 자기부상 줄 전차가 언덕을 오르며, 옛 빅토리아식 알록달록한 집들의 줄이 유리 돔 아래 보존되고, 탑의 벽 전체를 덮은 거대한 벽화가 천천히 움직이는 빛으로 바뀌며, 저녁 안개 속 만 위로 비행 차량들이 건너고, 안개 속 빛은 분홍과 호박색으로 번진다",
@@ -24714,7 +24973,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「international orange」 주색(첫 색) → 2안 주색 「fog silver-grey」 · 밝은 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「international orange」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         }
       }
     },
@@ -24959,7 +25219,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「ballroom gold」 주색(첫 색) → 2안 주색 「debutante-gown ivory white」 · 차분한 톤 · 금속 ballroom gold → antique gold(옛 금) · 덧색 「coffee-house mocha brown」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 빈 — 넓은 강가 먼 미래 도시, 궁전 같은 건물이 늘어선 원형 대로와 르네상스풍 오페라 극장은 커다란 투명 차양 아래 지금 그대로, 옛 대로를 따라 공중에 그린 빛의 고리, 강가의 옅은 유리 · 크림빛 돌 계단 탑과 매달린 정원, 대리석 탁자 · 굽은 나무 의자 그대로의 커피하우스가 떠 있는 테라스마다, 공원의 옛 대관람차는 그대로 돌고, 강 가운데 긴 초록 섬 위로 소리 없는 비행 차량",
@@ -25294,7 +25555,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「volcanic dolerite black」 주색(첫 색) → 2안 주색 「thistle purple」 · 짙은 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「volcanic dolerite black」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 에든버러 — 화산 능선 위 먼 미래 도시, 검은 바위 위 성과 높은 돌집 · 가파른 골목의 옛 시가는 지금 그대로 서서 안에서 은은히 빛나고, 긴 능선 길은 천 개의 무대가 열리는 여름 축제 — 빛 깃발과 떠 있는 공연 화면, 초록 골짜기 건너 옅은 기둥의 새 도시와 그 너머 주상 현무암 기둥을 쌓은 꼴의 옅은 돌 · 유리 계단 탑들, 옛 항구로 미끄러지는 은은한 빛의 궤도선, 헤더 보랏빛 조명의 옛 화산 언덕, 바다 어귀 위 빛의 길로 소리 없는 비행 차량, 밝고 옅은 북쪽 여름밤 하늘",
@@ -25542,7 +25804,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「maple crimson」 주색(첫 색) → 2안 주색 「matcha green」 · 밝은 톤 · 금속 (없음) → gold(금) · 덧색 「dusk indigo」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         },
         "steampunk": {
           "ko": "가스등 동화 교토 — 맑은 봄날 오후, 호수 물을 끌어온 넓은 수로가 동쪽 산자락의 아치 벽돌 터널 입구로 흘러들고, 만개한 벚나무 길 사이 긴 경사 철길 위로 수로 배가 놋쇠 바퀴 받침대에 실려 오르내리며, 그 곁 붉은 벽돌 발전소에선 반짝이는 놋쇠 물레방아 터빈이 돌아 온 도시를 밝히고, 검은 격자 상가 주택 거리를 따라 웅웅대는 가공선 아래 첫 전차가 종을 울리며, 전기 아크등과 가스등이 나란히 빛나고, 산에 둘린 분지 위로 작은 비행선들이 떠간다",
@@ -25641,7 +25904,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「maple crimson」 주색(첫 색) → 2안 주색 「matcha green」 · 강한 명암 · 금속 (없음) → antique gold(옛 금) · 덧색 「maple crimson」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 교토 — 높이 오르지 않고 낮게 남기로 한 먼 미래 도시, 천 년 묵은 옛 수도의 바둑판 길이 하늘에서 보면 부드러운 빛의 선으로 빛나고, 그대로 지킨 목조 상가 주택 줄의 고운 격자는 이제 따뜻한 빛으로 짜였으며, 그 사이로 공중 정원과 줄기가 은은히 빛나는 대숲, 큰 역은 도시 남쪽을 가로지르는 유리와 빛의 협곡으로 자랐고, 얕고 맑은 강 위엔 여름마다 빛의 마루가 떠오르며, 조용한 비행 차량들이 분지 위를 낮게 미끄러지고, 둘러싼 세 산이 맑은 별하늘 아래 어둡게 선다",
@@ -25740,7 +26004,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「maple crimson」 주색(첫 색) → 2안 주색 「matcha green」 · 짙은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「maple crimson」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         }
       },
       "design_note": "설계 상태: 시안(claude, 2026-11-26) — 시험 그림 전. 사용자 「뭄바이,상하이,싱가포르를 빼고, 교토, 케이프타운, 모스크바로 5개 만들어줘.」(빈 · 에든버러 · 교토 · 케이프타운 · 모스크바 — 이 칸은 교토, 랜드마크 없음), 홍콩 · 베네치아 꼴을 따랐다. 세 사람 모두 일본인 성인 여성 — people.en 은 Japanese(주근깨 검사가 걸리게), 주근깨는 넣지 않았다(동양 쪽 규칙). 피부 · 얼굴은 look 이 정한다(판타지 흰 피부 fair · 스팀펑크 금빛 도는 그은 피부 golden_tan · 사이버펑크 따뜻한 베이지 warm_beige). 얼굴: 다른 도시 · 랜드마크 222명 모두와 칸 셋 이상 다른 꼴은 넷뿐이라 그 가운데 셋을 골랐다(판타지 달걀형 · 처진 눈 · 꺾인 눈썹 · 작은 코 · 넓은 입 / 스팀펑크 둥근 얼굴 · 홑꺼풀 긴 눈 · 낮은 짙은 눈썹 · 둥근 코 · 활 입술 / 사이버펑크 다이아몬드형 · 홑꺼풀 긴 눈 · 가는 아치 눈썹 · 들린 코 · 넓은 입) — 세 세계끼리 얼굴형 · 눈썹 · 코 셋이 모두 다르다(같은 때 설계하는 네 도시와는 견주지 못했다). 체형은 셋 다 굴곡형(풍만 voluptuous · 탄탄한 굴곡 curvy_athletic · 배형 굴곡 pear_curvy), 머리색은 자두빛 흑발 plum_black · 밤색 chestnut(자연색 — 아시아 도시는 검정 · 흑갈 쪽) · 비취빛 jade_green(아무 도시도 안 쓴 색), 머리 모양은 덜 쓰인 바닥 긴 머리 floor_length · 양 똥머리 double_buns · 큰 땋은머리 giant_braid, 인상은 새침 coquettish · 말괄량이 boyish · 도도 haughty. 도쿄와 또렷이 다르게: 도쿄 세 사람(은백 히메컷 · 가는 몸 · 무녀 기사 priestess / 삼나무빛 반묶음 · 작은 굴곡 · 다이쇼 하이칼라 lady_inventor / 노을분홍 울프컷 · 모래시계 · 아이돌 cyber_idol)과 머리 모양 · 머리색 · 체형 · 실루엣 열쇠가 하나도 겹치지 않고, 도쿄가 쓴 기모노풍 긴 소매 · 오비풍 띠 리본 · 하카마풍 치마 · 벚꽃 홀로그램 부채를 쓰지 않았다. 도쿄의 세계가 「바다 위 거대 도시 · 탑」이라면 교토는 「산에 둘린 분지의 바둑판 · 강 · 낮은 목조 거리」 — 사이버펑크도 높이 오르지 않고 낮게 남은 미래 도시(교토는 건물 높이를 묶어 둔다, https://en.wikipedia.org/wiki/Kyoto_Tower). 이야기 줄기는 「물과 비단의 천 년 수도」: 가모강은 교토 이름난 솜씨 교유젠 염색에 쓰인 물이다(https://en.wikipedia.org/wiki/Kamo_River), 유젠은 쌀풀 윤곽선 안을 붓으로 칠하고 끝을 번지게 물들이는 염색으로 칠보처럼 색이 나뉘고, 이름은 그것을 완성한 17세기 부채 화가에서 왔다(https://en.wikipedia.org/wiki/Y%C5%ABzen) → 판타지는 강가의 염색 마녀(옷은 그린 비단 드레스 · 부채 모양 빗 — 이름 · 실존 인물은 지시문에 안 쓴다). 천도로 기운 교토는 1885~1890년 비와호에서 물을 끌어오는 수로를 놓았고, 높이 36m 차를 배를 받침대 차에 실어 땅 위로 옮기는 경사 철길(인클라인 — 지금은 벚꽃 명소), 1891년 일본 첫 수력 발전소(펠턴 터빈)와 1895년 그 전기로 달린 일본 첫 전차를 낳았다(https://en.wikipedia.org/wiki/Lake_Biwa_Canal · https://en.wikipedia.org/wiki/Kyoto_Municipal_Transportation_Bureau) → 스팀펑크는 수로 인클라인 기관사(펠턴 바퀴 단추 · 레일 바퀴 장갑 · 벚꽃 핀). 니시진오리는 헤이안쿄 때부터 1,200년 넘게 짜 온 교토 비단 · 금란이고 1872년 유럽에서 자카드 베틀(구멍 뚫린 무늬 카드로 짜는 베틀)과 날실 북을 들였다(https://en.wikipedia.org/wiki/Nishijin-ori) → 사이버펑크는 두 세기 뒤 빛의 실로 금란을 짜는 빛 직조공(스마트 금란 랩 드레스 · 구멍 카드 빛 띠 · 흰 세라믹 북). 도시 상징은 옷 · 장신구 한두 가지로만 실었고 사람을 건물 · 조각상으로 꾸미지 않았다. 사실 근거: 위도 · 경도 35.01 · 135.77(https://en.wikipedia.org/wiki/Kyoto — 35.0116 · 135.7681), 세 방향이 산(히가시야마 · 기타야마 · 니시야마)인 분지 · 동쪽 가모강 · 덥고 습한 여름과 가끔 눈 오는 겨울 · 6월 중순~7월 말 장마 · 여름 · 가을 태풍 비(https://en.wikipedia.org/wiki/Kyoto), 794년 수도 · 격자 도시 · 1869년까지(https://en.wikipedia.org/wiki/Heian-ky%C5%8D), 좁은 정면 · 나무 격자(고시) · 안뜰(쓰보니와)의 교마치야(https://en.wikipedia.org/wiki/Machiya), 1997년 유리 · 강철 미래풍 역 건물(https://en.wikipedia.org/wiki/Ky%C5%8Dto_Station), 가을 단풍 · 봄 벚꽃의 아라시야마(https://en.wikipedia.org/wiki/Arashiyama). 피한 것: 교토 명소의 대부분인 절 · 신사(금각사 · 기요미즈데라 · 후시미 이나리의 도리이 · 탑 · 철학의 길 둘레 절)와 신사 축제(기온 마쓰리 · 아오이 마쓰리 · 지다이 마쓰리 · 다이몬지 오쿠리비)는 무늬 · 장면에 싣지 않았고, 게이코 · 마이코는 지금도 일하는 직업이라 그 차림을 입히지 않았으며(기온 · 폰토초는 「등불 골목 · 강가 음식점 거리」로만), 동물도 쓰지 않았다(아라시야마 원숭이 공원 · 가모강 거북 징검돌 뺐다). 지시문에 상표 · 사유 건물 · 실존 인물 이름은 쓰지 않는다 — 게임 회사(본사가 교토) · 전자 회사 · 술 회사 이름, 교토 타워(사유 건물, 지금 이름에 회사명), 니시키 시장(2005년 상표 등록 — 「좁은 지붕 덮인 시장 골목」 으로), 역 설계자 · 수로 기사 · 유젠 화가 · 천황 이름 등. 판타지 · 스팀펑크엔 공용 금지 낱말 car · machinery · skyscraper 가 있어 「carriage」 · 「streetcar」 · 「power house」 로 쓴다. 판타지만 own_vocab.casual_world(공용 「서양 신화 세계」 대신 동쪽 신화 세계의 왕도 — 검게 닦은 나무 · 고운 나무 격자 · 노송나무 · 회색 기와 · 그린 비단 · 종이 등불). heritage 는 japan(유카타 · 기모노).",
@@ -26078,7 +26343,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「king protea pink」 주색(첫 색) → 2안 주색 「Table Mountain sandstone grey」 · 차분한 톤 · 금속 (없음) → titanium(티타늄) · 덧색 「king protea pink」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       }
     },
@@ -26232,7 +26498,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「red-brick crimson」 주색(첫 색) → 2안 주색 「porcelain cobalt blue」 · 강한 명암 · 금속 lantern gold → bronze(청동) · 덧색 「red-brick crimson」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 모스크바 — 굽이도는 강 위 겨울의 동화 같은 가스등 도시, 따뜻한 가스등에 빛나는 제비꼬리 총안의 붉은 벽돌 성벽과 천막 지붕 탑(꼭대기는 수수한 금 끝), 눈 덮인 넓은 자갈 광장과 마주한 아치 유리 · 쇠 레이스 지붕의 긴 상가(가게 창은 따뜻하게), 눈길 가로수길의 작은 놋쇠 증기 트램과 증기 썰매, 넓은 계단을 따라 내려가면 대리석 아치와 타오르는 크리스털 샹들리에의 땅속 궁전역에 반짝이는 놋쇠 증기 기차가 들어오고, 강 위 흰 증기를 뿜는 외륜선, 옅은 겨울 하늘의 작은 비행선",
@@ -26328,7 +26595,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「red-brick crimson」 주색(첫 색) → 2안 주색 「porcelain cobalt blue」 · 밝은 톤 · 금속 lantern gold → antique gold(옛 금) · 덧색 「red-brick crimson」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 모스크바 — 깊은 겨울, 굽이도는 강 위 먼 미래 도시, 제비꼬리 총안과 천막 지붕 탑의 붉은 벽돌 성채는 새 눈 아래 지금 그대로(꼭대기는 수수한 금 끝), 곁의 넓은 자갈 광장과 안에서 빛나는 긴 유리 지붕 상가, 흰빛 · 코발트빛으로 은은히 밝힌 기둥의 큰 극장, 강가에 얼음처럼 반짝이는 높은 유리 탑 무리, 언 강 위 가는 빛의 다리들, 눈 내리는 맑은 밤하늘 높이 소리 없는 비행 차량",
@@ -26424,7 +26692,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「red-brick crimson」 주색(첫 색) → 2안 주색 「porcelain cobalt blue」 · 강한 명암 · 금속 lantern gold → pale gold(옅은 금) · 덧색 「red-brick crimson」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       }
     },
@@ -26761,7 +27030,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「tango wine red」 주색(첫 색) → 2안 주색 「river-of-silver grey」 · 강한 명암 · 금속 (없음) → titanium(티타늄) · 덧색 「tango wine red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       }
     },
@@ -26917,7 +27187,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「seawall sunset tangerine」 주색(첫 색) → 2안 주색 「Caribbean turquoise」 · 짙은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「seawall sunset tangerine」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 아바나 — 따뜻한 금빛 오후의 청록 카리브 만 위 항구 도시, 산호 · 레몬 · 하늘빛 식민지 집들의 아치 회랑 거리에 놋쇠 발코니와 색유리 반달 창이 빛나고, 높은 아치 창의 옅은 돌 시가 공장 긴 작업실을 놋쇠 가스등이 밝히며, 지붕 위로 기둥 두른 거대한 흰 돔이 솟고, 작은 증기 기차가 흰 증기를 뿜으며 초창기 철길을 따라 초록 들로 나가며, 사탕빛 둥근 증기 자동차들이 긴 방파제 길을 굴러가고, 줄무늬 비행선이 항구 어귀 옛 돌 요새와 등대 위를 떠간다",
@@ -27016,7 +27287,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「seawall sunset tangerine」 주색(첫 색) → 2안 주색 「colonial-facade pastel pink」 · 밝은 톤 · 금속 (없음) → copper(구리) · 덧색 「Caribbean turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤의 아바나 — 카리브 바다 위 먼 미래 도시, 기둥 늘어선 옛 거리는 고스란히 남아 산호 · 레몬 · 하늘 · 민트빛으로 안에서 은은히 빛나고, 고치고 또 고친 옛 세기의 둥근 아몬드 꼴 차들이 길 위 한 뼘을 떠 합승 호버 택시로 미끄러지며 꼬리날개와 크롬 테가 사탕빛 투톤 도장 위에 반짝이고, 긴 방파제는 파도에 빛의 장막을 세우는 빛나는 조수 방벽이 되었으며, 기둥 두른 거대한 흰 돔이 대왕야자를 건 계단식 유리 탑들 위로 빛나고, 항구 어귀 건너 옛 돌 요새는 여전히 등대를 들어 조용한 비행 차량들이 건너는 저녁 하늘을 빛줄기로 쓴다",
@@ -27268,7 +27540,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「red-ochre earth」 주색(첫 색) → 2안 주색 「intense garden-villa cobalt blue」 · 짙은 톤 · 금속 (없음) → silver(은) · 덧색 「red-ochre earth」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 마라케시 — 맑은 아침, 눈 덮인 산맥 아래 붉은 흙 성벽의 오아시스 도시, 산의 눈녹은 물을 긴 땅속 물길로 끌어오는 놋쇠 양수탑과 유리 수문이 정원마다 반짝이고, 큰 광장엔 줄무늬 오렌지 주스 수레와 놋쇠 잔을 주렁주렁 단 물장수들이 오가며, 올리브 숲 가운데 거대한 네모 저수지엔 초록 기와 피라미드 지붕의 정자가 비치고, 놋쇠 등이 줄지은 지붕 덮인 시장 골목 위로 비행선이 맑은 흰 증기를 끌며 산 쪽으로 떠간다",
@@ -27368,7 +27641,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「red-ochre earth」 주색(첫 색) → 2안 주색 「glazed zellige green」 · 짙은 톤 · 금속 (없음) → antique gold(옛 금) · 덧색 「intense garden-villa cobalt blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤의 마라케시 — 눈 덮인 산맥 아래 먼 미래 도시, 옛 붉은 황토 흙 성벽은 그대로 남아 안에서 은은히 빛나고, 그 너머 붉은 흙빛 곡선 탑들은 그늘 정원을 층층이 얹으며, 다섯 대륙의 선인장 정원은 짙은 코발트 블루 빛 유리 돔 아래 분수와 함께 자라고, 큰 광장엔 밤마다 떠 있는 노점 빛이 별무늬 그림자를 드리우며, 산에서 끌어온 물이 빛나는 관을 따라 정원마다 흐르고, 조용한 비행 차량들이 대추야자 숲 위 밤하늘을 건넌다",
@@ -27468,7 +27742,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「red-ochre earth」 주색(첫 색) → 2안 주색 「intense garden-villa cobalt blue」 · 강한 명암 · 금속 (없음) → titanium(티타늄) · 덧색 「glazed zellige green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         }
       }
     },
@@ -27804,7 +28079,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「aurora green」 주색(첫 색) → 2안 주색 「basalt blue-black」 · 차분한 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「aurora green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         }
       }
     },
@@ -27961,7 +28237,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「bamboo-glass jade green」 주색(첫 색) → 2안 주색 「roasted-oolong amber」 · 차분한 톤 · 금속 (없음) → antique gold(옛 금) · 덧색 「bamboo-glass jade green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         },
         "steampunk": {
           "ko": "가스등 동화 타이베이 — 차 무역이 한창인 따뜻한 금빛 오후, 넓은 강을 따라 붉은 벽돌 아케이드 상가와 차 창고가 늘어선 강변 항구, 부두엔 돛대 높은 차 운반 범선과 작은 외륜 증기선, 아케이드 사이로 놋쇠 차 볶는 화덕들이 맑고 향긋한 김을 내뿜고, 강가엔 벽돌 · 철로 된 도시 첫 기차역, 분지 가장자리 안개 낀 계단 차밭에서 놋쇠 공중 곤돌라들이 찻잎 바구니를 싣고 줄을 타고 내려오며, 가스등이 켜지고 작은 비행선들이 떠간다",
@@ -28300,7 +28577,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「azulejo cobalt blue」 주색(첫 색) → 2안 주색 「tram yellow」 · 밝은 톤 · 금속 (없음) → antique gold(옛 금) · 덧색 「pale lioz limestone cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         },
         "steampunk": {
           "ko": "가스등 동화 리스본 — 반짝이는 놋쇠 테를 두른 작은 노란 증기 트램이 타일 집들 사이 가파른 돌길 언덕을 오르고, 레이스 같은 네오고딕 쇠 무늬의 높은 철 거리 승강기가 나무 · 거울 객실을 낮은 동네에서 높은 광장으로 끌어올리며 발치에서 맑은 흰 김을 뿜는다, 강으로 열린 회랑 광장, 물결무늬 흑백 돌 포장, 넓은 강 어귀를 건너는 물레바퀴 나룻배, 붉은 지붕 위 가스등 테라스, 맑은 파란 하늘의 작은 비행선",
@@ -28492,7 +28770,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「azulejo cobalt blue」 주색(첫 색) → 2안 주색 「tram yellow」 · 짙은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「pale lioz limestone cream」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       }
     },
@@ -28648,7 +28927,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「pale gate-stone gold」 주색(첫 색) → 2안 주색 「transit yellow」 · 차분한 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「techno-night black」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 베를린 — 꾸민 쇠기둥 위 높은 고가 철길을 따라 노란 꼬마 열차들이 맑은 흰 증기를 뿜으며 달리고, 뾰족 아치의 붉은 벽돌 이층 다리로 강을 건너며, 가스등 늘어선 보리수 큰길, 둥근 지붕의 박물관 섬, 놋쇠 구슬을 인 가는 바늘 탑, 맑은 하늘의 작은 비행선",
@@ -28839,7 +29119,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「pale gate-stone gold」 주색(첫 색) → 2안 주색 「transit yellow」 · 밝은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「techno-night black」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       }
     },
@@ -28995,7 +29276,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Silla crown gold」 주색(첫 색) → 2안 주색 「jade-comma green」 · 밝은 톤 · 금속 Silla crown gold → rose gold(로즈골드) · 덧색 「moon-pond night blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 경주 — 맑은 가을밤, 병 모양 화강암 별 탑이 가을 꽃 들판에서 따뜻한 가스등 빛을 받고 그 곁 새 쇠 단 위에서 놋쇠 망원경과 큰 놋쇠 혼천의가 돌며, 풀빛 둥근 언덕들이 등불 줄 아래 분지 너머로 이어지고, 처마 밑에 놋쇠 등을 단 긴 지붕 다리가 내 위에서 빛나며, 아치 진 긴 돌 얼음 창고는 반짝이는 놋쇠 얼음 기관에서 맑고 찬 김을 내쉬고, 별자리 돛을 단 작은 비행선들이 달 앞을 떠간다",
@@ -29093,7 +29375,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Silla crown gold」 주색(첫 색) → 2안 주색 「jade-comma green」 · 밝은 톤 · 금속 Silla crown gold → antique gold(옛 금) · 덧색 「moon-pond night blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 경주 — 천 년 심장을 낮고 푸르게 남긴 먼 미래 도시, 풀빛 둥근 언덕들이 은은히 빛나는 길 사이로 여전히 도심을 구르고, 병 모양 화강암 별 탑은 천천히 도는 떠 있는 별자리 지도 고리에 둘러싸이며, 달 연못의 사라진 누각들은 밤마다 부드러운 금빛으로 다시 지어져 검은 물에 비치고, 긴 지붕 다리는 빛의 등불로 반짝이며, 기와지붕 카페 거리의 굽은 처마엔 따뜻한 빛이 흐르고, 동쪽 넓은 호숫가 벚나무 위로 조용한 비행 차량들이 미끄러진다",
@@ -29359,7 +29642,8 @@
             "value": "light",
             "keep": "with twilight violet only in the evening sky",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「sunset rose-pink」 주색(첫 색) → 2안 주색 「Red Rock sandstone」 · 밝은 톤 · 금속 burnished gold → bronze(청동) · 덧색 「sunset rose-pink」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 라스베이거스 — 붉은 사암 절벽이 둘러싼 사막 골짜기, 따뜻한 전구 수천 개와 가스등으로 차양이 타오르는 궁전 · 극장 대로, 큰 호수에서 놋쇠 밸브 오르간 음악에 맞춰 솟고 흔들리는 놋쇠 분수, 대로 위 높은 쇠 궤도를 미끄러지는 작은 놋쇠 모노레일, 옛 거리를 덮은 유리 · 쇠 반원 지붕과 전구 줄, 전구 테 현관의 작은 결혼식장들, 맑은 사막 하늘의 흰 김과 작은 비행선",
@@ -29468,7 +29752,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「polished brass」 주색(첫 색) → 2안 주색 「twilight lavender」 · 밝은 톤 · 금속 polished brass → antique gold(옛 금) · 덧색 「fountain-spray silver-blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 라스베이거스 — 붉은 바위 사막 골짜기의 먼 미래 빛의 도시, 테마 궁전 대로는 떠도는 빛을 두른 옅은 유리 · 사막 돌 계단 탑으로, 큰 호수의 분수는 음악에 맞춰 춤추는 물과 빛의 기둥으로, 빛 지붕 아래 옛 다운타운 거리는 그대로, 옛 20세기 중반 간판 마당은 투명 돔 아래 관 하나씩 다시 켜지고, 붉은 사암 절벽 쪽으로 빛줄기를 긋는 소리 없는 비행 차량, 사막 너머 반짝이는 태양광 들판",
@@ -29726,7 +30011,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Delft cobalt blue」 주색(첫 색) → 2안 주색 「festival orange」 · 밝은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「dark canal-house brick」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         },
         "steampunk": {
           "ko": "가스등 동화 암스테르담 — 놋쇠 테를 두른 작은 증기선이 박공 집들 사이 운하를 미끄러지고, 도시 끝 공원의 오래된 풍차가 흰 돛천 격자 날개를 돌리며 발치에서 맑은 흰 김을 뿜는다, 넓은 항구 물의 섬 위에 선 두 작은 탑의 큰 벽돌 역과 그 뒤를 건너는 물레바퀴 나룻배, 가스등 켠 운하 위 꽃 시장, 다리마다 기대 선 놋쇠 종 자전거, 맑은 파란 하늘의 작은 비행선",
@@ -29826,7 +30112,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Delft cobalt blue」 주색(첫 색) → 2안 주색 「festival orange」 · 강한 명암 · 금속 (없음) → antique gold(옛 금) · 덧색 「Delft cobalt blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 암스테르담 — 여전히 물 위의 먼 미래 도시, 운하 고리와 높은 박공 집은 지금 그대로 두고 운하 물은 맑게 은은히 빛나며, 여전히 자전거의 도시라 빛나는 자전거 길이 물 위에 몇 겹으로 떠 있다, 옛 두 탑 역 앞 항구 물 아래 수천 대를 품은 빛나는 자전거 차고, 넓은 물 건너 북쪽 기슭의 옅은 유리 탑들, 소리 없는 나룻배, 봄 축제 날엔 온 도시가 주황으로",
@@ -30186,7 +30473,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep Danube blue」 주색(첫 색) → 2안 주색 「paprika red」 · 밝은 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「thermal-steam white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 부다페스트 — 넓은 강가의 먼 미래 도시, 옛 쇠사슬 다리와 언덕 위 둥근 지붕 왕궁은 지금 그대로, 시민 공원의 큰 네오바로크 목욕당은 밤낮 김을 뿜고 노천탕은 별 아래 따뜻하게 빛나며, 평지 쪽 강가에 솟은 가는 유리 탑들, 별난 빛으로 가득한 허물어진 옛 아파트 안뜰의 바, 강 위로 낮게 미끄러지는 소리 없는 비행 차량",
@@ -30283,7 +30571,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「deep Danube blue」 주색(첫 색) → 2안 주색 「paprika red」 · 짙은 톤 · 금속 (없음) → gunmetal(건메탈) · 덧색 「deep Danube blue」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       }
     },
@@ -30539,7 +30828,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「bitter-orange gold」 주색(첫 색) → 2안 주색 「glazed-tile green」 · 짙은 톤 · 금속 (없음) → antique gold(옛 금) · 덧색 「flamenco carnation red」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 세비야 — 넓은 강가의 먼 미래 도시, 옛 궁전과 타일 안뜰, 오렌지 나무 골목은 지금 그대로 두고, 옛 시장 광장 위의 벌집 격자 나무 양산 여섯은 구불구불한 꼭대기 산책로가 밤이면 호박빛으로 빛난다, 은은히 불 밝힌 반원 타일 광장, 하나뿐인 주탑이 하프처럼 뒤로 기운 큰 사장교, 강 섬의 옅은 유리 · 테라코타 탑들, 한밤에도 뜨거운 하늘의 소리 없는 비행 차량",
@@ -30800,7 +31090,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「hundred-petal lotus pink」 주색(첫 색) → 2안 주색 「lacquer vermilion」 · 짙은 톤 · 금속 (없음) → antique gold(옛 금) · 덧색 「hundred-petal lotus pink」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         },
         "steampunk": {
           "ko": "가스등 동화 하노이 — 따뜻한 금빛 오후, 넓고 붉은 강을 리벳 박은 강철 격자로 성큼성큼 건너는 긴 캔틸레버 다리 위로 작은 증기 기차와 자전거들이 지나고, 강가엔 큰 철 지붕을 인 시장 회관, 좁고 높은 가게집들이 덧문 발코니를 맞대고 늘어선 길드 거리엔 놋쇠 궤도가 깔리고 집 문턱 바로 앞으로 작은 기차가 지나며, 물인형 극장에선 옻칠한 나무 인형들이 숨은 놋쇠 장대 위에서 물 위를 춤추고, 호수들 위로 작은 비행선이 떠간다",
@@ -30899,7 +31190,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「hundred-petal lotus pink」 주색(첫 색) → 2안 주색 「green-water lake jade」 · 차분한 톤 · 금속 (없음) → antique gold(옛 금) · 덧색 「hundred-petal lotus pink」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 하노이 — 먼 미래의 호수 도시, 옛 길드 거리는 저마다 여전히 한 가지 물건만 다루는 가늘고 높은 빛 유리 탑들로 다시 서고, 그 사이 층층 하늘 길로 조용한 호버 스쿠터의 강이 빛처럼 흐르며, 한가운데 푸른 물 호수는 빛나는 연꽃 떠 있는 정원 아래 예전처럼 고요하고, 붉은 강 위로는 빛의 긴 아치 다리들, 길가엔 빛나는 작은 의자들 둘레로 쌀국수 국물 김이 피어오르는 겨울 이슬비 밤",
@@ -31000,7 +31292,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「hundred-petal lotus pink」 주색(첫 색) → 2안 주색 「lacquer vermilion」 · 차분한 톤 · 금속 (없음) → titanium(티타늄) · 덧색 「green-water lake jade」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         }
       },
       "design_note": "설계 상태: 시안(claude, 2026-11-29) — 시험 그림 전. 사용자 「도시 공방 신규도시 10곳 설계해줘.」(열 도시 — 이 칸은 하노이, 랜드마크 없음), 타이베이 · 교토 꼴을 따랐다. 세 사람 모두 베트남인 성인 여성 — people.en 은 Vietnamese. 주근깨는 넣지 않았다(동양 쪽 규칙 — 검사기 NO_FRECKLES 에 Vietnamese 는 이끄는 쪽이 더한다, 여기선 손으로 지켰다). 피부 · 얼굴은 look 이 정한다(판타지 햇볕 금빛 golden_tan · 스팀펑크 따뜻한 베이지 warm_beige · 사이버펑크 밝은 흰 피부 fair). 실루엣 · 체형 · 머리 모양 · 머리색은 열 도시 나눔표에서 미리 받은 몫: 판타지 ranger · 작은 곡선 petite_curvy, 스팀펑크 engineer · 늘씬 lean_toned(이 도시 하나뿐인 마른 갈래), 사이버펑크 oversized_techwear · 배형 pear_curvy, 머리는 긴 생머리 long_straight · 양 똥머리 double_buns · 낮은 포니테일 low_ponytail(옆 포니테일 side_ponytail 은 안 씀), 머리색은 보랏빛 흰 violet_white · 먹청 ink_blue · 라임 lime(라임은 아무 도시도 안 쓴 색). 얼굴: 세 세계끼리 얼굴 칸 다섯이 모두 다르고, 셋 다 지금 있는 모든 여성(도시 · 랜드마크 264명)과 칸 둘 이상 다르다(칸 셋 이상 다른 조합은 이제 남아 있지 않다 — 가장 가까운 사람이 둘 · 넷 · 셋뿐인 조합을 골랐다, 같은 때 설계하는 아홉 도시와는 견주지 못했다). 인상은 매서움 fierce · 소년 같음 boyish · 나른함 languid, 표정은 진지 serious · 호기심 curious · 졸림 sleepy(웃음 없음). 이야기 줄기는 「안개 호수 · 물 위 인형 · 새벽 국물」: 11세기 서호는 늘 안개가 끼어 「안개 호수」였고(https://en.wikipedia.org/wiki/West_Lake_(Hanoi)), 서호에만 나는 백엽련의 꽃술(연꽃 쌀)로 녹차에 향을 입힌 연꽃차가 「하늘 아래 첫 차」라 불린다(https://en.wikipedia.org/wiki/Lotus_tea) → 판타지는 안개 호수의 연꽃 파수꾼(연잎 잎맥 가죽 갑옷 · 꽃잎 반망토 · 꽃술 주머니 · 연밥 단추, 손에 백엽련). 물인형극은 11세기 홍강 삼각주 마을에서 났고 옻칠한 나무 인형을 허리 깊이 물 위에서 대나무 장대와 물 밑 줄 장치로 놀린다(https://en.wikipedia.org/wiki/Water_puppetry), 롱비엔 다리는 1899~1902년 붉은 강을 건너 놓은 2.4km 강철 캔틸레버 다리(https://en.wikipedia.org/wiki/Long_Bi%C3%AAn_Bridge), 기찻길 골목은 1902년 놓인 외줄 선로가 집 문턱 앞을 지난다(https://en.wikipedia.org/wiki/Hanoi_Train_Street) → 스팀펑크는 가스등 시대 물인형 극장의 기계공(옻칠 판 조끼 · 리벳 같은 놋쇠 단추 · 격자 트러스 수 장갑 · 기름 먹인 천 · 대나무 장대 공구 띠, 손에 놋쇠 톱니 관절 물인형 — 인형은 농부 사람 꼴, 용 · 봉황 · 선녀 같은 동물 · 신앙 인형은 안 씀). 쌀국수는 20세기 초 북부에서 나 새벽과 해 질 녘에 어깨 멜대 부엌으로 팔렸고(https://en.wikipedia.org/wiki/Pho), 구시가 36거리는 거리마다 한 가지 물건을 다뤘으며(https://en.wikipedia.org/wiki/Old_Quarter,_Hanoi), 오토바이가 자전거를 넘어 도시의 발이 됐고 겨울(12~2월)은 북동 계절풍에 서늘하다(https://en.wikipedia.org/wiki/Hanoi), 논라는 야자잎을 대나무 살에 엮은 원뿔 삿갓(https://en.wikipedia.org/wiki/N%C3%B3n_l%C3%A1) → 사이버펑크는 두 세기 뒤 겨울 이슬비 새벽의 길가 쌀국수 노점 주인(서른여섯 칸 누빈 패딩 점퍼 · 반투명 삿갓 후드 · 스쿠터 불빛 줄 레깅스, 손에 쌀국수 한 그릇). 도시 상징은 옷 · 장신구 한두 가지로만 실었고 사람을 건물로 꾸미지 않았다. 사실 근거: 위도 · 경도 21.00 · 105.85(https://en.wikipedia.org/wiki/Hanoi — 문서 좌표 21.00 N 105.85 E), 1010년 탕롱(「오르는 용」) 천도, 사계절(여름 5~9월 덥고 습하며 비, 가을 10~11월 온화, 겨울 12~2월 서늘하고 마름, 봄 3~4월 이슬비 · 흐림), 평균 습도 80% 넘음(https://en.wikipedia.org/wiki/Hanoi), 설엔 북부 집집마다 복숭아꽃(https://en.wikipedia.org/wiki/T%E1%BA%BFt), 꼼은 가을의 풋쌀 · 하노이 꼼 마을(https://en.wikipedia.org/wiki/C%E1%BB%91m), 분짜는 하노이 점심(https://en.wikipedia.org/wiki/Bun_cha), 비어허이는 매일 빚어 길모퉁이에서 파는 생맥주(https://en.wikipedia.org/wiki/Bia_h%C6%A1i), 동쑤언 시장은 1889년 큰 철 지붕으로 세운 가장 큰 지붕 시장(https://en.wikipedia.org/wiki/%C4%90%E1%BB%93ng_Xu%C3%A2n_Market), 에그커피는 하노이에서 났고 잔을 뜨거운 물그릇에 담아 낸다(https://en.wikipedia.org/wiki/Egg_coffee). 피한 것: 호치민과 그 영묘 · 바딘 광장 · 깃발 · 별 · 정치 상징 · 전쟁(롱비엔 다리의 폭격 내력 · 호아로 · 8월 혁명 광장, 오페라 하우스는 혁명 집회 내력이 있어 장면에서 뺐다), 문묘(Temple of Literature) · 한기둥 절 · 쩐꾸옥 절 · 응옥선 사당과 그 붉은 다리 · 꽌탄 사당 등 절 · 사당 · 성당(성 요셉 대성당), 호안끼엠 거북 전설의 거북 · 금거북 신 · 거북탑(칼 이야기는 「물 밑에 가늘게 빛나는 칼날 같은 빛」 한 줄로만 — 사람 · 신 이름 없이), 항마 거리(제물 종이 — 신앙 물건), 물인형극의 용 · 봉황 · 선녀(Tiên) · 절 모양 무대 앞판, 탕롱의 용은 지시문에 안 쓴다(동물 꼴). 지시문에 실존 인물(레러이 · 리타이또 · 호치민 · 폴 두메르 · 에그커피를 만든 카페 주인), 회사 · 상표(설계 회사 Daydé & Pillé · 소피텔 메트로폴 · 오토바이 · 자동차 회사 · 커피 · 맥주 상표 · 카페 이름 · 극장 이름)는 쓰지 않는다. 판타지 · 스팀펑크 공용 금지 낱말(plastic · leggings · rust · car 등)이 있어 길가 의자는 「plastic stools」 대신 그 세계 의자로, 다리 강철은 「riveted iron」(녹 없이)으로 쓴다. 판타지만 own_vocab.casual_world(공용 「서양 신화 세계」 대신 안개 호수의 강 삼각주 신화 세계 — 자개 박은 옻칠 나무 · 대나무 · 야자잎 · 청화 도자기 · 연꽃 빛).",
@@ -31258,7 +31551,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「castle gold leaf」 주색(첫 색) → 2안 주색 「canal-night ultramarine」 · 짙은 톤 · 금속 castle gold leaf → pale gold(옅은 금) · 덧색 「griddle-sauce mahogany」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 오사카 — 먼 미래의 운하 도시, 옛 극장가 운하는 수십 층 높이로 쌓인 빛 간판(읽히는 글 없음)의 절벽 사이로 흐르고, 물 위엔 철판 포장마차 배들이 떠다니며, 꼭대기가 공중 정원으로 이어진 쌍둥이 탑은 하늘 고리로 이어진 쌍둥이 탑 숲이 되었고, 바다 위 인공 섬들을 옅은 목재의 거대한 고리가 둘러 그 지붕 위로 정원 산책로가 이어지며, 조용한 비행 탈것의 강이 흐르는 따뜻하고 습한 밤",
@@ -31522,7 +31816,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Pink City terracotta rose」 주색(첫 색) → 2안 주색 「blue-pottery cobalt」 · 밝은 톤 · 금속 (없음) → pale gold(옅은 금) · 덧색 「cut-emerald green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 자이푸르 — 맑은 겨울 아침, 거친 언덕이 두른 평원의 장밋빛 돌 도시, 그 한가운데 지붕보다 높은 돌 해시계와 속이 빈 대리석 반구, 열두 하늘 눈금 기구가 늘어선 거대한 야외 천문대엔 놋쇠 눈금 · 태엽 바늘 · 유리 렌즈가 반짝이고, 보석 시장의 분홍 아케이드 아래로 놋쇠 테 증기 전차가 미끄러지며 보석 깎는 이들이 작은 놋쇠 숫돌을 돌리고, 안뜰마다 목판 날염꾼들이 긴 흰 천을 찍으며, 벌집 격자 창 궁전 정면은 맑은 흰 증기를 내쉬고, 연 모양 비행선들이 능선의 요새 쪽으로 떠간다",
@@ -31723,7 +32018,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Pink City terracotta rose」 주색(첫 색) → 2안 주색 「blue-pottery cobalt」 · 밝은 톤 · 금속 (없음) → rose gold(로즈골드) · 덧색 「cut-emerald green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         }
       }
     },
@@ -32010,7 +32306,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Mardi Gras purple」 주색(첫 색) → 2안 주색 「green」 · 강한 명암 · 금속 gold → bronze(청동) · 덧색 「Mardi Gras purple」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 뉴올리언스 — 강의 초승달 굽이의 먼 미래 도시, 옛 구역의 주철 레이스 발코니와 파스텔 오두막은 그대로 두고 안에서 떠도는 빛으로 밝히며 그 너머로 고사리 · 덩굴 두른 가는 스마트 유리 탑, 이끼 드리운 늙은 참나무 아래 소리 없이 미끄러지는 빛나는 초록 유리 전차, 넓은 갈색 강 위 매끈한 유리 외륜 강배, 옛 오두막 좁은 거리의 클럽 문마다 쏟아지는 브라스 음악, 카니발 밤 대로 위 하늘을 굴러가는 보라 · 초록 · 금빛",
@@ -32113,7 +32410,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Mardi Gras purple」 주색(첫 색) → 2안 주색 「green」 · 밝은 톤 · 금속 gold → antique gold(옛 금) · 덧색 「Mardi Gras purple」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       }
     },
@@ -32277,7 +32575,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「rainforest fir green」 주색(첫 색) → 2안 주색 「wet harbour slate blue」 · 강한 명암 · 금속 (없음) → platinum(백금) · 덧색 「snowcap white」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 밴쿠버 — 맑게 갠 아침, 눈 덮인 산줄기 아래 김 오르는 항구, 물 위엔 놋쇠 띄우개를 단 수상 비행정들이 물보라를 끌며 뜨고 내리고, 산 위로 비행선이 떠가며, 부두엔 흰 돛처럼 부푼 천 지붕들이 줄지어 서고, 자갈 깔린 옛 골목 모퉁이엔 유리 상자 증기 시계가 15분마다 휘파람으로 종소리를 불며 흰 김을 뿜고, 놋쇠 증기 관이 거리 아래로 김을 나른다",
@@ -32384,7 +32683,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「rainforest fir green」 주색(첫 색) → 2안 주색 「wet harbour slate blue」 · 강한 명암 · 금속 (없음) → bronze(청동) · 덧색 「rainforest fir green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "sideboob"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤의 밴쿠버 — 비 내리는 겨울밤, 산과 바다 사이 먼 미래 도시, 바다 만엔 가는 유리 탑들이 빗속에 은은히 빛나고, 만 어귀의 녹색 현수교는 케이블마다 목걸이 같은 빛 알을 꿰어 물 위에 비추며, 내포 끝엔 삼각 면으로 짠 큰 측지 돔이 안에서 빛나고, 산비탈엔 불 켜진 스키 슬로프 줄기가 눈 속에서 빛나며, 수상 비행기 대신 조용한 비행 차량들이 빗줄기 사이로 항구에 내려앉는다",
@@ -32491,7 +32791,8 @@
             "value": "muted",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「rainforest fir green」 주색(첫 색) → 2안 주색 「wet harbour slate blue」 · 차분한 톤 · 금속 (없음) → titanium(티타늄) · 덧색 「rainforest fir green」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       }
     },
@@ -32651,7 +32952,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「fitted Inca stone grey」 주색(첫 색) → 2안 주색 「cochineal-dyed weaving scarlet」 · 강한 명암 · 금속 Inca gold → bronze(청동) · 덧색 「fitted Inca stone grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "steampunk": {
           "ko": "가스등 동화 쿠스코 — 안데스 높은 골짜기의 산 도시, 볕 맑고 공기 찬 건기의 아침, 빈틈없이 맞물린 잉카 돌담을 밑동 삼은 하얀 벽의 가파른 자갈 골목이 돌 회랑을 두른 큰 광장에서 언덕으로 오르고 놋쇠 가스등과 나무 발코니가 늘어서며, 작은 놋쇠 증기 기관차가 맑은 흰 김을 뿜으며 산 성채를 향해 골짜기로 굽어 내려가고, 놋쇠 · 돛천 비행선이 초록 계단밭 비탈을 지나며, 멀리 빨강 · 분홍 · 겨자 · 초록 띠를 두른 산이 빛나고 깊은 강 협곡 위엔 금빛 풀 밧줄 다리가 흔들린다",
@@ -32754,7 +33056,8 @@
             "value": "deep",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「fitted Inca stone grey」 주색(첫 색) → 2안 주색 「cochineal-dyed weaving scarlet」 · 짙은 톤 · 금속 Inca gold → white gold(화이트골드) · 덧색 「fitted Inca stone grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤의 쿠스코 — 안데스 높은 골짜기의 먼 미래 산 도시, 밤, 빈틈없이 맞물린 옛 회색 돌 골목은 그대로 서서 이음매마다 가는 빛의 실이 은은히 흐르고, 유리와 연한 돌의 가는 탑들이 옛 초록 계단밭처럼 층층이 골짜기에서 올라 층마다 빛나는 작물을 기르는 매달린 농장이 되며, 언덕 위 옛 요새의 거대한 지그재그 성벽은 아래에서 빛을 받고, 조용한 자기부상 선로가 산 성채를 향해 골짜기를 꿰며, 멀리 비탈엔 수천 개 소금 웅덩이가 희고 장밋빛으로 반짝이고, 기하무늬 네모를 짠 빛의 깃발들이 큰 광장 위로 물결친다",
@@ -32859,7 +33162,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「fitted Inca stone grey」 주색(첫 색) → 2안 주색 「cochineal-dyed weaving scarlet」 · 밝은 톤 · 금속 Inca gold → antique gold(옛 금) · 덧색 「fitted Inca stone grey」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         }
       }
     },
@@ -33025,7 +33329,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Waikiki lagoon turquoise」 주색(첫 색) → 2안 주색 「sun-gold green of Diamond Head's tuff slopes」 · 강한 명암 · 금속 (없음) → antique gold(옛 금) · 덧색 「Waikiki lagoon turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         },
         "steampunk": {
           "ko": "가스등 동화 호놀룰루 — 초록 분화구와 안개 낀 산등성이 아래 항구 도시, 깨끗한 흰 김을 뿜으며 부두로 미끄러져 드는 흰 증기선과 그 배를 맞는 가는 흰 등대 시계탑, 해안을 따라 달리는 작은 놋쇠 증기 기차, 야자 사이로 첫 전등을 밝힌 옅은 돌 궁전, 항구 옆에서 놋쇠 바퀴로 맑은 얼음덩이를 빚는 반짝이는 증기 얼음 공장, 무지개 시럽이 줄지은 칠한 나무 셰이브 아이스 가게, 꽃 화환과 히비스커스 · 야자잎 무늬 비단을 입은 사람들",
@@ -33132,7 +33437,8 @@
             "value": "contrast",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Waikiki lagoon turquoise」 주색(첫 색) → 2안 주색 「hibiscus coral」 · 강한 명암 · 금속 (없음) → copper(구리) · 덧색 「sun-gold green of Diamond Head's tuff slopes」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "cleavage"
         },
         "cyberpunk": {
           "ko": "두 세기 뒤 호놀룰루 — 초록 산등성이와 바다 사이 먼 미래의 섬 도시, 옛 해변 호텔 줄은 공중 정원을 층층이 두른 가는 옅은 유리 탑으로, 되살린 산호초는 밤마다 물 아래서 청록으로 빛나고, 해변으로 구르는 긴 파도엔 부드러운 빛줄기가 흐르며, 동쪽 끝 초록 분화구는 손대지 않은 공원으로 남았다. 빛 돛을 단 수중익 아우트리거 카누, 무역풍 소나기마다 걸리는 무지개, 물 위를 낮게 미끄러지는 소리 없는 비행 차량",
@@ -33240,7 +33546,8 @@
             "value": "light",
             "keep": "",
             "why": "우리 2안 색 구성(2026-12-07, tools/city-design.py palette — 같은 palette 안에서, 카드 · 세계 해시): 1안 「Waikiki lagoon turquoise」 주색(첫 색) → 2안 주색 「sun-gold green of Diamond Head's tuff slopes」 · 밝은 톤 · 금속 (없음) → platinum(백금) · 덧색 「Waikiki lagoon turquoise」. 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」"
-          }
+          },
+          "chest_alt": "underboob"
         }
       }
     }

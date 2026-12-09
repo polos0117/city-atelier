@@ -473,5 +473,39 @@ let nMulti = 0;
 }
 function fill1(line, color) { return line.replace('{color}', color); }
 
+/* 세계컷 가슴 재단(2026-12-09 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」) — chestCut 은 「(natural )cleavage」 든 첫 마디만
+   CHEST[cut].en 으로(앞 공백 · 꼬리 · 경계는 그대로), 설계표 chest(1안) · chest_alt(2안)가 노출 줄에만 실리고 나머지 줄은 글자 그대로, GPT 칸 채우기 주문에도 바뀐 노출 줄 */
+{
+  const CC = P.chestCut;
+  assert.deepEqual(Array.from(T.CHEST_KEYS), ['cleavage', 'underboob', 'sideboob']);
+  assert.equal(CC('a, b with natural cleavage and bare shoulders; c', 'underboob'), 'a, ' + T.CHEST.underboob.en + ' and bare shoulders; c', 'chestCut — 꼬리 살림 · 앞 공백 유지');
+  assert.equal(CC('x — y and natural cleavage framed by the chest plates, z', 'sideboob'), 'x — ' + T.CHEST.sideboob.en + ' framed by the chest plates, z', 'chestCut — 줄표 경계');
+  assert.equal(CC('a, a plunging chest window with cleavage and glowing seams; b', 'underboob'), 'a, ' + T.CHEST.underboob.en + ' and glowing seams; b', 'chestCut — 「with cleavage」 도(메카 판)');
+  assert.equal(CC('no cue here, at all', 'underboob'), 'no cue here, at all', 'chestCut — cleavage 없으면 그대로');
+  assert.equal(CC('a, natural cleavage', 'cleavage'), 'a, natural cleavage'); assert.equal(CC('a, natural cleavage', undefined), 'a, natural cleavage');
+  const exOf = t => (t.match(/^Exposure \(bold\).*$/m) || [''])[0];
+  let cut = 0, kept = 0;
+  for (const key of P.cards(D)) for (const w of P.worldsOf(D, key)) for (const v of P.altOf(D, key, w) ? [1, 2] : [1]) {
+    const body = P.variantBody(P.card(D, key).city.worlds[w], w, v), ch = body.chest, id = key + ' ' + w + ' ' + v + '안 ' + (ch || '-');
+    if (ch) assert(T.CHEST_KEYS.includes(ch), id + ' 값');
+    const t = P.build(D, S, key, w, { variant: v }), ex = exOf(t);
+    assert(ex, id + ' 노출 줄');
+    if (ch && ch !== 'cleavage') {
+      assert(ex.includes(T.CHEST[ch].en) && !ex.includes('natural cleavage'), id + ' 노출 줄이 바뀌었다\n' + ex);
+      const D0 = JSON.parse(JSON.stringify(D)), p0 = D0.cities.find(c => c.key === key.split('-')[0]), b0 = (key.includes('-') ? p0.landmarks.find(l => key === p0.key + '-' + l.key) : p0).worlds[w];
+      delete b0.chest; delete b0.chest_alt;
+      const t0 = P.build(D0, S, key, w, { variant: v });
+      assert(exOf(t0).includes('natural cleavage') && t0.replace(exOf(t0), '') === t.replace(ex, ''), id + ' 노출 줄 밖은 글자 그대로');
+      cut++;
+    } else { assert(ex.includes('natural cleavage'), id + ' cleavage 는 그대로\n' + ex); kept++; }
+  }
+  assert(cut > 50 && kept > 100, '가슴 재단 ' + cut + ' · 그대로 ' + kept);
+  /* GPT 칸 채우기 주문 — 노출은 우리 것(고정)이라 고른 안의 바뀐 노출 줄이 그대로 실린다 */
+  const gk = P.cards(D).flatMap(k => P.worldsOf(D, k).map(w => [k, w])).find(([k, w]) => { const ch = P.variantBody(P.card(D, k).city.worlds[w], w).chest; return ch && ch !== 'cleavage'; });
+  assert(gk, 'GPT 주문 볼 사람');
+  const gch = P.variantBody(P.card(D, gk[0]).city.worlds[gk[1]], gk[1]).chest, brief = P.buildWorldFree(D, S, gk[0], gk[1], {});
+  assert(brief.includes(T.CHEST[gch].en) && !/^Exposure \(bold\).*natural cleavage/m.test(brief), gk.join(' ') + ' GPT 주문에 바뀐 노출 줄');
+}
+
 console.log('PASS 지시문 조립: ' + DESIGNED.map(c => c.ko).join(' · ') + ' × 세 세계 × 화풍 ' + LIVE.length + ' = ' + n + '장 — 표지 · motif · 머리색 · 금지 낱말(Avoid 줄 밖) · 이름 · mecha 던짐 · 설계 미정 ' + undesigned.length + '곳(사본) · 노출 · 고른 칸; ' +
   '일상컷 ' + nc + '장(' + DESIGNED.map(c => c.ko + ' 생활 장면 ' + LIFE.cities[c.key].scenes.length).join(' · ') + ' × 세 세계 × 화풍) — 그 세계 장면 글 · 소품 · 옷의 결 · 금지 낱말(Avoid 단락 밖) · 휴대폰 사전 · lifeTree · 여러 색 shade ' + nMulti + '칸(세계 × 새 넷 shade — line · 말 겹침 없음 · hash · 머리색 · 금지 낱말 · colorFixed)');
