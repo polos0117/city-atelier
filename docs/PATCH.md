@@ -8,6 +8,12 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-09 · gpt · 밴쿠버 판타지 6번·일상 생성 및 등록 완료
+- `city-atelier-img-3/img/vancouver_fantasy_kr_drawn_rim_dewy_r2_f*.webp` — 사용자 선택 세계컷 6번과 일상 1–11번·전용 90번, 총 13장. 원본 PNG는 그림 저장소에 올리지 않음.
+- `city-atelier-img/records/vancouver/fantasy*` — 지시문·계획·원본 해시·기준 이미지 해시·검수 기록. 일부 구도·장소·소품·화풍 차이는 기록하고 생성 결과 유지. 노출검열 재생성 없음.
+- `data/img.json` · 일상컷 색인 — 썸네일 13개 및 그림 등록 워크플로 성공, 자동 등록으로 도감 반영.
+- 공용 partial Git 저장소와 별도 sparse worktree·작업 브랜치 재사용. 중복 검사에는 현재 기록을 메모리에서 읽고 과거 기록 전체를 작업 폴더에 복사하지 않음. 다른 작업 보존, 강제 push·삭제 없음.
+
 ## 2026-12-09 · claude · 가슴 재단 메카 줄 다듬기 — 가슴 창은 창 자리만 바꾼다
 
 - 왜 — 사용자 「응 메카 줄 다듬어줘」. 「…no cleavage line framed by the chest plates」 · 「open by design only at the top cut short…」 처럼 어색하게 이어졌다.
