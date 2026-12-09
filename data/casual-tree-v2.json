@@ -42171,11 +42171,33 @@
     "flustered"
    ],
    "outfit": [
-    "act_lift",
+    "act_lift"
+   ],
+   "places": [
+    "weight_room"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "sp_gym_chalk",
+   "kind": "mishap",
+   "ko": "평균대 앞 초크를 털다 하얀 구름",
+   "en": "she has clapped her chalked hands together a little too hard beside the beam — a white cloud of chalk is drifting up around her face and shoulders",
+   "exprs": [
+    "surprised",
+    "amused",
+    "flustered"
+   ],
+   "outfit": [
     "act_gymn"
    ],
    "places": [
-    "weight_room",
     "gymnastics_hall"
    ],
    "frames": [
