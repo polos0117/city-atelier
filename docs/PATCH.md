@@ -8,6 +8,9 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-09 · claude · 일상컷 쓴 횟수에 숫자 든 화풍(kr_drawn_rim_dewy_r2) 기록도 세기
+- tools/casual-plan.cjs — sceneUsage 가 파일 이름 [a-z_] 만 받아 kr_drawn_rim_dewy_r2 기록(1,500장 남짓)을 카드 사이 쓴 횟수에 하나도 안 셌다 → [a-z0-9_](신수 공방 중복 조사에서 찾음)
+
 ## 2026-12-09 · claude · 운동 사건 「초크 구름」 둘로 — 헬스 · 체조
 - data/casual-tree-v2.json — sp_lift_chalk 의 옷 조건이 act_lift · act_gymn 둘 다(공용 모듈은 옷 하나가 다 가져야 연다)라 아무 데서도 안 열렸다 → act_lift · 헬스장만, 체조 쪽은 새 줄 sp_gym_chalk(act_gymn · 체조장)
 

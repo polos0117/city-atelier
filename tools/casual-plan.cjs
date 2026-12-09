@@ -1375,7 +1375,7 @@ function sceneUsage(dir, skip) {
   for (const k of fs.readdirSync(dir)) {
     if (k === skip || !fs.statSync(path.join(dir, k)).isDirectory()) continue;
     const files = fs.readdirSync(path.join(dir, k)), drawn = new Set();
-    for (const f of files.filter(x => /-casual\d+\.[a-z_]+-ui\.json$/.test(x))) {
+    for (const f of files.filter(x => /-casual\d+\.[a-z0-9_]+-ui\.json$/.test(x))) {   /* 화풍 이름에 숫자가 든 판(kr_drawn_rim_dewy_r2)도 센다 — 전엔 [a-z_] 라 하나도 안 세졌다(2026-12-09) */
       const m = REC_FILE.exec(f); if (m) drawn.add((m[1] || '') + '|' + Number(m[2]));
       let sc; try { sc = JSON.parse(fs.readFileSync(path.join(dir, k, f), 'utf8')).scene; } catch (e) { continue; }
       if (sc) tally(sc);
