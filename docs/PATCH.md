@@ -8,6 +8,9 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-09 · claude · 즐겨찾기 removeMany · restore — 공방 모음의 골라서 빼기
+
+- lib/favorites.js — 화풍공방 shared 원본에서 맞춤(sync.cjs). 여러 칸을 한 번에 빼고(한 번 읽고 한 번 쓴다 · 사건 한 번) 되돌리는 removeMany · restore 를 더했다. 허브 favorites.html 「골라서 빼기」 가 쓴다 — 공방 도감 동작은 그대로
 ## 2026-12-09 · gpt · 밴쿠버 판타지 6번·일상 생성 및 등록 완료
 - `city-atelier-img-3/img/vancouver_fantasy_kr_drawn_rim_dewy_r2_f*.webp` — 사용자 선택 세계컷 6번과 일상 1–11번·전용 90번, 총 13장. 원본 PNG는 그림 저장소에 올리지 않음.
 - `city-atelier-img/records/vancouver/fantasy*` — 지시문·계획·원본 해시·기준 이미지 해시·검수 기록. 일부 구도·장소·소품·화풍 차이는 기록하고 생성 결과 유지. 노출검열 재생성 없음.
