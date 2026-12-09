@@ -8,6 +8,13 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-09 · claude · 가슴 재단 메카 줄 다듬기 — 가슴 창은 창 자리만 바꾼다
+
+- 왜 — 사용자 「응 메카 줄 다듬어줘」. 「…no cleavage line framed by the chest plates」 · 「open by design only at the top cut short…」 처럼 어색하게 이어졌다.
+- lib/prompt-spec.js — CHEST 에 window(가슴 창 자리 명사구 — 언더붑 「an underbust opening, …」 · 사이드붑 「side openings from the underarm, …」).
+- lib/prompt-city.js — chestCut 이 「… window with (natural) cleavage (framed by the chest plates)」 를 만나면 창 자리만 window 글로 바꿔 앞뒤 말을 살린다. 그 밖엔 꼬리 「framed by …」 · 「and …」 를 쉼표로 잇는다(신수 · 삼국 · 원소 · 포켓몬과 같은 규칙).
+- tests/prompt-city.cjs — chestCut 기대 글 · 바뀐 노출 줄에 en 이나 window.
+
 ## 2026-12-09 · gpt · 뉴올리언스 사이버펑크 5번·일상 생성 및 등록 완료
 - `city-atelier-img-3/img/neworleans_cyberpunk_kr_drawn_rim_dewy_r2_f*.webp` — 사용자가 고른 세계컷 5번과 일상 1–11번·전용 90번, 총 13장 반영. 원본 PNG는 그림 저장소에 올리지 않음.
 - `city-atelier-img/records/neworleans/cyberpunk*` — 지시문·계획·원본 해시·참고 이미지 해시·검수 기록 보존. 노출을 이유로 재생성하지 않았으며 구도·마감 차이는 기록에 남김.
