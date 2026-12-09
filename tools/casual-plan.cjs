@@ -68,7 +68,10 @@ const FRAMES = Object.keys(tree2.frames).filter(k => k !== 'note' && k !== 'deta
 /* 2026-11-03 「일상컷쪽이 더 그래」 — 빼는 목록 대신 고르는 목록으로. GPT 세션의 image_gen 은 결연함을 노려봄으로, 으쓱 · 장난을 한쪽 눈썹 + 비웃음으로,
    크게 웃음을 벌린 입으로, 호기심을 치켜든 눈썹으로, 관능을 반쯤 감은 눈으로 키웠다. 일상컷은 은은한 표정 열일곱에서만 */
 const EXPR_CASUAL = ['calm', 'soft_smile', 'gentle', 'amused', 'pensive', 'wistful', 'nostalgic', 'confident', 'proud', 'focused', 'half_smile', 'candid', 'relieved',
-  'wink', 'sensual', 'serious', 'curious', 'lip_bite', 'heavy_lidded', 'knowing_smirk'];   /* 같은 날 사용자 「윙크, 관능, 진지, 호기심 정도는 일상컷에 넣어줘」 */
+  'wink', 'sensual', 'serious', 'curious', 'lip_bite', 'heavy_lidded', 'knowing_smirk', 'pout', 'pout_kiss'];   /* 같은 날 사용자 「윙크, 관능, 진지, 호기심 정도는 일상컷에 넣어줘」 */
+/* 입술 내밀기(눈 뜨고 · 눈 감고, 2026-12-09 사용자 「포즈에 입술내밀기(눈뜨고,감고), 볼에 손가락 하나 귀엽게 찌르기, 손하트 …」) — 그 표정을 적은 추천(pout_close · 볼 콕 · 꽃받침)에서만 고른다.
+   기질 반응이 표정 줄을 대신하므로 이 표정인 컷은 반응을 안 붙인다(temperCuts) */
+const EXPR_PRESET_ONLY = ['pout', 'pout_kiss'];
 /* 입술 깨물기 · 나른한 눈 · 비웃는 미소(2026-11-27 사용자 「도발적이고 뇌쇄적인 포즈나 의상」 → 「1~4다 넣어주고」)는 도발적인 옷(옷 특징 allure — 란제리 · 수영복 · 목욕 · 저녁 · 화보 · 드레이프 · 역할극)에서만 */
 const EXPR_ALLURE = ['lip_bite', 'heavy_lidded', 'knowing_smirk'];
 /* 사건 컷에서 안 쓰는 표정 — 눈을 질끈 감은 웃음 (2026-11-30 사용자 「소리내어 웃는 · 눈 감김 이 표정 다시 들어갔네? 표정 기괴해서 뺐던거 같은데」 — 눈을 질끈 감은 웃음은 사건 컷에서도 뺀다) */
@@ -340,8 +343,8 @@ function openPlaces(card, kind, cut, others) {
 }
 /* 장소 하나 — 이 세계 묶음이 쓴 곳(taken)은 빼고, 노출 갈래 · 코스프레 칸은 다른 세계가 같은 계열로 쓴 곳도 뺀다(남는 곳이 없으면 그 필수 칸만 다시 넣는다).
    생활 장면 컷 말고는 반쯤 생활 장면 먼저 · 아니면 일반 장소 먼저 — 고른 쪽이 비면 다른 쪽. 그 안에선 다른 카드가 덜 쓴 곳(lean) */
-function pickPlace(r, card, kind, { cut = '', taken = new Set(), others = [], U = {} } = {}) {
-  const c = placeCands(card, kind, cut), free = list => list.filter(p => !taken.has(p));
+function pickPlace(r, card, kind, { cut = '', taken = new Set(), others = [], U = {}, sport = null } = {}) {
+  const c = placeCands(card, kind, cut), free = list => list.filter(p => !taken.has(p) && (!sport || sport(p)));
   let L = free(c.life), G = free(c.gen);
   if (EXPOSE_TYPES.includes(kind) || kind === 'cosplay') {
     const fam = kind === 'cosplay' ? COS_FAM : kind, fresh = list => list.filter(p => !others.some(o => o.place === p && o.ofam === fam));
@@ -358,7 +361,7 @@ function pickPlace(r, card, kind, { cut = '', taken = new Set(), others = [], U 
 }
 const MEMO = new Map();
 function presetsAt(sc, g) {
-  const k = [sc.era, sc.place, sc.ofam, sc.prop].join('|');
+  const k = [sc.era, sc.place, sc.ofam, sc.prop, sc.item || ''].join('|');
   if (!MEMO.has(k)) MEMO.set(k, C2.presets(T2, sc, g));
   return MEMO.get(k);
 }
@@ -426,13 +429,37 @@ const aspectOf = sc => C2.aspectFor ? C2.aspectFor(T2, sc) : '2:3';
 const ONCE = tree2.once_groups || {};
 const onceOf = c => !c ? [] : Object.keys(ONCE).filter(k => { const o = ONCE[k]; return (o.uses || []).includes(c.use) || (o.postures || []).includes(c.posture) || (o.hands || []).some(h => h === c.right || h === c.left); });
 /* 고를 표정 — 소품 동작 · 자세 추천의 exprs(빵 물기 — 입을 벌리지 않는 표정, 몸짓 — 장난 · 당당 · 윙크) */
-const exprPool = c => { const u = C2.use(T2, c.use), p = by(tree2.presets, c.preset); let l = C2.sceneFeatures(T2, c).includes('allure') ? EXPRS : EXPRS.filter(e => !EXPR_ALLURE.includes(e)); for (const x of [u && u.exprs, p && p.exprs]) if (x && x.length) { const k = l.filter(e => x.includes(e)); if (k.length) l = k; } return l; };
+const exprPool = c => { const u = C2.use(T2, c.use), p = by(tree2.presets, c.preset), base = C2.sceneFeatures(T2, c).includes('allure') ? EXPRS : EXPRS.filter(e => !EXPR_ALLURE.includes(e)); let l = base.filter(e => !EXPR_PRESET_ONLY.includes(e)); for (const x of [u && u.exprs, p && p.exprs]) if (x && x.length) { const k = base.filter(e => x.includes(e) && (l.includes(e) || EXPR_PRESET_ONLY.includes(e))); if (k.length) l = k; } return l; };
 /* 아이들이 오는 곳(장소 특징 k_kids — 놀이터, 2026-11-25): 덮인 옷 계열만(표 outfit_rules) · 목선이 열린 옷(cleavage) 안 고름 · 상황 노출 없음 */
 const kidsAt = place => C2.placeHas(T2, place).includes('k_kids');
-function slot(r, card, kind = 'plain', { frame = '', wantSig = false, usage = {}, rUse = r, cut = '', cmodest = false, citem = '', taken = new Set(), others = [] , once = false, prune = null, onceUsed = new Set() } = {}) {
+/* 운동 컷(2026-12-09 사용자 「도복(태권도,검도 등), 레슬링복, 싸이클복, 헬스복, 체조복 … 해당 운동 하는 장면과 운동중 일어나는 상황씬 넣어줘(이전에 운동 장면 넣은거 같은데 안나오는듯)」) —
+   그린 기록 756컷 중 운동하는 추천(act sport)이 4컷이었다: 운동복 계열이 보통 칸 넷 가운데 드물게 뽑히고, 뽑혀도 운동 추천은 그 운동 옷(옷 특징 act_* — 자세 outfit)이 정해져야 열리는데
+   계획기는 추천을 옷보다 먼저 골랐다. 이제 세계 묶음마다 SPORT_RATE 확률로 보통 칸 하나를 운동 컷으로 — 운동 추천이 되는 곳 · 운동복(active) · 그 추천을 여는 옷을 먼저 고르고 추천은 운동 추천에서만.
+   운동 옷의 사건(옷 특징 사건 — 띠 풀림 · 체인 빠짐 · 평균대 휘청 …)은 사건 고르기(OUTFIT_EVENT_RATE)가 이어 붙인다. 운동 컷은 cut.sport, 칸 갈래는 보통(plain) 그대로 */
+const SPORT_RATE = 0.5, SPORT_FAM = 'active', SPORT_VENUE_RATE = 0.75;
+const SPORT_PRESETS = (tree2.presets || []).filter(p => p.act === 'sport');
+/* 그 운동 옷만 여는 자세(자세 outfit 이 act_* — 태권도 · 검도 · 유도 · 레슬링 · 샌드백 · 헬스 · 체조 · 트랙 자전거). 운동 컷은 SPORT_VENUE_RATE 만큼 이런 추천이 되는 곳(도장 · 헬스장 …) 먼저 —
+   아니면 요가 · 조깅처럼 운동복 아무거나 되는 추천도. 이런 추천을 고르면 먼저 고른 옷을 두고, 아니면 옷은 늘 하던 대로 다시 고른다 */
+const actPosture = p => /^act_/.test(((tree2.postures || []).find(x => x.key === p.posture) || {}).outfit || '');
+/* 운동 장비 옷(도복 · 싱글렛 · 사이클 스킨슈트 · 헬스복 · 체조 레오타드 — 표 outfit_features.venue)은 그 운동 자세가 열리는 곳에서만 입는다(카페 · 기차에 도복이 안 나오게) */
+const VENUE_ITEMS = new Set(((tree2.outfit_features || {}).venue) || []);
+const SPORT_ITEMS = new Map(), SPORT_VENUE = new Map();
+function sportItemsAt(place, g) {
+  if (!SPORT_ITEMS.has(place)) {
+    const sc = { era: ERA, place, ofam: SPORT_FAM, treeV: 2, prop: '' };
+    const its = famsAt(place).includes(SPORT_FAM) ? C2.choices(T2, sc, 'item', g) : [];
+    const ok = its.map(it => [it, SPORT_PRESETS.filter(p => C2.presetOk(T2, { ...sc, item: it }, p.key, g))]).filter(x => x[1].length);
+    SPORT_ITEMS.set(place, ok.map(x => x[0]));
+    SPORT_VENUE.set(place, ok.filter(x => x[1].some(actPosture)).map(x => x[0]));
+  }
+  return SPORT_ITEMS.get(place);
+}
+const sportVenue = (place, g) => (sportItemsAt(place, g), SPORT_VENUE.get(place));
+function slot(r, card, kind = 'plain', { frame = '', wantSig = false, usage = {}, rUse = r, cut = '', cmodest = false, citem = '', taken = new Set(), others = [] , once = false, prune = null, onceUsed = new Set(), sport = false } = {}) {
   if ((EXPOSE_TYPES.includes(kind) || kind === 'cosplay') && EXPOSE_NO_FRAME.includes(frame)) return null;   /* 노출 갈래 · 코스프레 컷은 얼굴 클로즈업으로 짜지 않는다 — 옷이 안 보인다 */
   const g = card.g, U = usageMemo(usage), world = card.world || '', noUse = NOT_USES(world);
-  const place = pickPlace(r, card, kind, { cut, taken, others, U });
+  const venue = sport && r() < SPORT_VENUE_RATE;
+  const place = pickPlace(r, card, kind, { cut, taken, others, U, sport: sport ? p => (venue ? sportVenue(p, g) : sportItemsAt(p, g)).length > 0 : null });
   if (!place) return null;
   let sc;
   if (kind === 'cosplay') sc = { era: ERA, place, ofam: COS_FAM, item: (citem || cosItem(cut, cmodest)) };   /* 옷을 먼저 — 자세 추천이 그 옷의 특징(성인 재단 allure 등)을 보고 고른다(2026-12-01) */
@@ -440,9 +467,15 @@ function slot(r, card, kind = 'plain', { frame = '', wantSig = false, usage = {}
   else {
     const fams = plainFams(place).filter(f => famHerOk(card.city, f) && !(prune && others.some(o => o.place === place && o.ofam === f))); if (!fams.length) return null;   /* prune — 다른 세계 · 묶음이 이 곳에 입힌 계열은 처음부터 안 고른다(check 와 같은 규칙) */   /* 노출 갈래 · 코스프레는 정해 둔 칸 한 장씩만 */
     sc = { era: ERA, place, ofam: lean(r, fams, U.ofam, x => x, f => famW(f) * (C2.awkward(T2, f, place).length ? AWKWARD_WEIGHT : 1)) };
+    if (sport) {   /* 운동 컷 — 운동복 · 그 곳의 운동 추천을 여는 옷 먼저(덜 쓴 옷 쪽으로) */
+      if (!fams.includes(SPORT_FAM)) return null;
+      const its = (venue ? sportVenue(place, g) : sportItemsAt(place, g).filter(k => !VENUE_ITEMS.has(k))).filter(k => worldOk(world, (C2.item(T2, SPORT_FAM, k) || {}).en) && herOk(card.city, k) && !(prune && prune.outfits.has(SPORT_FAM + '/' + k)));
+      if (!its.length) return null;
+      sc = { era: ERA, place, ofam: SPORT_FAM, item: lean(r, its, U.item) };
+    }
   }
   sc.treeV = 2; sc.prop = wantSig ? '0' : '';
-  const presets = presetsAt(sc, g).filter(p => !onceOf(p).some(x => onceUsed.has(x)) && (!frame || p.frame === frame) && (!wantSig || p.prop_kind) && !(once && C2.presetOnce && C2.presetOnce(T2, p.key)) && !(prune && (prune.presets.has(p.key) || !prune.fits(p, kind))));   /* 한 장까지 추천(표 preset_once)은 이미 쓴 캐릭터면 뺀다 — 2026-11-23 */
+  const presets = presetsAt(sc, g).filter(p => (!sport || (p.act === 'sport' && (!venue || actPosture(p)))) && !onceOf(p).some(x => onceUsed.has(x)) && (sport || !frame || p.frame === frame) && (!wantSig || p.prop_kind) && !(once && C2.presetOnce && C2.presetOnce(T2, p.key)) && !(prune && (prune.presets.has(p.key) || !prune.fits(p, kind))));   /* 한 장까지 추천(표 preset_once)은 이미 쓴 캐릭터면 뺀다 — 2026-11-23 */
   if (!presets.length) return null;
   const rp = list => pick(r, list);
   /* 자세 추천 — 그 추천과 그 자세의 횟수를 함께(선 자세가 절반이 넘었다 — 2026-11-01 기록 434장) */
@@ -455,11 +488,12 @@ function slot(r, card, kind = 'plain', { frame = '', wantSig = false, usage = {}
     if (!sig.length) return null;
     sc = { ...sc, use: pick(r, sig) };
   }
-  const items0 = C2.choices(T2, sc, 'item', g).filter(k => worldOk(world, (C2.item(T2, sc.ofam, k) || {}).en) && herOk(card.city, k));
+  const items0 = C2.choices(T2, sc, 'item', g).filter(k => worldOk(world, (C2.item(T2, sc.ofam, k) || {}).en) && herOk(card.city, k) && (!VENUE_ITEMS.has(k) || sportVenue(sc.place, g).includes(k)));
   const items = prune && kind !== 'cosplay' ? items0.filter(k => !prune.outfits.has(sc.ofam + '/' + k)) : items0;   /* prune — 다른 세계 · 묶음이 입은 옷은 처음부터 안 고른다(check 와 같은 규칙) */
   if (prune && items0.length && !items.length) return null;
   if (!items.length && (!worldOk(world, (C2.family(T2, sc.ofam) || {}).en) || !famHerOk(card.city, sc.ofam))) return null;
   if (kind === 'cosplay') { if (!items.includes((citem || cosItem(cut, cmodest)))) return null; sc.item = (citem || cosItem(cut, cmodest)); }   /* 재단은 pickCosplay 가 정했다 · 성인 캐릭터는 성인판 옷(있으면) */
+  else if (sport && sc.item && items.includes(sc.item)) { /* 운동 컷 — 먼저 고른 운동복 그대로 */ }
   else { const pool = C2.classLean ? C2.classLean(T2, sc.ofam, items, k => (U.item || {})[k] || 0) : items; sc.item = pool.length ? lean(r, pool, U.item) : ''; }   /* 실루엣 갈래 — 덜 쓴 갈래의 옷 먼저(공용 모듈 classLean, 2026-11-23) */
   sc = C2.repair(T2, sc, g, rp);
   if (!wantSig && sc.use && !sigProp(sc)) {
@@ -860,6 +894,8 @@ function eventsAt(c, card, world, ra, sub) {
    그 밖엔 의상 계열 사건(outfit_features.defaults 의 act_*)을 열에 다섯(FAM_EVENT_RATE) 그 사건들 가운데서 고른다(못 고르면 예전 풀). 묶음 규칙(종류 · 사건 안 겹침 · 가까운 사건 한도 · 필수 갈래 한도)은 그대로.
    공통 사건을 얹을 컷을 고를 때도 맞는 옷 사건이 있는 컷을 조금 먼저(OUTFIT_CUT_LEAN). 인물 사건(도시 사건) 고르기는 그대로 */
 const OUTFIT_EVENT_RATE = 0.7, FAM_EVENT_RATE = 0.5, OUTFIT_CUT_LEAN = 4;
+/* 운동 컷(cut.sport)은 공통 사건을 얹을 컷 차례에서 맨 앞 쪽 — 운동 중 상황(띠 풀림 · 체인 빠짐 · 평균대 휘청 …)이 붙게(2026-12-09 사용자 「운동중 일어나는 상황씬」) */
+const SPORT_EVENT_LEAN = 30, SPORT_SPEC_RATE = 0.75;
 const OF_TAGS = (() => { const of = tree2.outfit_features || {}, act = o => Object.values(o || {}).flat().filter(x => /^act_/.test(x)); return { item: new Set(act(of.add)), fam: new Set(act(of.defaults)) }; })();
 const isItemEvent = r => !!(r && r.outfit && [].concat(r.outfit).some(x => OF_TAGS.item.has(x)));
 const isFamEvent = r => !!(r && r.outfit && !isItemEvent(r) && [].concat(r.outfit).some(x => OF_TAGS.fam.has(x)));
@@ -883,7 +919,7 @@ function eventize(cuts, card, old = [], others = [], ra = Math.random, usage = n
   const elig = cuts.filter(c => !eventSkip(c)).map(c => ({ c, r: ra() })).sort((a, b) => rank(a.c) - rank(b.c) || a.r - b.r).map(x => x.c);
   /* 공통 사건 차례 — 맞는 옷 특징 사건이 있는 컷을 조금 먼저(인물 사건 차례 elig 는 그대로) */
   const tagFit = new Map(elig.map(c => [c, tagEventsFit(c, card, world, sub)]));
-  const eligCommon = elig.map((c, i) => ({ c, i })).sort((a, b) => (rank(a.c) - (tagFit.get(a.c) ? OUTFIT_CUT_LEAN : 0)) - (rank(b.c) - (tagFit.get(b.c) ? OUTFIT_CUT_LEAN : 0)) || a.i - b.i).map(x => x.c);
+  const eligCommon = elig.map((c, i) => ({ c, i })).sort((a, b) => (rank(a.c) - (tagFit.get(a.c) ? OUTFIT_CUT_LEAN + (a.c.sport ? SPORT_EVENT_LEAN : 0) : 0)) - (rank(b.c) - (tagFit.get(b.c) ? OUTFIT_CUT_LEAN + (b.c.sport ? SPORT_EVENT_LEAN : 0) : 0)) || a.i - b.i).map(x => x.c);
   const errsOf = list => check(list, card, old, others), base = new Set(errsOf(cuts));
   /* 한 컷에 사건 하나 — want(r) 가 받는 사건만. 지금 프레이밍부터, 안 되면 넓은 컷으로 넓혀 본다. 얹었으면 true.
      allowSeen — 같은 카드 다른 세계 · 묶음이 쓴 사건도 마지막 프레이밍에선 받는다(false 면 안 받는다 — 인물 사건은 모든 컷에서 새것을 먼저 찾는다) */
@@ -909,7 +945,9 @@ function eventize(cuts, card, old = [], others = [], ra = Math.random, usage = n
       if (fresh.length) list = fresh;
       if (!r0char(list)) {   /* 옷 특징 사건 먼저 — 옷마다 사건, 아니면 의상 계열 사건 */
         const it = list.filter(isItemEvent), fm = list.filter(isFamEvent);
-        if (it.length && ra() < OUTFIT_EVENT_RATE) list = it;
+        const own = c.sport ? (((tree2.outfit_features || {}).add || {})[cand.item] || []).filter(x => /^act_/.test(x) && !(((tree2.outfit_features || {}).defaults || {})[cand.ofam] || []).includes(x)) : [], spec = it.filter(r => [].concat(r.outfit).some(x => own.includes(x)));
+        if (spec.length && ra() < SPORT_SPEC_RATE) list = spec;   /* 운동 컷 — 그 운동만의 상황(띠 풀림 · 체인 빠짐 · 평균대 휘청 …) 먼저 */
+        else if (it.length && (c.sport || ra() < OUTFIT_EVENT_RATE)) list = it;   /* 운동 컷은 운동 중 상황(옷 사건)이 있으면 늘 그것 */
         else if (fm.length && ra() < FAM_EVENT_RATE) list = fm;
       }
       const sc = r => (evU[evFamily(r.key)] || 0) + 0.5 * ((kindU[r.kind] || 0) + (otherKind[r.kind] || 0)) - (r.ofams ? 0.5 : 0) - (r.types && !typeEv ? 1 : 0);   /* 그 옷 갈래 사건 · 첫 도시 사건은 조금 먼저 */
@@ -1120,6 +1158,7 @@ function temperCuts(card, cuts, seed, before) {
   const prior = (before || []).filter(c => c && c.reaction && c.reaction.id).map(c => ({ kept: true, reaction: c.reaction, expr: c.expr }));
   TM.assignCuts({ cast, cuts: prior.concat(cuts), seed, tree2: T2.v2, eventRowOf: evRow, isCharEvent: r => !!(r && r.types),
     avoid: (c, f, v) => f === 'expr' && !temperExprOk(c, v) });
+  for (const c of cuts) if (c && c.reaction && EXPR_PRESET_ONLY.includes(c.expr)) { c.reaction = null; c.reactionWhy = 'pose_expr'; }   /* 입술 내밀기 컷 — 표정 줄이 남게(2026-12-09) */
   return cuts;
 }
 /* ══ 캐릭터만의 컷(2026-11-13) — 표 data/casual-own.json. 세계마다 한 장을 일상 묶음에 더해(번호 OWN_N — 묶음 장수 · 묶음 규칙에는 안 센다) 필수로.
@@ -1183,6 +1222,7 @@ function plan(card, slots, old, { seed = Date.now(), usage = {}, others = [], re
   card.g.world = card.world || '';   /* 그 세계에만 있는 자리(worlds_only) */
   const mix = [...(card.key + '|' + (card.world || ''))].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261);
   const rUse0 = rng((seed ^ mix ^ 0x5bd1e995) >>> 0), r0 = rng((seed ^ mix) >>> 0);
+  const wantSport = !old.some(c => c.sport) && rng((seed ^ mix ^ 0x51ed270b) >>> 0)() < SPORT_RATE;   /* 운동 컷(2026-12-09) — 세계 묶음에 한 장, 따로 된 난수 */
   /* 칸 갈래 — 남은 갈래를 앞에서부터 칸 수만큼(자유 설계 둘은 맨 뒤 번호에) */
   const want = kindsLeft(old, size).slice(0, slots.length), kinds = want.filter(k => k !== 'ofree' && k !== 'gfree'), freeKinds = want.filter(k => k === 'ofree' || k === 'gfree');
   const freeNums = slots.slice(kinds.length, kinds.length + freeKinds.length);
@@ -1222,6 +1262,7 @@ function plan(card, slots, old, { seed = Date.now(), usage = {}, others = [], re
     const seen = [...oldScene, ...frames.map(frame => ({ frame }))];
     if (slots.length + oldScene.length >= 3 && (!seen.some(c => FAR.includes(c.frame)) || !seen.some(c => NEAR.includes(c.frame)))) continue;
     const sigPool = kinds.map((k, i) => i).filter(i => sigOk(kinds[i])), sigAt = needSig && sigPool.length ? sigPool[Math.floor(r() * sigPool.length)] : -1, cuts = [];
+    const sportAt = wantSport ? kinds.findIndex((k, i) => k === 'plain' && i !== sigAt) : -1;
     for (let i = 0; i < slots.length; i++) {
       let got = null;
       const taken = new Set([...old, ...cuts].map(c => c.place).filter(Boolean));
@@ -1229,10 +1270,11 @@ function plan(card, slots, old, { seed = Date.now(), usage = {}, others = [], re
       const pr = prune ? { presets: new Set([...usedPresets, ...cuts.map(c => c.preset)]), outfits: worn, fits: capFits(old, cuts) } : null;
       for (let k = 0; k < 60 && !got; k++) {
         /* 둘째 판은 미리 나눈 프레이밍으로 스무 번 — 안 되면 한도가 남은 아무 프레이밍(먼 컷 · 가까운 컷 하나씩은 끝 검사가 본다) */
-        const sc = slot(r, card, kinds[i], { onceUsed: new Set([...old, ...cuts].filter(Boolean).flatMap(onceOf)), once: [...old, ...cuts, ...others].some(x => x && C2.presetOnce && C2.presetOnce(T2, x.preset)), frame: prune && k >= 20 ? '' : frames[i], wantSig: i === sigAt, usage: here, rUse, cut: cos ? cos.cut : '', cmodest: !!cos && cosModest(cos), citem: cos && cos.outfit ? cos.outfit.key : '', taken, others, prune: pr });
+        const sc = slot(r, card, kinds[i], { onceUsed: new Set([...old, ...cuts].filter(Boolean).flatMap(onceOf)), once: [...old, ...cuts, ...others].some(x => x && C2.presetOnce && C2.presetOnce(T2, x.preset)), frame: prune && k >= 20 ? '' : frames[i], wantSig: i === sigAt, usage: here, rUse, cut: cos ? cos.cut : '', cmodest: !!cos && cosModest(cos), citem: cos && cos.outfit ? cos.outfit.key : '', taken, others, prune: pr, sport: i === sportAt && k < 40 });
         if (!sc) continue;
         const cand = { n: slots[i], ...sc };
         if (kinds[i] === 'life') cand.lifeMust = true;
+        if (i === sportAt && k < 40) cand.sport = true;
         if (kinds[i] === 'cosplay') { cand.cosplay = { ...cos }; if (cosModest(cos)) cand.axes = { ...cand.axes, skin_exposure: 'low' }; }   /* 수위 낮춤 — 노출 올리기 없음 */
         if (!check([...cuts, cand], card, old, others, opts).filter(e => !MUST.test(e)).length) got = cand;
       }
