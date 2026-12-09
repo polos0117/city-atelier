@@ -8,6 +8,12 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-09 · gpt · 뉴올리언스 사이버펑크 5번·일상 생성 및 등록 완료
+- `city-atelier-img-3/img/neworleans_cyberpunk_kr_drawn_rim_dewy_r2_f*.webp` — 사용자가 고른 세계컷 5번과 일상 1–11번·전용 90번, 총 13장 반영. 원본 PNG는 그림 저장소에 올리지 않음.
+- `city-atelier-img/records/neworleans/cyberpunk*` — 지시문·계획·원본 해시·참고 이미지 해시·검수 기록 보존. 노출을 이유로 재생성하지 않았으며 구도·마감 차이는 기록에 남김.
+- `data/img.json` · 일상컷 색인 — 썸네일 13개 및 그림 등록 워크플로 성공 확인. 도감 자료는 자동 등록만 사용.
+- `city-atelier-img/records/automation/claims/neworleans_cyberpunk.json` — 빈 자리 없음 확인 후 작업 완료. 공용 partial Git 저장소와 별도 sparse worktree·작업 브랜치 재사용, 기존 작업 보존.
+
 ## 2026-12-09 · claude · 일상컷 옷에 언더붑 · 사이드붑 아홉 벌
 
 - 왜 — 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 범위 「모든 공방」. 신수 · 도시 · 삼국 · 원소 · 포켓몬 다섯 공방에 같은 옷을 넣었다.
