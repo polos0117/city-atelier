@@ -8,6 +8,10 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-09 · claude · 일상컷 계획기 겹침 고치기 — 그림 저장소 셋 다 읽기 · 다른 세계 컷 늘 읽기 · 안 그린 다른 도시 계획 세기
+- tools/casual-plan.cjs — 쓴 횟수 · 최근 장면 · 자유 설계 소품이 첫 저장소(city-atelier-img)만 읽어 -2 의 새 판 기록이 빠졌다 → 있는 저장소 셋 모두(IMG_RECS). 다른 세계 컷을 --records 로 준 폴더에서만 읽던 것 → 저장소들의 그 도시 기록 · --out 계획 폴더까지 합친다(otherWorldCuts). 아직 안 그린 다른 도시 계획(pack/ · --out 두 칸 위, --pending)을 쓴 횟수에 더한다(pendingPlans · pendingUsage). 저장소가 없으면 멈춘다(전엔 빈 기록으로 짰다). plan.json 에 read
+- IMAGE_RULES.md — 계획기가 읽는 것 한 단락
+
 ## 2026-12-09 · claude · 일상컷 쓴 횟수에 숫자 든 화풍(kr_drawn_rim_dewy_r2) 기록도 세기
 - tools/casual-plan.cjs — sceneUsage 가 파일 이름 [a-z_] 만 받아 kr_drawn_rim_dewy_r2 기록(1,500장 남짓)을 카드 사이 쓴 횟수에 하나도 안 셌다 → [a-z0-9_](신수 공방 중복 조사에서 찾음)
 
