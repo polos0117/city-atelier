@@ -34784,6 +34784,9 @@
               },
               "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body willowy_curvy→curvy, hair jellyfish_cut→windswept_long, hair_color moon_silver→wafer_iridescent, bangs straight→curtain, face_shape oval→long, eyes droopy_soft→round_large, brows angled_sharp→thick_arched, nose small_button→snub, lips wide_smile→thin_long, eye_color mint→amber, impression languid→dreamy, skin_tone bronze→porcelain, eye_size medium→large, eye_tilt down→up, mark gloss→mole_cheek, cheeks high→lean, sil tide_oracle→hennin_maiden, 의상 디테일 shoulder_chains · laced_cuffs · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color amber(호박색)→soft_brown(부드러운 갈색) · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 long 에 impression · eyes · nose → nose snub→pointed_tip · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): valkyrie → hennin_maiden",
               "made": "2026-11-29"
+            },
+            "pick": {
+              "fantasy": 2
             }
           },
           "hold": {
