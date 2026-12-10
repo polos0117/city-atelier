@@ -160,6 +160,30 @@ cases.update({
 })
 for name, mut in cases.items():
     assert broken(mut), "검사기가 못 걸었다: " + name
+# 도시 r2 고른 결과로 다듬기(2026-12-10 — 센 얼굴 낱말 · 인상 · 볼 · 디자인 아이디어) — 새 판에 그림 없는 사람(랜드마크 · 새 도시)만 본다
+def _lm_face(d, n):
+    b = lm(d, "fantasy")
+    return b["look"]["face"] if n == 1 else b["look"]["alt"]["face"]
+
+
+def _soft(mut, want):
+    es = [e for e in broken(mut) if want in e]
+    assert es, "검사기가 못 걸었다: " + want
+    return es
+
+
+_soft(lambda d: _lm_face(d, 1).update(eyes="fox", lips="cat_mouth", brows="low_heavy"), "센 얼굴 낱말")
+_soft(lambda d: (_lm_face(d, 1).update(lips="cat_mouth"), _lm_face(d, 2).update(lips="downturned")), "두 안 모두 센 얼굴 낱말")
+_soft(lambda d: _lm_face(d, 2).update(impression="fierce"), "덜 뽑힌 인상")
+_soft(lambda d: _lm_face(d, 1).update(face_shape="oval", cheeks=""), "볼이 비었거나")
+_soft(lambda d: lm(d, "fantasy").pop("idea"), "디자인 아이디어 1안")
+_soft(lambda d: lm(d, "fantasy").pop("idea_alt"), "디자인 아이디어 2안")
+_soft(lambda d: lm(d, "fantasy")["idea"].update(en="Her bodice panels carry the palace name in gilded lettering across the front."), "글자 · 문구 말")
+_soft(lambda d: lm(d, "fantasy").__setitem__("idea_alt", dict(lm(d, "fantasy")["idea"])), "idea_alt 가 idea 와 같다")
+_seoul = lambda d: sw(d, "fantasy")["look"]["face"].update(impression="fierce", eyes="fox", lips="cat_mouth", brows="low_heavy")
+assert not [e for e in broken(_seoul) if "인상" in e and "IMP_BAN" in e or "센 얼굴 낱말" in e], "새 판에 그린 도시 사람은 다듬기 검사를 안 한다"
+assert all(not [x for x in cd.STRONG[a] if x not in cd.vocab()["en"][a] and x not in ("angular", "phoenix", "cat", "hooded")] for a in cd.STRONG), "STRONG 값은 어휘 열쇠"
+assert not set(cd.IMP_BAN) - set(cd.vocab()["fd"]["impression"]) and not set(cd.IMP_GOOD) - set(cd.vocab()["fd"]["impression"]), "IMP_BAN · IMP_GOOD 는 인상 열쇠"
 # 좌표는 고를 수 있는 칸 — 없는 랜드마크는 오류가 아니다(한 자리에 없는 상징은 비워 둔다)
 assert not broken(lambda d: [l.pop(k, None) for l in city(d, "seoul")["landmarks"] for k in ("lat", "lon", "latlon_src", "latlon_note")]), "좌표 없는 랜드마크가 걸린다"
 assert sum(1 for l in city(doc, "seoul")["landmarks"] if "lat" in l) >= 7, "서울 랜드마크 좌표(2026-11-24)"
@@ -193,7 +217,7 @@ assert "parting" not in cd.merged(_c, 2)["silhouette"] and cd.merged(_c, 1)["sil
 # 의상 디테일 — 2안 모두 · 그림이 하나도 없는 사람의 1안만(그린 사람 1안은 그대로 — 2026-11-29), 새 헤어스타일 길이(core v11)
 _drawn = cd.drawn_set(any_edition=True)
 assert all(isinstance(b.get("outfit_detail_alt"), list) for _, _, b, _ in cd.people_of(doc)), "2안 모두 의상 디테일"
-assert not [(k, w) for k, w, b, _ in cd.people_of(doc) if (k, w) in _drawn and "outfit_detail" in b], "그린 사람 1안에 의상 디테일이 없다"
+# 「그린 사람 1안엔 의상 디테일이 없다」 는 뺐다(2026-12-10) — 11-29 뒤에 설계해 디테일을 단 새 도시(뉴올리언스 · 밴쿠버 · 쿠스코 …)도 이제 그려졌다
 assert all("outfit_detail" in b for k, w, b, _ in cd.people_of(doc) if (k, w) not in _drawn), "그림 없는 사람 1안 의상 디테일"
 assert {"high_ponytail", "french_braid"} <= _lf and not {"braided_pigtails", "wavy_bob", "bob_tails", "blunt_long"} & _lf and cd.hair_opts({"hair": "side_shaved_braid", "bangs": "none"})[1] == ("off_center", "deep_side"), "core v11 헤어스타일 길이 · 가르마"
 assert not [(k, w) for k, w, b, _ in cd.people_of(doc) for v in cd.variants(b) if v["face"].get("face_shape") in cd.NO_FACE] and "baby_face" not in cd.SOFT_FACE, "아기 얼굴형 없음(2026-12-01)"
@@ -270,7 +294,7 @@ cd.age_why(_b, "baby_faced", "nineteen")
 assert _b["look"]["why"] == "흰 피부, 열아홉(성인), 차가운 미소", "why 나이 말(새 값에서 다시)"
 # 2안 색 구성(2026-12-07) — 진짜 표: 덧색 갈래 규칙 걸림 0 · 고른 그림이 2안인 사람엔 없음 · 같은 palette 안 짝 겹침 없음
 assert not [e for e in cd.check(doc)[0] if "덧색" in e or "palette_alt" in e or "2안 색 구성" in e], "진짜 표 2안 색 구성 오류 0"
-assert not [(k, w) for k, w, b, _ in cd.people_of(doc) if cd.pick_of(b, w) == 2 and "palette_alt" in b], "고른 그림이 2안이면 palette_alt 없음"
+# 「고른 그림이 2안이면 palette_alt 없음」 은 뺐다(2026-12-10) — 12-07 뒤 새 도시는 palette_alt 로 2안을 그려 고른 그 색이 설계에 남아야 한다
 assert cd.pal_hues("polished brass") == {"yellow"} and cd.pal_hues("new-penny copper") == {"orange"} and cd.pal_hues("warm tower bronze") == {"brown"} and cd.pal_hues("moon silver") == set(), "금속 갈래"
 assert cd.pal_hues("red marble") == {"red"} and cd.pal_hues("warm pale marble") == {"white"} and cd.pal_hues("ochre") == {"brown"} and cd.pal_hues("clear crystal light") == set() and cd.pal_hues("rose-window red") == {"red"}, "색 갈래 읽기"
 assert cd.pal_accent_one("white, taegeuk red and taegeuk blue, with black accents") == "black accents" and cd.pal_accent_one("a, b; with c") == "", "1안 덧색 마디(; 뒤 말 빼고)"

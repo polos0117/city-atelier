@@ -12,6 +12,8 @@
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]] [--redo]   --redo 는 받을 사람의 2안을 다 빼고 다시 짓는다(2026-11-29 세계컷 확장 — 고른 안이 2인 사람은 건너뜀)
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]]   우리 2안(2026-11-29) — 인자 없으면 그림 없는 사람(기본 화풍 새 판에 그림 없는 — 옛 판에서 그린 사람도) 가운데 2안이 없는 사람 모두, 카드(· 세계)를 주면 그 사람에게(그린 사람도 — 다시 그릴 때, 사용자가 부탁할 때만)
     python -I -X utf8 tools/city-design.py chest   세계컷 가슴 재단(2026-12-09) — 칸이 빈 1안(그림 하나도 없는 사람) · 2안(고른 안이 2 아닌 사람)에 cleavage · underboob · sideboob 를 세계마다 다섯에 하나씩(CHEST_SHARE). 다시 돌리면 바뀜 0
+    python -I -X utf8 tools/city-design.py soften   도시 r2 고른 결과로 다듬기(2026-12-10) — 새 판에 그림 없는 사람(랜드마크 · 새 도시)의 덜 뽑힌 인상(IMP_BAN) · 센 얼굴 낱말(STRONG — 한 안 STRONG_MAX 개까지, 두 안 가운데 하나는 0개) · 빈 볼(CHEEK_OF)을
+        한 칸씩 바꾸고 그 도시 검사가 새 오류 없이 통과할 때만 둔다. 디자인 아이디어(idea · idea_alt)는 손으로 쓴다. check 가 넷 다 본다(soften_errors)
     python -I -X utf8 tools/city-design.py pick <카드> <세계> <1|2>   고른 안 적기(등록 때 — 2안을 골라 올렸으면 2). worlds.<세계>.look.pick = {<세계>: 2}, 1 이면 지운다
     python -I -X utf8 tools/city-design.py picks [--check] [--repos <그림 저장소 폴더>,…]   그림 저장소 기록(generation.design ours1 · ours2 · gpt1 · gpt2)에서 세계마다 고른 안을 look.pick 에 — 그림 등록 워크플로가 돌린다(GPT 세션은 설계표를 손대지 않는다)
     python -I -X utf8 tools/city-design.py ages [--rebalance]   나이(2026-12-06) — 무리(도시 · 랜드마크 × 세계)마다 열아홉 · 동안 · 20대 초 · 중반을 AGE_SHARE 몫으로. 기본은 빈 칸 · 표 밖 나이(새 사람)만 가장 모자란 값으로,
@@ -395,7 +397,8 @@ def _sil_keys():
 SIL_KEYS = _sil_keys()
 
 
-def check(doc):
+def check(doc, extra=True):
+    """extra=False 는 soften_errors(2026-12-10) 없이 — soften 이 한 칸씩 바꿀 때 그 도시 꼴만 본다"""
     errs, warns = [], []
 
     def en(where, s, least=40):
@@ -660,6 +663,8 @@ def check(doc):
     errs += pe
     warns += pw
     errs += chest_errors(doc)   # 가슴 재단(2026-12-09)
+    if extra:
+        errs += soften_errors(doc)   # 센 얼굴 낱말 · 인상 · 볼 · 디자인 아이디어(2026-12-10) — 새 판에 그림 없는 사람만
     miss = sorted(length_free() - set(LENGTH_FIT))
     if miss:
         warns.append("길이 낱말이 없는 헤어스타일 %s 가 LENGTH_FIT 에 없다 — 길이를 안 붙인다(맞는 길이를 적어 둔다)" % " · ".join(miss))
@@ -692,7 +697,8 @@ REFINE = {   # 칸: {옛 값: [(새 값, 몫 %)]} — 도시 어휘(game 표)에
     "mark": {"bare": [("sun_kissed", 30)], "blush": [("sun_kissed", 30)], "mole_eye": [("mole_cheek", 30)]},
 }
 # 광대 — 얼굴형 글에 이미 볼 · 광대가 있는 것(round · diamond · inverted_triangle · angular)은 더하지 않는다
-CHEEK_OF = {"heart": ["high"], "v_line": ["lean"], "long": ["lean", "high"], "square_soft": ["high"], "oval": ["high", "full", "lean"]}
+CHEEK_OF = {"heart": ["high", "full"], "v_line": ["lean"], "long": ["lean", "high"], "square_soft": ["high", "lean", "full"], "oval": ["high", "full", "lean"],
+            "diamond": ["lean", "full"]}   # 2026-12-10 하트 · 각진 얼굴 + 통통한 볼, 다이아 · 각진 얼굴 + 팬 볼(도시 r2 GPT 가 이긴 그림 조합 — heart·full 7, diamond·lean 5, square_soft·lean 4, diamond·full 3, square_soft·full 2)
 SOFT_IMP = {"cute", "innocent", "cheerful", "soft", "shy", "coquettish", "boyish", "dreamy", "wistful"}
 SHARP_IMP = {"sharp", "fierce", "icy", "cool", "stoic", "haughty", "femme_fatale", "rugged", "regal"}
 LIDS_IMP = {"languid", "decadent", "seductive", "mature", "femme_fatale", "mysterious", "provocative", "glamorous"}
@@ -1004,10 +1010,12 @@ def _alt_one(doc, V, key, w, body, ppl, salt):
     sil["hair_color"] = choose("hcol", [k for k in en["hair_color"] if k != s1.get("hair_color") and k not in taken("silhouette", "hair_color") and ok_text("hair_color", k)])
     sil["bangs"] = choose("bangs", [k for k in fd["bangs"] if k != s1.get("bangs")])
     face = {}
-    face["face_shape"] = choose("shape", [k for k in en["face_shape"] if k not in NO_FACE and k != f1.get("face_shape") and k not in taken("face", "face_shape")])
+    # 센 얼굴 낱말(STRONG)은 고를 것이 없을 때만 · 인상은 IMP_BAN 없이(2026-12-10 — 도시 r2 고른 결과, SOFTEN_QUOTE)
+    soft = lambda a: lambda k: k not in STRONG.get(a, ())
+    face["face_shape"] = choose("shape", [k for k in en["face_shape"] if k not in NO_FACE and k != f1.get("face_shape") and k not in taken("face", "face_shape")], prefer=soft("face_shape"))
     for axis in ("eyes", "brows", "nose", "lips"):
-        face[axis] = choose(axis, [k for k in en[axis] if k != f1.get(axis) and ok_text(axis, k)], prefer=lambda k, a=axis: k not in taken("face", a))
-    face["impression"] = choose("imp", [k for k in fd["impression"] if k != f1.get("impression")])
+        face[axis] = choose(axis, [k for k in en[axis] if k != f1.get(axis) and ok_text(axis, k)], prefer=lambda k, a=axis: k not in taken("face", a) and soft(a)(k))
+    face["impression"] = choose("imp", [k for k in fd["impression"] if k != f1.get("impression") and k not in IMP_BAN])
     used = sorted({b["look"]["face"].get("skin_tone") for _, _, b, p in people_of(doc) if p == ppl} - {f1.get("skin_tone"), None})
     if not used:
         i = SKIN_ORDER.index(f1["skin_tone"]) if f1.get("skin_tone") in SKIN_ORDER else 2
@@ -1034,8 +1042,8 @@ def _alt_one(doc, V, key, w, body, ppl, salt):
             sil[f] = ""
     # 광대 · 눈 간격 · 눈매 디테일 — 외형 문구 늘리기(reface)와 같은 규칙. 1안에 있던 칸은 다른 값이거나 비운다('')
     imp = face["impression"]
-    ck = [k for k in CHEEK_OF.get(face["face_shape"], []) if k != f1.get("cheeks")]
-    face["cheeks"] = ck[H("ck") % len(ck)] if ck and (f1.get("cheeks") or H("v9") % 100 < 65) else ""
+    ck = [k for k in CHEEK_PREF if k in CHEEK_OF.get(face["face_shape"], []) and k != f1.get("cheeks")]
+    face["cheeks"] = ck[0] if ck else ""   # 볼은 얼굴형이 받으면 늘 — 통통한 볼 먼저(2026-12-10)
     sp = "wide" if imp in SOFT_IMP else "close" if imp in SHARP_IMP else ["close", "wide"][H("sp2") % 2]
     face["eye_spacing"] = sp if sp != f1.get("eye_spacing") and (f1.get("eye_spacing") or H("sp") % 100 < 40) else ""
     det = "aegyo_sal" if imp in SOFT_IMP else "heavy_lids" if imp in LIDS_IMP else "long_lashes"
@@ -2291,6 +2299,294 @@ def chest_make():
     print("가슴 재단 — %s · 건너뜀(고른 그림 있는 설계) %s" % (" · ".join("%s %d" % (k, cnt.get(k, 0)) for k in CHEST_SHARE), " · ".join("%s %d" % kv for kv in skipped.items())))
 
 
+# ── 도시 r2 고른 결과로 얼굴 다듬기 · 디자인 아이디어(2026-12-10) ─────────────────────────────
+# 도시 r2 세계컷 129장에서 고른 안을 세어 보니(사용자 「우선 도시쪽에서 우리안과 gpt 안 선택 비율먼저 확인해주고, 뽑힌 결과에 대해 분석해줘」)
+# 센 얼굴 낱말(STRONG)이 한 안에 0개면 63% · 1개 46% · 2개 30% · 3개 26% · 4개 21% · 5개 0% 뽑혔고, 이긴 GPT 설계는 평균 0.6개(우리 2.2개).
+# 인상은 사나움 · 장난기 · 새침 쪽이 덜 뽑혔다(IMP_BAN — 우리 안 기준 0~29%, 우아 · 몽환 · 순수는 53~75%), GPT 는 볼을 늘 적었고(통통한 볼 20장),
+# 의상 구조에 랜드마크를 한 줄 넣었다(Design idea). → 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」(SOFTEN_QUOTE):
+# 1 센 얼굴 낱말은 한 안에 STRONG_MAX 개까지 · 한 사람의 두 안 가운데 하나는 0개, 2 인상 IMP_BAN 없이, 3 얼굴형이 받는 볼(CHEEK_OF)은 늘 적고,
+# 4 worlds.<세계>.idea(1안) · idea_alt(2안) = { en, ko } — 그 랜드마크 · 도시의 생김새 하나를 옷의 구조(겹침 · 단면 · 트임 · 여밈 · 조각 배열)에 —
+# 조립기는 실루엣 줄 뒤 「Design idea: …」(lib/prompt-city.js — 비면 줄 없음, 그린 사람 지시문은 그대로).
+# 검사(soften_errors)는 새 판에 그림이 없는 사람(locks()[1])만 — 랜드마크 전부와 앞으로 더할 도시. 그린 도시 사람은 고른 그림이 있어 두었다.
+# 랜드마크 1안은 옛 판에서 그렸어도 고쳤다(새 판에서 다시 그린다 — 이 일은 사용자가 랜드마크에 해 달라 한 것, 옛 판 그림 · 기록은 그대로).
+SOFTEN_DATE = "2026-12-10"
+SOFTEN_QUOTE = "사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」"
+STRONG = {"face_shape": ("square_soft", "long", "angular"),
+          "eyes": ("sleepy", "fox", "monolid_long", "narrow_upturned", "phoenix", "cat", "hooded"),
+          "brows": ("thick_arched", "straight_short", "low_heavy"),
+          "nose": ("aquiline",),
+          "lips": ("cat_mouth", "downturned", "wide_smile")}
+# 덜 뽑힌 차례(앞이 먼저 바꾼다) — 도시 r2 우리 안 뽑힌 비율(뽑힘/나옴)
+STRONG_RANK = ("cat_mouth", "sleepy", "square_soft", "fox", "aquiline", "thick_arched", "long", "monolid_long", "straight_short", "downturned",
+               "wide_smile", "low_heavy", "narrow_upturned", "phoenix", "cat", "hooded", "angular")
+STRONG_MAX = 1
+IMP_BAN = ("androgynous", "sassy", "mature", "fierce", "mischievous", "coquettish", "rugged", "wistful", "icy", "glamorous", "sharp")
+IMP_TO = {"fierce": ("regal", "cool", "stoic"), "sharp": ("cool", "regal", "elegant"), "icy": ("cool", "elegant", "mysterious"), "rugged": ("stoic", "confident"),
+          "androgynous": ("cool", "stoic"), "mature": ("elegant", "femme_fatale"), "sassy": ("confident", "femme_fatale"), "mischievous": ("cheerful", "elegant"),
+          "coquettish": ("seductive", "femme_fatale"), "wistful": ("dreamy", "soft", "melancholic"), "glamorous": ("elegant", "femme_fatale", "seductive")}
+IMP_GOOD = ("elegant", "dreamy", "soft", "femme_fatale", "regal", "languid", "seductive", "mysterious", "cool", "innocent", "cute", "stoic", "cheerful", "confident")
+SOFT_TO = {"face_shape": {"square_soft": ("oval", "heart", "diamond", "round"), "long": ("oval", "heart", "diamond", "round"), "angular": ("diamond", "oval", "heart")},
+           "eyes": {"sleepy": ("droopy_soft", "almond_wide"), "fox": ("almond_wide", "double_lid"), "monolid_long": ("almond_wide", "deep_set"),
+                    "narrow_upturned": ("almond_wide", "double_lid"), "phoenix": ("almond_wide",), "cat": ("almond_wide",), "hooded": ("deep_set", "droopy_soft")},
+           "brows": {"thick_arched": ("arched_thin", "soft_round"), "straight_short": ("straight_thick", "soft_round"), "low_heavy": ("straight_thick", "soft_round")},
+           "nose": {"aquiline": ("straight_narrow", "pointed_tip")},
+           "lips": {"cat_mouth": ("small_bow", "heart_full"), "downturned": ("thin_long", "small_bow"), "wide_smile": ("small_bow", "full_wide")}}
+CHEEK_PREF = ("full", "lean", "high")   # 통통한 볼이 먼저(GPT 가 이긴 그림 20장)
+IDEA_MIN, IDEA_MAX = 40, 240   # idea.en 글자 수
+IDEA_NO = re.compile(r"\b(?:text|letters?|lettering|inscriptions?|words?|logos?|signs? reading|written)\b", re.I)   # 글자를 그리게 하지 않는다
+
+
+def face_put(body, n, a, val):
+    """그 안(n)의 얼굴 칸 하나 — val None 은 지운다(2안은 1안에 값이 있으면 '' 로 비운다).
+    1안의 비울 수 있는 칸(ALT_CLEAR — 볼 등)을 채울 때 2안에 그 칸이 없으면 '' 를 먼저 둔다(2안이 1안 값을 물려받아 같아지지 않게)"""
+    alt = (body["look"].get("alt") or {}).get("face")
+    if n == 1:
+        if val is None:
+            body["look"]["face"].pop(a, None)
+        else:
+            if isinstance(alt, dict) and a in ALT_CLEAR and a not in alt:
+                alt[a] = ""
+            body["look"]["face"][a] = val
+        return
+    if val is None:
+        if body["look"]["face"].get(a):
+            alt[a] = ""
+        else:
+            alt.pop(a, None)
+    else:
+        alt[a] = val
+
+
+def strong_of(f):
+    """그 안의 센 얼굴 낱말 [(칸, 값)]"""
+    return [(a, f.get(a)) for a in FACE_KEYS if f.get(a) in STRONG.get(a, ())]
+
+
+def soften_errors(doc):
+    """새 판에 그림 없는 사람(랜드마크 · 앞으로 더할 도시)의 1 · 2 · 3 · 4(SOFTEN_QUOTE) — 오류 목록"""
+    errs = []
+    drawn = locks()[1]
+    mk = (doc.get("vocab") or {}).get("markers") or {}
+    for key, w, body, _ in people_of(doc):
+        if (key, w) in drawn:
+            continue
+        vs = variants(body)
+        ns = []
+        for n, v in enumerate(vs, 1):
+            f, wh = v["face"], "%s %s %d안" % (key, w, n)
+            s = strong_of(f)
+            ns.append(len(s))
+            if len(s) > STRONG_MAX:
+                errs.append("%s 센 얼굴 낱말 %d개(%s) — %d개까지(%s) · python -I -X utf8 tools/city-design.py soften" % (wh, len(s), " · ".join(x for _, x in s), STRONG_MAX, SOFTEN_DATE))
+            if f.get("impression") in IMP_BAN:
+                errs.append("%s 인상 %s 는 덜 뽑힌 인상(IMP_BAN — %s)" % (wh, f["impression"], SOFTEN_DATE))
+            al = CHEEK_OF.get(f.get("face_shape"))
+            if al and f.get("cheeks") not in al:
+                errs.append("%s 볼이 비었거나 얼굴형 %s 에 안 맞는다(%s — CHEEK_OF, %s)" % (wh, f.get("face_shape"), f.get("cheeks") or "없음", SOFTEN_DATE))
+        if len(ns) == 2 and min(ns) > 0:
+            errs.append("%s %s 두 안 모두 센 얼굴 낱말이 있다(%d · %d) — 한 안은 0개(%s)" % (key, w, ns[0], ns[1], SOFTEN_DATE))
+        ban = (mk.get(w) or {}).get("banned_en") or []
+        ideas = [("idea", 1)] + ([("idea_alt", 2)] if len(vs) == 2 else [])
+        for f, n in ideas:
+            x, wh = body.get(f), "%s %s %s" % (key, w, f)
+            en = (x or {}).get("en") if isinstance(x, dict) else None
+            if not isinstance(en, str) or not IDEA_MIN <= len(en.strip()) <= IDEA_MAX or HANGUL.search(en):
+                errs.append("%s(디자인 아이디어 %d안 — { en %d~%d자 영어, ko })가 없거나 꼴이 아니다(%s)" % (wh, n, IDEA_MIN, IDEA_MAX, SOFTEN_DATE))
+                continue
+            if not ((x.get("ko") or "").strip()):
+                errs.append(wh + ".ko 가 비었다")
+            if banned_in(en, ban):
+                errs.append("%s.en 에 그 세계 금지 낱말 %s" % (wh, banned_in(en, ban)))
+            if IDEA_NO.search(en):
+                errs.append("%s.en 에 글자 · 문구 말(%s) — 글자를 그리게 하지 않는다" % (wh, IDEA_NO.search(en).group(0)))
+        if len(ideas) == 2 and isinstance(body.get("idea"), dict) and isinstance(body.get("idea_alt"), dict) and (body["idea"].get("en") or "").strip() == (body["idea_alt"].get("en") or "").strip():
+            errs.append("%s %s idea_alt 가 idea 와 같다 — 2안은 다른 아이디어" % (key, w))
+    return errs
+
+
+def soften():
+    """1 · 2 · 3(SOFTEN_QUOTE) — 새 판에 그림 없는 사람의 인상 · 센 얼굴 낱말 · 볼을 고친다. 한 칸씩 바꿔 그 도시 검사(check)가 새 오류 없이 통과할 때만 둔다"""
+    import copy
+    doc = load()
+    drawn = locks()[1]
+    fd = vocab()["fd"]
+    cities = doc["cities"]
+    ci_of = {c["key"]: i for i, c in enumerate(cities)}
+    base = {}
+
+    def errs_for(ci):
+        return set(check(dict(doc, cities=[cities[ci]]), extra=False)[0])
+
+    use = {}
+    targets = [(k, w, b) for k, w, b, _ in people_of(doc) if (k, w) not in drawn]
+    for _, _, b in targets:
+        for v in variants(b):
+            for a in FACE_KEYS + ("impression", "cheeks"):
+                use[(a, v["face"].get(a))] = use.get((a, v["face"].get(a)), 0) + 1
+    done = {"imp": 0, "strong": 0, "cheeks": 0}
+    left = []
+    for key, w, body in targets:
+        ci = ci_of[key.split("-")[0]]
+        if ci not in base:
+            base[ci] = errs_for(ci)
+        log = {1: [], 2: []}
+        nv = len(variants(body))
+        get = lambda n, a: merged(body, n)["face"].get(a)
+
+        def attempt(n, sets):
+            """sets [(칸, 값)] 를 두고 그 도시 검사 — 새 오류가 있으면 되돌린다"""
+            snap = copy.deepcopy(body["look"])
+            for a, val in sets:
+                face_put(body, n, a, val)
+            if errs_for(ci) <= base[ci]:
+                return True
+            body["look"] = snap
+            return False
+
+        def with_fixes(n, a, val):
+            """한 칸을 바꿀 때 같이 맞출 칸 — 눈 크기 · 눈꼬리(CLASH), 얼굴형이면 볼(CHEEK_OF)"""
+            opts = [[(a, val)]]
+            if a == "eyes":
+                for axis in ("eye_size", "eye_tilt"):
+                    cur = get(n, axis)
+                    if cur and any(x == axis and v == cur and val in sh for x, v, sh in CLASH):
+                        fix = [k for k in fd[axis] if not any(x == axis and v == k and val in sh for x, v, sh in CLASH)]
+                        opts = [o + [(axis, k)] for o in opts for k in fix]
+            if a == "face_shape":
+                al = [c for c in CHEEK_PREF if c in CHEEK_OF.get(val, [])]
+                cur = get(n, "cheeks")
+                if cur not in al:
+                    opts = [o + [("cheeks", c)] for o in opts for c in (al or [None])]
+            return opts
+
+        def change(n, a, cands, why):
+            old = get(n, a)
+            for val in cands:
+                if val == old:
+                    continue
+                for sets in with_fixes(n, a, val):
+                    if attempt(n, sets):
+                        for x, y in sets:
+                            use[(x, y)] = use.get((x, y), 0) + 1
+                        log[n].append("%s %s→%s" % (a, old, val) + "".join(", %s %s" % (x, y or "지움") for x, y in sets[1:]) + why)
+                        return True
+            return False
+
+        # 2 인상
+        for n in range(1, nv + 1):
+            imp = get(n, "impression")
+            if imp in IMP_BAN:
+                kin = sorted(IMP_TO.get(imp, ()), key=lambda k: use.get(("impression", k), 0))
+                rest = sorted([k for k in IMP_GOOD if k not in kin and k in fd["impression"]], key=lambda k: (use.get(("impression", k), 0), hkey(key + w + k)))
+                if change(n, "impression", kin + rest, ""):
+                    done["imp"] += 1
+                else:
+                    left.append("%s %s %d안 인상 %s" % (key, w, n, imp))
+        # 1 센 얼굴 낱말 — 적은 안을 0개로(같으면 해시), 다른 안은 STRONG_MAX 개까지. 안 되면 거꾸로
+        def soften_strong(order):
+            for n, cap in order:
+                for a, val in sorted(strong_of(merged(body, n)["face"]), key=lambda x: STRONG_RANK.index(x[1]) if x[1] in STRONG_RANK else 99):
+                    if len(strong_of(merged(body, n)["face"])) <= cap:
+                        break
+                    kin = list(SOFT_TO.get(a, {}).get(val, ()))
+                    soft = [k for k in sorted({k for (x, k) in use if x == a and k} | set(kin)) if k not in STRONG.get(a, ()) and k not in NO_FACE]
+                    rest = sorted([k for k in soft if k not in kin], key=lambda k: (use.get((a, k), 0), hkey(key + w + a + k)))
+                    if change(n, a, sorted(kin, key=lambda k: use.get((a, k), 0)) + rest, ""):
+                        done["strong"] += 1
+            return all(len(strong_of(merged(body, n)["face"])) <= cap for n, cap in order)
+        if nv == 2:
+            ns = [len(strong_of(merged(body, n)["face"])) for n in (1, 2)]
+            z = 1 if ns[0] < ns[1] else 2 if ns[1] < ns[0] else 1 + hkey(key + w + "z") % 2
+            snap, lg = copy.deepcopy(body["look"]), copy.deepcopy(log)
+            if not soften_strong([(z, 0), (3 - z, STRONG_MAX)]):
+                body["look"], log = snap, lg
+                if not soften_strong([(3 - z, 0), (z, STRONG_MAX)]):
+                    left.append("%s %s 센 낱말 %s" % (key, w, " / ".join("%d안 %s" % (n, "·".join(x for _, x in strong_of(merged(body, n)["face"]))) for n in (1, 2))))
+        elif not soften_strong([(1, STRONG_MAX)]):
+            left.append("%s %s 1안 센 낱말" % (key, w))
+        # 3 볼
+        for n in range(1, nv + 1):
+            al = CHEEK_OF.get(get(n, "face_shape"), [])
+            if al and get(n, "cheeks") not in al:
+                if change(n, "cheeks", [c for c in CHEEK_PREF if c in al], ""):
+                    done["cheeks"] += 1
+                else:
+                    left.append("%s %s %d안 볼" % (key, w, n))
+        note = " · %s 다듬음(도시 r2 고른 결과 — %s): " % (SOFTEN_DATE, SOFTEN_QUOTE)
+        if log[1]:
+            body["look"]["why"] = (body["look"].get("why") or "") + note + ", ".join(log[1])
+        if log[2]:
+            body["look"]["alt"]["why"] = (body["look"]["alt"].get("why") or "") + note + ", ".join(log[2])
+    # 두 안이 다 센 얼굴형이면(각진 · 긴 — 한 카드 여섯 안이 얼굴형을 다 달리 써서 둘은 남는다) 다른 세계 안의 부드러운 얼굴형과 맞바꾼다
+    bodies = {(k, w): b for k, w, b in targets}
+
+    def ok_budget(b):
+        ns = [len(strong_of(merged(b, n)["face"])) for n in range(1, len(variants(b)) + 1)]
+        return max(ns) <= STRONG_MAX and (len(ns) < 2 or min(ns) == 0)
+
+    def relieve(bb, nn, cap):
+        """그 안의 얼굴형 아닌 센 낱말을 cap 개까지 — 부드러운 값으로(그 도시 검사는 맞바꿈 끝에 한 번)"""
+        for a, val in sorted(strong_of(merged(bb, nn)["face"]), key=lambda x: STRONG_RANK.index(x[1]) if x[1] in STRONG_RANK else 99):
+            if len(strong_of(merged(bb, nn)["face"])) <= cap:
+                break
+            if a == "face_shape":
+                continue
+            other = [merged(bb, x)["face"].get(a) for x in range(1, len(variants(bb)) + 1) if x != nn]
+            kin = list(SOFT_TO.get(a, {}).get(val, ()))
+            soft = kin + sorted([k for (x, k) in use if x == a and k and k not in kin and k not in STRONG.get(a, ())], key=lambda k: use.get((a, k), 0))
+            soft = [k for k in soft if k not in other]
+            if not soft:
+                return False
+            face_put(bb, nn, a, soft[0])
+            box = bb["look"] if nn == 1 else bb["look"]["alt"]
+            box["why"] = (box.get("why") or "") + " · %s %s %s→%s(얼굴형 맞바꿈에 맞춰 센 얼굴 낱말 줄이기)" % (SOFTEN_DATE, a, val, soft[0])
+        return len(strong_of(merged(bb, nn)["face"])) <= cap
+
+    cheek_opts = lambda shape: [c for c in CHEEK_PREF if c in CHEEK_OF.get(shape, [])] or [None]
+    swapped = 0
+    for (key, w), b in bodies.items():
+        if ok_budget(b):
+            continue
+        ci = ci_of[key.split("-")[0]]
+        if ci not in base:
+            base[ci] = errs_for(ci)
+        hit = False
+        for n in range(1, len(variants(b)) + 1):
+            s1 = merged(b, n)["face"].get("face_shape")
+            if hit or s1 not in STRONG["face_shape"]:
+                continue
+            for w2 in WORLDS:
+                b2 = bodies.get((key, w2))
+                if hit or w2 == w or not b2:
+                    continue
+                for m in range(1, len(variants(b2)) + 1):
+                    s2 = merged(b2, m)["face"].get("face_shape")
+                    if hit or s2 in STRONG["face_shape"]:
+                        continue
+                    for c1, c2 in itertools.product(cheek_opts(s2), cheek_opts(s1)):
+                        snap = copy.deepcopy(b["look"]), copy.deepcopy(b2["look"])
+                        face_put(b, n, "face_shape", s2)
+                        face_put(b, n, "cheeks", c1)
+                        face_put(b2, m, "face_shape", s1)
+                        face_put(b2, m, "cheeks", c2)
+                        o2 = [(m, STRONG_MAX)] + [(x, 0) for x in range(1, len(variants(b2)) + 1) if x != m]
+                        if all(relieve(b2, x, cap) for x, cap in o2) and ok_budget(b) and ok_budget(b2) and errs_for(ci) <= base[ci]:
+                            for bb, nn, a, bb2, txt in ((b, n, s1, s2, c1), (b2, m, s2, s1, c2)):
+                                box = bb["look"] if nn == 1 else bb["look"]["alt"]
+                                box["why"] = (box.get("why") or "") + " · %s 얼굴형 %s→%s(볼 %s — 다른 세계 안과 맞바꿈, 센 얼굴 낱말 줄이기)" % (SOFTEN_DATE, a, bb2, txt or "없음")
+                            swapped += 1
+                            hit = True
+                            break
+                        b["look"], b2["look"] = snap
+    with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+        fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    left = [e for e in soften_errors(doc) if "디자인 아이디어" not in e and "idea" not in e]
+    print("얼굴형 맞바꿈 %d" % swapped)
+    print("다듬음 — 사람 %d · 인상 %d · 센 낱말 %d · 볼 %d" % (len(targets), done["imp"], done["strong"], done["cheeks"]))
+    for x in left:
+        print("남은 것:", x)
+
+
 def load():
     with open(os.path.join(ROOT, "data", "city-design.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -2322,6 +2618,9 @@ def main(argv):
             palette_make(True, only=bad)
             return 0
         palette_make("--redo" in argv[2:])
+        return 0
+    if len(argv) >= 2 and argv[1] == "soften":
+        soften()
         return 0
     if len(argv) >= 2 and argv[1] == "chest":
         chest_make()

@@ -8,6 +8,15 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-10 · claude · 랜드마크 설계 다듬기 — 센 얼굴 · 인상 · 볼 · 디자인 아이디어, 새 도시도 같은 규칙
+- tools/city-design.py — `soften_errors`(check 가 r2 그림 없는 사람에게): 센 얼굴 낱말 한 안 하나 · 한 안은 0, 덜 뽑힌 인상 금지, 볼 채움, idea · idea_alt 꼴. `soften` 명령(인상 → 센 낱말 → 볼, 도시마다 다른 검사가 늘지 않을 때만), `alt` 도 같은 규칙으로 고름. CHEEK_OF 넓힘(사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」 — 도시 r2 고른 결과: 센 낱말 많을수록 덜 뽑힘 · GPT 승리 그림은 볼이 참)
+- data/city-design.json — 랜드마크 159명: 인상 · 센 얼굴 낱말 · 볼 다듬음, 디자인 아이디어 1 · 2안 318줄. 도시 사람은 그대로(1안 옛 판 그림이 있는 랜드마크도 r2 로 다시 그릴 몫이라 바꿈)
+- lib/prompt-spec.js — IDEA_HEAD 「Design idea: 」
+- lib/prompt-city.js — 디테일 줄 뒤 Design idea 줄(긴 판 · 칸 꼴 · 짧은 판), 2안은 idea_alt 만, GPT 칸 채우기는 우리 줄을 뺌
+- prompt.html — ?v=idea1
+- tests/city-design.py — 다듬기 규칙 걸림 여덟 가지. 낡은 단언 둘 뺌(11-29 뒤 설계한 새 도시도 그려져 「그린 1안 디테일 없음」 · 「2안 고르면 palette_alt 없음」 이 안 맞음)
+- AGENTS.md · .claude/skills/design-expand/SKILL.md — 8절 규칙 한 줄 · soften 명령 · 함정
+
 ## 2026-12-09 · claude · 일상컷 계획기 겹침 고치기 — 그림 저장소 셋 다 읽기 · 다른 세계 컷 늘 읽기 · 안 그린 다른 도시 계획 세기
 - tools/casual-plan.cjs — 쓴 횟수 · 최근 장면 · 자유 설계 소품이 첫 저장소(city-atelier-img)만 읽어 -2 의 새 판 기록이 빠졌다 → 있는 저장소 셋 모두(IMG_RECS). 다른 세계 컷을 --records 로 준 폴더에서만 읽던 것 → 저장소들의 그 도시 기록 · --out 계획 폴더까지 합친다(otherWorldCuts). 아직 안 그린 다른 도시 계획(pack/ · --out 두 칸 위, --pending)을 쓴 횟수에 더한다(pendingPlans · pendingUsage). 저장소가 없으면 멈춘다(전엔 빈 기록으로 짰다). plan.json 에 read
 - IMAGE_RULES.md — 계획기가 읽는 것 한 단락

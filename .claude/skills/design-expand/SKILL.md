@@ -87,6 +87,8 @@ node tools/prompt-snapshot.cjs diff … --undrawn --show 40     # 바뀐 쪽 셈
 - `git pull --rebase origin main`(작업 트리가 더러우면 `--autostash`) — `docs/PATCH.md` 충돌은 두 칸 다 살려 새것을 위로, `GIT_EDITOR=true git rebase --continue`. 그리고 `git push origin HEAD:main`. 강제 push 는 하지 않는다.
 
 ## 함정(오늘 밟은 것)
+
+- (2026-12-10) 새 도시 · 새 랜드마크는 `check` 의 다듬기 규칙(AGENTS 8절 — 센 얼굴 낱말 · 덜 뽑힌 인상 · 볼 · 디자인 아이디어)도 통과해야 한다. 얼굴을 다 지은 뒤 `soften` 을 한 번 돌리고, `idea` · `idea_alt` 는 손으로 쓴다. 1안 볼을 채울 때 2안에 그 칸이 없으면 2안이 1안 값을 물려받아 「같다」 로 걸린다 — `face_put` 이 2안에 '' 를 먼저 둔다. 얼굴형이 여섯뿐이라 한 카드에 long · square_soft 둘이 꼭 들어가니, 그 안의 다른 센 낱말을 먼저 덜어야 한다.
 - **한 도시 안 세 세계는 다른 사람** — `DIFFER`(머리색 · 체형 · 얼굴형 · 헤어스타일)가 세 세계 어느 짝이든 달라야 하고 얼굴 다섯 칸 중 셋 이상(`FACE_DIFF_MIN`) 달라야 한다. 2안도 1안 · 다른 세계 1안 · 2안 모두와. 랜드마크 얼굴은 어느 짝이든.
 - **낱말 상한** — 세계 그림 지시문 1150(`WORD_CAP` · `tests/prompt-sections.cjs` 1안), 2안은 `tests/prompt-city.cjs` 가 1152 아래. `alt` · `detail` 은 넘으면 다음 씨앗 · 다음 짝(하노이 스팀펑크가 걸렸다). 새 줄을 넣으면 가장 긴 사람부터 센다.
 - **NO_FACE** — 얼굴형 `baby_face` 는 이 공방에서 안 쓴다(2026-12-01 — core 어휘엔 남음). 새 고르는 규칙 · GPT 목록(`FACE_NO`)에도 빼고, 무거운 눈꺼풀은 눈 작게 하는 값과 둘 이상 겹치지 않게(`lids_stack` · `LIDS_MAX`).
