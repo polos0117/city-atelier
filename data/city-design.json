@@ -34622,6 +34622,9 @@
               },
               "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→tall_statuesque, hair cloud_updo→giant_braid, hair_color grass_green→stone_grey, bangs curtain→straight, face_shape heart→round, eyes monolid_long→droopy_soft, brows low_heavy→faint, nose upturned→straight_narrow, lips wide_smile→downturned, eye_color cherenkov_blue→violet, impression mysterious→wistful, skin_tone warm_beige→golden_tan, eye_size medium→large, eye_tilt level→down, mark mole_lip→mole_eye, cheeks high→-, eye_spacing -→wide, eye_detail heavy_lids→aegyo_sal, sil hacker_cloak→wide_flare, 의상 디테일 cable_wraps · neck_respirator · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): ribbon_thrusters → wide_flare",
               "made": "2026-11-29"
+            },
+            "pick": {
+              "cyberpunk": 2
             }
           },
           "hold": {
