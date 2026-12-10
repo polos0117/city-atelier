@@ -35013,6 +35013,9 @@
               },
               "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→top_heavy_slim, hair spiky_wild→segmented_tail, hair_color ocean_blue→cherry_pink, bangs choppy→side_swept, face_shape square_soft→diamond, eyes deep_set→fox, brows straight_thick→soft_round, nose aquiline→upturned, lips m_lip→cat_mouth, eye_color anodized_violet→sodium_yellow, impression provocative→regal, skin_tone golden_tan→deep_brown, eye_size medium→small, eye_tilt up→level, mark winged_liner→mole_cheek, eye_spacing -→close, eye_detail heavy_lids→long_lashes, sil cropped_jacket→jelly_veil, parting off_center, hair_length 지움, 의상 디테일 pushed_visor · port_cables · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color sodium_yellow(나트륨 노랑)→violet(violet) · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): racer_jumpsuit → jelly_veil",
               "made": "2026-11-29"
+            },
+            "pick": {
+              "cyberpunk": 2
             }
           },
           "hold": {
