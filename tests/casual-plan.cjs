@@ -365,4 +365,69 @@ let tmN = 0;
   const ids = [...first.cuts, ...more.cuts].filter(c => c.reaction).flatMap(c => c.reaction.id.split('+'));
   assert(ids.length >= 6 && new Set(ids).size >= ids.length - 2, '묶음 안 반응 되풀이 거의 없음 — ' + ids);
 }
-console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(서울 세 세계 × 씨앗 셋 + 도시 표본)이 열한 장(필수 다섯 — 생활 장면 · 노출 갈래 셋 · 게임 코스프레, 보통 넷, 자유 설계 둘 · 인물 사건 꼭 한 장 — 294명 모두 고를 인물 사건, 옛 열 장 묶음 그대로 통과) · 묶음 규칙 · 상황 노출은 보통 컷 한 장 · 장소 겹침 0(생활 장면 ∪ 일반 장소) · 자세 겹침 0(세계끼리도) · 금지 장소 · 코스프레 게임 · 캐릭터 · 재단 · 시간 · 계절 · 날씨는 서울 표 안 · 장면 글 · 소품 · 옷의 결 · 금지 낱말 0, 직업컷 셋(자세 서로 다르게), 있는 세 장 위에 일곱 장, 같은 씨앗 같은 답, 틀린 칸, 코스프레 고르기, 도쿄 세 세계 열 장 · 직업컷 · 기질 반응 ${tmN}장`);
+/* 세계컷 색 · 디테일(2026-12-11 사용자 「1,2,3 다 해줘」) — 묶음마다 wcol 넷 · wdet 셋(받을 컷이 모자라면 있는 만큼), 코스프레 · 자유 설계 · 옷 자유 · (wcol 은) 색이 박힌 옷엔 없음,
+   wcol 컷은 옷 색 · shade · 무늬 없음, 갈래가 한쪽으로 안 몰림, 기록 · 계획에 그대로, 지시문 줄(우리 안 = 고른 안 palette 글 · GPT 설계 = 첨부 그림 색만 · 디테일 줄 · 「두고 온다」 줄),
+   90번은 색이 박힌 직업 옷이 아니면 늘 wcol, 이미 있는 컷의 몫을 센다, 틀린 칸을 잡는다, 고른 그림 기록(generation.design)에서 GPT 설계를 읽는다 */
+let wN = 0;
+{
+  const CL = TS.CASUAL, WW = CL.worldWear, H0 = CL.short.headwear;
+  const lines = t => t.split('\n'), has = (t, re) => lines(t).some(l => re.test(l));
+  const colLine = pal => WW.color.replace('{palette}', pal ? ' — ' + pal.replace(/[.;:]+$/, '') : '');
+  for (const [key, wp] of [['seoul', ''], ['lasvegas', ''], ['kyoto', 'gpt'], ['paris', '']]) {
+    const cd = C.cardOf(key);
+    for (const w of cd.worlds) {
+      cd.world = w;
+      const res = C.plan(cd, TEN, [], { seed: 13, wpick: wp }), again = C.plan(cd, TEN, [], { seed: 13, wpick: wp }), id = key + ' ' + w + ' 세계컷 ';
+      assert.deepEqual(res.cuts.map(c => [c.wcol, c.wdet]), again.cuts.map(c => [c.wcol, c.wdet]), id + '같은 씨앗 같은 답');
+      assert.deepEqual(C.check(res.cuts, cd, [], []), [], id + '묶음 규칙');
+      const col = res.cuts.filter(c => c.wcol), det = res.cuts.filter(c => c.wdet);
+      assert.equal(col.length, Math.min(C.WCOL_N, res.cuts.filter(C.wcolOk).length), id + '색 넷 — ' + col.length);
+      assert.equal(det.length, Math.min(C.WDET_N, res.cuts.filter(C.wdetOk).length), id + '디테일 셋 — ' + det.length);
+      assert(res.cuts.every(c => (!c.wcol || C.wcolOk(c)) && (!c.wdet || C.wdetOk(c))) && !res.cuts.some(c => (c.wcol || c.wdet) && (c.sfree || c.ofree || C.isCosplay(c))), id + '코스프레 · 자유 설계 · 옷 자유 · 색 박힌 옷 없음');
+      assert(col.every(c => c.wcol === (wp === 'gpt' ? 'gpt' : true) && !c.color && !c.shade && !(c.ostyle && c.ostyle.pattern)), id + '색 컷은 옷 색 · shade · 무늬 없음');
+      if (col.length >= 2) assert(new Set(col.map(C.kindOf)).size >= 2, id + '색 컷 갈래가 한쪽으로 몰림 — ' + col.map(C.kindOf));
+      const pal = P.paletteOf(D, key, w);
+      for (const c of res.cuts) {
+        const rec = C.record(cd, w, c), t = rec.prompt, cid = id + c.n + '번 ';
+        assert.equal(rec.scene.wcol, c.wcol, cid + '기록 scene.wcol'); assert.equal(rec.scene.wdet, c.wdet, cid + '기록 scene.wdet');
+        const onCol = !!c.wcol && C.wcolOk(c), onDet = !!c.wdet && C.wdetOk(c);
+        assert.equal(has(t, /^World colours: /), onCol, cid + 'World colours 줄');
+        assert.equal(has(t, /^World detail: /), onDet, cid + 'World detail 줄');
+        if (onCol) assert(lines(t).includes(colLine(wp === 'gpt' ? '' : pal)) && !/ — in [^;]+; the outfit colour reads clearly/.test(t), cid + (wp === 'gpt' ? 'GPT 설계 — palette 글 없이 첨부 그림 색만' : '고른 안 palette 글') + ' · 무작위 색 줄 없음');
+        if (onDet) assert(lines(t).includes(WW.detail), cid + '디테일 줄 글');
+        if (onCol || onDet) assert(lines(t).includes(WW.headwear) && !lines(t).includes(H0), cid + '「두고 온다」 줄은 물건만(세계컷 꼴)');
+        else if (!C.isCosplay(c)) assert(!t.includes(WW.headwear), cid + '세계컷 아닌 컷은 「두고 온다」 줄 그대로');
+        /* 옛 기록(깃발 없음) — 깃발을 빼면 세계컷 줄이 하나도 없다 */
+        if (c.wcol || c.wdet) { const c0 = { ...c }; delete c0.wcol; delete c0.wdet; const t0 = C.record(cd, w, c0).prompt; assert(!/^World (?:colours|detail): /m.test(t0) && !t0.includes(WW.headwear), cid + '깃발 없는 장면 = 옛 글'); }
+      }
+      if (wp !== 'gpt' && col.length) assert(pal && lines(C.record(cd, w, col[0]).prompt).includes(colLine(pal)), id + 'palette 글');
+      /* 90번 — 색이 박힌 직업 옷이 아니면 늘 세계컷 색 */
+      if (C.ownRow(cd, w)) for (const lv of C.OWN_LEVELS) { const oc = C.ownCut(cd, w, lv, () => 0.3, wp), fx = P.colorFixed(oc.outfit); assert.equal(oc.wcol, fx ? undefined : (wp === 'gpt' ? 'gpt' : true), id + '90번 ' + lv + (fx ? '(색 박힘)' : '')); assert(!oc.wdet, id + '90번 디테일 없음'); if (!fx) assert(has(C.record(cd, w, oc).prompt, /^World colours: /), id + '90번 World colours 줄'); }
+      wN++;
+    }
+  }
+  /* 2안을 고른 사람 — 2안 palette 글(palette_alt) */
+  { const cd = C.cardOf('lasvegas'); cd.world = 'cyberpunk'; const pal = P.paletteOf(D, 'lasvegas', 'cyberpunk'), c = C.plan(cd, TEN, [], { seed: 13 }).cuts.find(x => x.wcol);
+    assert(/^mainly /.test(pal) && pal === P.paletteOf(D, 'lasvegas', 'cyberpunk', 2) && C.record(cd, 'cyberpunk', c).prompt.includes(colLine(pal)), '2안 고른 라스베이거스 사이버펑크 — 2안 palette 글 ' + pal); }
+  /* 이미 있는 컷의 몫을 센다 · 틀린 칸 */
+  { const cd = C.cardOf('seoul'); cd.world = 'steampunk';
+    const first = C.plan(cd, [1, 2, 3], [], { seed: 5 }), more = C.plan(cd, [4, 5, 6, 7, 8, 9, 10, 11], first.cuts, { seed: 9 }), all = [...first.cuts, ...more.cuts];
+    assert.equal(all.filter(c => c.wcol).length, C.WCOL_N, '이어 짠 묶음도 색 넷 — ' + all.filter(c => c.wcol).length);
+    assert.equal(all.filter(c => c.wdet).length, C.WDET_N, '이어 짠 묶음도 디테일 셋 — ' + all.filter(c => c.wdet).length);
+    const cos = all.find(C.isCosplay), plain = more.cuts.find(c => c.wcol);
+    assert(C.check([{ ...cos, wcol: true }], cd, [], []).some(e => /세계컷 색/.test(e)), '코스프레 컷의 세계컷 색을 잡는다');
+    assert(C.check([{ ...plain, color: 'pastel' }], cd, [], []).some(e => /세계컷 색/.test(e)), '세계컷 색 컷의 옷 색을 잡는다');
+    assert(C.check([{ ...all.find(c => c.sfree), wdet: true }], cd, [], []).some(e => /세계컷 디테일/.test(e)), '자유 설계 칸의 세계컷 디테일을 잡는다'); }
+  /* 고른 세계 그림 — 기록 generation.design 이 gpt* 면 'gpt'(가장 늦은 것), 우리 안 · 기록 없음이면 '' */
+  { const d1 = fs.mkdtempSync(path.join(os.tmpdir(), 'wpick-')), d2 = fs.mkdtempSync(path.join(os.tmpdir(), 'wpick-')), f = n => `${n}.${C.STYLE}-ui.json`;
+    try {
+      assert.equal(C.worldPick([d1, d2], 'x', 'fantasy'), '', '기록 없음 — 우리 안');
+      fs.writeFileSync(path.join(d1, f('fantasy')), JSON.stringify({ imported: '2026-12-01', generation: { design: 'gpt2' } }));
+      assert.equal(C.worldPick([d1, d2], 'x', 'fantasy'), 'gpt', 'GPT 설계 2');
+      fs.writeFileSync(path.join(d2, f('fantasy')), JSON.stringify({ imported: '2026-12-05', generation: { design: 'ours2' } }));
+      assert.equal(C.worldPick([d1, d2], 'x', 'fantasy'), '', '더 늦게 올린 우리 2안');
+      fs.writeFileSync(path.join(d1, f('steampunk')), JSON.stringify({ generation: { design: 'gpt1', date: '2026-12-02' } }));
+      assert.equal(C.worldPick([d1, d2], 'x', 'steampunk'), 'gpt', 'GPT 설계 1(generation.date)');
+    } finally { fs.rmSync(d1, { recursive: true, force: true }); fs.rmSync(d2, { recursive: true, force: true }); } }
+}
+console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(서울 세 세계 × 씨앗 셋 + 도시 표본)이 열한 장(필수 다섯 — 생활 장면 · 노출 갈래 셋 · 게임 코스프레, 보통 넷, 자유 설계 둘 · 인물 사건 꼭 한 장 — 294명 모두 고를 인물 사건, 옛 열 장 묶음 그대로 통과) · 묶음 규칙 · 상황 노출은 보통 컷 한 장 · 장소 겹침 0(생활 장면 ∪ 일반 장소) · 자세 겹침 0(세계끼리도) · 금지 장소 · 코스프레 게임 · 캐릭터 · 재단 · 시간 · 계절 · 날씨는 서울 표 안 · 장면 글 · 소품 · 옷의 결 · 금지 낱말 0, 직업컷 셋(자세 서로 다르게), 있는 세 장 위에 일곱 장, 같은 씨앗 같은 답, 틀린 칸, 코스프레 고르기, 도쿄 세 세계 열 장 · 직업컷 · 기질 반응 ${tmN}장 · 세계컷 색 넷 · 디테일 셋 ${wN} 묶음(우리 안 · 2안 · GPT 설계 · 90번 · 옛 글 그대로)`);

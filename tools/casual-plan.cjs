@@ -641,6 +641,11 @@ function check(cuts, card, base = [], others = [], { size = CASUAL_N, noChar = f
     if (c.moment && !(momentFits(world, c.moment) && C2.momentOk(T2, c, by(tree2.moments, c.moment)))) errs.push(`칸 ${c.n || '?'}: 순간 ${c.moment} 은 이 장면 · ${world} 에 안 맞는다(표 moments)`);
     if (c.moment && !momentSituOk(c, c.moment)) errs.push(`칸 ${c.n || '?'}: 순간 ${c.moment} 은 상황 노출 ${c.situ} 와 부딪친다(표 moments not_situ)`);
   }
+  /* 세계컷 색 · 디테일(2026-12-11) — 코스프레 · 자유 설계 · 옷 자유 컷엔 없고, 세계컷 색 컷은 무작위 옷 색 · shade · 무늬 없이 · 색이 박힌 옷 아님 */
+  for (const c of cuts) {
+    if (c.wcol && (!wcolOk(c) || c.color || c.shade || (c.ostyle && c.ostyle.pattern))) errs.push(`칸 ${c.n || '?'}: 세계컷 색 컷은 코스프레 · 자유 설계 · 색이 박힌 옷이 아니고 옷 색 · shade · 무늬가 없다`);
+    if (c.wdet && !wdetOk(c)) errs.push(`칸 ${c.n || '?'}: 세계컷 디테일은 코스프레 · 자유 설계 컷엔 없다`);
+  }
   for (const c of sCuts) {
     const fixed = C2.repair(T2, { ...c }, card.g);
     for (const k of C2.ORDER) if ((fixed[k] || '') !== (c[k] || '')) errs.push(`칸 ${c.n || '?'}: ${k}=${c[k]} 는 트리에서 못 고른다`);
@@ -704,7 +709,7 @@ function colorize(cuts, old = [], others = [], rc = Math.random, world = '') {
   const used = new Set([...old, ...others].map(c => c.color).filter(Boolean)), mine = new Set();
   let nm = old.filter(c => c.color && isMultiColor(c.color)).length, ns = old.filter(c => c.color && !isMultiColor(c.color)).length;
   for (const c of cuts) {
-    if (isCosplay(c) || P.colorFixed(outfitEn(c))) { delete c.color; delete c.shade; continue; }   /* 게임 코스프레는 그 캐릭터 색 */
+    if (isCosplay(c) || c.wcol || P.colorFixed(outfitEn(c))) { delete c.color; delete c.shade; continue; }   /* 게임 코스프레는 그 캐릭터 색 · 세계컷 색 컷(2026-12-11 worldize — 색보다 먼저)은 세계 그림 색 */
     const multi = nm < ns ? true : nm > ns ? false : rc() < 0.5;
     let side = COLORS.filter(k => isMultiColor(k) === multi); if (!side.length) side = COLORS.filter(k => isMultiColor(k) !== multi);
     let pool = side.filter(k => !used.has(k) && !mine.has(k));
@@ -734,6 +739,41 @@ function shadeize(cuts, old = [], hue = '', used = {}, rs = Math.random, world =
     c.shade = got.key; mine.add(got.key); P.shadeHues(got).forEach(h => hues.add(h));
   }
   return cuts;
+}
+/* 세계컷 색 · 디테일(2026-12-11 사용자 「1,2,3 다 해줘」 — 일상컷에 세계컷의 특징 · 색 구성을 더): 한 세계 묶음(이미 있는 컷 + 이번 칸)에
+   세계컷 색(wcol) 넷 — 무작위 옷 색 · shade · 무늬를 지우고 고른 세계 그림의 색 구성을 입는다(우리 안 = true — 조립기가 고른 안 palette 글, GPT 설계 = 'gpt' — palette 글 없이 첨부 그림 옷 색만),
+   세계컷 디테일(wdet) 셋 — 옷 색은 그대로, 첨부 그림 옷의 무늬 · 단 장식 · 모티프 하나를 평상복에. 둘은 따로 고른다(한 컷이 둘 다일 수 있다).
+   코스프레 · 자유 설계 · 옷 자유 컷은 빼고, wcol 은 옷 이름에 색이 박힌 옷(colorFixed)도 뺀다. 받을 컷이 모자라면 있는 만큼. 컷 갈래(kindOf)가 덜 겹치게, 장면과 따로 된 난수 */
+const WCOL_N = 4, WDET_N = 3;
+const wcolOk = c => !c.sfree && !c.ofree && !isCosplay(c) && !P.colorFixed(outfitEn(c));
+const wdetOk = c => !c.sfree && !c.ofree && !isCosplay(c);
+function spreadPick(list, n, rr) {
+  const pool = list.slice().sort(() => rr() - 0.5), got = [], kinds = {};
+  while (got.length < n && pool.length) {
+    const lo = Math.min(...pool.map(c => kinds[kindOf(c)] || 0)), i = pool.findIndex(c => (kinds[kindOf(c)] || 0) === lo);
+    const c = pool.splice(i, 1)[0]; got.push(c); kinds[kindOf(c)] = (kinds[kindOf(c)] || 0) + 1;
+  }
+  return got;
+}
+function worldize(cuts, old = [], rr = Math.random, wpick = '') {
+  for (const c of cuts) { delete c.wcol; delete c.wdet; }
+  const col = spreadPick(cuts.filter(wcolOk), Math.max(0, WCOL_N - old.filter(c => c.wcol).length), rr);
+  for (const c of col) { c.wcol = wpick === 'gpt' ? 'gpt' : true; delete c.color; delete c.shade; }
+  for (const c of spreadPick(cuts.filter(wdetOk), Math.max(0, WDET_N - old.filter(c => c.wdet).length), rr)) c.wdet = true;
+  return worldPattern(cuts);
+}
+function worldPattern(cuts) { for (const c of cuts) if (c.wcol && c.ostyle && c.ostyle.pattern) { c.ostyle = { ...c.ostyle }; delete c.ostyle.pattern; } return cuts; }
+/* 고른 세계 그림이 GPT 설계인가 — 그림 저장소 기록(records/<카드>/<세계>.<기본 화풍>-ui.json)의 generation.design 가운데 가장 늦은 것(tools/city-design.py picks 와 같은 차례).
+   gpt1 · gpt2 · gpt_free 면 'gpt', 우리 안 · 기록 없음이면 ''(조립기가 설계표 고른 안 look.pick 의 palette 를 싣는다) */
+function worldPick(dirs, key, world) {
+  let best = null;
+  for (const d of [].concat(dirs || [])) {
+    const f = path.join(d, `${world}.${STYLE}-ui.json`); if (!fs.existsSync(f)) continue;
+    let r; try { r = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { continue; }
+    const g = (r && r.generation) || {}, at = String(r.imported || g.date || r.date || '');
+    if (g.design && (!best || at > best.at)) best = { at, design: g.design };
+  }
+  return best && /^gpt/.test(best.design) ? 'gpt' : '';
 }
 /* 데니어(2026-11-08 「데니어 설정값 넣어서 랜덤하게 설정될 수 있게 해줘. 기존 노출설정값 과는 별개로」) — 데니어가 닿는 옷(P.denierFits)마다
    열에 여섯은 갈래 하나(40 · 60 · 80), 묶음 안에선 갈래를 돌려 가며. 노출 단계(skin_exposure)는 건드리지 않는다. 장면 · 색과 따로 된 난수 */
@@ -1166,7 +1206,7 @@ function temperCuts(card, cuts, seed, before) {
 const OWN = fs.existsSync(path.join(ROOT, 'data', 'casual-own.json')) ? JSON.parse(read('data/casual-own.json')) : { cards: {} };
 const OWN_N = OWN.number || 90, OWN_LEVELS = OWN.levels || ['bold', 'moderate', 'low'];
 const ownRow = (card, world) => card.c && card.c.tier === 'landmark' ? null : (((OWN.cards || {})[card.key] || {}).worlds || {})[world] || null;
-function ownCut(card, world, level = OWN_LEVELS[0], rr = Math.random) {
+function ownCut(card, world, level = OWN_LEVELS[0], rr = Math.random, wpick = '') {   /* wpick — worldPick(고른 세계 그림이 GPT 설계면 'gpt') */
   const row = ownRow(card, world); if (!row) return null;
   if (!OWN_LEVELS.includes(level)) throw new Error('노출 단계는 ' + OWN_LEVELS.join(' · ') + ' — ' + level);
   const g = { ...card.g, world, land: '' };   /* 바탕 장소는 받침만 빌린다 — 땅은 안 본다 */
@@ -1180,8 +1220,9 @@ function ownCut(card, world, level = OWN_LEVELS[0], rr = Math.random) {
   Object.assign(sc, C2.ambience(T2, sc, rr, { times: [], hairs: [] }), lifeOf(row.base) ? lifeAmbience({ place: row.base }, card.city, rr, {}) : {});
   delete sc.weather;
   for (const k of [...AMBIENT, 'season', 'cityWeather']) if (!sc[k]) delete sc[k];
-  const body = by(tree2.body, sc.body), head = by(tree2.head, sc.head);
-  return { ...sc, n: OWN_N, own: world, ...(row.prop ? { prop: '0', ownProp: row.prop } : {}), placeText: row.place, scene: row.activity, outfit: row.outfit[level] || row.outfit[OWN_LEVELS[0]], preset: row.preset,
+  const body = by(tree2.body, sc.body), head = by(tree2.head, sc.head), outfit = row.outfit[level] || row.outfit[OWN_LEVELS[0]];
+  /* 세계컷 색(2026-12-11) — 캐릭터만의 컷은 늘 wcol, 직업 옷 글에 색이 박혔으면(colorFixed) 그대로 */
+  return { ...sc, n: OWN_N, own: world, ...(row.prop ? { prop: '0', ownProp: row.prop } : {}), placeText: row.place, scene: row.activity, outfit, ...(P.colorFixed(outfit) ? {} : { wcol: wpick === 'gpt' ? 'gpt' : true }), preset: row.preset,
     expr: body && body.face_hidden && !(head && head.look_back) ? '' : (l => l[Math.floor(rr() * l.length)])(EXPRS.filter(e => !EXPR_ALLURE.includes(e))), axes: { ...FIXED_AXES, skin_exposure: level }, aspect: aspectOf(sc), unlocked: [] };
 }
 const MUST = /^(필수 노출 갈래|먼 컷|가까운 컷|그 도시의 물건을 든 컷이 없다|생활 장면 필수 컷이 없다|게임 코스프레 컷이 없다|상황 노출 컷이 없다|옷 자유 컷이 없다|갈래 자유 컷이 없다|인물 사건 컷이 없다)/;
@@ -1217,7 +1258,7 @@ function planCosplay(card, used, mine, r) {
 /* cosplayUsed — 이 공방 그림 저장소의 쓴 코스프레(cosplayUsage)에 이번에 짠 다른 세계의 것을 더한 목록. 비우면 아무도 안 쓴 것으로 본다(검사는 그렇게 돈다) */
 /* size — 묶음 장수(기본 casualSize(STYLE) — 기본 화풍 새 판은 열한 장). 열 장(옛 판 묶음 다시 짜기)이면 옛 칸 갈래 · 인물 사건은 예전처럼 골라도 그만 */
 /* cosMine — 그 카드의 쓴 코스프레 줄(번갈아 — cosplaySource). 안 주면 이미 있는 컷 · 다른 세계 컷(old · others)의 코스프레로. cosPick — 코스프레를 정해 준다(검사 · 손으로 다시 짜기) */
-function plan(card, slots, old, { seed = Date.now(), usage = {}, others = [], recent = [], cosplayUsed = [], cosMine = null, cosPick = null, size = casualSize(STYLE), often = [] } = {}) {
+function plan(card, slots, old, { seed = Date.now(), usage = {}, others = [], recent = [], cosplayUsed = [], cosMine = null, cosPick = null, size = casualSize(STYLE), often = [], wpick = '' } = {}) {   /* wpick — 고른 세계 그림이 GPT 설계면 'gpt'(worldPick) */
   /* 씨앗에 카드 · 세계를 섞는다 — 같은 씨앗이면 카드마다 같은 묶음이 나왔다 */
   card.g.world = card.world || '';   /* 그 세계에만 있는 자리(worlds_only) */
   const mix = [...(card.key + '|' + (card.world || ''))].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261);
@@ -1282,9 +1323,11 @@ function plan(card, slots, old, { seed = Date.now(), usage = {}, others = [], re
       cuts.push(got);
     }
     if (cuts.length !== slots.length || check(cuts, card, old, others, opts).filter(e => !MUST.test(e)).length) continue;
+    worldize(cuts, old, rng((seed ^ mix ^ 0x2c1b3c6d) >>> 0), wpick);   /* 세계컷 색 · 디테일(2026-12-11) — 옷 색보다 먼저(색 컷은 colorize 가 건너뛰어 여러 색 반반이 남은 컷끼리), 따로 된 난수 */
     colorize(cuts, old, others, rng((seed ^ mix ^ 0x27d4eb2f) >>> 0), card.world || ''); shadeize(cuts, old, P.hairHue(D, card.key, card.world || ''), usage.shade || {}, rng((seed ^ mix ^ 0x4cf5ad43) >>> 0), card.world || ''); denierize(cuts, rng((seed ^ mix ^ 0x165667b1) >>> 0));
     /* 옷 꾸밈(2026-11-23 — 공용 모듈 spreadStyles, 사용자 「1,3,4,5,6번까지해서 공통으로 해줘」): 소재 · 입은 모양 · 핏 · 겹쳐 입기 · 장신구를 묶음 안에서 덜 쓴 것부터. 코스프레 · 자유 설계 · 직접 쓴 옷 글은 모듈이 뺀다. 두꺼운 겉옷 · 장갑은 눈 · 겨울일 때만 */
     if (C2.spreadStyles) C2.spreadStyles(T2, cuts.filter(c => !c.sfree), rng((seed ^ mix ^ 0x5bd1e995) >>> 0), old, { ok: en => worldOk(card.world || '', en), cold: sc => /snow|winter|cold|frost|freez/.test([sc.season, sc.weather, sc.cityWeather].join(' ')) });
+    worldPattern(cuts);   /* 세계컷 색 컷은 무늬도 없이(옷 꾸밈 무늬 축 — 색 줄에 엮이는 것) */
     /* 상황 노출 — 보통 컷 한 장(얼굴 클로즈업이 아닌, 맞는 상황이 있는 컷)에 늘. 그 세계에 이미 상황 컷이 있으면 없음, 보통 칸이 있는데 맞는 컷이 없으면 다른 묶음으로 */
     const rs = rng((seed ^ mix ^ 0x3c6ef372) >>> 0), plainAt = cuts.map((c, i) => i).filter(i => situKind(cuts[i]));   /* 성인 캐릭터 코스프레 컷도(2026-12-01) */
     const sPool = old.some(c => c.situ) ? [] : plainAt.filter(i => !SITU_NO_FRAME.includes(cuts[i].frame) && P.situsFor(outfitEn(cuts[i])).some(k => situAtPlace(k, cuts[i])));
@@ -1344,9 +1387,9 @@ function ownStep(card, world, seed, opt, recDir, worlds, before = []) {
     /* 같은 카드의 다른 세계와 자세 추천(= 구도)이 같으면 짓지 않는다 — 표를 고친다(2026-11-13 사용자 「세 세계가 같은 구도인 직업컷은 세계마다 다른 자세로」) */
     const same = Object.entries((OWN.cards[card.key] || {}).worlds || {}).filter(([w, r]) => w !== world && r.preset === ownRow(card, world).preset).map(([w]) => w);
     if (same.length) { console.log(`  ${OWN_N} ✗ 캐릭터만의 컷 — ${same.join(' · ')} 세계와 같은 구도(${ownRow(card, world).preset}) · data/casual-own.json 을 고친다 · 건너뜀`); return; }
-    const oc = ownCut(card, world, opt['own-level'] || OWN_LEVELS[0], rng((seed ^ 0x51ed270b) >>> 0));
+    const oc = ownCut(card, world, opt['own-level'] || OWN_LEVELS[0], rng((seed ^ 0x51ed270b) >>> 0), worldPick([].concat(recDir || [], IMG_RECS.map(r => path.join(r, card.key))), card.key, world));
     temperCuts({ ...card, world }, [oc], [seed, card.key, world, 'own', 'temper'].join('|'), before);   /* 캐릭터만의 컷도 기질 반응(익숙한 일 — familiar) */
-    console.log(`  ${OWN_N} ◆ 캐릭터만의 컷 — ${ownRow(card, world).job_ko} · 노출 ${oc.axes.skin_exposure} · ${oc.preset}`);
+    console.log(`  ${OWN_N} ◆ 캐릭터만의 컷 — ${ownRow(card, world).job_ko} · 노출 ${oc.axes.skin_exposure} · ${oc.preset}${worldText(oc)}`);
     if (opt.out) { const out = worlds.length > 1 ? path.join(opt.out, 'plan-' + world) : opt.out; fs.mkdirSync(out, { recursive: true }); const rec = record(card, world, oc);
       rec.own = { job_ko: ownRow(card, world).job_ko, level: oc.axes.skin_exposure, example: !!((OWN.cards[card.key] || {}).example) };
       fs.writeFileSync(path.join(out, `${world}-casual${OWN_N}.${STYLE}-ui.json`), JSON.stringify(rec, null, 1) + '\n'); fs.writeFileSync(path.join(out, `${world}-casual${OWN_N}-prompt.txt`), rec.prompt); }
@@ -1395,6 +1438,8 @@ function sceneUsage(dir, skip) {
 const propUsage = (dir, skip) => sceneUsage(dir, skip).prop;
 /* 기질 한 마디(2026-12-03) — 반응이 있으면 「기질 <자리> · 기본/둘째 — 한글」, 자유 설계 칸은 「기질 쌍」 */
 const temperText = c => c.reaction ? ' · 기질 ' + c.reaction.sit + ' · ' + (c.reaction.lead === 'second' ? '둘째' : '기본') + (c.reaction.gap ? ' · 기분 반전' : '') + ' — ' + c.reaction.ko : c.sfree && c.temper ? ' · 기질 쌍 ' + c.temper.base + (c.temper.second ? '+' + c.temper.second : '') : '';
+/* 세계컷 색 · 디테일 한 마디(2026-12-11) */
+const worldText = c => (c.wcol ? ' · 세계컷 색' + (c.wcol === 'gpt' ? '(GPT 설계 — 첨부 그림 색만)' : '') : '') + (c.wdet ? ' · 세계컷 디테일' : '');
 function line(c) {
   if (c.sfree) {
     const fam = c.gfree ? (CT.family(tree, c.gfree) || {}).ko || c.gfree : '', si = c.gsitu === 'free' ? '상황 자유' : c.gsitu ? (by(T.CASUAL.situations, c.gsitu) || {}).ko || c.gsitu : '';
@@ -1404,7 +1449,7 @@ function line(c) {
   const ko = (list, k) => (by(list, k) || {}).ko || k || '—', hand = k => k === 'prop' ? '소품' : ko(tree2.hands, k);
   const tko = (by(TIMES, c.time) || {}).ko, sko = (by(SEASONS(lifeOf(c.place) ? lifeOf(c.place).city : ''), c.season) || {}).ko, wko = (by(WEATHERS(lifeOf(c.place) ? lifeOf(c.place).city : ''), c.cityWeather) || {}).ko;
   return `${c.old ? '  (있음)' : '  '} ${c.n} ${requiredType(c) || isCosplay(c) || c.lifeMust ? '★' : ' '}${C2.awkward(T2, c.ofam, c.place).length ? '⚠' : ' '} ${lifeOf(c.place) ? '[장면] ' : '[일반] '}${p.ko} · ${[sko, wko, tko].filter(Boolean).join(' · ') || '—'} · ${f.ko}${it ? '(' + it.ko + ')' : ''} │ ${pr ? pr.ko : '—'} │ ` +
-    `${ko(tree2.postures, c.posture)} · ${c.frame} ${c.aspect || '2:3'} · ${ko(tree2.body, c.body)} · ${ko(tree2.head, c.head)} · 오른손 ${hand(c.right)} · 왼손 ${hand(c.left)}${u ? ' · ' + ko(tree2.props, u.prop) + ' ' + u.ko : ''}${c.legs ? ' · ' + ko(tree2.legs, c.legs) : ''}${c.gaze ? ' · 시선 ' + ko(tree2.gaze, c.gaze) : ''}${c.situ ? ' · 상황 ' + ko(T.CASUAL.situations, c.situ) : ''}${c.event ? ' · ' + (isCharEvent(c) ? '인물 사건 ' : '사건 ') + ((evRow(c.event) || {}).ko || c.event) : ''}${c.ofree ? ' · 옷 자유(노출 의상을 GPT · Claude 가)' : ''}${isCosplay(c) ? ' · 코스프레 ' + cosplayKo(c.cosplay) : ''}${c.lifeMust ? ' · 생활 장면 필수' : ''}${temperText(c)}`;
+    `${ko(tree2.postures, c.posture)} · ${c.frame} ${c.aspect || '2:3'} · ${ko(tree2.body, c.body)} · ${ko(tree2.head, c.head)} · 오른손 ${hand(c.right)} · 왼손 ${hand(c.left)}${u ? ' · ' + ko(tree2.props, u.prop) + ' ' + u.ko : ''}${c.legs ? ' · ' + ko(tree2.legs, c.legs) : ''}${c.gaze ? ' · 시선 ' + ko(tree2.gaze, c.gaze) : ''}${c.situ ? ' · 상황 ' + ko(T.CASUAL.situations, c.situ) : ''}${c.event ? ' · ' + (isCharEvent(c) ? '인물 사건 ' : '사건 ') + ((evRow(c.event) || {}).ko || c.event) : ''}${c.ofree ? ' · 옷 자유(노출 의상을 GPT · Claude 가)' : ''}${isCosplay(c) ? ' · 코스프레 ' + cosplayKo(c.cosplay) : ''}${c.lifeMust ? ' · 생활 장면 필수' : ''}${worldText(c)}${temperText(c)}`;
 }
 
 const FLAGS = new Set(['fresh']);
@@ -1515,7 +1560,7 @@ function main(argv) {
     const others = [...card.worlds.filter(w => w !== world).flatMap(w => otherWorldCuts(readDirs(w), card, w)), ...(fresh ? mine : []), ...extra, ...planned];
     const seed = seed0 + worlds.indexOf(world);
     const runCos = [...extra, ...planned].filter(c => isCosplay(c) && c.cosplay).map(c => ({ source: cosSrc(c.cosplay), game: c.cosplay.game, character: c.cosplay.character || '', cut: c.cosplay.cut, outfit: c.cosplay.outfit, card: planned.includes(c) ? key : '', style: STYLE }));
-    const res = plan(card, slots, old, { seed, size, usage: mergeUsage(sceneUsage(usageDir, key), pendU), others, recent: recentScenes(usageDir), often: freeOften(usageDir),
+    const res = plan(card, slots, old, { seed, size, wpick: worldPick(readDirs(world), key, world), usage: mergeUsage(sceneUsage(usageDir, key), pendU), others, recent: recentScenes(usageDir), often: freeOften(usageDir),
       cosplayUsed: [...cosUsed, ...runCos],   /* 이번에 짠 앞 세계 것도 센다 */
       cosMine: [...cosUsed, ...runCos].filter(u => u.card === key && u.style === STYLE) });   /* 번갈아 — 이 카드의 기본 화풍(새 판) 그린 기록 · 계획 예약 · 이번에 짠 앞 세계(옛 판 묶음은 모두 게임이라 세면 애니만 몇 벌 이어졌다) */
     planned.push(...res.cuts);
@@ -1536,7 +1581,7 @@ function main(argv) {
   }
   return 0;
 }
-module.exports = { reposeEvents, temperCuts, temperKey, temperExprOk, temperText, TM, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, OUTFIT_EVENT_RATE, FAM_EVENT_RATE, OUTFIT_CUT_LEAN, OF_TAGS, isItemEvent, isFamEvent, isTagEvent, tagEventsFit, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, momentSituOk, SITU_MOMENT_RATE, MOMENT_RATE, MOMENT_MAX, momentize, isReq, CASUAL_N_OLD, OLD_SIZE_STYLES, casualSize, KINDS_OLD, kindsOf, kindsLeft, isCharEvent, charEventCands, EVENT_N, EVENT_MIN, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EVENT_KINDS, EV_WEATHER_HEAVY, evRow, evFamily, eventKind, eventSubject, eventFits, eventsAt, eventize, eventAmbience, eventKinds, aspectOf, LIFE, PROPS, lifeOf, lifePlaces, lifeAmbience, placeRules, BANNED, worldOk, NOT_USES, famsAt, plainFams, placeCands, openPlaces, GEN, KINDS, kindOf, LIFE_FIRST, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, isMultiColor, shadeize, shadeOfKey, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES,
+module.exports = { WCOL_N, WDET_N, wcolOk, wdetOk, worldize, worldPattern, worldPick, reposeEvents, temperCuts, temperKey, temperExprOk, temperText, TM, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, OUTFIT_EVENT_RATE, FAM_EVENT_RATE, OUTFIT_CUT_LEAN, OF_TAGS, isItemEvent, isFamEvent, isTagEvent, tagEventsFit, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, momentSituOk, SITU_MOMENT_RATE, MOMENT_RATE, MOMENT_MAX, momentize, isReq, CASUAL_N_OLD, OLD_SIZE_STYLES, casualSize, KINDS_OLD, kindsOf, kindsLeft, isCharEvent, charEventCands, EVENT_N, EVENT_MIN, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EVENT_KINDS, EV_WEATHER_HEAVY, evRow, evFamily, eventKind, eventSubject, eventFits, eventsAt, eventize, eventAmbience, eventKinds, aspectOf, LIFE, PROPS, lifeOf, lifePlaces, lifeAmbience, placeRules, BANNED, worldOk, NOT_USES, famsAt, plainFams, placeCands, openPlaces, GEN, KINDS, kindOf, LIFE_FIRST, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, isMultiColor, shadeize, shadeOfKey, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES,
   COSPLAY, ANIME, COS_LISTS, COS_SOURCES, COS_FAM, COS_SWIM, COS_COVERED, COS_WATER_ONLY, COS_ADULT_ITEMS, cosCutW, cosSrc, cosList, cosGame, cosChar, cosModest, cutsFor, isAdultItem, isWater, cosPlace, situKind,
   COSPLAY_ROOTS, cosplayReposOk, isCosplay, cosItem, cutOfItem, cosCutOk, cosplayRow, cosplayUsage, cosplayTally, cosplayOpen, cosplayFull, cosplayAgain, cosplayWeight, pickCosplay, cosplaySource, planCosplay, cosplayKo, normName };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

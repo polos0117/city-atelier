@@ -140,7 +140,7 @@ function recordOf(card, set, s) {
   const scene = { ...cut, axes: { ...FIXED, ...(cut.axes || {}) }, aspect: cut.aspect || '2:3', unlocked: cut.unlocked || [] };   /* 화면비는 계획대로(2026-11-23 — 옛 계획은 2:3) */
   for (const k of TEXT) if ((x[k] || '').trim()) scene[k] = x[k]; else delete scene[k];
   if (x.exposure) scene.axes.skin_exposure = x.exposure;
-  if (x.color) scene.color = x.color;   /* 옷 색 · 데니어 · 상황(2026-11-09 삼국지에서) */
+  if (x.color) { scene.color = x.color; delete scene.wcol; }   /* 옷 색 · 데니어 · 상황(2026-11-09 삼국지에서) — 손으로 준 옷 색이면 세계컷 색(2026-12-11)은 뺀다 */
   if (x.denier === 'none') delete scene.denier; else if (x.denier) scene.denier = x.denier;
   if (x.situ === 'none') { delete scene.situ; delete scene.gsitu; }
   return { ...P.casualRecord(D, S, card.key, scene, { world: s.world, style: STYLE, tree, tree2, life: PLAN.LIFE, props: PLAN.PROPS, cosplay: PLAN.COSPLAY, anime: PLAN.ANIME }, n), record: PLAN.recordRel(card.key, s.world, n), storage: storageOf(card, s, x, scene) };

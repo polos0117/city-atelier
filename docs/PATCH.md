@@ -1,6 +1,3 @@
-## 2026-12-11 · gpt · 남산 송신탑 판타지 선택 2번과 일상컷 11장
-- 사용자 선택 2번 세계컷을 기준으로 일상컷 11장을 생성하고 그림 저장소 main에 반영했다. 생성 기록·기준 이미지 해시·장면별 검수를 보존했으며 도감과 썸네일은 자동 등록한다.
-
 # 패치 기록
 
 파일을 고친 쪽이 직접 한 칸 적는다. 규칙은 `AGENTS.md` 의 "5. 고쳤으면 적는다" 에 있다.
@@ -10,6 +7,18 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+
+## 2026-12-11 · claude · 일상컷에 세계컷 색 · 디테일 — 묶음마다 색 넷 · 디테일 셋, 90번은 늘 색
+- tools/casual-plan.cjs — `worldize`(옷 색보다 먼저, 따로 된 난수 · 컷 갈래 덜 겹치게): 세계 묶음(있는 컷 몫 포함)에 `wcol` 넷 — 무작위 옷 색 · shade · 무늬 없이 · `wdet` 셋(코스프레 · 자유 설계 · 옷 자유 · wcol 은 colorFixed 옷 빼고). `worldPick` — 고른 세계 그림 기록 generation.design 이 gpt* 면 `wcol: 'gpt'`. 90번 `ownCut` 은 colorFixed 가 아니면 늘 wcol. check 가 틀린 칸을 잡고, 계획 줄에 「세계컷 색 · 디테일」(사용자 「1,2,3 다 해줘」 — 일상컷에 세계컷의 특징 · 색 구성을 더)
+- lib/prompt-city.js — SCENE_V2 에 wcol · wdet(기록 · 생성기로 남게). `worldWear` · `worldWearLines`: Outfit 줄 뒤 「World colours: …」(우리 안 = 고른 안 palette 글 — 2안은 palette_alt, GPT 설계 = 첨부 그림 색만) · 「World detail: …」, 실린 컷은 「두고 온다」 줄을 물건만 두는 글로, 긴 꼴은 OUTPUT · WARDROBE 말도. 깃발 없는 장면은 글자 그대로
+- lib/prompt-spec.js — 일상컷 칸 `CASUAL.worldWear`(color · detail · headwear · output · wardrobeTail) 영어 글
+- lib/studio.js · lib/words.js — 생성기 옷 색 칸에 「세계컷 색」 고르개(다른 색을 고르면 빠짐), 칩에 「세계컷 색」 · 「세계컷 디테일」. index · prompt · styles.html ?v=wcut1
+- tools/prompt-pack.cjs — 손으로 준 옷 색이면 wcol 을 뺀다(두 색 구성이 한 줄에 안 붙게)
+- tests/casual-plan.cjs — 세계컷 묶음 검사(네 도시 × 세 세계: 수 · 자격 · 색 없음 · 갈래 · 기록 · 지시문 줄 · 2안 palette · GPT 글 · 90번 · 옛 글 · 이어 짠 묶음 몫 · 틀린 칸 · worldPick). tests/casual-events.cjs — 옛 조립기 견주기에서 wcol · wdet 를 뗀다
+- AGENTS.md — 3절 일상컷 묶음에 세계컷 색 · 디테일
+
+## 2026-12-11 · gpt · 남산 송신탑 판타지 선택 2번과 일상컷 11장
+- 사용자 선택 2번 세계컷을 기준으로 일상컷 11장을 생성하고 그림 저장소 main에 반영했다. 생성 기록·기준 이미지 해시·장면별 검수를 보존했으며 도감과 썸네일은 자동 등록한다.
 
 ## 2026-12-11 · gpt · 경복궁 스팀펑크 r2 대표컷·일상컷 등록
 - 대표컷 5번(GPT 설계 1), 일상컷 11장과 계획·프롬프트·참고 이미지 해시·검수 기록을 main에 반영했다. 썸네일과 도감은 자동 등록 워크플로를 사용한다.
