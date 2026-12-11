@@ -1467,6 +1467,9 @@
                   },
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body slender→voluptuous, hair bob→crimped_waves, hair_color ash_gray→anodized_silver, bangs straight→choppy, face_shape long→square_soft, eyes narrow_upturned→deep_set, brows angled_sharp→arched_thin, nose small_button→snub, lips small_bow→downturned, eye_color sky_blue→tyrian_purple, impression sharp→glamorous, skin_tone fair→porcelain, eye_size medium→small, eye_tilt up→down, mark winged_liner→bare, eye_detail -→heavy_lids, sil engineer→diving_suit, 의상 디테일 watch_chains · strap_harness · 2026-12-01 무거운 눈꺼풀 지움 — 눈 작게 하는 값 2개와 겹침 · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression glamorous→femme_fatale, lips downturned→soft_medium, cheeks None→full",
                   "made": "2026-11-29"
+                },
+                "pick": {
+                  "steampunk": 2
                 }
               },
               "hold": {
