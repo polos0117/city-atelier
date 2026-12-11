@@ -2269,6 +2269,9 @@
                   },
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→petite_voluptuous, hair half_up→braided_pigtails, hair_color pastel_sky→pearl_white, bangs curtain→one_eye, face_shape round→baby_face, eyes droopy_soft→almond_wide, brows low_heavy→straight_short, nose upturned→snub, lips wide_smile→downturned, eye_color sodium_yellow→sky_blue, impression shy→haughty, skin_tone porcelain→warm_beige, eye_size large→medium, eye_tilt down→level, mark blush→red_lip, eye_spacing -→close, eye_detail -→long_lashes, sil corporate_sleek→cable_rig, parting off_center, 의상 디테일 drone_dock · light_cuffs · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→diamond · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): pressure_suit → cable_rig · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows straight_short→soft_round, cheeks None→full · 2026-12-10 lips downturned→thin_long(얼굴형 맞바꿈에 맞춰 센 얼굴 낱말 줄이기) · 2026-12-10 얼굴형 diamond→square_soft(볼 full — 다른 세계 안과 맞바꿈, 센 얼굴 낱말 줄이기)",
                   "made": "2026-11-29"
+                },
+                "pick": {
+                  "cyberpunk": 2
                 }
               },
               "hold": {
