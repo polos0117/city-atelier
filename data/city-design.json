@@ -2843,6 +2843,9 @@
                   },
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→long_legged_curvy, hair shag_layers→jellyfish_cut, hair_color wine_red→helium_peach, bangs choppy→one_eye, face_shape heart→baby_face, eyes round_large→doe, brows angled_sharp→thick_arched, nose straight_narrow→small_button, lips wide_smile→thin_long, eye_color emerald→amber, impression cheerful→melancholic, skin_tone golden_tan→olive, eye_size large→medium, eye_tilt level→down, mark bare→mole_eye, sil lady_inventor→stilt_legs, parting off_center, 의상 디테일 plated_sleeve · gauge_choker · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→long · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color amber(호박색)→black_brown(흑갈색) · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): hussar_pelisse → stilt_legs · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows thick_arched→arched_thin, cheeks None→lean",
                   "made": "2026-11-29"
+                },
+                "pick": {
+                  "steampunk": 2
                 }
               },
               "hold": {
