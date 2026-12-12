@@ -194,8 +194,17 @@ _fam_g = cd.HAIR_FAMILY.pop("ginger")
 _col(lambda d: None, "ginger 의 색 갈래가 없다")
 cd.HAIR_FAMILY["ginger"] = _fam_g
 # 도시 r2 고른 결과로 다듬기(2026-12-10 — 센 얼굴 낱말 · 인상 · 볼 · 디자인 아이디어) — 새 판에 그림 없는 사람(랜드마크 · 새 도시)만 본다
+# 시험 대상은 새 판(locks()[1])에 그림 없는 랜드마크 사람 하나 — 해치 판타지는 2026-12-10 13:10 자동 등록(4b172ce)으로 새 판 그림이 생겨 검사 밖이 됐다
+_SOFT = next((k, w) for k, w, b, _ in cd.people_of(doc) if "-" in k and (k, w) not in _L2 and isinstance((b["look"].get("alt") or {}).get("face"), dict)
+             and isinstance(b.get("idea"), dict) and isinstance(b.get("idea_alt"), dict))
+
+
+def _slm(d):
+    return _body(d, *_SOFT)
+
+
 def _lm_face(d, n):
-    b = lm(d, "fantasy")
+    b = _slm(d)
     return b["look"]["face"] if n == 1 else b["look"]["alt"]["face"]
 
 
@@ -209,10 +218,10 @@ _soft(lambda d: _lm_face(d, 1).update(eyes="fox", lips="cat_mouth", brows="low_h
 _soft(lambda d: (_lm_face(d, 1).update(lips="cat_mouth"), _lm_face(d, 2).update(lips="downturned")), "두 안 모두 센 얼굴 낱말")
 _soft(lambda d: _lm_face(d, 2).update(impression="fierce"), "덜 뽑힌 인상")
 _soft(lambda d: _lm_face(d, 1).update(face_shape="oval", cheeks=""), "볼이 비었거나")
-_soft(lambda d: lm(d, "fantasy").pop("idea"), "디자인 아이디어 1안")
-_soft(lambda d: lm(d, "fantasy").pop("idea_alt"), "디자인 아이디어 2안")
-_soft(lambda d: lm(d, "fantasy")["idea"].update(en="Her bodice panels carry the palace name in gilded lettering across the front."), "글자 · 문구 말")
-_soft(lambda d: lm(d, "fantasy").__setitem__("idea_alt", dict(lm(d, "fantasy")["idea"])), "idea_alt 가 idea 와 같다")
+_soft(lambda d: _slm(d).pop("idea"), "디자인 아이디어 1안")
+_soft(lambda d: _slm(d).pop("idea_alt"), "디자인 아이디어 2안")
+_soft(lambda d: _slm(d)["idea"].update(en="Her bodice panels carry the palace name in gilded lettering across the front."), "글자 · 문구 말")
+_soft(lambda d: _slm(d).__setitem__("idea_alt", dict(_slm(d)["idea"])), "idea_alt 가 idea 와 같다")
 _seoul = lambda d: sw(d, "fantasy")["look"]["face"].update(impression="fierce", eyes="fox", lips="cat_mouth", brows="low_heavy")
 assert not [e for e in broken(_seoul) if "인상" in e and "IMP_BAN" in e or "센 얼굴 낱말" in e], "새 판에 그린 도시 사람은 다듬기 검사를 안 한다"
 assert all(not [x for x in cd.STRONG[a] if x not in cd.vocab()["en"][a] and x not in ("angular", "phoenix", "cat", "hooded")] for a in cd.STRONG), "STRONG 값은 어휘 열쇠"
@@ -228,7 +237,9 @@ assert not broken(lambda d: hw(d, "fantasy")["look"].__setitem__("pick", {"fanta
 _h = hw(doc, "fantasy")
 _m = cd.merged(_h, 2)
 assert _m["silhouette"]["hair"] == _h["look"]["alt"]["silhouette"]["hair"] and _m["face"]["age"] == _h["look"]["face"]["age"] and _m["sil"] == _h["sil_alt"], "2안 합치기"
-assert cd.merged(_h, 1)["silhouette"] == _h["look"]["silhouette"] and cd.pick_of(_h, "fantasy") == 1, "1안 그대로 · 고른 안 없으면 1"
+_h0 = copy.deepcopy(_h)
+_h0["look"].pop("pick", None)   # 호놀룰루 판타지는 2026-12-10 11:53 자동 등록(5e249d3)이 고른 안 2 를 적었다 — 「고른 안 없으면 1」 은 pick 을 뺀 사본으로 본다
+assert cd.merged(_h, 1)["silhouette"] == _h["look"]["silhouette"] and cd.pick_of(_h0, "fantasy") == 1, "1안 그대로 · 고른 안 없으면 1"
 # 고른 안 읽기(그림 등록 워크플로 「고른 안」 — 2026-11-29): ours2 → 2, ours1 · gpt1 · gpt2 → 1, 옛 ours · gpt_free 만 있는 기록은 세지 않는다, 묶음 기록의 variant
 assert [cd.rec_variant(r) for r in ({"generation": {"design": "ours2"}}, {"generation": {"design": "gpt2"}}, {"generation": {"design": "ours1"}}, {"generation": {"design": "gpt_free"}},
         {"generation": {"design": "ours"}}, {"variant": 2}, {"variant": 2, "generation": {"design": "gpt1"}}, {})] == [2, 1, 1, None, None, 2, 1, None], "기록 → 고른 안"

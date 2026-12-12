@@ -8,6 +8,12 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-12 · claude · 묵은 검사 셋 고침 — 입술 어휘 둘 · 그림 생긴 시험 대상 바꿈
+- lib/look-spec.js — VOCAB_EN.lips 에 thin_bow · soft_medium(core 글 그대로). 2026-12-07 「어두운 피부 — 도톰한 입술 빼기」(fb743a7)와 12-10 랜드마크 다듬기(e803cdb)가 설계표 34자리에 이 두 값을 넣었는데 이 공방 어휘엔 없어(core 블록은 있는 열쇠만 덮는다) 지시문에 「soft_medium」 · 「thin_bow」 날 열쇠가 그대로 실렸다 → 이제 「soft medium lips」 · 「thin lips with a defined cupid's bow」. 바뀐 세계컷 지시문은 그 34자리뿐(544 = 34 × 화풍 4 × 노출 4, 날 열쇠 → 글 말고 다른 글자 없음) — 그린 1안 8명(방콕 룸피니 · 케이프타운 사이버펑크, 쿠스코 판타지, 두바이 · 파리 오페라 · 밴쿠버 스팀펑크, 런던 · 파리 사이버펑크)도 이 바뀜뿐, 그림은 그대로. GPT 칸 채우기 LIPS 목록에 두 줄이 더해진다(1172/1176). tests/look-spec.cjs 통과
+- tests/city-design.py — 다듬기(soften) 시험 대상을 해치 판타지 → 새 판에 그림 없는 랜드마크 사람(지금 paris-eiffeltower 판타지)으로. 해치 판타지는 12-10 자동 등록(4b172ce)으로 새 판 그림이 생겨 soften 검사 밖이 됐다. 「고른 안 없으면 1」 도 호놀룰루 판타지에 자동 등록(5e249d3)이 고른 안 2 를 적어, pick 을 뺀 사본으로 본다
+- tests/prompt-city.cjs — 「해치 판타지가 서울 판타지 palette 를 물려받음」 을 1안(look.variant 1)으로 본다. 12-10 자동 등록(2c404d9)이 해치 판타지 고른 안을 2 로 적었고, 2안은 palette_alt(2026-12-07 2안 색 구성)가 색 줄을 다시 짠다
+- prompt.html — look-spec.js ?v=lips1212
+
 ## 2026-12-12 · claude · 머리 · 눈 색 갈래 고루 — 드문 갈래 열쇠 · 그림 없는 자리 다시 나누기 · 쏠림 검사
 - lib/look-spec.js — 머리 색 열쇠 여섯(ginger · apricot · persimmon 주황, canary · saffron · butter_yellow 노랑) · 눈 색 넷(aqua · turquoise · aquamarine 청록, apricot 주황). 사용자 「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」 — 주황 · 노랑 머리 열쇠가 셋 · 둘, 청록 눈 열쇠가 하나뿐이었다
 - tools/port-look-spec.cjs — EXTRA 에 같은 열 줄
