@@ -7,6 +7,7 @@
     python -I -X utf8 tools/city-design.py reshape   아기 얼굴형 빼기(2026-12-01) — 얼굴형이 NO_FACE(baby_face)인 1안 · 2안을 다시 고르고, 새 판에 그림 없는 2안의 겹친 무거운 눈꺼풀을 지운다
     python -I -X utf8 tools/city-design.py child [--drawn]   각진 얼굴 + 아이 같은 값 겹침 고치기(2026-12-02) — 겹친 1안(그린 사람도 — 바꾼 칸만) · 2안(새 판에 그림 없는 사람만)의 가장 적은 칸을 바꾼다(CHILD_* · child_moves), check 가 겹침을 막는다(안 그린 설계 오류 · 그린 설계 알림), alt · reface · reshape 는 겹침을 만들지 않는다
         (--drawn: 새 판에서 그린 2안도 child_moves 가 만지는 칸만 풀어 — 사용자 「설계만 고쳐줘」(CHILD_DRAWN_QUOTE), 그림은 그대로 · 다음에 다시 그릴 때 새 설계. 사용자가 부탁할 때만)
+    python -I -X utf8 tools/city-design.py colors [--make | --dry]   머리 · 눈 색 갈래 고루(2026-12-12) — 인자 없으면 갈래 몫 세기, --make 는 그림 없는 자리를 COLOR_GOAL 쪽으로 다시 나누기(머리는 2안만 · 1안 눈은 자연색만), check 가 color_errors 를 본다
     python -I -X utf8 tools/city-design.py eyes [--drawn]   (--drawn: 그린 1안도 눈 색 칸만 풀어 — 사용자 「응 그 칸만 풀어서 바꿔줘」, EYE_KEEP 은 그대로) 눈 색 노란 계열 줄이기(2026-12-02) — 아직 안 그린 1안(어느 판에도 그림 없음 · EYE_KEEP 빼고) · 2안(새 판에 그림 없음)의 노란 눈(YELLOW_EYES)을 갈색(그 나라 사람에 맞게) · 다른 색으로(eye_order), check 가 몫 YELLOW_MAX 를 본다
     python -I -X utf8 tools/city-design.py detail [<카드> [<세계>]]   의상 디테일 1안(2026-11-29) — 그림이 하나도 없는 사람(어느 판에도) 가운데 outfit_detail 이 없는 사람 모두(2안 짓기 전에)
     python -I -X utf8 tools/city-design.py alt [<카드> [<세계>]] [--redo]   --redo 는 받을 사람의 2안을 다 빼고 다시 짓는다(2026-11-29 세계컷 확장 — 고른 안이 2인 사람은 건너뜀)
@@ -55,6 +56,7 @@
   symbols[].ko 하나의 머리), 세계마다 card_ko { look(머리 · 몸), motif(무늬) } 각 SHORT_WORLD 자 이하. 화면은 이 칸을 그대로 읽는다.
 - look 값은 소문자 열쇠까지만 본다 — 어휘 대조는 tests/look-spec.cjs(lib/look-spec.js VOCAB_EN · FACE_DESIGN).
 """
+import collections
 import itertools
 import json
 import os
@@ -143,7 +145,8 @@ EYE_BROWN_FIT = {   # 그 나라 사람에 자연스러운 갈색(앞이 먼저)
     "west": ("chestnut_brown", "soft_brown", "grey_brown", "dark_brown"),
 }
 # 노란 눈 대신 고를 다른 색 — 자연스러운 파랑 · 초록 · 잿빛(원소 빛 · 불꽃 · 주황 · 빨강 눈은 안 고른다), 사이버펑크는 네온 몇 가지도
-OTHER_EYES = ("azure", "emerald", "forest_green", "ice_blue", "navy", "sky_blue", "steel_blue", "teal", "graphite_grey", "storm_grey", "silver_grey", "sapphire")
+OTHER_EYES = ("azure", "emerald", "forest_green", "ice_blue", "navy", "sky_blue", "steel_blue", "teal", "graphite_grey", "storm_grey", "silver_grey", "sapphire",
+              "aqua", "turquoise", "aquamarine")   # 청록 셋(2026-12-12 색 갈래 고루) — 적게 쓰인 것이 먼저라 새 2안이 먼저 받는다
 OTHER_EYES_CYBER = OTHER_EYES + ("violet", "lilac", "rose", "mint", "ion_blue")
 DARK_SKIN = ("bronze", "deep_brown")   # 이 피부면 나라와 상관없이 짙은 갈색 무리(EYE_BROWN_FIT warm)
 EYE_PEOPLE = {"east": ("Korean", "Japanese", "Chinese", "Taiwanese", "Thai", "Vietnamese"),
@@ -185,6 +188,247 @@ def brown_fit(ppl, skin=None):
         if ppl in names:
             return EYE_BROWN_FIT[g]
     return EYE_BROWN_FIT["west"]
+# ── 머리 · 눈 색 갈래 고루(2026-12-12 사용자 「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) ──
+# 588 자리(사람 294 × 두 안)를 갈래로 세니 머리는 주황 1.5 · 노랑 1.4%, 눈은 파랑 27.2%(그림 없는 자리 30.1%) · 청록 3.6% — 눈 고르기가 열쇠마다 고르게 나눠
+# 열쇠가 열인 파랑이 몫을 많이 가져갔다. 그래서 (1) 드문 갈래 열쇠를 더하고(머리 ginger · apricot · persimmon · canary · saffron · butter_yellow,
+# 눈 aqua · turquoise · aquamarine · apricot — lib/look-spec.js), (2) 그림 없는 자리를 갈래로 다시 나누고(colors --make), (3) 새 칸이 쏠리지 않게 검사한다(color_errors):
+# 한 카드(세 세계 × 두 안 = 여섯 자리)에 같은 갈래는 CARD_FAM_MAX 까지, 한 사람 1안 · 2안은 다른 갈래 — 그림 없는 자리가 걸릴 때만 오류(그린 자리는 그대로).
+# 갈래는 그 열쇠 글의 주된 색(끝에만 비치는 색 · 광택은 안 친다 — 은빛 금속은 white, 건메탈 · 납빛은 grey). 새 색 열쇠는 여기 갈래를 꼭 적는다(check 오류).
+COLORS_DATE = "2026-12-12"
+COLORS_QUOTE = "「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」"
+HAIR_FAMILY = {k: f for f, ks in {
+    "black": "soot_black cast_iron_black basalt_sulfur iodine_violet boron_green jet_black blue_black ink_green plum_black ombre_crimson",
+    "brown": "bronze rust_brown old_brass cedar terracotta chestnut dark_brown honey_brown caramel",
+    "blonde": "antique_gold golden_blonde cream brass_gold white_gold bright_gold platinum_blonde strawberry_blonde peach",
+    "white": "silver_white tempered_steel violet_white salt_white mirror_steel ice_white prism_white pearl_white moon_silver phosphor_white lithium_crimson "
+             "quicksilver anodized_silver flare_white platinum_white chrome_prism xenon_flash bismuth_rainbow radium_glow iridium_white ombre_azure snow_white ombre_pink",
+    "grey": "ash_gray iron_grey dark_iron pole_tipped stone_grey rain_grey wafer_iridescent lead_silver zinc_spangle pewter lead_blue titanium_tint meteor_nickel "
+            "tungsten_ember selenium_ruby potash_lilac plutonium_ember",
+    "red": "bright_red crimson wine_red deep_blood copper neon_red bromine_red dark_auburn burgundy scarlet",
+    "orange": "flame_orange rust_orange tangerine ginger apricot persimmon",
+    "pink": "sunset_pink rose_gold helium_peach cherry_pink magenta fuchsia hot_pink coral_pink",
+    "purple": "royal_purple violet fluorite_violet argon_lilac permanganate neodymium_lavender lavender smoky_lilac vivid_purple amethyst ombre_violet",
+    "blue": "navy ocean_blue royal_blue rain_blue glass_clear pastel_sky plasma_blue nitrogen_frost cobalt_blue ink_blue indigo sky_blue electric_blue cobalt",
+    "teal": "cyan teal pale_aqua verdigris beryl_aqua turquoise",
+    "green": "grass_green chlorine_green uranium_green arsenic_green jade_green mint emerald_green lime",
+    "yellow": "lemon_yellow sunflower canary saffron butter_yellow",
+}.items() for k in ks.split()}
+EYE_FAMILY = {k: f for f, ks in {
+    "brown": "black_brown chestnut_brown dark_brown grey_brown soft_brown",
+    "amber": "gold honey amber sodium_yellow hazel pale_citrine rust_amber chartreuse",
+    "green": "emerald forest_green leaf_green mint chlorophyll_green nickel_green",
+    "blue": "sapphire ice_blue steel_blue sky_blue azure navy ion_blue radium_blue blue_flame cherenkov_blue",
+    "grey": "silver_grey graphite_grey storm_grey",
+    "purple": "violet lilac dichroic anodized_violet tyrian_purple",
+    "red": "cinnabar crimson ruby",
+    "teal": "teal aqua turquoise aquamarine",
+    "pink": "rose peach",
+    "orange": "ember coral apricot",
+    "multi": "iridescent",
+}.items() for k in ks.split()}
+FAM_KO = {"black": "검정", "brown": "갈색", "blonde": "금발", "white": "흰·은", "grey": "회색", "red": "빨강", "orange": "주황", "pink": "분홍", "purple": "보라",
+          "blue": "파랑", "teal": "청록", "green": "초록", "yellow": "노랑", "amber": "호박·금", "multi": "무지갯빛"}
+CARD_FAM_MAX = 2   # 한 카드 여섯 자리에 같은 갈래 몇 번까지
+CARD_FAM_FREE = {"hair": {"black"}, "eye": {"brown"}}   # 자연색은 카드 셈에서 뺀다 — 나라 사람의 1안 갈색 눈 · 검은 머리가 세 세계에 겹쳐도 된다(1안 · 2안 다른 갈래는 그대로)
+EYE_NATURAL = {"brown", "green", "blue", "grey", "teal"}   # colors --make 가 1안 눈을 바꿀 때 고르는 갈래(분홍 · 주황 · 빨강 · 보라 눈은 2안에만)
+SHARE_WARN = {"hair": 0.15, "eye": 0.22}   # 모두 자리 가운데 한 갈래 몫이 넘으면 알림
+# colors --make 목표(588 자리 기준 — 넘치는 갈래 cap 아래로 · 모자란 갈래 floor 위로, 그림 없는 자리만 바꾼다)
+COLOR_GOAL = {"hair": {"floor": {"orange": 24, "yellow": 20}, "cap": {"white": 80, "blue": 64, "grey": 56, "red": 54}},
+              "eye": {"floor": {"teal": 45, "orange": 30, "pink": 32}, "cap": {"blue": 125}}}
+
+
+def color_slots(doc):
+    """(카드, 세계, 안, 몸, 머리 열쇠, 눈 열쇠, 그림 없나) — 1안 잠금은 어느 판, 2안 잠금은 새 판"""
+    lock1, lock2 = locks()
+    for key, w, body, _ in people_of(doc):
+        for n in (1, 2):
+            if n == 2 and not isinstance((body.get("look") or {}).get("alt"), dict):
+                continue
+            v = merged(body, n)
+            yield key, w, n, body, v["silhouette"].get("hair_color"), v["face"].get("eye_color"), (key, w) not in (lock1 if n == 1 else lock2)
+
+
+def color_errors(doc):
+    """색 갈래 고루(2026-12-12) — (오류, 알림)"""
+    errs, warns = [], []
+    V = vocab()
+    for axis, tab, F in (("hair_color", V["en"]["hair_color"], HAIR_FAMILY), ("eye_color", V["en"]["eye_color"], EYE_FAMILY)):
+        miss = sorted(k for k in tab if k not in F)
+        if miss:
+            errs.append("%s 열쇠 %s 의 색 갈래가 없다 — tools/city-design.py %s 에 적는다" % (axis, " · ".join(miss), "HAIR_FAMILY" if axis == "hair_color" else "EYE_FAMILY"))
+    rows = list(color_slots(doc))
+    cards = collections.defaultdict(list)
+    for r in rows:
+        cards[r[0]].append(r)
+    for i, axis, F in ((4, "머리", HAIR_FAMILY), (5, "눈", EYE_FAMILY)):
+        for key, rs in cards.items():
+            cnt = collections.Counter(F.get(r[i]) for r in rs)
+            for fam, c in cnt.items():
+                if fam and fam not in CARD_FAM_FREE["hair" if i == 4 else "eye"] and c > CARD_FAM_MAX and any(r[6] and F.get(r[i]) == fam for r in rs):
+                    errs.append("%s %s 색 %s 갈래가 카드 여섯 자리에 %d번 — %d번까지(그림 없는 자리를 다른 갈래로, %s): %s" % (
+                        key, axis, FAM_KO.get(fam, fam), c, CARD_FAM_MAX, COLORS_DATE,
+                        ", ".join("%s %d안 %s" % (r[1], r[2], r[i]) for r in rs if F.get(r[i]) == fam)))
+            per = collections.defaultdict(dict)
+            for r in rs:
+                per[r[1]][r[2]] = r
+            for w, d in per.items():
+                if 1 in d and 2 in d and d[2][6] and F.get(d[1][i]) == F.get(d[2][i]):
+                    errs.append("%s %s %s 색 1안 %s · 2안 %s 가 같은 %s 갈래 — 2안은 다른 갈래로(%s)" % (key, w, axis, d[1][i], d[2][i], FAM_KO.get(F.get(d[1][i]), "?"), COLORS_DATE))
+        n = len(rows)
+        cnt = collections.Counter(F.get(r[i]) for r in rows)
+        lim = SHARE_WARN["hair" if i == 4 else "eye"]
+        for fam, c in cnt.most_common():
+            if n and c > lim * n:
+                warns.append("%s 색 %s 갈래가 %d/%d(%.1f%%) — %d%% 넘음(그린 자리 포함 · tools/city-design.py colors)" % (axis, FAM_KO.get(fam, fam), c, n, 100.0 * c / n, round(lim * 100)))
+    return errs, warns
+
+
+def colors_make(dry=False):
+    """그림 없는 자리의 머리 · 눈 색을 갈래로 다시 나누기(2026-12-12) — (1) color_errors 오류를 풀고 (2) COLOR_GOAL 의 넘치는 갈래 → 모자란 갈래로.
+    머리는 2안만(1안 화면 짧은 말 card_ko.look 은 손글이라 — 2안 card_ko.look_alt 의 색 말은 color_ko 로 고친다), 눈은 1안(EYE_KEEP 빼고) · 2안.
+    갈래 안 열쇠는 적게 쓰인 것 → 해시. 바꿀 때마다 검사기 오류가 늘지 않아야 하고, 끝에 낱말 상한(over_cap)을 본다. why 끝에 한 토막"""
+    doc = load()
+    V = vocab()
+    base = [e for e in check(doc)[0] if "갈래" not in e]
+    assert not base, "검사기가 먼저 통과해야 한다(색 갈래 빼고):\n" + "\n".join(base[:5])
+    en = V["en"]
+    use = {"hair": collections.Counter(), "eye": collections.Counter()}
+    for r in color_slots(doc):
+        use["hair"][r[4]] += 1
+        use["eye"][r[5]] += 1
+    F = {"hair": HAIR_FAMILY, "eye": EYE_FAMILY}
+    keyf = {"hair": ("silhouette", "hair_color"), "eye": ("face", "eye_color")}
+    no_eye = set(YELLOW_EYES) | set(GOLDISH_EYES) | {"multi"}
+    changed = {}   # (카드, 세계, 안, 축) → (옛 열쇠, 새 열쇠)
+
+    def fam_count(ax):
+        return collections.Counter(F[ax].get(r[4 if ax == "hair" else 5]) for r in color_slots(doc))
+
+    def slots(ax):
+        for key, w, n, body, h, e, und in color_slots(doc):
+            if not und:
+                continue
+            if ax == "hair" and n != 2:
+                continue
+            if ax == "eye" and n == 1 and (key, w) in EYE_KEEP:
+                continue
+            yield key, w, n, body, (h if ax == "hair" else e)
+
+    def box_of(body, n, ax):
+        g = keyf[ax][0]
+        return body["look"][g] if n == 1 else body["look"]["alt"].setdefault(g, {})
+
+    def put(key, w, n, body, ax, old, new):
+        box_of(body, n, ax)[keyf[ax][1]] = new
+        if ax == "hair":
+            ck = body.setdefault("card_ko", {})
+            la, ok_, nk = ck.get("look_alt") or "", color_ko(en["hair_color"].get(old)), color_ko(en["hair_color"].get(new))
+            if ok_ and la.startswith(ok_ + " "):
+                la = (nk + " " if nk else "") + la[len(ok_) + 1:]
+            elif not ok_ and nk:
+                la = nk + " " + la
+            ck["look_alt"] = la
+
+    def nerr():
+        return len(check(doc)[0])
+
+    def attempt(key, w, n, body, ax, old, fams):
+        """fams 차례대로 · 갈래 안은 적게 쓰인 열쇠부터 — 검사기 오류가 줄거나(줄여야 하면) 늘지 않는 첫 열쇠"""
+        before = nerr()
+        if ax == "eye" and n == 1:
+            fams = [f for f in fams if f in EYE_NATURAL]
+        for fam in fams:
+            ks = sorted((k for k in en[keyf[ax][1]] if F[ax].get(k) == fam and k != old and not (ax == "eye" and k in no_eye)),
+                        key=lambda k: (use[ax][k], hkey("%s|%s|%d|%s|%s" % (key, w, n, ax, k))))
+            for k in ks:
+                put(key, w, n, body, ax, old, k)
+                if nerr() <= before:
+                    use[ax][old] -= 1
+                    use[ax][k] += 1
+                    changed[(key, w, n, ax)] = (changed.get((key, w, n, ax), (old,))[0], k)
+                    return k
+                put(key, w, n, body, ax, k, old)
+        return None
+
+    def wanted(ax, cur_fam, avoid):
+        g = COLOR_GOAL[ax]
+        cnt = fam_count(ax)
+        need = sorted((f for f in g["floor"] if cnt[f] < g["floor"][f]), key=lambda f: cnt[f] - g["floor"][f])
+        rest = sorted((f for f in set(F[ax].values()) if f not in need and f not in g["cap"] and f not in ("amber", "multi")), key=lambda f: cnt[f])
+        return [f for f in need + rest if f != cur_fam and f not in avoid]
+
+    # (1) 걸린 자리 풀기 — 오류 글에 나온 그림 없는 자리
+    for _ in range(3):
+        errs = [e for e in color_errors(doc)[0] if "갈래가 없다" not in e]
+        if not errs:
+            break
+        for ax, label in (("hair", "머리 색"), ("eye", "눈 색")):
+            for key, w, n, body, cur in list(slots(ax)):
+                bad = [e for e in color_errors(doc)[0] if e.startswith(key + " ") and label in e and ("%s %d안 %s" % (w, n, cur) in e or (n == 2 and e.startswith("%s %s %s" % (key, w, label))))]
+                if not bad:
+                    continue
+                fam = F[ax].get(cur)
+                card = [r for r in color_slots(doc) if r[0] == key]
+                full = {f for f, c in collections.Counter(F[ax].get(r[4 if ax == "hair" else 5]) for r in card).items() if c >= CARD_FAM_MAX and f not in CARD_FAM_FREE[ax]}
+                mine = {F[ax].get(r[4 if ax == "hair" else 5]) for r in card if r[1] == w and r[2] != n}
+                attempt(key, w, n, body, ax, cur, wanted(ax, fam, full | mine))
+    # (2) 넘치는 갈래 → 모자란 갈래
+    for ax in ("hair", "eye"):
+        g = COLOR_GOAL[ax]
+        for key, w, n, body, cur in sorted(slots(ax), key=lambda s: hkey("%s|%s|%d|%s|move" % (s[0], s[1], s[2], ax))):
+            cnt = fam_count(ax)
+            fam = F[ax].get(cur)
+            if fam not in g["cap"] or cnt[fam] <= g["cap"][fam]:
+                continue
+            need = [f for f in g["floor"] if cnt[f] < g["floor"][f]]
+            if not need:
+                break
+            need.sort(key=lambda f: cnt[f] - g["floor"][f])
+            card = [r for r in color_slots(doc) if r[0] == key]
+            full = {f for f, c in collections.Counter(F[ax].get(r[4 if ax == "hair" else 5]) for r in card).items() if c >= CARD_FAM_MAX and f not in CARD_FAM_FREE[ax]}
+            mine = {F[ax].get(r[4 if ax == "hair" else 5]) for r in card if r[1] == w and r[2] != n}
+            attempt(key, w, n, body, ax, cur, [f for f in need if f not in full | mine])
+    # 낱말 상한 — 넘는 자리는 되돌린다
+    for n in (1, 2):
+        who = sorted({(k, w) for (k, w, m, _) in changed if m == n})
+        for k, w in over_cap(doc, who, n):
+            for (kk, ww, m, ax), (old, new) in list(changed.items()):
+                if (kk, ww, m) == (k, w, n):
+                    body = [b for key, wo, b, _ in people_of(doc) if key == k and wo == w][0]
+                    put(k, w, n, body, ax, new, old)
+                    del changed[(kk, ww, m, ax)]
+                    print("  낱말 상한 — %s %s %d안 %s 되돌림" % (k, w, n, ax))
+    # why 한 토막
+    for (key, w, n, ax), (old, new) in sorted(changed.items()):
+        body = [b for k, wo, b, _ in people_of(doc) if k == key and wo == w][0]
+        lk = body["look"]
+        box = lk if n == 1 else lk["alt"]
+        box["why"] = (box.get("why") or "") + " · %s 색 갈래 고루(%s) — %s %s(%s)→%s(%s)" % (
+            COLORS_DATE, COLORS_QUOTE, keyf[ax][1], old, FAM_KO.get(F[ax].get(old)), new, FAM_KO.get(F[ax].get(new)))
+    errs = check(doc)[0]
+    left = [e for e in errs if "갈래" in e]
+    assert not [e for e in errs if "갈래" not in e], "다시 나눈 뒤 다른 검사가 걸린다:\n" + "\n".join(e for e in errs if "갈래" not in e)
+    if not dry:
+        with open(os.path.join(ROOT, "data", "city-design.json"), "w", encoding="utf-8") as fo:
+            fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    print("색 갈래 고루%s — 머리 %d자리 · 눈 %d자리" % (" (--dry)" if dry else "", sum(1 for x in changed if x[3] == "hair"), sum(1 for x in changed if x[3] == "eye")))
+    for (key, w, n, ax), (old, new) in sorted(changed.items()):
+        print("  %s %s %d안 %s %s → %s (%s → %s)" % (key, w, n, ax, old, new, FAM_KO.get(F[ax].get(old)), FAM_KO.get(F[ax].get(new))))
+    for e in left:
+        print("  남은 오류: " + e)
+    print("\n".join(color_report(doc)))
+
+
+def color_report(doc):
+    rows = list(color_slots(doc))
+    out = []
+    for i, axis, F in ((4, "머리", HAIR_FAMILY), (5, "눈", EYE_FAMILY)):
+        for label, rs in (("모두", rows), ("그림 없는", [r for r in rows if r[6]])):
+            c = collections.Counter(F.get(r[i], "?") for r in rs)
+            out.append("%s 색 · %s %d자리: %s" % (axis, label, len(rs), " · ".join("%s %d(%.1f%%)" % (FAM_KO.get(k, k), v, 100.0 * v / len(rs)) for k, v in c.most_common())))
+    return out
+
+
 DIFFER = (("silhouette", "hair_color"), ("silhouette", "body"), ("face", "face_shape"), ("silhouette", "hair"))
 WEAR = ("costume", "bold", "moderate", "low")
 SHORT_SYMBOLS, SHORT_WORLD = 40, 20
@@ -659,6 +903,9 @@ def check(doc, extra=True):
     ye, yw = yellow_errors(doc)   # 눈 색 노란 계열 몫(2026-12-02)
     errs += ye
     warns += yw
+    ce, cw = color_errors(doc)   # 머리 · 눈 색 갈래 고루(2026-12-12)
+    errs += ce
+    warns += cw
     pe, pw = pal_errors(doc)   # 2안 색 구성(2026-12-07)
     errs += pe
     warns += pw
@@ -808,8 +1055,9 @@ BODY_KO = {"petite": "작은 체구", "slender": "가는 몸", "lanky": "길쭉�
            "wasp_waist": "개미허리", "top_heavy_slim": "윗몸 글래머"}
 COLOR_KO = ((r"pink|peach|rose|cherry", "분홍"), (r"violet|purple|lilac|lavender|plum|magenta|indigo", "보라"), (r"teal|aqua|verdigris", "청록"),
             (r"green|mint|jade|emerald|chartreuse", "초록"), (r"navy|blue|azure|cyan|sky", "파랑"), (r"red|crimson|wine|burgundy|blood|copper|auburn|ruby", "붉은"),
-            (r"orange|terracotta|rust", "주황"), (r"black|jet|ink|soot", "검은"), (r"grey|gray|steel|iron|lead|stone", "잿빛"),
-            (r"white|silver|platinum|pearl|salt|ice|prism|clear", "은빛"), (r"brown|chestnut|cedar|bronze|caramel", "갈색"), (r"gold|blonde|yellow|honey|brass|cream", "금빛"))
+            (r"orange|terracotta|rust|ginger|apricot|persimmon", "주황"), (r"black|jet|ink|soot", "검은"), (r"grey|gray|steel|iron|lead|stone", "잿빛"),
+            (r"white|silver|platinum|pearl|salt|ice|prism|clear", "은빛"), (r"brown|chestnut|cedar|bronze|caramel", "갈색"),
+            (r"canary|saffron|butter", "노란"), (r"gold|blonde|yellow|honey|brass|cream", "금빛"))   # 노란 — 2026-12-12 새 노랑 열쇠(옛 lemon · sunflower 는 그대로 금빛)
 SKIN_ORDER = ("porcelain", "fair", "warm_beige", "olive", "golden_tan", "bronze", "deep_brown")
 SOFT_FACE = ("round", "heart", "oval")   # 부드러운 얼굴형(baby_face 는 2026-12-01 뺐다 — NO_FACE) — reshape 가 먼저 고른다, 다음은 SOFT_FACE2
 SOFT_FACE2 = ("square_soft",)
@@ -1007,7 +1255,13 @@ def _alt_one(doc, V, key, w, body, ppl, salt):
     sil["body"] = choose("body", [k for k in en["body"] if k != s1.get("body") and k not in taken("silhouette", "body") and ok_text("body", k)])
     sil["hair"] = choose("hair", [k for k in en["hair"] if k != s1.get("hair") and k not in taken("silhouette", "hair") and ok_text("hair", k)],
                          prefer=lambda k: fam_of(k) != fam_of(s1.get("hair")))
-    sil["hair_color"] = choose("hcol", [k for k in en["hair_color"] if k != s1.get("hair_color") and k not in taken("silhouette", "hair_color") and ok_text("hair_color", k)])
+    # 머리 색은 덜 쓴 갈래 먼저(2026-12-12 색 갈래 고루) — 모두 자리에서 갈래 평균보다 적은 갈래 · 1안과 다른 갈래 · 이 카드에 CARD_FAM_MAX 안 찬 갈래
+    fam_n = collections.Counter(HAIR_FAMILY.get(r[4]) for r in color_slots(doc))
+    mean = sum(fam_n.values()) / max(1, len(set(HAIR_FAMILY.values())))
+    card_n = collections.Counter(HAIR_FAMILY.get(o.get("silhouette", {}).get("hair_color")) for o in others)
+    sil["hair_color"] = choose("hcol", [k for k in en["hair_color"] if k != s1.get("hair_color") and k not in taken("silhouette", "hair_color") and ok_text("hair_color", k)],
+                               prefer=lambda k: fam_n[HAIR_FAMILY.get(k)] < mean and HAIR_FAMILY.get(k) != HAIR_FAMILY.get(s1.get("hair_color"))
+                               and card_n[HAIR_FAMILY.get(k)] < CARD_FAM_MAX)
     sil["bangs"] = choose("bangs", [k for k in fd["bangs"] if k != s1.get("bangs")])
     face = {}
     # 센 얼굴 낱말(STRONG)은 고를 것이 없을 때만 · 인상은 IMP_BAN 없이(2026-12-10 — 도시 r2 고른 결과, SOFTEN_QUOTE)
@@ -2595,6 +2849,12 @@ def load():
 def main(argv):
     if len(argv) >= 2 and argv[1] == "reface":
         reface()
+        return 0
+    if len(argv) >= 2 and argv[1] == "colors":   # 머리 · 눈 색 갈래 세기 · 다시 나누기(2026-12-12)
+        if "--make" in argv[2:] or "--dry" in argv[2:]:
+            colors_make("--dry" in argv[2:])
+        else:
+            print("\n".join(color_report(load())))
         return 0
     if len(argv) >= 2 and argv[1] == "eyes":
         eyes_make("--drawn" in argv[2:])

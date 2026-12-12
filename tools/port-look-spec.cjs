@@ -52,6 +52,7 @@ const EXTRA = {
   hair_color: {
     /* 자연색 · 밝은 색(2026-11-25 — 삼국지 · core 어휘 그대로) */
     jet_black: 'glossy jet-black hair', blue_black: 'blue-black hair with a cold indigo sheen', ink_blue: 'deep ink-blue hair', ink_green: 'ink-black hair with a deep green sheen', jade_green: 'pale jade-green hair', chestnut: 'warm chestnut-brown hair', dark_brown: 'dark brown hair', dark_auburn: 'dark auburn hair with red highlights', plum_black: 'plum-black hair with a violet sheen', platinum_blonde: 'platinum-blonde hair', strawberry_blonde: 'strawberry-blonde hair', honey_brown: 'honey-brown hair', caramel: 'caramel-brown hair', burgundy: 'deep burgundy hair', cherry_pink: 'cherry-blossom pink hair', magenta: 'vivid magenta hair', lavender: 'soft lavender hair', smoky_lilac: 'smoky lilac-gray hair', indigo: 'deep indigo hair', sky_blue: 'pale sky-blue hair', mint: 'pale mint-green hair', emerald_green: 'deep emerald-green hair', ombre_crimson: 'black hair fading to crimson at the tips', ombre_azure: 'silver hair fading to azure at the tips', vivid_purple: 'vivid purple hair', scarlet: 'bright scarlet hair', tangerine: 'tangerine-orange hair', sunflower: 'sunflower-yellow hair', lime: 'lime-green hair', turquoise: 'turquoise hair', electric_blue: 'electric-blue hair', cobalt: 'cobalt-blue hair', fuchsia: 'fuchsia-pink hair', hot_pink: 'hot-pink hair', coral_pink: 'coral-pink hair', amethyst: 'bright amethyst-purple hair', peach: 'peach-blonde hair', snow_white: 'snow-white hair', ombre_pink: 'silver hair fading to pink at the tips', ombre_violet: 'deep violet hair fading to lilac at the tips',
+    /* 2026-12-12 드문 갈래 — 주황 · 노랑(사용자 「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) */ ginger: 'natural ginger-orange hair', apricot: 'soft apricot-orange hair', persimmon: 'deep persimmon-orange hair', canary: 'bright canary-yellow hair', saffron: 'warm saffron-yellow hair', butter_yellow: 'soft butter-yellow hair',
     iron_grey: 'iron-grey hair with a brushed-steel sheen', tempered_steel: 'brushed-steel silver hair with a tempered-blue sheen', rust_orange: 'rust-orange hair',
     soot_black: 'soot-black hair with a graphite sheen', violet_white: 'pale violet-white hair that dissolves into light at the ends',
     rain_blue: 'clear rain-blue hair', pale_aqua: 'pale aqua hair', cream: 'cream-blonde hair', rose_gold: 'rose-gold hair', salt_white: 'salt-white hair',
@@ -89,7 +90,8 @@ const EXTRA = {
     /* 2026-11-13 비스무트 · 라듐 · 네오디뮴 */ iridescent: 'iridescent eyes shifting gold, rose and blue', radium_blue: 'eyes glowing a faint ghostly blue', dichroic: 'dichroic eyes shifting between lavender and blue',
     /* 2026-12-02 화풍공방 core v13 — 갈색 눈 다섯(사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 — 도시 눈 표에 그냥 갈색이 없어 호박 · 꿀 · 헤이즐을 갈색 대신 썼다). 글은 core 블록이 덮는다 */
     dark_brown: 'dark brown eyes, not amber or gold', chestnut_brown: 'warm chestnut-brown eyes, not amber or gold', black_brown: 'deep black-brown eyes',
-    soft_brown: 'soft medium-brown eyes, not amber or gold', grey_brown: 'taupe grey-brown eyes' },
+    soft_brown: 'soft medium-brown eyes, not amber or gold', grey_brown: 'taupe grey-brown eyes',
+    /* 2026-12-12 드문 갈래 — 청록 셋(aqua 는 core 글) · 주황 하나 */ aqua: 'clear aqua eyes', turquoise: 'clear turquoise eyes', aquamarine: 'pale aquamarine eyes', apricot: 'soft apricot-orange eyes, not amber or gold' },
   /* 머리 윤곽 — game 어휘 열은 열다섯 나라 · 세 세계에 모자라 돌려쓰게 된다(2026-11-03 사용자 「머리스타일은 지금 수가 제한적이라 계속 돌려쓰는 추세」).
      위로 올려 묶는 것은 updo_bun 하나뿐 — 스팀펑크 올림머리 금지(city-design.py)가 그대로 듣게 새 것은 다 내리거나 반만 묶는다 */
   hair: {

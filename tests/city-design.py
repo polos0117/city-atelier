@@ -160,6 +160,39 @@ cases.update({
 })
 for name, mut in cases.items():
     assert broken(mut), "검사기가 못 걸었다: " + name
+# 머리 · 눈 색 갈래 고루(2026-12-12 「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — 그림 없는 자리만: 1안 · 2안 다른 갈래, 카드 여섯 자리에 같은 갈래 둘까지(갈색 눈 · 검은 머리 빼고), 새 열쇠는 갈래를 적는다
+_L1, _L2 = cd.locks()
+_und = [(k, w) for k, w, b, _ in cd.people_of(doc) if (k, w) not in _L1 and isinstance(b["look"].get("alt"), dict)]
+_ucard = next(k for k in sorted({k for k, _ in _und}) if all((k, w) in _und for w in ("fantasy", "steampunk", "cyberpunk")))
+
+
+def _body(d, k, w):
+    return next(b for kk, ww, b, _ in cd.people_of(d) if kk == k and ww == w)
+
+
+def _col(mut, want, none=False):
+    es = [e for e in broken(mut) if want in e]
+    assert (not es) if none else es, ("검사기가 걸면 안 된다: " if none else "검사기가 못 걸었다: ") + want + ("\n" + "\n".join(es) if none else "")
+
+
+def _same_fam(d):
+    b = _body(d, *_und[0])
+    e1 = cd.merged(b, 1)["face"]["eye_color"]
+    fam = cd.EYE_FAMILY[e1]
+    b["look"]["alt"].setdefault("face", {})["eye_color"] = next(k for k, f in cd.EYE_FAMILY.items() if f == fam and k != e1 and k not in cd.YELLOW_EYES)
+
+
+def _card3(d, keys):
+    for w, k in zip(("fantasy", "steampunk", "cyberpunk"), keys):
+        _body(d, _ucard, w)["look"]["alt"].setdefault("face", {})["eye_color"] = k
+
+
+_col(_same_fam, "가 같은")
+_col(lambda d: _card3(d, ("teal", "aqua", "turquoise")), "카드 여섯 자리에")
+_col(lambda d: _card3(d, ("dark_brown", "soft_brown", "black_brown")), "갈색 갈래가 카드 여섯 자리에", none=True)
+_fam_g = cd.HAIR_FAMILY.pop("ginger")
+_col(lambda d: None, "ginger 의 색 갈래가 없다")
+cd.HAIR_FAMILY["ginger"] = _fam_g
 # 도시 r2 고른 결과로 다듬기(2026-12-10 — 센 얼굴 낱말 · 인상 · 볼 · 디자인 아이디어) — 새 판에 그림 없는 사람(랜드마크 · 새 도시)만 본다
 def _lm_face(d, n):
     b = lm(d, "fantasy")

@@ -8,6 +8,15 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-12 · claude · 머리 · 눈 색 갈래 고루 — 드문 갈래 열쇠 · 그림 없는 자리 다시 나누기 · 쏠림 검사
+- lib/look-spec.js — 머리 색 열쇠 여섯(ginger · apricot · persimmon 주황, canary · saffron · butter_yellow 노랑) · 눈 색 넷(aqua · turquoise · aquamarine 청록, apricot 주황). 사용자 「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」 — 주황 · 노랑 머리 열쇠가 셋 · 둘, 청록 눈 열쇠가 하나뿐이었다
+- tools/port-look-spec.cjs — EXTRA 에 같은 열 줄
+- prompt.html — look-spec.js `?v=colors1212`
+- tools/city-design.py — 색 갈래 표(HAIR_FAMILY · EYE_FAMILY) · color_errors(그림 없는 자리: 1안 · 2안 다른 갈래, 카드 여섯 자리에 같은 갈래 둘까지 — 갈색 눈 · 검은 머리 빼고, 갈래 없는 열쇠 오류, 몫 알림) · `colors [--make|--dry]` · 2안 머리 색은 덜 쓴 갈래 먼저 · OTHER_EYES 에 청록 셋 · COLOR_KO 노란 · 주황 말
+- data/city-design.json — `colors --make`: 그림 없는 자리 머리 24(2안만) · 눈 35(1안 3) — 머리 주황 9→23 · 노랑 8→18, 눈 파랑 160→136 · 청록 21→45 · 주황 22→30. why 끝 한 토막 · 2안 card_ko.look_alt 색 말. 그린 사람 1안 지시문 0 바뀜(prompt-snapshot --drawn --variant 1)
+- tests/city-design.py — 색 갈래 규칙 넷(1안 · 2안 같은 갈래 · 카드 세 번 · 갈색 눈은 됨 · 갈래 없는 열쇠)
+- AGENTS.md · .claude/skills/design-expand/SKILL.md — 색 갈래 고루 규칙 · 명령
+
 ## 2026-12-12 · gpt · 레인보우 브리지 스팀펑크 r2 세계컷 2번과 일상컷 11장
 - docs/runs/2026-12-12-rainbowbridge-steampunk.md — 선택·생성·검수·등록 확인 기록.
 

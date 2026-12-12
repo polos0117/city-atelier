@@ -5748,7 +5748,7 @@
                     "brows": "angled_sharp",
                     "nose": "small_button",
                     "lips": "thin_long",
-                    "eye_color": "ice_blue",
+                    "eye_color": "turquoise",
                     "impression": "dreamy",
                     "skin_tone": "porcelain",
                     "eye_size": "medium",
@@ -5765,7 +5765,7 @@
                     "bangs": "side_swept",
                     "parting": "off_center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→athletic, hair flipped_shoulder→long_layered, hair_color glass_clear→tungsten_ember, bangs none→side_swept, face_shape round→baby_face, eyes round_large→fox, brows soft_round→angled_sharp, nose straight_narrow→small_button, lips full_wide→thin_long, eye_color azure→ice_blue, impression cheerful→dreamy, skin_tone olive→porcelain, eye_size large→small, eye_tilt level→up, mark gloss→winged_liner, eye_spacing -→wide, eye_detail -→aegyo_sal, sil biolume_dress→pod_dress, parting off_center, 의상 디테일 angular_plate · visor_collar · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→square_soft · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 square_soft 에 impression · nose · aegyo_sal → eye_detail aegyo_sal→long_lashes · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): drone_wings → pod_dress · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes fox→double_lid, eye_size medium, cheeks None→full",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→athletic, hair flipped_shoulder→long_layered, hair_color glass_clear→tungsten_ember, bangs none→side_swept, face_shape round→baby_face, eyes round_large→fox, brows soft_round→angled_sharp, nose straight_narrow→small_button, lips full_wide→thin_long, eye_color azure→ice_blue, impression cheerful→dreamy, skin_tone olive→porcelain, eye_size large→small, eye_tilt level→up, mark gloss→winged_liner, eye_spacing -→wide, eye_detail -→aegyo_sal, sil biolume_dress→pod_dress, parting off_center, 의상 디테일 angular_plate · visor_collar · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→square_soft · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 square_soft 에 impression · nose · aegyo_sal → eye_detail aegyo_sal→long_lashes · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): drone_wings → pod_dress · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes fox→double_lid, eye_size medium, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color ice_blue(파랑)→turquoise(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -6115,7 +6115,7 @@
                     "brows": "straight_thick",
                     "nose": "broad_soft",
                     "lips": "heart_full",
-                    "eye_color": "mint",
+                    "eye_color": "aqua",
                     "impression": "regal",
                     "skin_tone": "olive",
                     "eye_size": "small",
@@ -6130,7 +6130,7 @@
                     "bangs": "none",
                     "parting": "none"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→wasp_waist, hair long_layered→tilted_bun, hair_color boron_green→brass_gold, bangs one_eye→none, face_shape heart→round, eyes droopy_soft→fox, brows arched_thin→straight_thick, nose straight_narrow→broad_soft, lips thin_long→heart_full, eye_color leaf_green→mint, impression wistful→regal, skin_tone fair→olive, eye_size medium→small, eye_tilt down→level, mark mole_eye→gloss, sil long_raincoat→street_samurai, parting none, 의상 디테일 arm_warmers · faux_fur",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→wasp_waist, hair long_layered→tilted_bun, hair_color boron_green→brass_gold, bangs one_eye→none, face_shape heart→round, eyes droopy_soft→fox, brows arched_thin→straight_thick, nose straight_narrow→broad_soft, lips thin_long→heart_full, eye_color leaf_green→mint, impression wistful→regal, skin_tone fair→olive, eye_size medium→small, eye_tilt down→level, mark mole_eye→gloss, sil long_raincoat→street_samurai, parting none, 의상 디테일 arm_warmers · faux_fur · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color mint(초록)→aqua(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -6597,7 +6597,7 @@
                     "brows": "soft_round",
                     "nose": "pointed_tip",
                     "lips": "small_bow",
-                    "eye_color": "ion_blue",
+                    "eye_color": "aquamarine",
                     "impression": "soft",
                     "skin_tone": "bronze",
                     "eye_size": "large",
@@ -6612,7 +6612,7 @@
                     "hair_color": "smoky_lilac",
                     "bangs": "parted"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→curvy_athletic, hair ponytail→braids, hair_color copper→smoky_lilac, bangs curtain→parted, face_shape diamond→baby_face, eyes deep_set→droopy_soft, brows angled_sharp→soft_round, nose aquiline→pointed_tip, lips full_wide→wide_smile, eye_color emerald→ion_blue, impression cool→soft, skin_tone fair→bronze, eye_size medium→large, eye_tilt level→down, mark freckles→scar, eye_detail -→aegyo_sal, sil winged→harlequin, 의상 디테일 one_sleeve · feather_epaulettes · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→heart · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips wide_smile→small_bow, cheeks None→high",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→curvy_athletic, hair ponytail→braids, hair_color copper→smoky_lilac, bangs curtain→parted, face_shape diamond→baby_face, eyes deep_set→droopy_soft, brows angled_sharp→soft_round, nose aquiline→pointed_tip, lips full_wide→wide_smile, eye_color emerald→ion_blue, impression cool→soft, skin_tone fair→bronze, eye_size medium→large, eye_tilt level→down, mark freckles→scar, eye_detail -→aegyo_sal, sil winged→harlequin, 의상 디테일 one_sleeve · feather_epaulettes · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→heart · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips wide_smile→small_bow, cheeks None→high · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color ion_blue(파랑)→aquamarine(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -6726,10 +6726,10 @@
                   "silhouette": {
                     "body": "lanky",
                     "hair": "ribbon_low_tail",
-                    "hair_color": "wine_red",
+                    "hair_color": "butter_yellow",
                     "bangs": "curtain"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→lanky, hair pixie_cut→ribbon_low_tail, hair_color bronze→wine_red, bangs choppy→curtain, face_shape round→square_soft, eyes round_large→double_lid, brows arched_thin→thick_arched, nose small_button→broad_soft, lips small_bow→cat_mouth, eye_color honey→navy, impression coquettish→decadent, skin_tone golden_tan→porcelain, eye_size large→medium, eye_tilt level→down, mark mole_eye→gloss, eye_spacing -→close, eye_detail -→heavy_lids, sil aeronaut→balloon_skirt, 의상 디테일 strap_harness · goggles_up · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): diving_suit → balloon_skirt · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips cat_mouth→heart_full, brows thick_arched→soft_round, cheeks None→full",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→lanky, hair pixie_cut→ribbon_low_tail, hair_color bronze→wine_red, bangs choppy→curtain, face_shape round→square_soft, eyes round_large→double_lid, brows arched_thin→thick_arched, nose small_button→broad_soft, lips small_bow→cat_mouth, eye_color honey→navy, impression coquettish→decadent, skin_tone golden_tan→porcelain, eye_size large→medium, eye_tilt level→down, mark mole_eye→gloss, eye_spacing -→close, eye_detail -→heavy_lids, sil aeronaut→balloon_skirt, 의상 디테일 strap_harness · goggles_up · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): diving_suit → balloon_skirt · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips cat_mouth→heart_full, brows thick_arched→soft_round, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color wine_red(빨강)→butter_yellow(노랑)",
                   "made": "2026-11-29"
                 }
               },
@@ -6743,7 +6743,7 @@
               "card_ko": {
                 "look": "청동빛 픽시 · 작은 곡선",
                 "motif": "세 단 청동 재킷 · 가스등 귀걸이",
-                "look_alt": "붉은 묶은 머리 · 길쭉한 몸"
+                "look_alt": "노란 묶은 머리 · 길쭉한 몸"
               },
               "sil": "aeronaut",
               "sil_alt": "balloon_skirt",
@@ -6821,7 +6821,7 @@
                     "brows": "faint",
                     "nose": "upturned",
                     "lips": "m_lip",
-                    "eye_color": "azure",
+                    "eye_color": "peach",
                     "impression": "dreamy",
                     "skin_tone": "warm_beige",
                     "eye_size": "large",
@@ -6838,7 +6838,7 @@
                     "bangs": "one_eye",
                     "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→muscular_curvy, hair hime_cut→segmented_tail, hair_color tempered_steel→electric_blue, bangs straight→one_eye, face_shape long→oval, eyes almond_wide→doe, brows straight_thick→low_heavy, nose straight_narrow→upturned, lips heart_full→m_lip, eye_color gold→azure, impression confident→dreamy, skin_tone deep_brown→warm_beige, eye_size medium→large, eye_tilt up→down, mark winged_liner→scar, cheeks -→full, eye_spacing -→wide, eye_detail -→aegyo_sal, sil exo_frame→blade_legs, parting deep_side, 의상 디테일 bare_midriff · neck_respirator · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 oval 에 impression · eyes · nose · aegyo_sal → eye_detail aegyo_sal→long_lashes · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows low_heavy→faint",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→muscular_curvy, hair hime_cut→segmented_tail, hair_color tempered_steel→electric_blue, bangs straight→one_eye, face_shape long→oval, eyes almond_wide→doe, brows straight_thick→low_heavy, nose straight_narrow→upturned, lips heart_full→m_lip, eye_color gold→azure, impression confident→dreamy, skin_tone deep_brown→warm_beige, eye_size medium→large, eye_tilt up→down, mark winged_liner→scar, cheeks -→full, eye_spacing -→wide, eye_detail -→aegyo_sal, sil exo_frame→blade_legs, parting deep_side, 의상 디테일 bare_midriff · neck_respirator · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 oval 에 impression · eyes · nose · aegyo_sal → eye_detail aegyo_sal→long_lashes · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows low_heavy→faint · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color azure(파랑)→peach(분홍)",
                   "made": "2026-11-29"
                 }
               },
@@ -6942,7 +6942,7 @@
                     "brows": "straight_thick",
                     "nose": "snub",
                     "lips": "thin_long",
-                    "eye_color": "lilac",
+                    "eye_color": "aqua",
                     "impression": "dreamy",
                     "skin_tone": "bronze",
                     "eye_size": "medium",
@@ -6959,7 +6959,7 @@
                     "hair_length": "mid_back",
                     "parting": "center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→slender, hair half_up→side_ponytail, hair_color wine_red→quicksilver, bangs parted→none, face_shape oval→square_soft, eyes round_large→narrow_upturned, brows soft_round→low_heavy, nose small_button→snub, lips heart_full→downturned, eye_color violet→lilac, impression haughty→dreamy, skin_tone warm_beige→bronze, eye_size large→small, eye_tilt level→up, mark blush→freckles, eye_detail -→aegyo_sal, sil gown_armor→witch_hat, parting center, hair_length mid_back, 의상 디테일 open_back · laced_thigh_boots · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 square_soft 에 impression · nose · aegyo_sal → eye_detail aegyo_sal→long_lashes · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips downturned→thin_long, brows low_heavy→straight_thick, eyes narrow_upturned→double_lid, eye_size medium, cheeks None→lean",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→slender, hair half_up→side_ponytail, hair_color wine_red→quicksilver, bangs parted→none, face_shape oval→square_soft, eyes round_large→narrow_upturned, brows soft_round→low_heavy, nose small_button→snub, lips heart_full→downturned, eye_color violet→lilac, impression haughty→dreamy, skin_tone warm_beige→bronze, eye_size large→small, eye_tilt level→up, mark blush→freckles, eye_detail -→aegyo_sal, sil gown_armor→witch_hat, parting center, hair_length mid_back, 의상 디테일 open_back · laced_thigh_boots · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 square_soft 에 impression · nose · aegyo_sal → eye_detail aegyo_sal→long_lashes · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips downturned→thin_long, brows low_heavy→straight_thick, eyes narrow_upturned→double_lid, eye_size medium, cheeks None→lean · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color lilac(보라)→aqua(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -7075,10 +7075,10 @@
                   "silhouette": {
                     "body": "wasp_waist",
                     "hair": "chignon",
-                    "hair_color": "bronze",
+                    "hair_color": "persimmon",
                     "bangs": "parted"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body pear_curvy→wasp_waist, hair long_wavy→chignon, hair_color cedar→bronze, bangs side_swept→parted, face_shape long→heart, eyes almond_wide→fox, brows angled_sharp→arched_thin, nose aquiline→broad_soft, lips thin_long→full_wide, eye_color forest_green→ion_blue, impression elegant→cheerful, skin_tone olive→fair, eye_size medium→small, eye_tilt down→level, mark mole_lip→bare, eye_detail -→aegyo_sal, sil lady_inventor→flapper_fringe, 의상 디테일 striped_stockings · plated_sleeve · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): boiler_pack → flapper_fringe · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes fox→double_lid, eye_size large, cheeks None→full",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body pear_curvy→wasp_waist, hair long_wavy→chignon, hair_color cedar→bronze, bangs side_swept→parted, face_shape long→heart, eyes almond_wide→fox, brows angled_sharp→arched_thin, nose aquiline→broad_soft, lips thin_long→full_wide, eye_color forest_green→ion_blue, impression elegant→cheerful, skin_tone olive→fair, eye_size medium→small, eye_tilt down→level, mark mole_lip→bare, eye_detail -→aegyo_sal, sil lady_inventor→flapper_fringe, 의상 디테일 striped_stockings · plated_sleeve · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): boiler_pack → flapper_fringe · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes fox→double_lid, eye_size large, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color bronze(갈색)→persimmon(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -7092,7 +7092,7 @@
               "card_ko": {
                 "look": "삼나무빛 웨이브 · 서양배 곡선",
                 "motif": "액자 테 치마 · 유리 피라미드 핀",
-                "look_alt": "갈색 올림머리 · 개미허리"
+                "look_alt": "주황 올림머리 · 개미허리"
               },
               "sil": "lady_inventor",
               "sil_alt": "flapper_fringe",
@@ -7291,7 +7291,7 @@
                     "brows": "arched_thin",
                     "nose": "pointed_tip",
                     "lips": "small_bow",
-                    "eye_color": "sapphire",
+                    "eye_color": "aquamarine",
                     "impression": "stoic",
                     "skin_tone": "deep_brown",
                     "eye_size": "small",
@@ -7308,7 +7308,7 @@
                     "bangs": "straight",
                     "hair_length": "waist"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→petite_voluptuous, hair long_curly→french_braid, hair_color rose_gold→jet_black, bangs none→straight, face_shape diamond→round, eyes droopy_soft→sleepy, brows straight_thick→arched_thin, nose straight_narrow→pointed_tip, lips heart_full→cat_mouth, eye_color azure→sapphire, impression seductive→stoic, skin_tone olive→deep_brown, eye_size large→small, eye_tilt down→level, mark red_lip→sun_kissed, eye_spacing -→close, eye_detail -→long_lashes, sil crown_regalia→pilgrim_cloak, hair_length waist, 의상 디테일 high_low_hem · hair_chains · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): paladin_cape → pilgrim_cloak · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips cat_mouth→small_bow",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→petite_voluptuous, hair long_curly→french_braid, hair_color rose_gold→jet_black, bangs none→straight, face_shape diamond→round, eyes droopy_soft→sleepy, brows straight_thick→arched_thin, nose straight_narrow→pointed_tip, lips heart_full→cat_mouth, eye_color azure→sapphire, impression seductive→stoic, skin_tone olive→deep_brown, eye_size large→small, eye_tilt down→level, mark red_lip→sun_kissed, eye_spacing -→close, eye_detail -→long_lashes, sil crown_regalia→pilgrim_cloak, hair_length waist, 의상 디테일 high_low_hem · hair_chains · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): paladin_cape → pilgrim_cloak · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips cat_mouth→small_bow · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color sapphire(파랑)→aquamarine(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -8119,7 +8119,7 @@
                     "brows": "angled_sharp",
                     "nose": "broad_soft",
                     "lips": "wide_smile",
-                    "eye_color": "sapphire",
+                    "eye_color": "turquoise",
                     "impression": "mysterious",
                     "skin_tone": "golden_tan",
                     "eye_size": "large",
@@ -8135,7 +8135,7 @@
                     "bangs": "parted",
                     "hair_length": "shoulder"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→tall_statuesque, hair updo_bun→lion_mane, hair_color wine_red→fluorite_violet, bangs side_swept→parted, face_shape oval→round, eyes almond_wide→doe, brows arched_thin→angled_sharp, nose straight_narrow→broad_soft, lips small_bow→wide_smile, eye_color hazel→sapphire, impression sharp→mysterious, skin_tone olive→golden_tan, eye_size medium→large, eye_tilt up→down, mark red_lip→bare, eye_detail -→long_lashes, sil clockwork_bodice→aerial_acrobat, hair_length shoulder, 의상 디테일 button_heels · bustle_bow",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→tall_statuesque, hair updo_bun→lion_mane, hair_color wine_red→fluorite_violet, bangs side_swept→parted, face_shape oval→round, eyes almond_wide→doe, brows arched_thin→angled_sharp, nose straight_narrow→broad_soft, lips small_bow→wide_smile, eye_color hazel→sapphire, impression sharp→mysterious, skin_tone olive→golden_tan, eye_size medium→large, eye_tilt up→down, mark red_lip→bare, eye_detail -→long_lashes, sil clockwork_bodice→aerial_acrobat, hair_length shoulder, 의상 디테일 button_heels · bustle_bow · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color sapphire(파랑)→turquoise(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -8239,7 +8239,7 @@
                     "brows": "straight_thick",
                     "nose": "upturned",
                     "lips": "small_bow",
-                    "eye_color": "blue_flame",
+                    "eye_color": "aqua",
                     "impression": "cool",
                     "skin_tone": "bronze",
                     "eye_size": "medium",
@@ -8255,7 +8255,7 @@
                     "bangs": "choppy",
                     "hair_length": "mid_back"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body willowy_curvy→hourglass, hair asymmetric_bob→drill_curls, hair_color rose_gold→pastel_sky, bangs one_eye→choppy, face_shape diamond→square_soft, eyes droopy_soft→round_large, brows soft_round→straight_thick, nose straight_narrow→upturned, lips full_wide→cat_mouth, eye_color ice_blue→blue_flame, impression dreamy→cool, skin_tone golden_tan→bronze, eye_size large→medium, eye_tilt down→up, mark gloss→dark_lip, cheeks -→high, eye_detail -→long_lashes, sil exo_frame→neon_poncho, hair_length mid_back, 의상 디테일 platform_boots · keyhole_cutout · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): drone_wings → neon_poncho · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips cat_mouth→small_bow",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body willowy_curvy→hourglass, hair asymmetric_bob→drill_curls, hair_color rose_gold→pastel_sky, bangs one_eye→choppy, face_shape diamond→square_soft, eyes droopy_soft→round_large, brows soft_round→straight_thick, nose straight_narrow→upturned, lips full_wide→cat_mouth, eye_color ice_blue→blue_flame, impression dreamy→cool, skin_tone golden_tan→bronze, eye_size large→medium, eye_tilt down→up, mark gloss→dark_lip, cheeks -→high, eye_detail -→long_lashes, sil exo_frame→neon_poncho, hair_length mid_back, 의상 디테일 platform_boots · keyhole_cutout · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): drone_wings → neon_poncho · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips cat_mouth→small_bow · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color blue_flame(파랑)→aqua(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -8337,7 +8337,7 @@
                   "brows": "straight_thick",
                   "nose": "small_button",
                   "lips": "thin_bow",
-                  "eye_color": "azure",
+                  "eye_color": "turquoise",
                   "age": "early_20s",
                   "impression": "stoic",
                   "skin_tone": "bronze",
@@ -8355,7 +8355,7 @@
                   "hair_length": "chin",
                   "parting": "center"
                 },
-                "why": "배가 오면 언제든 두 날개를 들어 길을 내주고 안개 속에 징을 울리는 강의 성문 여기사 — 단단하고 듬직한 사람. 어깨가 넓고 탄탄하면서 굴곡 있는 몸(strong_curvy) · 한쪽 어깨로 굵게 땋아 내린 은백 머리(side_braid · silver_white — 안개의 은빛) · 앞머리 없이 · 가슴판과 견갑 아래 바닥까지 퍼지는 드레스 치마(gown_armor)로 위는 단단하고 아래는 넓게 선다. 부드러운 턱선의 얼굴 · 눈꼬리가 살짝 올라간 눈 · 곧은 눈썹 · 끝이 둥근 코 · 도톰한 입술, 하늘빛 푸른 눈, 청동빛 피부에 맨 얼굴, 20대 초반의 묵직한 인상에 굳은 얼굴. 런던 판타지 시간 여군주 · 빅벤 등불 마법사와 얼굴 칸 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 side_braid → spiky_wild · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, brows straight_thick→straight_short, cheeks high, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length chin, parting center · 2026-11-29 의상 디테일(그림 전 1안) — jewel_circlet · long_train · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes fox→almond_wide, brows straight_short→straight_thick · 2026-12-10 얼굴형 square_soft→round(볼 없음 — 다른 세계 안과 맞바꿈, 센 얼굴 낱말 줄이기)",
+                "why": "배가 오면 언제든 두 날개를 들어 길을 내주고 안개 속에 징을 울리는 강의 성문 여기사 — 단단하고 듬직한 사람. 어깨가 넓고 탄탄하면서 굴곡 있는 몸(strong_curvy) · 한쪽 어깨로 굵게 땋아 내린 은백 머리(side_braid · silver_white — 안개의 은빛) · 앞머리 없이 · 가슴판과 견갑 아래 바닥까지 퍼지는 드레스 치마(gown_armor)로 위는 단단하고 아래는 넓게 선다. 부드러운 턱선의 얼굴 · 눈꼬리가 살짝 올라간 눈 · 곧은 눈썹 · 끝이 둥근 코 · 도톰한 입술, 하늘빛 푸른 눈, 청동빛 피부에 맨 얼굴, 20대 초반의 묵직한 인상에 굳은 얼굴. 런던 판타지 시간 여군주 · 빅벤 등불 마법사와 얼굴 칸 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 헤어스타일 side_braid → spiky_wild · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes narrow_upturned→fox, brows straight_thick→straight_short, cheeks high, eye_detail long_lashes · 2026-11-29 가르마 · 머리 길이(core v10) — hair_length chin, parting center · 2026-11-29 의상 디테일(그림 전 1안) — jewel_circlet · long_train · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes fox→almond_wide, brows straight_short→straight_thick · 2026-12-10 얼굴형 square_soft→round(볼 없음 — 다른 세계 안과 맞바꿈, 센 얼굴 낱말 줄이기) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color azure(파랑)→turquoise(청록)",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -8480,7 +8480,7 @@
                     "brows": "soft_round",
                     "nose": "pointed_tip",
                     "lips": "thin_long",
-                    "eye_color": "ice_blue",
+                    "eye_color": "aquamarine",
                     "impression": "cool",
                     "skin_tone": "golden_tan",
                     "eye_size": "medium",
@@ -8491,11 +8491,11 @@
                   "silhouette": {
                     "body": "tall_curvy",
                     "hair": "long_straight",
-                    "hair_color": "quicksilver",
+                    "hair_color": "canary",
                     "bangs": "parted",
                     "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→tall_curvy, hair tilted_bun→long_straight, hair_color ink_blue→quicksilver, bangs side_swept→parted, face_shape round→baby_face, eyes doe→double_lid, brows straight_short→soft_round, nose snub→pointed_tip, lips heart_full→thin_long, eye_color amber→ice_blue, impression coquettish→androgynous, skin_tone fair→golden_tan, eye_size large→medium, eye_tilt level→up, mark freckles→dark_lip, sil aeronaut→brass_train, parting 지움, 의상 디테일 short_front · satin_sash · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→diamond · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): rail_conductor → brass_train · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression androgynous→cool, cheeks None→full",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→tall_curvy, hair tilted_bun→long_straight, hair_color ink_blue→quicksilver, bangs side_swept→parted, face_shape round→baby_face, eyes doe→double_lid, brows straight_short→soft_round, nose snub→pointed_tip, lips heart_full→thin_long, eye_color amber→ice_blue, impression coquettish→androgynous, skin_tone fair→golden_tan, eye_size large→medium, eye_tilt level→up, mark freckles→dark_lip, sil aeronaut→brass_train, parting 지움, 의상 디테일 short_front · satin_sash · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→diamond · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): rail_conductor → brass_train · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression androgynous→cool, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color ice_blue(파랑)→aquamarine(청록) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color quicksilver(흰·은)→canary(노랑)",
                   "made": "2026-11-29"
                 }
               },
@@ -8509,7 +8509,7 @@
               "card_ko": {
                 "look": "먹청색 기운 똥머리 · 굴곡",
                 "motif": "다리 격자 비행 재킷",
-                "look_alt": "긴 머리 · 큰 키 곡선"
+                "look_alt": "노란 긴 머리 · 큰 키 곡선"
               },
               "sil": "aeronaut",
               "sil_alt": "brass_train",
@@ -8818,7 +8818,7 @@
                   "brows": "angled_sharp",
                   "nose": "pointed_tip",
                   "lips": "thin_long",
-                  "eye_color": "forest_green",
+                  "eye_color": "aquamarine",
                   "age": "mid_20s",
                   "impression": "femme_fatale",
                   "skin_tone": "deep_brown",
@@ -8835,7 +8835,7 @@
                   "hair_color": "caramel",
                   "bangs": "parted"
                 },
-                "why": "말 없이 증기로 가는 왕실 황금 마차를 모는 마차 기관사 — 키 있고 늠름한 사람. 모래시계 체형(hourglass) · 목덜미에 낮게 묶은 따뜻한 청동빛 포니테일(low_ponytail · bronze — 금박 마차의 금빛) · 가운데 가르마 · 바람에 날리는 제비 꼬리 긴 외투에 놋쇠 견장과 선장 모자(officer_greatcoat)로 실루엣이 길고 당당하다. 갸름하게 긴 얼굴 · 눈꼬리가 내려간 부드러운 눈 · 각이 선 눈썹 · 살짝 매부리 코 · 가는 입술에 짙은 입술 화장, 숲빛 초록 눈, 짙은 갈색 피부, 20대 후반의 성숙한 인상에 자신 있는 얼굴. 런던 스팀펑크 다리 신호수 · 빅벤 시계 조율사 · 타워 브리지 비행사와 얼굴 칸 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 bronze → caramel, 헤어스타일 low_ponytail → cloud_updo · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes droopy_soft→sleepy, cheeks high, eye_detail long_lashes · 2026-11-29 의상 디테일(그림 전 1안) — looped_overskirt · watch_chains · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression mature→femme_fatale, eyes sleepy→droopy_soft, nose aquiline→pointed_tip",
+                "why": "말 없이 증기로 가는 왕실 황금 마차를 모는 마차 기관사 — 키 있고 늠름한 사람. 모래시계 체형(hourglass) · 목덜미에 낮게 묶은 따뜻한 청동빛 포니테일(low_ponytail · bronze — 금박 마차의 금빛) · 가운데 가르마 · 바람에 날리는 제비 꼬리 긴 외투에 놋쇠 견장과 선장 모자(officer_greatcoat)로 실루엣이 길고 당당하다. 갸름하게 긴 얼굴 · 눈꼬리가 내려간 부드러운 눈 · 각이 선 눈썹 · 살짝 매부리 코 · 가는 입술에 짙은 입술 화장, 숲빛 초록 눈, 짙은 갈색 피부, 20대 후반의 성숙한 인상에 자신 있는 얼굴. 런던 스팀펑크 다리 신호수 · 빅벤 시계 조율사 · 타워 브리지 비행사와 얼굴 칸 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 bronze → caramel, 헤어스타일 low_ponytail → cloud_updo · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes droopy_soft→sleepy, cheeks high, eye_detail long_lashes · 2026-11-29 의상 디테일(그림 전 1안) — looped_overskirt · watch_chains · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression mature→femme_fatale, eyes sleepy→droopy_soft, nose aquiline→pointed_tip · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color forest_green(초록)→aquamarine(청록)",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -8857,11 +8857,11 @@
                   "silhouette": {
                     "body": "slender",
                     "hair": "long_layered",
-                    "hair_color": "bright_red",
+                    "hair_color": "canary",
                     "bangs": "none",
                     "parting": "none"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→slender, hair cloud_updo→long_layered, hair_color caramel→bright_red, bangs parted→none, face_shape long→diamond, eyes sleepy→narrow_upturned, brows angled_sharp→straight_short, nose aquiline→small_button, lips thin_long→full_wide, eye_color forest_green→emerald, impression mature→languid, skin_tone deep_brown→porcelain, eye_size medium→small, eye_tilt down→up, mark dark_lip→smoky, cheeks high→-, eye_spacing -→wide, eye_detail long_lashes→heavy_lids, sil officer_greatcoat→parasol_rig, parting none, 의상 디테일 sweetheart_neck · leather_pauldron · 2026-12-01 무거운 눈꺼풀 지움 — 눈 작게 하는 값 2개와 겹침 · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): velocipede → parasol_rig · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows straight_short→straight_thick, eyes narrow_upturned→double_lid, eye_size large, cheeks None→full",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→slender, hair cloud_updo→long_layered, hair_color caramel→bright_red, bangs parted→none, face_shape long→diamond, eyes sleepy→narrow_upturned, brows angled_sharp→straight_short, nose aquiline→small_button, lips thin_long→full_wide, eye_color forest_green→emerald, impression mature→languid, skin_tone deep_brown→porcelain, eye_size medium→small, eye_tilt down→up, mark dark_lip→smoky, cheeks high→-, eye_spacing -→wide, eye_detail long_lashes→heavy_lids, sil officer_greatcoat→parasol_rig, parting none, 의상 디테일 sweetheart_neck · leather_pauldron · 2026-12-01 무거운 눈꺼풀 지움 — 눈 작게 하는 값 2개와 겹침 · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): velocipede → parasol_rig · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows straight_short→straight_thick, eyes narrow_upturned→double_lid, eye_size large, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color bright_red(빨강)→canary(노랑)",
                   "made": "2026-11-29"
                 }
               },
@@ -8885,7 +8885,7 @@
               "card_ko": {
                 "look": "캐러멜 구름 올림머리 · 모래시계",
                 "motif": "로코코 금박 외투 · 메달",
-                "look_alt": "붉은 긴 머리 · 가는 몸"
+                "look_alt": "노란 긴 머리 · 가는 몸"
               },
               "sil": "officer_greatcoat",
               "sil_alt": "parasol_rig",
@@ -10278,12 +10278,12 @@
                   "silhouette": {
                     "body": "top_heavy_slim",
                     "hair": "high_ponytail",
-                    "hair_color": "rain_blue",
+                    "hair_color": "butter_yellow",
                     "bangs": "none",
                     "hair_length": "waist",
                     "parting": "none"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→top_heavy_slim, hair tilted_bun→high_ponytail, hair_color ink_green→rain_blue, bangs straight→none, face_shape long→heart, eyes doe→round_large, brows thick_arched→straight_thick, nose small_button→straight_narrow, lips full_wide→downturned, eye_color steel_blue→sodium_yellow, impression haughty→wistful, skin_tone olive→fair, eye_size large→medium, eye_tilt level→up, mark sun_kissed→smoky, cheeks high→-, eye_detail long_lashes→aegyo_sal, sil naval_officer→rail_conductor, parting none, hair_length waist, 의상 디테일 fringe_epaulettes · canister_pack · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color sodium_yellow(나트륨 노랑)→soft_brown(부드러운 갈색) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression wistful→melancholic, lips downturned→thin_long, cheeks None→full",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→top_heavy_slim, hair tilted_bun→high_ponytail, hair_color ink_green→rain_blue, bangs straight→none, face_shape long→heart, eyes doe→round_large, brows thick_arched→straight_thick, nose small_button→straight_narrow, lips full_wide→downturned, eye_color steel_blue→sodium_yellow, impression haughty→wistful, skin_tone olive→fair, eye_size large→medium, eye_tilt level→up, mark sun_kissed→smoky, cheeks high→-, eye_detail long_lashes→aegyo_sal, sil naval_officer→rail_conductor, parting none, hair_length waist, 의상 디테일 fringe_epaulettes · canister_pack · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color sodium_yellow(나트륨 노랑)→soft_brown(부드러운 갈색) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression wistful→melancholic, lips downturned→thin_long, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color rain_blue(파랑)→butter_yellow(노랑)",
                   "made": "2026-11-29"
                 }
               },
@@ -10297,7 +10297,7 @@
               "card_ko": {
                 "look": "먹녹 흑발 기운 똥머리 · 모래시계",
                 "motif": "타원 놋쇠 테 · 네 빛 리본",
-                "look_alt": "파랑 묶은 머리 · 윗몸 글래머"
+                "look_alt": "노란 묶은 머리 · 윗몸 글래머"
               },
               "sil": "naval_officer",
               "sil_alt": "rail_conductor",
@@ -10885,10 +10885,10 @@
                   "silhouette": {
                     "body": "petite",
                     "hair": "giant_braid",
-                    "hair_color": "pewter",
+                    "hair_color": "saffron",
                     "bangs": "parted"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→petite, hair ponytail→giant_braid, hair_color bright_gold→pewter, bangs none→parted, face_shape long→diamond, eyes deep_set→monolid_long, brows arched_thin→thick_arched, nose aquiline→snub, lips small_bow→downturned, eye_color honey→silver_grey, impression confident→cute, skin_tone bronze→olive, eye_size medium→small, eye_tilt level→up, mark mole_eye→winged_liner, sil gown_armor→hennin_maiden, 의상 디테일 single_pauldron · ruffle_tiers · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 diamond 에 impression · nose · petite → nose snub→straight_narrow · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): gladiatrix → hennin_maiden · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows thick_arched→soft_round, lips downturned→thin_bow, cheeks None→full",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→petite, hair ponytail→giant_braid, hair_color bright_gold→pewter, bangs none→parted, face_shape long→diamond, eyes deep_set→monolid_long, brows arched_thin→thick_arched, nose aquiline→snub, lips small_bow→downturned, eye_color honey→silver_grey, impression confident→cute, skin_tone bronze→olive, eye_size medium→small, eye_tilt level→up, mark mole_eye→winged_liner, sil gown_armor→hennin_maiden, 의상 디테일 single_pauldron · ruffle_tiers · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 diamond 에 impression · nose · petite → nose snub→straight_narrow · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): gladiatrix → hennin_maiden · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows thick_arched→soft_round, lips downturned→thin_bow, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color pewter(회색)→saffron(노랑)",
                   "made": "2026-11-29"
                 }
               },
@@ -10912,7 +10912,7 @@
               "card_ko": {
                 "look": "금빛 포니테일 · 탄탄한 곡선",
                 "motif": "끊어진 금사슬 · 횃불 장식",
-                "look_alt": "은빛 땋은 머리 · 작은 체구"
+                "look_alt": "노란 땋은 머리 · 작은 체구"
               },
               "sil": "gown_armor",
               "sil_alt": "hennin_maiden",
@@ -10992,7 +10992,7 @@
                     "brows": "faint",
                     "nose": "pointed_tip",
                     "lips": "full_wide",
-                    "eye_color": "ion_blue",
+                    "eye_color": "peach",
                     "impression": "mysterious",
                     "skin_tone": "warm_beige",
                     "eye_size": "large",
@@ -11006,7 +11006,7 @@
                     "hair_color": "lime",
                     "bangs": "straight"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body pear_curvy→tall_statuesque, hair side_braid→ribbon_low_tail, hair_color copper→lime, bangs choppy→straight, face_shape oval→baby_face, eyes narrow_upturned→droopy_soft, brows straight_thick→faint, nose straight_narrow→pointed_tip, lips heart_full→wide_smile, eye_color teal→ion_blue, impression sassy→mysterious, skin_tone fair→warm_beige, eye_size medium→large, eye_tilt up→down, mark mole_lip→red_lip, sil lady_inventor→aviatrix, 의상 디테일 strapped_rolled · sailor_collar · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→square_soft, brows faint→straight_short · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): aerial_acrobat → aviatrix · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows straight_short→faint, lips wide_smile→full_wide, cheeks None→lean",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body pear_curvy→tall_statuesque, hair side_braid→ribbon_low_tail, hair_color copper→lime, bangs choppy→straight, face_shape oval→baby_face, eyes narrow_upturned→droopy_soft, brows straight_thick→faint, nose straight_narrow→pointed_tip, lips heart_full→wide_smile, eye_color teal→ion_blue, impression sassy→mysterious, skin_tone fair→warm_beige, eye_size medium→large, eye_tilt up→down, mark mole_lip→red_lip, sil lady_inventor→aviatrix, 의상 디테일 strapped_rolled · sailor_collar · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→square_soft, brows faint→straight_short · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): aerial_acrobat → aviatrix · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows straight_short→faint, lips wide_smile→full_wide, cheeks None→lean · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color ion_blue(파랑)→peach(분홍)",
                   "made": "2026-11-29"
                 }
               },
@@ -11370,7 +11370,7 @@
                     "brows": "straight_thick",
                     "nose": "small_button",
                     "lips": "thin_bow",
-                    "eye_color": "ice_blue",
+                    "eye_color": "aqua",
                     "impression": "elegant",
                     "skin_tone": "deep_brown",
                     "eye_size": "small",
@@ -11386,7 +11386,7 @@
                     "bangs": "straight",
                     "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→slender, hair ribbon_low_tail→butterfly_layers, hair_color dark_brown→rain_blue, bangs side_swept→straight, face_shape diamond→heart, eyes almond_wide→narrow_upturned, brows faint→straight_short, nose aquiline→small_button, lips full_wide→wide_smile, eye_color sapphire→ice_blue, impression coquettish→elegant, skin_tone warm_beige→deep_brown, eye_size medium→small, eye_tilt level→up, mark red_lip→dark_lip, cheeks -→high, eye_spacing wide→close, sil top_hat_coat→orrery_cape, parting 지움, 의상 디테일 goggles_up · toe_cap_boots · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows straight_short→straight_thick, lips wide_smile→thin_bow · 2026-12-10 얼굴형 heart→long(cyberpunk 1안과 맞바꿈) · 2026-12-10 eyes→deep_set(센 얼굴 낱말 줄이기)",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→slender, hair ribbon_low_tail→butterfly_layers, hair_color dark_brown→rain_blue, bangs side_swept→straight, face_shape diamond→heart, eyes almond_wide→narrow_upturned, brows faint→straight_short, nose aquiline→small_button, lips full_wide→wide_smile, eye_color sapphire→ice_blue, impression coquettish→elegant, skin_tone warm_beige→deep_brown, eye_size medium→small, eye_tilt level→up, mark red_lip→dark_lip, cheeks -→high, eye_spacing wide→close, sil top_hat_coat→orrery_cape, parting 지움, 의상 디테일 goggles_up · toe_cap_boots · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows straight_short→straight_thick, lips wide_smile→thin_bow · 2026-12-10 얼굴형 heart→long(cyberpunk 1안과 맞바꿈) · 2026-12-10 eyes→deep_set(센 얼굴 낱말 줄이기) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color ice_blue(파랑)→aqua(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -11891,7 +11891,7 @@
                     "brows": "straight_thick",
                     "nose": "pointed_tip",
                     "lips": "m_lip",
-                    "eye_color": "navy",
+                    "eye_color": "turquoise",
                     "impression": "seductive",
                     "skin_tone": "porcelain",
                     "eye_size": "medium",
@@ -11904,11 +11904,11 @@
                   "silhouette": {
                     "body": "athletic",
                     "hair": "horn_locks",
-                    "hair_color": "pastel_sky",
+                    "hair_color": "butter_yellow",
                     "bangs": "side_swept",
                     "parting": "off_center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→athletic, hair ribbon_low_tail→horn_locks, hair_color white_gold→pastel_sky, bangs straight→side_swept, face_shape baby_face→diamond, eyes round_large→doe, brows faint→straight_thick, nose straight_narrow→small_button, lips heart_full→m_lip, eye_color sky_blue→chartreuse, impression cute→coquettish, skin_tone fair→porcelain, eye_size large→medium, eye_tilt level→up, mark freckles→mole_cheek, eye_spacing wide→-, eye_detail aegyo_sal→long_lashes, sil orbital_pilot→shield_arm, parting off_center, 의상 디테일 slipped_jacket · clip_belt · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color chartreuse(연두 노랑)→navy(navy) · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 diamond 에 impression · eyes · nose → nose small_button→pointed_tip · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression coquettish→seductive, cheeks None→lean",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→athletic, hair ribbon_low_tail→horn_locks, hair_color white_gold→pastel_sky, bangs straight→side_swept, face_shape baby_face→diamond, eyes round_large→doe, brows faint→straight_thick, nose straight_narrow→small_button, lips heart_full→m_lip, eye_color sky_blue→chartreuse, impression cute→coquettish, skin_tone fair→porcelain, eye_size large→medium, eye_tilt level→up, mark freckles→mole_cheek, eye_spacing wide→-, eye_detail aegyo_sal→long_lashes, sil orbital_pilot→shield_arm, parting off_center, 의상 디테일 slipped_jacket · clip_belt · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color chartreuse(연두 노랑)→navy(navy) · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 diamond 에 impression · eyes · nose → nose small_button→pointed_tip · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression coquettish→seductive, cheeks None→lean · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color navy(파랑)→turquoise(청록) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color pastel_sky(파랑)→butter_yellow(노랑)",
                   "made": "2026-11-29"
                 }
               },
@@ -11932,7 +11932,7 @@
               "card_ko": {
                 "look": "백금빛 리본 낮은 묶음 · 작은 곡선",
                 "motif": "타일 깃 · 별 지도 망토",
-                "look_alt": "파랑 개성 머리 · 탄탄한 몸"
+                "look_alt": "노란 개성 머리 · 탄탄한 몸"
               },
               "sil": "orbital_pilot",
               "sil_alt": "shield_arm",
@@ -12393,7 +12393,7 @@
                     "brows": "straight_thick",
                     "nose": "broad_soft",
                     "lips": "m_lip",
-                    "eye_color": "radium_blue",
+                    "eye_color": "turquoise",
                     "impression": "seductive",
                     "skin_tone": "olive",
                     "eye_size": "medium",
@@ -12409,7 +12409,7 @@
                     "bangs": "choppy",
                     "hair_length": "shoulder"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body willowy_curvy→petite_curvy, hair mermaid_waves→lion_mane, hair_color teal→bronze, bangs curtain→choppy, face_shape heart→round, eyes droopy_soft→monolid_long, brows soft_round→low_heavy, nose small_button→broad_soft, lips small_bow→m_lip, eye_color mint→radium_blue, impression melancholic→glamorous, skin_tone fair→olive, eye_size large→medium, eye_tilt down→level, mark mole_eye→bare, eye_detail -→heavy_lids, sil tide_oracle→mail_hauberk, hair_length shoulder, 의상 디테일 feather_epaulettes · chain_girdle · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): petal_fae → mail_hauberk · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression glamorous→seductive, eyes monolid_long→deep_set · 2026-12-10 brows low_heavy→straight_thick(얼굴형 맞바꿈에 맞춰 센 얼굴 낱말 줄이기)",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body willowy_curvy→petite_curvy, hair mermaid_waves→lion_mane, hair_color teal→bronze, bangs curtain→choppy, face_shape heart→round, eyes droopy_soft→monolid_long, brows soft_round→low_heavy, nose small_button→broad_soft, lips small_bow→m_lip, eye_color mint→radium_blue, impression melancholic→glamorous, skin_tone fair→olive, eye_size large→medium, eye_tilt down→level, mark mole_eye→bare, eye_detail -→heavy_lids, sil tide_oracle→mail_hauberk, hair_length shoulder, 의상 디테일 feather_epaulettes · chain_girdle · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): petal_fae → mail_hauberk · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression glamorous→seductive, eyes monolid_long→deep_set · 2026-12-10 brows low_heavy→straight_thick(얼굴형 맞바꿈에 맞춰 센 얼굴 낱말 줄이기) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color radium_blue(파랑)→turquoise(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -13114,12 +13114,12 @@
                   "silhouette": {
                     "body": "soft_plush",
                     "hair": "double_buns",
-                    "hair_color": "mirror_steel",
+                    "hair_color": "apricot",
                     "bangs": "parted",
                     "hair_length": "",
                     "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→soft_plush, hair triple_tails→double_buns, hair_color dark_brown→mirror_steel, bangs none→parted, face_shape oval→long, eyes doe→round_large, brows angled_sharp→thick_arched, nose straight_narrow→aquiline, lips thin_long→heart_full, eye_color sapphire→rose, impression haughty→decadent, skin_tone fair→warm_beige, eye_size large→medium, eye_tilt level→up, mark blush→mole_eye, eye_spacing close→wide, eye_detail -→long_lashes, sil crown_regalia→valkyrie, parting 지움, hair_length 지움, 의상 디테일 knee_socks · gold_scallops · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): nose aquiline→pointed_tip, brows thick_arched→arched_thin, cheeks None→lean",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→soft_plush, hair triple_tails→double_buns, hair_color dark_brown→mirror_steel, bangs none→parted, face_shape oval→long, eyes doe→round_large, brows angled_sharp→thick_arched, nose straight_narrow→aquiline, lips thin_long→heart_full, eye_color sapphire→rose, impression haughty→decadent, skin_tone fair→warm_beige, eye_size large→medium, eye_tilt level→up, mark blush→mole_eye, eye_spacing close→wide, eye_detail -→long_lashes, sil crown_regalia→valkyrie, parting 지움, hair_length 지움, 의상 디테일 knee_socks · gold_scallops · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): nose aquiline→pointed_tip, brows thick_arched→arched_thin, cheeks None→lean · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color mirror_steel(흰·은)→apricot(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -13133,7 +13133,7 @@
               "card_ko": {
                 "look": "흑갈색 세 갈래 묶음 · 큰 키 곡선",
                 "motif": "샹들리에 관 · 금실 드레스",
-                "look_alt": "파랑 양갈래 · 말랑한 곡선"
+                "look_alt": "주황 양갈래 · 말랑한 곡선"
               },
               "sil": "crown_regalia",
               "sil_alt": "valkyrie",
@@ -13931,7 +13931,7 @@
                     "brows": "straight_short",
                     "nose": "snub",
                     "lips": "m_lip",
-                    "eye_color": "blue_flame",
+                    "eye_color": "aqua",
                     "impression": "seductive",
                     "skin_tone": "olive",
                     "eye_size": "small",
@@ -13947,7 +13947,7 @@
                     "bangs": "none",
                     "parting": "center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→top_heavy_slim, hair low_ponytail→braids, hair_color old_brass→wafer_iridescent, bangs curtain→none, face_shape oval→round, eyes almond_wide→monolid_long, brows low_heavy→straight_short, nose small_button→snub, lips heart_full→m_lip, eye_color hazel→blue_flame, impression mature→coquettish, skin_tone deep_brown→olive, eye_size medium→small, eye_tilt level→down, mark smoky→dark_lip, eye_spacing -→wide, sil boiler_engineer→balloon_skirt, parting center, 의상 디테일 vial_belt · pillbox_hat · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): diving_suit → balloon_skirt · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression coquettish→seductive, eyes monolid_long→deep_set",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→top_heavy_slim, hair low_ponytail→braids, hair_color old_brass→wafer_iridescent, bangs curtain→none, face_shape oval→round, eyes almond_wide→monolid_long, brows low_heavy→straight_short, nose small_button→snub, lips heart_full→m_lip, eye_color hazel→blue_flame, impression mature→coquettish, skin_tone deep_brown→olive, eye_size medium→small, eye_tilt level→down, mark smoky→dark_lip, eye_spacing -→wide, sil boiler_engineer→balloon_skirt, parting center, 의상 디테일 vial_belt · pillbox_hat · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): diving_suit → balloon_skirt · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression coquettish→seductive, eyes monolid_long→deep_set · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color blue_flame(파랑)→aqua(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -15257,7 +15257,7 @@
                     "brows": "straight_thick",
                     "nose": "pointed_tip",
                     "lips": "thin_long",
-                    "eye_color": "chestnut_brown",
+                    "eye_color": "aquamarine",
                     "impression": "confident",
                     "skin_tone": "olive",
                     "eye_size": "small",
@@ -15272,7 +15272,7 @@
                     "hair_color": "salt_white",
                     "bangs": "straight"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→wasp_waist, hair braids→blunt_long, hair_color white_gold→salt_white, bangs none→straight, face_shape long→heart, eyes narrow_upturned→deep_set, brows angled_sharp→straight_short, nose aquiline→pointed_tip, lips heart_full→thin_long, eye_color amber→pale_citrine, impression regal→rugged, skin_tone deep_brown→olive, eye_size medium→small, eye_tilt up→down, mark winged_liner→freckles, cheeks -→high, eye_detail -→long_lashes, sil gown_armor→rider_habit, 의상 디테일 tassel_hem · peplum · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color pale_citrine(옅은 시트린)→chestnut_brown(밤색) · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): full_plate → rider_habit · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression rugged→confident, brows straight_short→straight_thick",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→wasp_waist, hair braids→blunt_long, hair_color white_gold→salt_white, bangs none→straight, face_shape long→heart, eyes narrow_upturned→deep_set, brows angled_sharp→straight_short, nose aquiline→pointed_tip, lips heart_full→thin_long, eye_color amber→pale_citrine, impression regal→rugged, skin_tone deep_brown→olive, eye_size medium→small, eye_tilt up→down, mark winged_liner→freckles, cheeks -→high, eye_detail -→long_lashes, sil gown_armor→rider_habit, 의상 디테일 tassel_hem · peplum · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color pale_citrine(옅은 시트린)→chestnut_brown(밤색) · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): full_plate → rider_habit · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression rugged→confident, brows straight_short→straight_thick · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color chestnut_brown(갈색)→aquamarine(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -15363,7 +15363,7 @@
                     "brows": "arched_thin",
                     "nose": "straight_narrow",
                     "lips": "wide_smile",
-                    "eye_color": "mint",
+                    "eye_color": "turquoise",
                     "impression": "stoic",
                     "skin_tone": "golden_tan",
                     "eye_size": "medium",
@@ -15380,7 +15380,7 @@
                     "hair_length": "shoulder",
                     "parting": "center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→top_heavy_slim, hair ponytail→voluminous, hair_color copper→emerald_green, bangs curtain→none, face_shape round→baby_face, eyes round_large→fox, brows soft_round→arched_thin, nose small_button→straight_narrow, lips full_wide→wide_smile, eye_color emerald→mint, impression cool→stoic, skin_tone olive→golden_tan, eye_size large→small, eye_tilt level→up, mark mole_eye→freckles, eye_detail -→long_lashes, sil explorer→painter_smock, parting center, hair_length shoulder, 의상 디테일 buckled_sleeves · lace_jabot · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→oval · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): orrery_cape → painter_smock · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes fox→doe, eye_size medium, cheeks None→full",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→top_heavy_slim, hair ponytail→voluminous, hair_color copper→emerald_green, bangs curtain→none, face_shape round→baby_face, eyes round_large→fox, brows soft_round→arched_thin, nose small_button→straight_narrow, lips full_wide→wide_smile, eye_color emerald→mint, impression cool→stoic, skin_tone olive→golden_tan, eye_size large→small, eye_tilt level→up, mark mole_eye→freckles, eye_detail -→long_lashes, sil explorer→painter_smock, parting center, hair_length shoulder, 의상 디테일 buckled_sleeves · lace_jabot · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→oval · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): orrery_cape → painter_smock · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes fox→doe, eye_size medium, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color mint(초록)→turquoise(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -15597,7 +15597,7 @@
                     "brows": "soft_round",
                     "nose": "straight_narrow",
                     "lips": "thin_long",
-                    "eye_color": "blue_flame",
+                    "eye_color": "apricot",
                     "impression": "femme_fatale",
                     "skin_tone": "deep_brown",
                     "eye_size": "medium",
@@ -15613,7 +15613,7 @@
                     "bangs": "one_eye",
                     "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body willowy_curvy→long_legged_curvy, hair giant_twin_tails→blunt_long, hair_color dark_auburn→soot_black, bangs side_swept→one_eye, face_shape heart→diamond, eyes double_lid→doe, brows arched_thin→soft_round, nose pointed_tip→straight_narrow, lips small_bow→thin_long, eye_color gold→blue_flame, impression elegant→femme_fatale, skin_tone bronze→deep_brown, eye_size large→medium, eye_tilt up→level, mark red_lip→blush, eye_detail -→long_lashes, sil crown_regalia→mermaid_gown, parting deep_side, 의상 디테일 one_sleeve · back_lacing · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): dragon_scale → mermaid_gown · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): cheeks None→lean",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body willowy_curvy→long_legged_curvy, hair giant_twin_tails→blunt_long, hair_color dark_auburn→soot_black, bangs side_swept→one_eye, face_shape heart→diamond, eyes double_lid→doe, brows arched_thin→soft_round, nose pointed_tip→straight_narrow, lips small_bow→thin_long, eye_color gold→blue_flame, impression elegant→femme_fatale, skin_tone bronze→deep_brown, eye_size large→medium, eye_tilt up→level, mark red_lip→blush, eye_detail -→long_lashes, sil crown_regalia→mermaid_gown, parting deep_side, 의상 디테일 one_sleeve · back_lacing · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): dragon_scale → mermaid_gown · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): cheeks None→lean · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color blue_flame(파랑)→apricot(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -15833,7 +15833,7 @@
                     "brows": "straight_thick",
                     "nose": "small_button",
                     "lips": "thin_bow",
-                    "eye_color": "dark_brown",
+                    "eye_color": "aqua",
                     "impression": "innocent",
                     "skin_tone": "bronze",
                     "eye_size": "small",
@@ -15844,11 +15844,11 @@
                   "silhouette": {
                     "body": "tall_curvy",
                     "hair": "half_up",
-                    "hair_color": "indigo",
+                    "hair_color": "rust_orange",
                     "bangs": "straight",
                     "hair_length": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→tall_curvy, hair lion_mane→half_up, hair_color neon_red→indigo, bangs choppy→straight, face_shape square_soft→baby_face, eyes round_large→sleepy, brows arched_thin→low_heavy, nose broad_soft→small_button, lips full_wide→wide_smile, eye_color honey→amber, impression fierce→innocent, skin_tone deep_brown→bronze, eye_size large→small, eye_tilt up→level, mark gloss→bare, cheeks high→-, sil exo_frame→stealth_suit, hair_length 지움, 의상 디테일 glowing_hem · light_cape · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→long · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color amber(호박색)→dark_brown(짙은 갈색) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes sleepy→droopy_soft, lips wide_smile→thin_bow, brows low_heavy→straight_thick, cheeks None→lean",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→tall_curvy, hair lion_mane→half_up, hair_color neon_red→indigo, bangs choppy→straight, face_shape square_soft→baby_face, eyes round_large→sleepy, brows arched_thin→low_heavy, nose broad_soft→small_button, lips full_wide→wide_smile, eye_color honey→amber, impression fierce→innocent, skin_tone deep_brown→bronze, eye_size large→small, eye_tilt up→level, mark gloss→bare, cheeks high→-, sil exo_frame→stealth_suit, hair_length 지움, 의상 디테일 glowing_hem · light_cape · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→long · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color amber(호박색)→dark_brown(짙은 갈색) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes sleepy→droopy_soft, lips wide_smile→thin_bow, brows low_heavy→straight_thick, cheeks None→lean · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color dark_brown(갈색)→aqua(청록) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color indigo(파랑)→rust_orange(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -15862,7 +15862,7 @@
               "card_ko": {
                 "look": "붉은 빛 사자 갈기 머리 · 굴곡",
                 "motif": "빛 물결 운동복 · 빛 발목띠",
-                "look_alt": "보라 반묶음 · 큰 키 곡선"
+                "look_alt": "주황 반묶음 · 큰 키 곡선"
               },
               "sil": "exo_frame",
               "sil_alt": "stealth_suit",
@@ -15975,12 +15975,12 @@
                   "silhouette": {
                     "body": "athletic",
                     "hair": "pixie_cut",
-                    "hair_color": "iron_grey",
+                    "hair_color": "saffron",
                     "bangs": "side_swept",
                     "hair_length": "",
                     "parting": "off_center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→athletic, hair side_ponytail→pixie_cut, hair_color chestnut→iron_grey, bangs parted→side_swept, face_shape baby_face→oval, eyes doe→almond_wide, brows low_heavy→thick_arched, nose snub→upturned, lips full_wide→cat_mouth, eye_color sky_blue→storm_grey, impression shy→rugged, skin_tone warm_beige→golden_tan, eye_size large→medium, eye_tilt down→up, mark blush→freckles, cheeks -→full, eye_spacing wide→close, eye_detail aegyo_sal→long_lashes, sil mage_robe→pannier_gown, parting off_center, hair_length 지움, 의상 디테일 feather_pins · jewel_waistband · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): wild_warrior → pannier_gown, 의상 디테일 bare_midriff · fan_collar → feather_pins · jewel_waistband · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression rugged→confident, lips cat_mouth→heart_full, brows thick_arched→arched_thin",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→athletic, hair side_ponytail→pixie_cut, hair_color chestnut→iron_grey, bangs parted→side_swept, face_shape baby_face→oval, eyes doe→almond_wide, brows low_heavy→thick_arched, nose snub→upturned, lips full_wide→cat_mouth, eye_color sky_blue→storm_grey, impression shy→rugged, skin_tone warm_beige→golden_tan, eye_size large→medium, eye_tilt down→up, mark blush→freckles, cheeks -→full, eye_spacing wide→close, eye_detail aegyo_sal→long_lashes, sil mage_robe→pannier_gown, parting off_center, hair_length 지움, 의상 디테일 feather_pins · jewel_waistband · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): wild_warrior → pannier_gown, 의상 디테일 bare_midriff · fan_collar → feather_pins · jewel_waistband · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression rugged→confident, lips cat_mouth→heart_full, brows thick_arched→arched_thin · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color iron_grey(회색)→saffron(노랑)",
                   "made": "2026-11-29"
                 }
               },
@@ -15994,7 +15994,7 @@
               "card_ko": {
                 "look": "밤색 옆 묶음 · 작은 풍만",
                 "motif": "두 줄 아치 자수 · 샘물 띠",
-                "look_alt": "잿빛 짧은 머리 · 탄탄한 몸"
+                "look_alt": "노란 짧은 머리 · 탄탄한 몸"
               },
               "sil": "mage_robe",
               "sil_alt": "pannier_gown",
@@ -16093,11 +16093,11 @@
                   "silhouette": {
                     "body": "hourglass",
                     "hair": "side_swept",
-                    "hair_color": "mirror_steel",
+                    "hair_color": "canary",
                     "bangs": "curtain",
                     "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 2): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→hourglass, hair segmented_tail→side_swept, hair_color burgundy→mirror_steel, bangs side_swept→curtain, face_shape heart→round, eyes narrow_upturned→monolid_long, brows angled_sharp→straight_thick, nose pointed_tip→straight_narrow, lips thin_long→m_lip, eye_color graphite_grey→cinnabar, impression sharp→rugged, skin_tone golden_tan→bronze, eye_size medium→small, eye_tilt up→down, mark winged_liner→mole_lip, eye_spacing -→close, eye_detail long_lashes→heavy_lids, sil top_hat_coat→flapper_fringe, parting 지움, 의상 디테일 satin_sash · sweetheart_neck · 2026-12-01 무거운 눈꺼풀 지움 — 눈 작게 하는 값 2개와 겹침 · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): hussar_pelisse → flapper_fringe · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression rugged→confident",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 2): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→hourglass, hair segmented_tail→side_swept, hair_color burgundy→mirror_steel, bangs side_swept→curtain, face_shape heart→round, eyes narrow_upturned→monolid_long, brows angled_sharp→straight_thick, nose pointed_tip→straight_narrow, lips thin_long→m_lip, eye_color graphite_grey→cinnabar, impression sharp→rugged, skin_tone golden_tan→bronze, eye_size medium→small, eye_tilt up→down, mark winged_liner→mole_lip, eye_spacing -→close, eye_detail long_lashes→heavy_lids, sil top_hat_coat→flapper_fringe, parting 지움, 의상 디테일 satin_sash · sweetheart_neck · 2026-12-01 무거운 눈꺼풀 지움 — 눈 작게 하는 값 2개와 겹침 · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): hussar_pelisse → flapper_fringe · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression rugged→confident · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color mirror_steel(흰·은)→canary(노랑)",
                   "made": "2026-11-29"
                 }
               },
@@ -16111,7 +16111,7 @@
               "card_ko": {
                 "look": "버건디 마디 묶음머리 · 가는 굴곡",
                 "motif": "아치 놋쇠 단추 · 표 펀치",
-                "look_alt": "파랑 반묶음 · 모래시계"
+                "look_alt": "노란 반묶음 · 모래시계"
               },
               "sil": "top_hat_coat",
               "sil_alt": "flapper_fringe",
@@ -16199,7 +16199,7 @@
                     "brows": "faint",
                     "nose": "broad_soft",
                     "lips": "thin_bow",
-                    "eye_color": "sapphire",
+                    "eye_color": "aquamarine",
                     "impression": "languid",
                     "skin_tone": "warm_beige",
                     "eye_size": "large",
@@ -16216,7 +16216,7 @@
                     "bangs": "straight",
                     "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→willowy_curvy, hair braided_crown→slicked_back, hair_color cobalt_blue→teal, bangs side_swept→straight, face_shape long→diamond, eyes droopy_soft→sleepy, brows soft_round→straight_short, nose aquiline→broad_soft, lips small_bow→downturned, eye_color rose→sapphire, impression decadent→languid, skin_tone bronze→warm_beige, eye_size medium→small, eye_tilt down→up, mark dark_lip→sun_kissed, cheeks lean→-, eye_spacing -→wide, eye_detail heavy_lids→long_lashes, sil biolume_dress→drone_wings, parting 지움, 의상 디테일 angular_plate · light_choker · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes sleepy→almond_wide, eye_size large, brows straight_short→faint, lips downturned→thin_bow, cheeks None→full",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→willowy_curvy, hair braided_crown→slicked_back, hair_color cobalt_blue→teal, bangs side_swept→straight, face_shape long→diamond, eyes droopy_soft→sleepy, brows soft_round→straight_short, nose aquiline→broad_soft, lips small_bow→downturned, eye_color rose→sapphire, impression decadent→languid, skin_tone bronze→warm_beige, eye_size medium→small, eye_tilt down→up, mark dark_lip→sun_kissed, cheeks lean→-, eye_spacing -→wide, eye_detail heavy_lids→long_lashes, sil biolume_dress→drone_wings, parting 지움, 의상 디테일 angular_plate · light_choker · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes sleepy→almond_wide, eye_size large, brows straight_short→faint, lips downturned→thin_bow, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color sapphire(파랑)→aquamarine(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -17035,7 +17035,7 @@
                     "brows": "faint",
                     "nose": "pointed_tip",
                     "lips": "thin_long",
-                    "eye_color": "mint",
+                    "eye_color": "apricot",
                     "impression": "stoic",
                     "skin_tone": "fair",
                     "eye_size": "large",
@@ -17050,7 +17050,7 @@
                     "hair_color": "peach",
                     "bangs": "choppy"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→muscular_curvy, hair updo_bun→long_layered, hair_color ash_gray→peach, bangs curtain→choppy, face_shape heart→baby_face, eyes droopy_soft→round_large, brows arched_thin→faint, nose straight_narrow→pointed_tip, lips full_wide→downturned, eye_color emerald→mint, impression elegant→stoic, skin_tone warm_beige→fair, eye_size medium→large, eye_tilt level→up, mark bare→blush, eye_detail -→long_lashes, sil gown_armor→desert_nomad, 의상 디테일 trailing_sleeves · feather_epaulettes · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→long · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips downturned→thin_long, cheeks None→lean",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→muscular_curvy, hair updo_bun→long_layered, hair_color ash_gray→peach, bangs curtain→choppy, face_shape heart→baby_face, eyes droopy_soft→round_large, brows arched_thin→faint, nose straight_narrow→pointed_tip, lips full_wide→downturned, eye_color emerald→mint, impression elegant→stoic, skin_tone warm_beige→fair, eye_size medium→large, eye_tilt level→up, mark bare→blush, eye_detail -→long_lashes, sil gown_armor→desert_nomad, 의상 디테일 trailing_sleeves · feather_epaulettes · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→long · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips downturned→thin_long, cheeks None→lean · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color mint(초록)→apricot(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -18340,11 +18340,11 @@
                   "silhouette": {
                     "body": "voluptuous",
                     "hair": "updo_bun",
-                    "hair_color": "copper",
+                    "hair_color": "ginger",
                     "bangs": "one_eye",
                     "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→voluptuous, hair lob→updo_bun, hair_color uranium_green→copper, bangs none→one_eye, face_shape round→square_soft, eyes deep_set→sleepy, brows angled_sharp→arched_thin, nose aquiline→small_button, lips wide_smile→small_bow, eye_color radium_blue→leaf_green, impression confident→icy, skin_tone bronze→olive, eye_size medium→small, eye_tilt level→up, mark bare→mole_eye, eye_detail -→long_lashes, sil exo_frame→tactical_heavy, parting deep_side, 의상 디테일 big_sleeve · glow_soles · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression icy→mysterious, eyes sleepy→droopy_soft, eye_tilt down, cheeks None→full",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→voluptuous, hair lob→updo_bun, hair_color uranium_green→copper, bangs none→one_eye, face_shape round→square_soft, eyes deep_set→sleepy, brows angled_sharp→arched_thin, nose aquiline→small_button, lips wide_smile→small_bow, eye_color radium_blue→leaf_green, impression confident→icy, skin_tone bronze→olive, eye_size medium→small, eye_tilt level→up, mark bare→mole_eye, eye_detail -→long_lashes, sil exo_frame→tactical_heavy, parting deep_side, 의상 디테일 big_sleeve · glow_soles · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression icy→mysterious, eyes sleepy→droopy_soft, eye_tilt down, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color copper(빨강)→ginger(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -18358,7 +18358,7 @@
               "card_ko": {
                 "look": "초록빛 어깨 단발 · 탄탄 곡선",
                 "motif": "잎맥 빛 프레임 · 나무 숄",
-                "look_alt": "붉은 올림머리 · 풍만한 몸"
+                "look_alt": "주황 올림머리 · 풍만한 몸"
               },
               "sil": "exo_frame",
               "sil_alt": "tactical_heavy",
@@ -18462,10 +18462,10 @@
                   "silhouette": {
                     "body": "lean_toned",
                     "hair": "bob_tails",
-                    "hair_color": "wafer_iridescent",
+                    "hair_color": "ginger",
                     "bangs": "choppy"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→lean_toned, hair long_curly→bob_tails, hair_color terracotta→wafer_iridescent, bangs curtain→choppy, face_shape square_soft→diamond, eyes double_lid→sleepy, brows straight_thick→arched_thin, nose upturned→small_button, lips full_wide→m_lip, eye_color rose→forest_green, impression mischievous→elegant, skin_tone golden_tan→warm_beige, eye_size medium→large, eye_tilt level→down, mark mole_cheek→winged_liner, cheeks high→-, eye_spacing wide→-, sil elven_leaf→pannier_gown, 의상 디테일 flower_wreath · ruffle_tiers · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): ranger → pannier_gown · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes sleepy→almond_wide, cheeks None→full",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→lean_toned, hair long_curly→bob_tails, hair_color terracotta→wafer_iridescent, bangs curtain→choppy, face_shape square_soft→diamond, eyes double_lid→sleepy, brows straight_thick→arched_thin, nose upturned→small_button, lips full_wide→m_lip, eye_color rose→forest_green, impression mischievous→elegant, skin_tone golden_tan→warm_beige, eye_size medium→large, eye_tilt level→down, mark mole_cheek→winged_liner, cheeks high→-, eye_spacing wide→-, sil elven_leaf→pannier_gown, 의상 디테일 flower_wreath · ruffle_tiers · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): ranger → pannier_gown · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes sleepy→almond_wide, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color wafer_iridescent(회색)→ginger(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -18479,7 +18479,7 @@
               "card_ko": {
                 "look": "테라코타 곱슬 · 풍만 곡선",
                 "motif": "도자기 화분 띠 · 난초 관",
-                "look_alt": "파랑 짧은 머리 · 날씬한 몸"
+                "look_alt": "주황 짧은 머리 · 날씬한 몸"
               },
               "sil": "elven_leaf",
               "sil_alt": "pannier_gown",
@@ -18694,10 +18694,10 @@
                   "silhouette": {
                     "body": "long_legged_curvy",
                     "hair": "bubble_ponytail",
-                    "hair_color": "titanium_tint",
+                    "hair_color": "rust_orange",
                     "bangs": "straight"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→long_legged_curvy, hair chignon→bubble_ponytail, hair_color potash_lilac→titanium_tint, bangs choppy→straight, face_shape heart→baby_face, eyes narrow_upturned→droopy_soft, brows faint→low_heavy, nose snub→broad_soft, lips small_bow→thin_long, eye_color dichroic→graphite_grey, impression provocative→mature, skin_tone olive→fair, eye_size medium→large, eye_tilt up→down, mark dark_lip→smoky, eye_spacing close→-, eye_detail heavy_lids→long_lashes, sil layered_street→chrome_tail, 의상 디테일 pleated_panel · glossy_turtleneck · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→round · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): shield_arm → chrome_tail · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression mature→femme_fatale",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→long_legged_curvy, hair chignon→bubble_ponytail, hair_color potash_lilac→titanium_tint, bangs choppy→straight, face_shape heart→baby_face, eyes narrow_upturned→droopy_soft, brows faint→low_heavy, nose snub→broad_soft, lips small_bow→thin_long, eye_color dichroic→graphite_grey, impression provocative→mature, skin_tone olive→fair, eye_size medium→large, eye_tilt up→down, mark dark_lip→smoky, eye_spacing close→-, eye_detail heavy_lids→long_lashes, sil layered_street→chrome_tail, 의상 디테일 pleated_panel · glossy_turtleneck · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→round · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): shield_arm → chrome_tail · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression mature→femme_fatale · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color titanium_tint(회색)→rust_orange(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -18711,7 +18711,7 @@
               "card_ko": {
                 "look": "라일락 쪽머리 · 슬림 곡선",
                 "motif": "패치워크 재킷 · 빛 실패",
-                "look_alt": "보라 묶은 머리 · 긴 다리 곡선"
+                "look_alt": "주황 묶은 머리 · 긴 다리 곡선"
               },
               "sil": "layered_street",
               "sil_alt": "chrome_tail",
@@ -19052,11 +19052,11 @@
                   "silhouette": {
                     "body": "long_legged_curvy",
                     "hair": "pixie_cut",
-                    "hair_color": "dark_iron",
+                    "hair_color": "persimmon",
                     "bangs": "none",
                     "parting": "none"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→long_legged_curvy, hair cloud_updo→pixie_cut, hair_color nitrogen_frost→dark_iron, bangs one_eye→none, face_shape diamond→heart, eyes sleepy→fox, brows straight_short→faint, nose broad_soft→aquiline, lips full_wide→thin_long, eye_color pale_citrine→anodized_violet, impression wistful→cheerful, skin_tone fair→olive, eye_size medium→small, eye_tilt down→level, mark mole_lip→red_lip, cheeks -→high, eye_detail -→aegyo_sal, sil long_raincoat→halo_collar, parting none, 의상 디테일 drone_dock · fiber_strands · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): street_samurai → halo_collar · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes fox→almond_wide, eye_size large",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→long_legged_curvy, hair cloud_updo→pixie_cut, hair_color nitrogen_frost→dark_iron, bangs one_eye→none, face_shape diamond→heart, eyes sleepy→fox, brows straight_short→faint, nose broad_soft→aquiline, lips full_wide→thin_long, eye_color pale_citrine→anodized_violet, impression wistful→cheerful, skin_tone fair→olive, eye_size medium→small, eye_tilt down→level, mark mole_lip→red_lip, cheeks -→high, eye_detail -→aegyo_sal, sil long_raincoat→halo_collar, parting none, 의상 디테일 drone_dock · fiber_strands · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): street_samurai → halo_collar · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes fox→almond_wide, eye_size large · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color dark_iron(회색)→persimmon(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -19070,7 +19070,7 @@
               "card_ko": {
                 "look": "서리빛 구름 올림머리 · 날씬 탄탄",
                 "motif": "금빛 고리 깃 · 돋을새김 빛",
-                "look_alt": "잿빛 짧은 머리 · 긴 다리 곡선"
+                "look_alt": "주황 짧은 머리 · 긴 다리 곡선"
               },
               "sil": "long_raincoat",
               "sil_alt": "halo_collar",
@@ -19510,7 +19510,7 @@
                     "brows": "straight_thick",
                     "nose": "snub",
                     "lips": "m_lip",
-                    "eye_color": "cherenkov_blue",
+                    "eye_color": "aquamarine",
                     "impression": "provocative",
                     "skin_tone": "golden_tan",
                     "eye_size": "medium",
@@ -19523,11 +19523,11 @@
                   "silhouette": {
                     "body": "athletic",
                     "hair": "voluminous",
-                    "hair_color": "bromine_red",
+                    "hair_color": "saffron",
                     "bangs": "curtain",
                     "hair_length": "waist"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→athletic, hair mermaid_waves→voluminous, hair_color wine_red→bromine_red, bangs none→curtain, face_shape oval→round, eyes round_large→narrow_upturned, brows soft_round→straight_short, nose small_button→snub, lips small_bow→m_lip, eye_color gold→cherenkov_blue, impression dreamy→provocative, skin_tone fair→golden_tan, eye_size large→medium, eye_tilt level→up, mark blush→freckles, eye_spacing -→close, eye_detail -→heavy_lids, sil silk_sorceress→peplos_goddess, hair_length waist, 의상 디테일 tassel_hem · jewel_gorget · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): dark_spiked → peplos_goddess · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows straight_short→straight_thick · 2026-12-10 eyes→double_lid(센 얼굴 낱말 줄이기)",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→athletic, hair mermaid_waves→voluminous, hair_color wine_red→bromine_red, bangs none→curtain, face_shape oval→round, eyes round_large→narrow_upturned, brows soft_round→straight_short, nose small_button→snub, lips small_bow→m_lip, eye_color gold→cherenkov_blue, impression dreamy→provocative, skin_tone fair→golden_tan, eye_size large→medium, eye_tilt level→up, mark blush→freckles, eye_spacing -→close, eye_detail -→heavy_lids, sil silk_sorceress→peplos_goddess, hair_length waist, 의상 디테일 tassel_hem · jewel_gorget · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): dark_spiked → peplos_goddess · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows straight_short→straight_thick · 2026-12-10 eyes→double_lid(센 얼굴 낱말 줄이기) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color cherenkov_blue(파랑)→aquamarine(청록) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color bromine_red(빨강)→saffron(노랑)",
                   "made": "2026-11-29"
                 }
               },
@@ -19541,7 +19541,7 @@
               "card_ko": {
                 "look": "와인빛 인어 웨이브 · 풍만",
                 "motif": "꽃 타일 몸판 · 태양 유리 관",
-                "look_alt": "붉은 개성 머리 · 탄탄한 몸"
+                "look_alt": "노란 개성 머리 · 탄탄한 몸"
               },
               "sil": "silk_sorceress",
               "sil_alt": "peplos_goddess",
@@ -19731,7 +19731,7 @@
                     "brows": "arched_thin",
                     "nose": "broad_soft",
                     "lips": "heart_full",
-                    "eye_color": "azure",
+                    "eye_color": "apricot",
                     "impression": "haughty",
                     "skin_tone": "warm_beige",
                     "eye_size": "large",
@@ -19746,7 +19746,7 @@
                     "bangs": "none",
                     "parting": "none"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body willowy_curvy→top_heavy_slim, hair messy_bun→blunt_long, hair_color ice_white→caramel, bangs straight→none, face_shape long→square_soft, eyes deep_set→fox, brows straight_thick→thick_arched, nose straight_narrow→broad_soft, lips thin_long→cat_mouth, eye_color ice_blue→azure, impression icy→haughty, skin_tone porcelain→warm_beige, eye_size medium→small, eye_tilt level→up, mark smoky→freckles, cheeks -→high, sil corporate_sleek→halo_collar, parting none, 의상 디테일 thigh_holster · cooling_fins · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): layered_street → halo_collar · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips cat_mouth→heart_full, eyes fox→almond_wide, eye_size large, brows thick_arched→arched_thin",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body willowy_curvy→top_heavy_slim, hair messy_bun→blunt_long, hair_color ice_white→caramel, bangs straight→none, face_shape long→square_soft, eyes deep_set→fox, brows straight_thick→thick_arched, nose straight_narrow→broad_soft, lips thin_long→cat_mouth, eye_color ice_blue→azure, impression icy→haughty, skin_tone porcelain→warm_beige, eye_size medium→small, eye_tilt level→up, mark smoky→freckles, cheeks -→high, sil corporate_sleek→halo_collar, parting none, 의상 디테일 thigh_holster · cooling_fins · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): layered_street → halo_collar · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips cat_mouth→heart_full, eyes fox→almond_wide, eye_size large, brows thick_arched→arched_thin · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color azure(파랑)→apricot(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -20218,7 +20218,7 @@
                     "brows": "angled_sharp",
                     "nose": "straight_narrow",
                     "lips": "heart_full",
-                    "eye_color": "navy",
+                    "eye_color": "aqua",
                     "impression": "cool",
                     "skin_tone": "porcelain",
                     "eye_size": "small",
@@ -20229,12 +20229,12 @@
                   "silhouette": {
                     "body": "petite_voluptuous",
                     "hair": "drill_curls",
-                    "hair_color": "violet_white",
+                    "hair_color": "ginger",
                     "bangs": "one_eye",
                     "hair_length": "waist",
                     "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→petite_voluptuous, hair messy_bun→drill_curls, hair_color chestnut→violet_white, bangs side_swept→one_eye, face_shape diamond→oval, eyes deep_set→droopy_soft, brows thick_arched→arched_thin, nose pointed_tip→straight_narrow, lips downturned→cat_mouth, eye_color steel_blue→pale_citrine, impression confident→fierce, skin_tone olive→porcelain, eye_size medium→small, eye_tilt level→down, mark bare→sun_kissed, cheeks -→high, sil noble_coat→mail_hauberk, parting deep_side, hair_length waist, 의상 디테일 fur_collar · armored_greaves · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color pale_citrine(옅은 시트린)→navy(navy) · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): harlequin → mail_hauberk · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression fierce→cool, lips cat_mouth→heart_full · 2026-12-10 brows arched_thin→angled_sharp(남과 겹침 · 센 얼굴 낱말 풀기)",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→petite_voluptuous, hair messy_bun→drill_curls, hair_color chestnut→violet_white, bangs side_swept→one_eye, face_shape diamond→oval, eyes deep_set→droopy_soft, brows thick_arched→arched_thin, nose pointed_tip→straight_narrow, lips downturned→cat_mouth, eye_color steel_blue→pale_citrine, impression confident→fierce, skin_tone olive→porcelain, eye_size medium→small, eye_tilt level→down, mark bare→sun_kissed, cheeks -→high, sil noble_coat→mail_hauberk, parting deep_side, hair_length waist, 의상 디테일 fur_collar · armored_greaves · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color pale_citrine(옅은 시트린)→navy(navy) · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): harlequin → mail_hauberk · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression fierce→cool, lips cat_mouth→heart_full · 2026-12-10 brows arched_thin→angled_sharp(남과 겹침 · 센 얼굴 낱말 풀기) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color navy(파랑)→aqua(청록) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color violet_white(흰·은)→ginger(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -20248,7 +20248,7 @@
               "card_ko": {
                 "look": "밤색 헝클 똥머리 · 탄탄",
                 "motif": "벽돌 아치 코트 · 월계 깃",
-                "look_alt": "보라 양갈래 · 작은 글래머"
+                "look_alt": "주황 양갈래 · 작은 글래머"
               },
               "sil": "noble_coat",
               "sil_alt": "mail_hauberk",
@@ -20457,7 +20457,7 @@
                     "brows": "soft_round",
                     "nose": "small_button",
                     "lips": "thin_bow",
-                    "eye_color": "leaf_green",
+                    "eye_color": "apricot",
                     "impression": "elegant",
                     "skin_tone": "warm_beige",
                     "eye_size": "small",
@@ -20473,7 +20473,7 @@
                     "bangs": "parted",
                     "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→willowy_curvy, hair undercut_sweep→long_wavy, hair_color white_gold→pole_tipped, bangs side_swept→parted, face_shape square_soft→baby_face, eyes double_lid→monolid_long, brows faint→straight_short, nose aquiline→small_button, lips heart_full→wide_smile, eye_color mint→leaf_green, impression cool→elegant, skin_tone golden_tan→warm_beige, eye_size medium→small, eye_tilt level→down, mark sun_kissed→mole_eye, eye_detail long_lashes→heavy_lids, sil orbital_pilot→puffer_cocoon, parting 지움, 의상 디테일 angular_plate · clip_belt · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→heart · 2026-12-01 무거운 눈꺼풀 지움 — 눈 작게 하는 값 2개와 겹침 · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): glass_shell → puffer_cocoon · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes monolid_long→deep_set, brows straight_short→soft_round, lips wide_smile→thin_bow, cheeks None→high",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→willowy_curvy, hair undercut_sweep→long_wavy, hair_color white_gold→pole_tipped, bangs side_swept→parted, face_shape square_soft→baby_face, eyes double_lid→monolid_long, brows faint→straight_short, nose aquiline→small_button, lips heart_full→wide_smile, eye_color mint→leaf_green, impression cool→elegant, skin_tone golden_tan→warm_beige, eye_size medium→small, eye_tilt level→down, mark sun_kissed→mole_eye, eye_detail long_lashes→heavy_lids, sil orbital_pilot→puffer_cocoon, parting 지움, 의상 디테일 angular_plate · clip_belt · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→heart · 2026-12-01 무거운 눈꺼풀 지움 — 눈 작게 하는 값 2개와 겹침 · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): glass_shell → puffer_cocoon · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes monolid_long→deep_set, brows straight_short→soft_round, lips wide_smile→thin_bow, cheeks None→high · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color leaf_green(초록)→apricot(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -20947,10 +20947,10 @@
                   "silhouette": {
                     "body": "muscular_curvy",
                     "hair": "ribbon_low_tail",
-                    "hair_color": "pastel_sky",
+                    "hair_color": "apricot",
                     "bangs": "curtain"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→muscular_curvy, hair half_up→ribbon_low_tail, hair_color terracotta→pastel_sky, bangs parted→curtain, face_shape oval→diamond, eyes almond_wide→deep_set, brows straight_thick→low_heavy, nose straight_narrow→aquiline, lips full_wide→downturned, eye_color amber→crimson, impression sassy→wistful, skin_tone golden_tan→olive, eye_size medium→small, eye_tilt up→level, mark mole_lip→winged_liner, eye_spacing -→wide, eye_detail -→aegyo_sal, sil battle_mage→peplos_goddess, 의상 디테일 feather_pins · gold_scallops · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): petal_fae → peplos_goddess · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression wistful→melancholic, nose aquiline→pointed_tip, lips downturned→thin_long, cheeks None→lean",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→muscular_curvy, hair half_up→ribbon_low_tail, hair_color terracotta→pastel_sky, bangs parted→curtain, face_shape oval→diamond, eyes almond_wide→deep_set, brows straight_thick→low_heavy, nose straight_narrow→aquiline, lips full_wide→downturned, eye_color amber→crimson, impression sassy→wistful, skin_tone golden_tan→olive, eye_size medium→small, eye_tilt up→level, mark mole_lip→winged_liner, eye_spacing -→wide, eye_detail -→aegyo_sal, sil battle_mage→peplos_goddess, 의상 디테일 feather_pins · gold_scallops · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): petal_fae → peplos_goddess · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression wistful→melancholic, nose aquiline→pointed_tip, lips downturned→thin_long, cheeks None→lean · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color pastel_sky(파랑)→apricot(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -20973,7 +20973,7 @@
               "card_ko": {
                 "look": "테라코타 반묶음 · 키 큰 곡선",
                 "motif": "사암 결 갑주 · 빛 룬",
-                "look_alt": "파랑 묶은 머리 · 근육 곡선"
+                "look_alt": "주황 묶은 머리 · 근육 곡선"
               },
               "sil": "battle_mage",
               "sil_alt": "peplos_goddess",
@@ -21172,7 +21172,7 @@
                     "brows": "angled_sharp",
                     "nose": "pointed_tip",
                     "lips": "small_bow",
-                    "eye_color": "ice_blue",
+                    "eye_color": "turquoise",
                     "impression": "cool",
                     "skin_tone": "porcelain",
                     "eye_size": "medium",
@@ -21187,7 +21187,7 @@
                     "hair_color": "verdigris",
                     "bangs": "straight"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→broad_strong, hair asymmetric_bob→segmented_tail, hair_color argon_lilac→verdigris, bangs one_eye→straight, face_shape heart→baby_face, eyes round_large→double_lid, brows soft_round→angled_sharp, nose small_button→pointed_tip, lips heart_full→cat_mouth, eye_color rose→ice_blue, impression wistful→cool, skin_tone bronze→porcelain, eye_size large→medium, eye_tilt level→up, mark blush→mole_eye, eye_spacing -→close, sil hacker_cloak→light_cage, 의상 디테일 glowing_hem · light_cuffs · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→round · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): stealth_suit → light_cage · 2026-12-10 lips cat_mouth→small_bow(얼굴형 맞바꿈에 맞춰 센 얼굴 낱말 줄이기)",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→broad_strong, hair asymmetric_bob→segmented_tail, hair_color argon_lilac→verdigris, bangs one_eye→straight, face_shape heart→baby_face, eyes round_large→double_lid, brows soft_round→angled_sharp, nose small_button→pointed_tip, lips heart_full→cat_mouth, eye_color rose→ice_blue, impression wistful→cool, skin_tone bronze→porcelain, eye_size large→medium, eye_tilt level→up, mark blush→mole_eye, eye_spacing -→close, sil hacker_cloak→light_cage, 의상 디테일 glowing_hem · light_cuffs · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→round · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): stealth_suit → light_cage · 2026-12-10 lips cat_mouth→small_bow(얼굴형 맞바꿈에 맞춰 센 얼굴 낱말 줄이기) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color ice_blue(파랑)→turquoise(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -21294,7 +21294,7 @@
                     "brows": "arched_thin",
                     "nose": "pointed_tip",
                     "lips": "small_bow",
-                    "eye_color": "forest_green",
+                    "eye_color": "aquamarine",
                     "impression": "stoic",
                     "skin_tone": "golden_tan",
                     "eye_size": "small",
@@ -21310,7 +21310,7 @@
                     "bangs": "choppy",
                     "hair_length": "shoulder"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body willowy_curvy→athletic, hair long_curly→high_ponytail, hair_color grass_green→glass_clear, bangs curtain→choppy, face_shape baby_face→round, eyes doe→narrow_upturned, brows soft_round→thick_arched, nose small_button→pointed_tip, lips heart_full→cat_mouth, eye_color leaf_green→forest_green, impression dreamy→fierce, skin_tone fair→golden_tan, eye_size large→small, eye_tilt down→up, mark bare→freckles, eye_detail aegyo_sal→long_lashes, sil elven_leaf→stag_crown, hair_length shoulder, 의상 디테일 jewel_waistband · off_shoulder · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): gladiatrix → stag_crown · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression fierce→stoic, lips cat_mouth→small_bow, brows thick_arched→arched_thin",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body willowy_curvy→athletic, hair long_curly→high_ponytail, hair_color grass_green→glass_clear, bangs curtain→choppy, face_shape baby_face→round, eyes doe→narrow_upturned, brows soft_round→thick_arched, nose small_button→pointed_tip, lips heart_full→cat_mouth, eye_color leaf_green→forest_green, impression dreamy→fierce, skin_tone fair→golden_tan, eye_size large→small, eye_tilt down→up, mark bare→freckles, eye_detail aegyo_sal→long_lashes, sil elven_leaf→stag_crown, hair_length shoulder, 의상 디테일 jewel_waistband · off_shoulder · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): gladiatrix → stag_crown · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression fierce→stoic, lips cat_mouth→small_bow, brows thick_arched→arched_thin · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color forest_green(초록)→aquamarine(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -21410,7 +21410,7 @@
                     "brows": "straight_thick",
                     "nose": "straight_narrow",
                     "lips": "soft_medium",
-                    "eye_color": "grey_brown",
+                    "eye_color": "apricot",
                     "impression": "soft",
                     "skin_tone": "porcelain",
                     "eye_size": "small",
@@ -21422,10 +21422,10 @@
                   "silhouette": {
                     "body": "pear_curvy",
                     "hair": "pixie",
-                    "hair_color": "lithium_crimson",
+                    "hair_color": "persimmon",
                     "bangs": "parted"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→pear_curvy, hair ribbon_low_tail→pixie, hair_color blue_black→lithium_crimson, bangs choppy→parted, face_shape diamond→long, eyes almond_wide→monolid_long, brows low_heavy→straight_thick, nose broad_soft→aquiline, lips full_wide→wide_smile, eye_color hazel→honey, impression mischievous→soft, skin_tone olive→porcelain, eye_size medium→small, eye_tilt up→down, mark mole_eye→blush, cheeks -→high, eye_detail -→aegyo_sal, sil botanist→diving_suit, 의상 디테일 feather_fascinator · strap_harness · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color honey(꿀빛)→grey_brown(회갈색) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): nose aquiline→straight_narrow, eyes monolid_long→deep_set, lips wide_smile→soft_medium",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→pear_curvy, hair ribbon_low_tail→pixie, hair_color blue_black→lithium_crimson, bangs choppy→parted, face_shape diamond→long, eyes almond_wide→monolid_long, brows low_heavy→straight_thick, nose broad_soft→aquiline, lips full_wide→wide_smile, eye_color hazel→honey, impression mischievous→soft, skin_tone olive→porcelain, eye_size medium→small, eye_tilt up→down, mark mole_eye→blush, cheeks -→high, eye_detail -→aegyo_sal, sil botanist→diving_suit, 의상 디테일 feather_fascinator · strap_harness · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color honey(꿀빛)→grey_brown(회갈색) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): nose aquiline→straight_narrow, eyes monolid_long→deep_set, lips wide_smile→soft_medium · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color grey_brown(갈색)→apricot(주황) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color lithium_crimson(흰·은)→persimmon(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -21439,7 +21439,7 @@
               "card_ko": {
                 "look": "푸른 흑발 리본 낮은 묶음",
                 "motif": "유리판 모자 · 표본병 띠",
-                "look_alt": "붉은 짧은 머리 · 서양배 곡선"
+                "look_alt": "주황 짧은 머리 · 서양배 곡선"
               },
               "sil": "botanist",
               "sil_alt": "diving_suit",
@@ -21669,12 +21669,12 @@
                   "silhouette": {
                     "body": "tall_statuesque",
                     "hair": "lion_mane",
-                    "hair_color": "ombre_azure",
+                    "hair_color": "apricot",
                     "bangs": "side_swept",
                     "hair_length": "shoulder",
                     "parting": "off_center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→tall_statuesque, hair topknot_tails→lion_mane, hair_color salt_white→ombre_azure, bangs parted→side_swept, face_shape long→heart, eyes narrow_upturned→almond_wide, brows thick_arched→angled_sharp, nose aquiline→straight_narrow, lips thin_long→downturned, eye_color ice_blue→peach, impression icy→languid, skin_tone warm_beige→porcelain, eye_size medium→large, eye_tilt up→level, mark winged_liner→smoky, cheeks -→high, eye_spacing close→-, sil gown_armor→witch_hat, parting off_center, hair_length shoulder, 의상 디테일 high_low_hem · streamer_ribbons · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips downturned→small_bow",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→tall_statuesque, hair topknot_tails→lion_mane, hair_color salt_white→ombre_azure, bangs parted→side_swept, face_shape long→heart, eyes narrow_upturned→almond_wide, brows thick_arched→angled_sharp, nose aquiline→straight_narrow, lips thin_long→downturned, eye_color ice_blue→peach, impression icy→languid, skin_tone warm_beige→porcelain, eye_size medium→large, eye_tilt up→level, mark winged_liner→smoky, cheeks -→high, eye_spacing close→-, sil gown_armor→witch_hat, parting off_center, hair_length shoulder, 의상 디테일 high_low_hem · streamer_ribbons · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips downturned→small_bow · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color ombre_azure(흰·은)→apricot(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -21697,7 +21697,7 @@
               "card_ko": {
                 "look": "소금빛 상투 꼬리머리",
                 "motif": "둥근 탑 흉갑 · 물때 금실",
-                "look_alt": "파랑 개성 머리 · 큰 키"
+                "look_alt": "주황 개성 머리 · 큰 키"
               },
               "sil": "gown_armor",
               "sil_alt": "witch_hat",
@@ -22738,7 +22738,7 @@
                     "brows": "straight_thick",
                     "nose": "pointed_tip",
                     "lips": "heart_full",
-                    "eye_color": "sapphire",
+                    "eye_color": "turquoise",
                     "impression": "mysterious",
                     "skin_tone": "fair",
                     "eye_size": "large",
@@ -22756,7 +22756,7 @@
                     "hair_length": "waist",
                     "parting": "off_center"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→broad_strong, hair side_braid→voluminous, hair_color crimson→jet_black, bangs choppy→one_eye, face_shape round→baby_face, eyes fox→sleepy, brows angled_sharp→low_heavy, nose upturned→pointed_tip, lips full_wide→cat_mouth, eye_color honey→sapphire, impression sassy→mysterious, skin_tone bronze→fair, eye_size medium→large, eye_tilt up→level, mark red_lip→mole_eye, eye_spacing wide→close, eye_detail long_lashes→aegyo_sal, sil bard→witch_hat, parting off_center, hair_length waist, 의상 디테일 brooch_mantle · one_sleeve · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→square_soft · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips cat_mouth→heart_full, eyes sleepy→droopy_soft, brows low_heavy→straight_thick, cheeks None→full",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→broad_strong, hair side_braid→voluminous, hair_color crimson→jet_black, bangs choppy→one_eye, face_shape round→baby_face, eyes fox→sleepy, brows angled_sharp→low_heavy, nose upturned→pointed_tip, lips full_wide→cat_mouth, eye_color honey→sapphire, impression sassy→mysterious, skin_tone bronze→fair, eye_size medium→large, eye_tilt up→level, mark red_lip→mole_eye, eye_spacing wide→close, eye_detail long_lashes→aegyo_sal, sil bard→witch_hat, parting off_center, hair_length waist, 의상 디테일 brooch_mantle · one_sleeve · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→square_soft · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips cat_mouth→heart_full, eyes sleepy→droopy_soft, brows low_heavy→straight_thick, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color sapphire(파랑)→turquoise(청록)",
                   "made": "2026-11-29"
                 }
               },
@@ -22831,7 +22831,7 @@
                   "brows": "soft_round",
                   "nose": "broad_soft",
                   "lips": "full_wide",
-                  "eye_color": "azure",
+                  "eye_color": "aqua",
                   "age": "mid_20s",
                   "impression": "seductive",
                   "skin_tone": "warm_beige",
@@ -22849,7 +22849,7 @@
                   "bangs": "none",
                   "parting": "center"
                 },
-                "why": "광장의 겨울 스케이트장(2007년 겨울 처음 3200㎡ 남짓 깔고 그 뒤 여러 해 다시 깔았다)을 가스등 세계로 옮긴, 증기 냉각 빙판의 빙상 곡예사 — 1878년 광장 정원에 들어선 음악당과 전차 정거장도 배경에 둔다. 사람들 앞에서 곁눈질하며 미끄러지는 새침하고 장난스러운 사람. 어깨가 넓고 단단한 근육에 가슴과 엉덩이가 풍만한 몸(strong_curvy) · 짧게 헝클인 픽시 컷(pixie_cut) · 끝이 옅은 파랑인 서리빛 흰 머리(ice_white — 빙판) · 앞머리 없이 이마를 드러냄(none) · 연미복과 조끼 · 짧은 하의와 긴 장화의 연미복 마술사형(top_hat_coat — 무대 곡예사)으로 실루엣이 경쾌하다. 달걀형 얼굴 · 자연스러운 크기의 아몬드 눈 · 부드러운 둥근 눈썹 · 끝이 둥근 자연스러운 폭의 코 · 입꼬리가 잘 올라가는 입, 하늘빛 눈(azure), 따뜻한 베이지 피부(warm_beige)에 주근깨(freckles — 동양 쪽이 아니라 그대로), 20대 중반, 새침 인상(coquettish)에 입을 다문 즐거운 미소(amused). 멕시코시티 스팀펑크 유리 막 기관사와 얼굴 칸 다섯이 다 다르고, 차풀테펙 성 · 우체국 궁전 스팀펑크 사람과도 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 ice_white → honey_brown, 헤어스타일 pixie_cut → double_buns · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes almond_wide→double_lid, cheeks full, eye_detail aegyo_sal · 2026-11-29 가르마 · 머리 길이(core v10) — parting center · 2026-11-29 의상 디테일(그림 전 1안) — buckled_sleeves · fringe_epaulettes · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression coquettish→seductive, lips wide_smile→full_wide",
+                "why": "광장의 겨울 스케이트장(2007년 겨울 처음 3200㎡ 남짓 깔고 그 뒤 여러 해 다시 깔았다)을 가스등 세계로 옮긴, 증기 냉각 빙판의 빙상 곡예사 — 1878년 광장 정원에 들어선 음악당과 전차 정거장도 배경에 둔다. 사람들 앞에서 곁눈질하며 미끄러지는 새침하고 장난스러운 사람. 어깨가 넓고 단단한 근육에 가슴과 엉덩이가 풍만한 몸(strong_curvy) · 짧게 헝클인 픽시 컷(pixie_cut) · 끝이 옅은 파랑인 서리빛 흰 머리(ice_white — 빙판) · 앞머리 없이 이마를 드러냄(none) · 연미복과 조끼 · 짧은 하의와 긴 장화의 연미복 마술사형(top_hat_coat — 무대 곡예사)으로 실루엣이 경쾌하다. 달걀형 얼굴 · 자연스러운 크기의 아몬드 눈 · 부드러운 둥근 눈썹 · 끝이 둥근 자연스러운 폭의 코 · 입꼬리가 잘 올라가는 입, 하늘빛 눈(azure), 따뜻한 베이지 피부(warm_beige)에 주근깨(freckles — 동양 쪽이 아니라 그대로), 20대 중반, 새침 인상(coquettish)에 입을 다문 즐거운 미소(amused). 멕시코시티 스팀펑크 유리 막 기관사와 얼굴 칸 다섯이 다 다르고, 차풀테펙 성 · 우체국 궁전 스팀펑크 사람과도 다섯이 다 다르다. · 2026-11-25 머리 다시 나눔(사용자 「도시공방에 세계컷 헤어스타일이랑 머리색 수정안도 같이 적용해줘」 — 헤어스타일 24가지 · 자연색 머리 2칸에 몰려 있었다): 머리색 ice_white → honey_brown, 헤어스타일 pixie_cut → double_buns · 2026-11-29 외형 문구 늘리기(core v9, 그림 전) — eyes almond_wide→double_lid, cheeks full, eye_detail aegyo_sal · 2026-11-29 가르마 · 머리 길이(core v10) — parting center · 2026-11-29 의상 디테일(그림 전 1안) — buckled_sleeves · fringe_epaulettes · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression coquettish→seductive, lips wide_smile→full_wide · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color azure(파랑)→aqua(청록)",
                 "reface": "2026-11-29",
                 "alt": {
                   "face": {
@@ -23108,7 +23108,7 @@
                     "brows": "arched_thin",
                     "nose": "snub",
                     "lips": "heart_full",
-                    "eye_color": "black_brown",
+                    "eye_color": "apricot",
                     "impression": "elegant",
                     "skin_tone": "olive",
                     "eye_size": "medium",
@@ -23121,12 +23121,12 @@
                   "silhouette": {
                     "body": "tall_curvy",
                     "hair": "side_braid",
-                    "hair_color": "royal_blue",
+                    "hair_color": "butter_yellow",
                     "bangs": "choppy",
                     "hair_length": "waist",
                     "parting": ""
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→tall_curvy, hair tilted_bun→side_braid, hair_color caramel→royal_blue, bangs side_swept→choppy, face_shape heart→diamond, eyes doe→monolid_long, brows straight_short→arched_thin, nose straight_narrow→snub, lips thin_long→cat_mouth, eye_color amber→sodium_yellow, impression haughty→mature, skin_tone fair→olive, eye_size large→medium, eye_tilt level→up, mark dark_lip→mole_eye, eye_spacing -→wide, eye_detail long_lashes→heavy_lids, sil noble_coat→desert_nomad, parting 지움, hair_length waist, 의상 디테일 knee_socks · peplum · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color sodium_yellow(나트륨 노랑)→black_brown(흑갈색) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression mature→elegant, lips cat_mouth→heart_full, cheeks None→lean",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→tall_curvy, hair tilted_bun→side_braid, hair_color caramel→royal_blue, bangs side_swept→choppy, face_shape heart→diamond, eyes doe→monolid_long, brows straight_short→arched_thin, nose straight_narrow→snub, lips thin_long→cat_mouth, eye_color amber→sodium_yellow, impression haughty→mature, skin_tone fair→olive, eye_size large→medium, eye_tilt level→up, mark dark_lip→mole_eye, eye_spacing -→wide, eye_detail long_lashes→heavy_lids, sil noble_coat→desert_nomad, parting 지움, hair_length waist, 의상 디테일 knee_socks · peplum · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color sodium_yellow(나트륨 노랑)→black_brown(흑갈색) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression mature→elegant, lips cat_mouth→heart_full, cheeks None→lean · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color black_brown(갈색)→apricot(주황) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color royal_blue(파랑)→butter_yellow(노랑)",
                   "made": "2026-11-29"
                 }
               },
@@ -23140,7 +23140,7 @@
               "card_ko": {
                 "look": "캐러멜 기운 똥머리 · 풍만",
                 "motif": "금 세공 코트 · 청동 격자 견장",
-                "look_alt": "파랑 땋은 머리 · 큰 키 곡선"
+                "look_alt": "노란 땋은 머리 · 큰 키 곡선"
               },
               "sil": "noble_coat",
               "sil_alt": "desert_nomad",
@@ -23345,7 +23345,7 @@
                     "brows": "faint",
                     "nose": "pointed_tip",
                     "lips": "small_bow",
-                    "eye_color": "blue_flame",
+                    "eye_color": "apricot",
                     "impression": "soft",
                     "skin_tone": "warm_beige",
                     "eye_size": "large",
@@ -23361,7 +23361,7 @@
                     "bangs": "one_eye",
                     "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→wasp_waist, hair slicked_back→floor_length, hair_color cobalt_blue→lavender, bangs none→one_eye, face_shape long→baby_face, eyes fox→round_large, brows angled_sharp→faint, nose broad_soft→pointed_tip, lips m_lip→small_bow, eye_color steel_blue→blue_flame, impression icy→soft, skin_tone bronze→warm_beige, eye_size medium→large, eye_tilt up→down, mark bare→sun_kissed, cheeks lean→-, eye_detail -→aegyo_sal, sil corporate_sleek→pressure_suit, parting deep_side, 의상 디테일 fin_headset · chrome_shins · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→oval · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): cheeks None→full",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→wasp_waist, hair slicked_back→floor_length, hair_color cobalt_blue→lavender, bangs none→one_eye, face_shape long→baby_face, eyes fox→round_large, brows angled_sharp→faint, nose broad_soft→pointed_tip, lips m_lip→small_bow, eye_color steel_blue→blue_flame, impression icy→soft, skin_tone bronze→warm_beige, eye_size medium→large, eye_tilt up→down, mark bare→sun_kissed, cheeks lean→-, eye_detail -→aegyo_sal, sil corporate_sleek→pressure_suit, parting deep_side, 의상 디테일 fin_headset · chrome_shins · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→oval · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color blue_flame(파랑)→apricot(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -23826,7 +23826,7 @@
                     "brows": "straight_thick",
                     "nose": "pointed_tip",
                     "lips": "small_bow",
-                    "eye_color": "sky_blue",
+                    "eye_color": "peach",
                     "impression": "cheerful",
                     "skin_tone": "olive",
                     "eye_size": "large",
@@ -23841,7 +23841,7 @@
                     "hair_color": "violet",
                     "bangs": "choppy"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→pear_curvy, hair mermaid_waves→topknot_tails, hair_color violet_white→violet, bangs parted→choppy, face_shape oval→square_soft, eyes almond_wide→fox, brows soft_round→straight_thick, nose broad_soft→pointed_tip, lips thin_long→small_bow, eye_color navy→sky_blue, impression dreamy→mischievous, skin_tone porcelain→olive, eye_size medium→small, eye_tilt level→up, mark gloss→winged_liner, cheeks -→high, eye_detail -→long_lashes, sil mage_robe→fan_cape, 의상 디테일 thigh_slit · gauze_oversleeves · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): wild_warrior → fan_cape · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression mischievous→cheerful, eyes fox→double_lid, eye_size large",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→pear_curvy, hair mermaid_waves→topknot_tails, hair_color violet_white→violet, bangs parted→choppy, face_shape oval→square_soft, eyes almond_wide→fox, brows soft_round→straight_thick, nose broad_soft→pointed_tip, lips thin_long→small_bow, eye_color navy→sky_blue, impression dreamy→mischievous, skin_tone porcelain→olive, eye_size medium→small, eye_tilt level→up, mark gloss→winged_liner, cheeks -→high, eye_detail -→long_lashes, sil mage_robe→fan_cape, 의상 디테일 thigh_slit · gauze_oversleeves · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): wild_warrior → fan_cape · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression mischievous→cheerful, eyes fox→double_lid, eye_size large · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color sky_blue(파랑)→peach(분홍)",
                   "made": "2026-11-29"
                 }
               },
@@ -23947,10 +23947,10 @@
                   "silhouette": {
                     "body": "athletic_hourglass",
                     "hair": "butterfly_layers",
-                    "hair_color": "iridium_white",
+                    "hair_color": "apricot",
                     "bangs": "straight"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→athletic_hourglass, hair voluminous→butterfly_layers, hair_color crimson→iridium_white, bangs side_swept→straight, face_shape heart→baby_face, eyes round_large→deep_set, brows angled_sharp→arched_thin, nose upturned→straight_narrow, lips wide_smile→m_lip, eye_color emerald→peach, impression glamorous→stoic, skin_tone warm_beige→fair, eye_size large→small, eye_tilt level→down, mark mole_lip→blush, eye_detail -→long_lashes, sil crinoline_cage→brass_train, 의상 디테일 ribbon_lacing · bead_fringe · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→long · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): clockwork_ballerina → brass_train · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): cheeks None→lean",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→athletic_hourglass, hair voluminous→butterfly_layers, hair_color crimson→iridium_white, bangs side_swept→straight, face_shape heart→baby_face, eyes round_large→deep_set, brows angled_sharp→arched_thin, nose upturned→straight_narrow, lips wide_smile→m_lip, eye_color emerald→peach, impression glamorous→stoic, skin_tone warm_beige→fair, eye_size large→small, eye_tilt level→down, mark mole_lip→blush, eye_detail -→long_lashes, sil crinoline_cage→brass_train, 의상 디테일 ribbon_lacing · bead_fringe · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→long · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): clockwork_ballerina → brass_train · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): cheeks None→lean · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color iridium_white(흰·은)→apricot(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -23964,7 +23964,7 @@
               "card_ko": {
                 "look": "진홍 볼륨 머리 · 모래시계",
                 "motif": "돌단 레이스 · 탑 모자",
-                "look_alt": "은빛 긴 머리 · 탄탄한 모래시계"
+                "look_alt": "주황 긴 머리 · 탄탄한 모래시계"
               },
               "sil": "crinoline_cage",
               "sil_alt": "brass_train",
@@ -24179,12 +24179,12 @@
                   "silhouette": {
                     "body": "petite_curvy",
                     "hair": "shag_layers",
-                    "hair_color": "cobalt",
+                    "hair_color": "ginger",
                     "bangs": "side_swept",
                     "hair_length": "chin",
                     "parting": "deep_side"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→petite_curvy, hair long_curly→shag_layers, hair_color chlorine_green→cobalt, bangs none→side_swept, face_shape heart→baby_face, eyes droopy_soft→doe, brows straight_thick→arched_thin, nose aquiline→snub, lips wide_smile→small_bow, eye_color mint→tyrian_purple, impression innocent→glamorous, skin_tone warm_beige→fair, eye_size medium→large, eye_tilt down→up, mark blush→scar, eye_spacing -→close, sil elven_leaf→stag_crown, parting deep_side, hair_length chin, 의상 디테일 layered_capelet · fan_collar · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→diamond · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 diamond 에 eyes · nose · petite → nose snub→straight_narrow · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): dragon_scale → stag_crown · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression glamorous→seductive, cheeks None→lean",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→petite_curvy, hair long_curly→shag_layers, hair_color chlorine_green→cobalt, bangs none→side_swept, face_shape heart→baby_face, eyes droopy_soft→doe, brows straight_thick→arched_thin, nose aquiline→snub, lips wide_smile→small_bow, eye_color mint→tyrian_purple, impression innocent→glamorous, skin_tone warm_beige→fair, eye_size medium→large, eye_tilt down→up, mark blush→scar, eye_spacing -→close, sil elven_leaf→stag_crown, parting deep_side, hair_length chin, 의상 디테일 layered_capelet · fan_collar · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→diamond · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 diamond 에 eyes · nose · petite → nose snub→straight_narrow · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): dragon_scale → stag_crown · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression glamorous→seductive, cheeks None→lean · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color cobalt(파랑)→ginger(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -24198,7 +24198,7 @@
               "card_ko": {
                 "look": "연초록 곱슬 · 풍만",
                 "motif": "눈꽃 망토 · 김 오르는 자락",
-                "look_alt": "파랑 짧은 머리 · 작은 곡선"
+                "look_alt": "주황 짧은 머리 · 작은 곡선"
               },
               "sil": "elven_leaf",
               "sil_alt": "stag_crown",
@@ -24290,10 +24290,10 @@
                   "silhouette": {
                     "body": "muscular_curvy",
                     "hair": "bubble_ponytail",
-                    "hair_color": "platinum_white",
+                    "hair_color": "tangerine",
                     "bangs": "parted"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→muscular_curvy, hair updo_bun→bubble_ponytail, hair_color old_brass→platinum_white, bangs choppy→parted, face_shape square_soft→oval, eyes narrow_upturned→sleepy, brows soft_round→low_heavy, nose broad_soft→straight_narrow, lips wide_smile→m_lip, eye_color honey→peach, impression mature→melancholic, skin_tone olive→fair, eye_size medium→small, eye_tilt up→down, mark gloss→blush, eye_spacing -→wide, sil boiler_engineer→parasol_rig, 의상 디테일 gear_cufflinks · tiered_capelet · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): rail_conductor → parasol_rig · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes sleepy→droopy_soft, brows low_heavy→straight_thick, cheeks None→lean",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→muscular_curvy, hair updo_bun→bubble_ponytail, hair_color old_brass→platinum_white, bangs choppy→parted, face_shape square_soft→oval, eyes narrow_upturned→sleepy, brows soft_round→low_heavy, nose broad_soft→straight_narrow, lips wide_smile→m_lip, eye_color honey→peach, impression mature→melancholic, skin_tone olive→fair, eye_size medium→small, eye_tilt up→down, mark gloss→blush, eye_spacing -→wide, sil boiler_engineer→parasol_rig, 의상 디테일 gear_cufflinks · tiered_capelet · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): rail_conductor → parasol_rig · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes sleepy→droopy_soft, brows low_heavy→straight_thick, cheeks None→lean · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color platinum_white(흰·은)→tangerine(주황)",
                   "made": "2026-11-29"
                 }
               },
@@ -24307,7 +24307,7 @@
               "card_ko": {
                 "look": "놋쇠빛 올림머리 · 근육 곡선",
                 "motif": "흰 꽃 놋쇠판 · 온도계",
-                "look_alt": "은빛 묶은 머리 · 근육 곡선"
+                "look_alt": "주황 묶은 머리 · 근육 곡선"
               },
               "sil": "boiler_engineer",
               "sil_alt": "parasol_rig",
@@ -24509,7 +24509,7 @@
                     "brows": "soft_round",
                     "nose": "snub",
                     "lips": "thin_long",
-                    "eye_color": "radium_blue",
+                    "eye_color": "apricot",
                     "impression": "seductive",
                     "skin_tone": "porcelain",
                     "eye_size": "large",
@@ -24524,7 +24524,7 @@
                     "hair_color": "cedar",
                     "bangs": "choppy"
                   },
-                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→soft_plush, hair drill_curls→side_shaved_braid, hair_color argon_lilac→cedar, bangs side_swept→choppy, face_shape heart→square_soft, eyes droopy_soft→deep_set, brows angled_sharp→straight_short, nose broad_soft→snub, lips heart_full→downturned, eye_color teal→radium_blue, impression melancholic→seductive, skin_tone fair→porcelain, eye_size medium→large, eye_tilt down→up, mark bare→blush, cheeks -→high, eye_spacing -→wide, sil bard→gladiatrix, 의상 디테일 bare_anklets · side_sash · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 square_soft 에 eyes · nose · blush → mark blush→mole_cheek · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows straight_short→soft_round, lips downturned→thin_long",
+                  "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_voluptuous→soft_plush, hair drill_curls→side_shaved_braid, hair_color argon_lilac→cedar, bangs side_swept→choppy, face_shape heart→square_soft, eyes droopy_soft→deep_set, brows angled_sharp→straight_short, nose broad_soft→snub, lips heart_full→downturned, eye_color teal→radium_blue, impression melancholic→seductive, skin_tone fair→porcelain, eye_size medium→large, eye_tilt down→up, mark bare→blush, cheeks -→high, eye_spacing -→wide, sil bard→gladiatrix, 의상 디테일 bare_anklets · side_sash · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 square_soft 에 eyes · nose · blush → mark blush→mole_cheek · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows straight_short→soft_round, lips downturned→thin_long · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color radium_blue(파랑)→apricot(주황)",
                   "made": "2026-11-29"
                 }
               },
