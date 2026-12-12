@@ -6852,6 +6852,9 @@
                   },
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→muscular_curvy, hair hime_cut→segmented_tail, hair_color tempered_steel→electric_blue, bangs straight→one_eye, face_shape long→oval, eyes almond_wide→doe, brows straight_thick→low_heavy, nose straight_narrow→upturned, lips heart_full→m_lip, eye_color gold→azure, impression confident→dreamy, skin_tone deep_brown→warm_beige, eye_size medium→large, eye_tilt up→down, mark winged_liner→scar, cheeks -→full, eye_spacing -→wide, eye_detail -→aegyo_sal, sil exo_frame→blade_legs, parting deep_side, 의상 디테일 bare_midriff · neck_respirator · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 oval 에 impression · eyes · nose · aegyo_sal → eye_detail aegyo_sal→long_lashes · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): brows low_heavy→faint · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color azure(파랑)→peach(분홍)",
                   "made": "2026-11-29"
+                },
+                "pick": {
+                  "cyberpunk": 2
                 }
               },
               "hold": {
