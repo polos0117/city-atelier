@@ -5905,6 +5905,9 @@
                   },
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 1): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body strong_curvy→petite, hair chignon→twin_loops, hair_color lithium_crimson→coral_pink, bangs choppy→one_eye, face_shape long→baby_face, eyes almond_wide→doe, brows angled_sharp→soft_round, nose aquiline→snub, lips full_wide→m_lip, eye_color storm_grey→cinnabar, impression stoic→mature, skin_tone warm_beige→olive, eye_size medium→large, eye_tilt up→level, mark scar→dark_lip, eye_spacing -→close, eye_detail -→long_lashes, sil battle_mage→spiral_ribbons, parting off_center, 의상 디테일 jewel_waistband · jewel_circlet · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→oval · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): orbit_mage → spiral_ribbons · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression mature→femme_fatale, cheeks None→full",
                   "made": "2026-11-29"
+                },
+                "pick": {
+                  "fantasy": 2
                 }
               },
               "hold": {
