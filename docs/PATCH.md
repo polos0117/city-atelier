@@ -8,6 +8,10 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-12 · gpt · 레인보우 브릿지 판타지 r2 선택 5번 등록
+- data/img.json — 등록 스크립트로 세계컷과 일상컷 11장을 셋째 그림 저장소 경로로 추가, 기존 항목 보존.
+- data/casual-index.json — 색인 조립기로 새 일상컷 11장의 설명 추가, 기존 줄 보존.
+
 ## 2026-12-11 · claude · 일상컷에 세계컷 색 · 디테일 — 묶음마다 색 넷 · 디테일 셋, 90번은 늘 색
 - tools/casual-plan.cjs — `worldize`(옷 색보다 먼저, 따로 된 난수 · 컷 갈래 덜 겹치게): 세계 묶음(있는 컷 몫 포함)에 `wcol` 넷 — 무작위 옷 색 · shade · 무늬 없이 · `wdet` 셋(코스프레 · 자유 설계 · 옷 자유 · wcol 은 colorFixed 옷 빼고). `worldPick` — 고른 세계 그림 기록 generation.design 이 gpt* 면 `wcol: 'gpt'`. 90번 `ownCut` 은 colorFixed 가 아니면 늘 wcol. check 가 틀린 칸을 잡고, 계획 줄에 「세계컷 색 · 디테일」(사용자 「1,2,3 다 해줘」 — 일상컷에 세계컷의 특징 · 색 구성을 더)
 - lib/prompt-city.js — SCENE_V2 에 wcol · wdet(기록 · 생성기로 남게). `worldWear` · `worldWearLines`: Outfit 줄 뒤 「World colours: …」(우리 안 = 고른 안 palette 글 — 2안은 palette_alt, GPT 설계 = 첨부 그림 색만) · 「World detail: …」, 실린 컷은 「두고 온다」 줄을 물건만 두는 글로, 긴 꼴은 OUTPUT · WARDROBE 말도. 깃발 없는 장면은 글자 그대로
