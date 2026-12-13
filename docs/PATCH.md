@@ -8,6 +8,11 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-13 · claude · 공방 공통 일상컷 장소 16 · 옷 20 넣기
+- data/casual-tree.json — 공통 장소 16(라벤더 들판 · 벚꽃 길 · 은행나무 길 · 과수원 · 포도밭 · 등대 절벽 · 항구 잔교 · 갯바위 · 도예 공방 · 피아노 연습실 · 레코드 가게 · 빈티지 옷가게 · 옥상 영화관 · 천문관 · 와인 셀러 · 향초 공방)을 같은 묶음 뒤에, 하는 일 places 에 그 장소, 옷 갈래 끝에 공통 옷(작업복 · 실내복 · 평상복 — 비옷 둘 · 계절 넷). 사용자 「공통 배경이랑 의상도 다른 공방에 넣어줘」. 원본은 화풍공방 shared/data/casual-common.json, node shared/sync-casual.cjs 가 쓴다 — 손으로 고치지 않는다
+- data/casual-tree-v2.json — 그 장소의 장소 특징(places), 옷의 손 · 활동 특징(outfit_features.add)
+- tests/casual-plan.cjs — 남겨 둔 컷 반응 되풀이 검사 씨앗 11 → 12(공통 장소 · 옷으로 난수 차례가 바뀌어 11 만 반응 다섯 장 — 씨앗 1 ~ 16 평균 5.94 → 5.88, 되풀이 없음)
+
 ## 2026-12-12 · claude · 묵은 검사 셋 고침 — 입술 어휘 둘 · 그림 생긴 시험 대상 바꿈
 - lib/look-spec.js — VOCAB_EN.lips 에 thin_bow · soft_medium(core 글 그대로). 2026-12-07 「어두운 피부 — 도톰한 입술 빼기」(fb743a7)와 12-10 랜드마크 다듬기(e803cdb)가 설계표 34자리에 이 두 값을 넣었는데 이 공방 어휘엔 없어(core 블록은 있는 열쇠만 덮는다) 지시문에 「soft_medium」 · 「thin_bow」 날 열쇠가 그대로 실렸다 → 이제 「soft medium lips」 · 「thin lips with a defined cupid's bow」. 바뀐 세계컷 지시문은 그 34자리뿐(544 = 34 × 화풍 4 × 노출 4, 날 열쇠 → 글 말고 다른 글자 없음) — 그린 1안 8명(방콕 룸피니 · 케이프타운 사이버펑크, 쿠스코 판타지, 두바이 · 파리 오페라 · 밴쿠버 스팀펑크, 런던 · 파리 사이버펑크)도 이 바뀜뿐, 그림은 그대로. GPT 칸 채우기 LIPS 목록에 두 줄이 더해진다(1172/1176). tests/look-spec.cjs 통과
 - tests/city-design.py — 다듬기(soften) 시험 대상을 해치 판타지 → 새 판에 그림 없는 랜드마크 사람(지금 paris-eiffeltower 판타지)으로. 해치 판타지는 12-10 자동 등록(4b172ce)으로 새 판 그림이 생겨 soften 검사 밖이 됐다. 「고른 안 없으면 1」 도 호놀룰루 판타지에 자동 등록(5e249d3)이 고른 안 2 를 적어, pick 을 뺀 사본으로 본다

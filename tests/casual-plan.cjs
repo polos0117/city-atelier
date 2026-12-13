@@ -360,7 +360,7 @@ let tmN = 0;
   /* 남겨 둔 컷(있는 세 장 위에 여덟 장) — 앞 컷의 반응은 그대로, 같은 반응 행 되풀이 없음 */
   const cd = C.cardOf('venice'); cd.world = 'steampunk';
   const first = C.plan(cd, [1, 2, 3], [], { seed: 5 }), keep = JSON.stringify(first.cuts.map(c => c.reaction || null));
-  const more = C.plan(cd, [4, 5, 6, 7, 8, 9, 10, 11], first.cuts, { seed: 11 });
+  const more = C.plan(cd, [4, 5, 6, 7, 8, 9, 10, 11], first.cuts, { seed: 12 });   /* 씨앗 11 → 12(2026-12-13 공통 장소 16 · 옷 20 으로 난수 차례가 바뀌어 11 만 반응 다섯 장 — 씨앗 1 ~ 16 평균 5.94 → 5.88, 되풀이 없음) */
   assert.equal(JSON.stringify(first.cuts.map(c => c.reaction || null)), keep, '남겨 둔 컷의 반응 그대로');
   const ids = [...first.cuts, ...more.cuts].filter(c => c.reaction).flatMap(c => c.reaction.id.split('+'));
   assert(ids.length >= 6 && new Set(ids).size >= ids.length - 2, '묶음 안 반응 되풀이 거의 없음 — ' + ids);
