@@ -441,31 +441,32 @@ let nMulti = 0;
   const plainOutfit = (w, color, extra = {}, n = 1, city = 'seoul') => outfitOf(txtOf(PC.build({ design: D, styles: S, city, world: w, style: S.default, kind: 'casual', casual: { scene: { place: 'cafe', ofam: 'everyday', color, frame: 'full_body', ...extra }, tree, tree2, life: LIFE, props: PROPS, n } })));
   const prefixOf = line => line.split('{color}')[0].replace(/^ — /, '').replace(/^in /, '').replace(/ in$/, '').replace(/[,;]\s*$/, '').trim();
   for (const w of D.vocab.worlds) for (const c of CL.colors) {
+    const ban = P.shadeBan(D, w), isBan = x => !!(ban && ban.test(x));
     if (!c.shades) {
       const o = plainOutfit(w, c.key);
       assert(o.includes(fill1(c.line || CL.colorLine, c.en)), w + ' ' + c.key + ' (a) 묶음 en + ' + (c.line ? 'line' : 'colorLine') + '\n' + o);
       continue;
     }
-    const pre = prefixOf(c.line), stem = pre.replace(/ed$/, '');
+    const ln = c.line || CL.colorLine, pre = prefixOf(ln), stem = pre.replace(/ed$/, '');
     for (const sh of c.shades) {
-      const o = plainOutfit(w, c.key, { shade: sh.key }), banned = w === 'steampunk' && /\brust\b/.test(sh.en);
-      if (!banned) assert(o.includes(fill1(c.line, sh.en)), w + ' ' + c.key + '/' + sh.key + ' (a) shade en + line\n' + o);
-      else assert(!/\brust\b/.test(o) && c.shades.some(x => x !== sh && o.includes(fill1(c.line, x.en))), w + ' ' + sh.key + ' (b) 금지 낱말 shade 는 다른 shade 로\n' + o);
+      const o = plainOutfit(w, c.key, { shade: sh.key }), banned = isBan(sh.en);
+      if (!banned) assert(o.includes(fill1(c.line || CL.colorLine, sh.en)), w + ' ' + c.key + '/' + sh.key + ' (a) shade en + line\n' + o);
+      else assert(!isBan(o.split(' — ')[1] || '') && c.shades.some(x => x !== sh && o.includes(fill1(c.line || CL.colorLine, x.en))), w + ' ' + sh.key + ' (b) 금지 낱말 shade 는 다른 shade 로\n' + o);
       assert(!o.includes(c.en), w + ' ' + sh.key + ' (a) 묶음 en 안 실림');
       if (stem) assert.equal(o.split(stem).length - 1, 1, w + ' ' + sh.key + ' (a) line 앞말 「' + stem + '」 한 번\n' + o);
       nMulti++;
     }
     const a1 = plainOutfit(w, c.key, {}, 3), a2 = plainOutfit(w, c.key, {}, 3);
-    assert(a1 === a2 && c.shades.some(x => a1.includes(fill1(c.line, x.en))), w + ' ' + c.key + ' (a) hash shade — 같은 입력 같은 글\n' + a1);
-    if (w === 'steampunk') for (let n = 1; n <= 30; n++) assert(!/\brust\b/.test(plainOutfit(w, c.key, {}, n)), 'steampunk hash shade 에 rust 없음 ' + c.key + ' ' + n);
+    assert(a1 === a2 && c.shades.some(x => a1.includes(fill1(c.line || CL.colorLine, x.en))), w + ' ' + c.key + ' (a) hash shade — 같은 입력 같은 글\n' + a1);
+    if (ban) for (let n = 1; n <= 30; n++) { const o = plainOutfit(w, c.key, {}, n); assert(c.shades.some(x => !isBan(x.en) && o.includes(fill1(c.line || CL.colorLine, x.en))) || c.shades.every(x => isBan(x.en)), w + ' hash shade 에 금지 낱말 없음 ' + c.key + ' ' + n + '\n' + o); }
   }
   /* (b) 머리색 갈래 피하기(hash) — 그 사람 머리 갈래가 든 shade 는 고르지 않는다(묶음 shade 가 다 그 갈래면 피하지 않음) */
   let hairChecked = 0;
   for (const city of DESIGNED.slice(0, 12)) for (const w of D.vocab.worlds) {
     const hue = P.hairHue(D, city.key, w); if (!hue) continue;
     for (const c of CL.colors.filter(g => g.shades)) {
-      const free = c.shades.filter(x => !P.shadeHues(x).includes(hue) && !(w === 'steampunk' && /\brust\b/.test(x.en))); if (!free.length) continue;
-      for (let n = 1; n <= 4; n++) { const o = plainOutfit(w, c.key, {}, n, city.key); assert(free.some(x => o.includes(fill1(c.line, x.en))), city.key + ' ' + w + ' ' + c.key + ' 머리 ' + hue + ' 피함\n' + o); hairChecked++; }
+      const ban = P.shadeBan(D, w), free = c.shades.filter(x => !P.shadeHues(x).includes(hue) && !(ban && ban.test(x.en))); if (!free.length) continue;
+      for (let n = 1; n <= 4; n++) { const o = plainOutfit(w, c.key, {}, n, city.key); assert(free.some(x => o.includes(fill1(c.line || CL.colorLine, x.en))), city.key + ' ' + w + ' ' + c.key + ' 머리 ' + hue + ' 피함\n' + o); hairChecked++; }
     }
   }
   assert(hairChecked > 100, '머리색 피하기 본 수 ' + hairChecked);

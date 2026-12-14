@@ -8,6 +8,11 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-14 · claude · 옷 색 옛 열둘 묶음에 구체 색 70(삼국 공방 shade 옮김)
+- lib/prompt-spec.js — 사용자 「응 순서대로 진행해줘」(일상컷 · 색 검토 1번): 파스텔 · 비비드 · 어스톤 … 열둘 묶음이 「such as powder pink, baby blue …」 예시 글 그대로 실려 GPT 가 맨 앞 색(분홍)을 골랐다. 삼국 · 원소와 같은 shade 70 을 붙여 색 갈래 16 · 구체 색 96 — 계획기가 shade 를 적고(덜 쓴 것 · 머리색 갈래 피함 · 세계 금지 낱말 거름), 없으면 조립부가 hash 로 하나
+- prompt.html — prompt-spec.js ?v=shade96
+- tests/prompt-city.cjs — line 없는 묶음도 shade en + colorLine 으로 보고, 세계 금지 낱말을 스팀펑크 rust 하나가 아니라 그 세계 금지 낱말(shadeBan)로 본다(판타지의 데님 shade 등)
+
 ## 2026-12-13 · claude · 공방 공통 일상컷 장소 16 · 옷 20 넣기
 - data/casual-tree.json — 공통 장소 16(라벤더 들판 · 벚꽃 길 · 은행나무 길 · 과수원 · 포도밭 · 등대 절벽 · 항구 잔교 · 갯바위 · 도예 공방 · 피아노 연습실 · 레코드 가게 · 빈티지 옷가게 · 옥상 영화관 · 천문관 · 와인 셀러 · 향초 공방)을 같은 묶음 뒤에, 하는 일 places 에 그 장소, 옷 갈래 끝에 공통 옷(작업복 · 실내복 · 평상복 — 비옷 둘 · 계절 넷). 사용자 「공통 배경이랑 의상도 다른 공방에 넣어줘」. 원본은 화풍공방 shared/data/casual-common.json, node shared/sync-casual.cjs 가 쓴다 — 손으로 고치지 않는다
 - data/casual-tree-v2.json — 그 장소의 장소 특징(places), 옷의 손 · 활동 특징(outfit_features.add)
