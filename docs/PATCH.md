@@ -8,6 +8,12 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-14 · claude · 공통 옷 11 · 장소 4 · 자세 · 세계 원단 · 배색 위치(사용자 xlsx 검토 「응 순서대로 진행해줘」 2번)
+- data/casual-tree.json · data/casual-tree-v2.json — 화풍공방 공통 원본 동기화(장소 4 · 옷 11 · 자세 · 손 · 추천 · start_median), 옷 꾸밈 소재 축에 세계 원단 18(world_rate 0.5) · 배색 위치 축(placement, 몫 0.3, 무늬와 같이 안 얹음)
+- lib/casual-tree-v2.js — 공용 모듈 사본(세계 원단 · 배색 위치)
+- tools/casual-plan.cjs — 옷 꾸밈에 그 세계(world) 넘김, 세계컷 색 컷은 배색 위치도 지움(검사도)
+- prompt.html — casual-tree-v2.js ?v=wfab1
+
 ## 2026-12-14 · claude · 옷 색 옛 열둘 묶음에 구체 색 70(삼국 공방 shade 옮김)
 - lib/prompt-spec.js — 사용자 「응 순서대로 진행해줘」(일상컷 · 색 검토 1번): 파스텔 · 비비드 · 어스톤 … 열둘 묶음이 「such as powder pink, baby blue …」 예시 글 그대로 실려 GPT 가 맨 앞 색(분홍)을 골랐다. 삼국 · 원소와 같은 shade 70 을 붙여 색 갈래 16 · 구체 색 96 — 계획기가 shade 를 적고(덜 쓴 것 · 머리색 갈래 피함 · 세계 금지 낱말 거름), 없으면 조립부가 hash 로 하나
 - prompt.html — prompt-spec.js ?v=shade96

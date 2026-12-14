@@ -643,7 +643,7 @@ function check(cuts, card, base = [], others = [], { size = CASUAL_N, noChar = f
   }
   /* 세계컷 색 · 디테일(2026-12-11) — 코스프레 · 자유 설계 · 옷 자유 컷엔 없고, 세계컷 색 컷은 무작위 옷 색 · shade · 무늬 없이 · 색이 박힌 옷 아님 */
   for (const c of cuts) {
-    if (c.wcol && (!wcolOk(c) || c.color || c.shade || (c.ostyle && c.ostyle.pattern))) errs.push(`칸 ${c.n || '?'}: 세계컷 색 컷은 코스프레 · 자유 설계 · 색이 박힌 옷이 아니고 옷 색 · shade · 무늬가 없다`);
+    if (c.wcol && (!wcolOk(c) || c.color || c.shade || (c.ostyle && (c.ostyle.pattern || c.ostyle.placement)))) errs.push(`칸 ${c.n || '?'}: 세계컷 색 컷은 코스프레 · 자유 설계 · 색이 박힌 옷이 아니고 옷 색 · shade · 무늬가 없다`);
     if (c.wdet && !wdetOk(c)) errs.push(`칸 ${c.n || '?'}: 세계컷 디테일은 코스프레 · 자유 설계 컷엔 없다`);
   }
   for (const c of sCuts) {
@@ -762,7 +762,7 @@ function worldize(cuts, old = [], rr = Math.random, wpick = '') {
   for (const c of spreadPick(cuts.filter(wdetOk), Math.max(0, WDET_N - old.filter(c => c.wdet).length), rr)) c.wdet = true;
   return worldPattern(cuts);
 }
-function worldPattern(cuts) { for (const c of cuts) if (c.wcol && c.ostyle && c.ostyle.pattern) { c.ostyle = { ...c.ostyle }; delete c.ostyle.pattern; } return cuts; }
+function worldPattern(cuts) { for (const c of cuts) if (c.wcol && c.ostyle && (c.ostyle.pattern || c.ostyle.placement)) { c.ostyle = { ...c.ostyle }; delete c.ostyle.pattern; delete c.ostyle.placement; } return cuts; }   /* 배색 위치(placement, 2026-12-14)도 옷 색 줄 몫 — 세계 색 컷엔 없다 */
 /* 고른 세계 그림이 GPT 설계인가 — 그림 저장소 기록(records/<카드>/<세계>.<기본 화풍>-ui.json)의 generation.design 가운데 가장 늦은 것(tools/city-design.py picks 와 같은 차례).
    gpt1 · gpt2 · gpt_free 면 'gpt', 우리 안 · 기록 없음이면 ''(조립기가 설계표 고른 안 look.pick 의 palette 를 싣는다) */
 function worldPick(dirs, key, world) {
@@ -1326,7 +1326,8 @@ function plan(card, slots, old, { seed = Date.now(), usage = {}, others = [], re
     worldize(cuts, old, rng((seed ^ mix ^ 0x2c1b3c6d) >>> 0), wpick);   /* 세계컷 색 · 디테일(2026-12-11) — 옷 색보다 먼저(색 컷은 colorize 가 건너뛰어 여러 색 반반이 남은 컷끼리), 따로 된 난수 */
     colorize(cuts, old, others, rng((seed ^ mix ^ 0x27d4eb2f) >>> 0), card.world || ''); shadeize(cuts, old, P.hairHue(D, card.key, card.world || ''), usage.shade || {}, rng((seed ^ mix ^ 0x4cf5ad43) >>> 0), card.world || ''); denierize(cuts, rng((seed ^ mix ^ 0x165667b1) >>> 0));
     /* 옷 꾸밈(2026-11-23 — 공용 모듈 spreadStyles, 사용자 「1,3,4,5,6번까지해서 공통으로 해줘」): 소재 · 입은 모양 · 핏 · 겹쳐 입기 · 장신구를 묶음 안에서 덜 쓴 것부터. 코스프레 · 자유 설계 · 직접 쓴 옷 글은 모듈이 뺀다. 두꺼운 겉옷 · 장갑은 눈 · 겨울일 때만 */
-    if (C2.spreadStyles) C2.spreadStyles(T2, cuts.filter(c => !c.sfree), rng((seed ^ mix ^ 0x5bd1e995) >>> 0), old, { ok: en => worldOk(card.world || '', en), cold: sc => /snow|winter|cold|frost|freez/.test([sc.season, sc.weather, sc.cityWeather].join(' ')) });
+    /* 세계 원단(2026-12-14 사용자 「재질은 100% 다 그 세계쪽으로 몰기보다는 일정 비로 적용하는게 나을거 같아」): 소재 축의 그 세계 값(worlds)이 world_rate 몫으로 — 이 공방 컷은 다 그 세계 안 */
+    if (C2.spreadStyles) C2.spreadStyles(T2, cuts.filter(c => !c.sfree), rng((seed ^ mix ^ 0x5bd1e995) >>> 0), old, { ok: en => worldOk(card.world || '', en), world: card.world || '', cold: sc => /snow|winter|cold|frost|freez/.test([sc.season, sc.weather, sc.cityWeather].join(' ')) });
     worldPattern(cuts);   /* 세계컷 색 컷은 무늬도 없이(옷 꾸밈 무늬 축 — 색 줄에 엮이는 것) */
     /* 상황 노출 — 보통 컷 한 장(얼굴 클로즈업이 아닌, 맞는 상황이 있는 컷)에 늘. 그 세계에 이미 상황 컷이 있으면 없음, 보통 칸이 있는데 맞는 컷이 없으면 다른 묶음으로 */
     const rs = rng((seed ^ mix ^ 0x3c6ef372) >>> 0), plainAt = cuts.map((c, i) => i).filter(i => situKind(cuts[i]));   /* 성인 캐릭터 코스프레 컷도(2026-12-01) */
