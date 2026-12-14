@@ -7,6 +7,9 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-15 · gpt · 버킹엄 궁전 스팀펑크 이미지 작업
+- docs/runs/2026-12-15-buckingham-steampunk.md — 세계컷 3번 선택과 일상 11장 생성·검수·main 반영 기록.
+
 ## 2026-12-15 · gpt · 버킹엄궁전 판타지 이미지 작업
 - docs/runs/2026-12-15-buckingham-fantasy.md — 사용자 선택 2번과 일상컷 11장의 생성·검수·일반 main 반영 내역.
 
