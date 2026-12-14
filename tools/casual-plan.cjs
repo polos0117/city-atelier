@@ -1253,7 +1253,17 @@ function planCosplay(card, used, mine, r) {
   const gameOk = g => worldOk(w, [g.en, g.character, g.outfit].join(' ')), charOk = ch => worldOk(w, ch.name);
   const itemOk = it => !C2.item(T2, COS_FAM, it) || worldOk(w, (C2.item(T2, COS_FAM, it) || {}).en);
   const outfitOk = o => worldOk(w, o.en);
-  const cutOk = k => { const cut = COSPLAY.cuts.find(c => c.key === k); return (cut && cut.outfits ? cut.outfits.some(outfitOk) : itemOk(cosItem(k, true)) && itemOk(cosItem(k, false))) && (({ life, gen }) => life.length + gen.length > 0)(placeCands(card, 'cosplay', k)); };
+  // 같은 카드와 세계에서 재단별 장소·의상 검사는 한 번만 한다. 인물별 허용 여부는 따로 본다.
+  const allowedCuts = new Map();
+  const cutOk = k => {
+    if (!allowedCuts.has(k)) {
+      const cut = COSPLAY.cuts.find(c => c.key === k);
+      const ok = cut && cut.outfits ? cut.outfits.some(outfitOk) : itemOk(cosItem(k, true)) && itemOk(cosItem(k, false));
+      const places = ok && placeCands(card, 'cosplay', k);
+      allowedCuts.set(k, ok && places.life.length + places.gen.length > 0);
+    }
+    return allowedCuts.get(k);
+  };
   for (const src of [first, first === 'game' ? 'anime' : 'game']) { const x = pickCosplay(used, r, cutOk, gameOk, src, charOk, outfitOk); if (x) return x; }
   return null;
 }
