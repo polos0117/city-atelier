@@ -8,6 +8,11 @@
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
 
+## 2026-12-14 · claude · 코스튬 고르기 캐릭터 위주(사용자 「케릭터 위주로 변경해줘」)
+- tools/casual-plan.cjs — 작품을 남은 인원의 제곱근 무게로 먼저 뽑던 것(11-15 B — 큰 작품 캐릭터는 덜, 주인공 하나 작품은 5~6배 자주)을 캐릭터 한 줄에서 바로: 안 입은 캐릭터가 어디든 남았으면 그 가운데(여자 2 · 남자 1), 다 입었으면 덜 입은 캐릭터(cosplayPool). cosplayWeight 뺌
+- data/game-cosplay.json — 게임공방 원본 사본(주인공 female)
+- tests/casual-plan.cjs — 「코스프레 재단 ≠ 옷」 은 고른 재단과 다른 재단으로(이번 씨앗에 마침 knit 이 뽑혀 바꾼 것이 없었다)
+
 ## 2026-12-14 · claude · 공통 옷 11 · 장소 4 · 자세 · 세계 원단 · 배색 위치(사용자 xlsx 검토 「응 순서대로 진행해줘」 2번)
 - data/casual-tree.json · data/casual-tree-v2.json — 화풍공방 공통 원본 동기화(장소 4 · 옷 11 · 자세 · 손 · 추천 · start_median), 옷 꾸밈 소재 축에 세계 원단 18(world_rate 0.5) · 배색 위치 축(placement, 몫 0.3, 무늬와 같이 안 얹음)
 - lib/casual-tree-v2.js — 공용 모듈 사본(세계 원단 · 배색 위치)

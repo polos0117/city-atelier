@@ -231,29 +231,31 @@ function cosplayAgain(tg, r = Math.random, cutOk = () => true, g = null, charOk 
   const lo = Math.min(...open.map(x => x.ch.cuts.size)), pool = open.filter(x => x.ch.cuts.size === lo), x = pool[Math.floor(r() * pool.length)];
   return { character: x.ch.name, cut: pickCut(x.cuts, (tg || {}).cuts, r) };
 }
-/* 게임 · 작품 고르기 무게(원소 2026-11-15 「케릭터 수 많은 게임일수록 더 많이 선택되게」 → B) — 주인공 하나 게임은 √(남은 재단 비율),
-   등장인물 많음은 1회차 √(남은 캐릭터 수), 2회차 √(남은 「캐릭터 + 재단」 / 재단 수) */
-function cosplayWeight(g, tg = EMPTY_TALLY(), charOk = () => true) {
-  const chars = Object.values(tg.chars), N = COS_CUTS.length;
-  if (!g.many) { const ch = tg.chars[normName(g.character)]; return Math.sqrt(cutsFor(g).filter(k => !(ch && ch.cuts.has(k))).length / N); }
-  if (firstRound(g, tg, charOk)) return Math.sqrt(cosplayOpen(g, tg, charOk).length);
-  return Math.sqrt(chars.reduce((s, ch) => s + cutsFor(cosChar(g, ch.name)).filter(k => !ch.cuts.has(k)).length, 0) / N);
-}
 const pickWeighted = (list, w, r) => { const ws = list.map(w), sum = ws.reduce((a, b) => a + b, 0); let x = r() * sum; for (let i = 0; i < list.length; i++) { x -= ws[i]; if (x < 0) return list[i]; } return list[list.length - 1]; };
-/* 한 칸의 코스프레 — 그 원천(src)에서 남은 인원의 제곱근 무게로 고른 게임 · 작품(다 찬 것은 빠짐) → 그 회차대로. 다 찼으면 null. 재단을 먼저 정하고 장소를 그 재단에 맞춰 고른다(물가는 수영복 재단)
+/* 한 칸의 코스프레 — 캐릭터 위주(2026-12-14 사용자 「케릭터 위주로 변경해줘」 — 그 앞은 작품을 남은 인원의 제곱근 무게로 먼저 뽑아 큰 작품 캐릭터는 덜, 주인공 하나 작품은 5~6배 자주 나왔다).
+   그 원천(src)의 모든 캐릭터(주인공 하나 작품은 그 주인공)를 한 줄로 두고 바로 뽑는다. 아직 안 입은 캐릭터가 어디든 남아 있으면 그 가운데(1회차 — 여자 2 · 남자 1 무게),
+   다 입었으면 입은 캐릭터 가운데 덜 입은 쪽(2회차 — 그 캐릭터가 아직 안 입은 재단이 있는 것). 다 찼으면 null. 재단을 먼저 정하고 장소를 그 재단에 맞춰 고른다(물가는 수영복 재단)
    gameOk — 그 세계에서 쓸 게임 · 작품만(판타지 · 스팀펑크 금지 낱말이 게임 · 주인공 · 의상 글에 든 것은 뺀다 — 다크 소울의 rust 가 스팀펑크 금지 낱말), charOk — 그 세계에서 쓸 캐릭터 이름 */
 function pickCosplay(used, r = Math.random, cutOk = () => true, gameOk = () => true, src = 'game', charOk = () => true, outfitOk = () => true) { return CO.choose(COSPLAY, pickCosplayBase(CO.history(COSPLAY, used), r, cutOk, gameOk, src, charOk), used, r, outfitOk); }
-function pickCosplayBase(used, r = Math.random, cutOk = () => true, gameOk = () => true, src = 'game', charOk = () => true) {
-  const L = cosList(src), TL = cosplayTally(used, src), games = (L.games || []).filter(g => gameOk(g) && (!g.many || (g.characters || []).length) && !cosplayFull(g, TL[g.key], cutOk, charOk));
-  if (!games.length) return null;
-  const g = pickWeighted(games, x => cosplayWeight(x, TL[x.key], charOk), r), tg = TL[g.key] || EMPTY_TALLY(), source = src === 'anime' ? 'anime' : 'game';
-  if (!g.many) { const ch = tg.chars[normName(g.character)]; return { source, game: g.key, character: g.character, cut: pickCut(charCuts(g, cutOk).filter(k => !(ch && ch.cuts.has(k))), tg.cuts, r), round: 1 }; }
-  if (firstRound(g, tg, charOk)) {
-    const ch = pickWeighted(cosplayOpen(g, tg, charOk).filter(c => charCuts(c, cutOk).length), c => c.female ? COS_FEMALE_W : COS_MALE_W, r);
-    return { source, game: g.key, character: ch.name, cut: pickCut(charCuts(ch, cutOk), tg.cuts, r), round: 1 };
+/* 캐릭터 한 줄 — { g, tg, name, cuts(아직 안 입은 · 받는 재단), worn(입은 재단 수 — 0 이면 1회차), w(여자 2 · 남자 1) } */
+function cosplayPool(L, TL, cutOk = () => true, gameOk = () => true, charOk = () => true) {
+  const out = [], wOf = row => row && row.female === false ? COS_MALE_W : row && row.female ? COS_FEMALE_W : COS_MALE_W;
+  for (const g of L.games || []) {
+    if (!gameOk(g) || (g.many && !(g.characters || []).length)) continue;
+    const tg = TL[g.key] || EMPTY_TALLY();
+    if (!g.many) { const ch = tg.chars[normName(g.character)], cuts = charCuts(g, cutOk).filter(k => !(ch && ch.cuts.has(k))); if (cuts.length) out.push({ g, tg, name: g.character, cuts, worn: ch ? ch.cuts.size : 0, w: wOf(g) }); continue; }
+    for (const row of cosplayOpen(g, tg, charOk)) { const cuts = charCuts(row, cutOk); if (cuts.length) out.push({ g, tg, name: row.name, cuts, worn: 0, w: wOf(row) }); }
+    for (const ch of Object.values(tg.chars)) { const row = cosChar(g, ch.name) || { name: ch.name }; if (!charOk(row)) continue; const cuts = charCuts(row, cutOk).filter(k => !ch.cuts.has(k)); if (cuts.length) out.push({ g, tg, name: ch.name, cuts, worn: ch.cuts.size, w: wOf(row) }); }
   }
-  const a = cosplayAgain(tg, r, cutOk, g, charOk);
-  return { source, game: g.key, character: a.character, cut: a.cut, round: 2 };
+  return out;
+}
+function pickCosplayBase(used, r = Math.random, cutOk = () => true, gameOk = () => true, src = 'game', charOk = () => true) {
+  const L = cosList(src), TL = cosplayTally(used, src), pool = cosplayPool(L, TL, cutOk, gameOk, charOk), source = src === 'anime' ? 'anime' : 'game';
+  if (!pool.length) return null;
+  const fresh = pool.filter(x => !x.worn);
+  if (fresh.length) { const x = pickWeighted(fresh, c => c.w, r); return { source, game: x.g.key, character: x.name, cut: pickCut(x.cuts, x.tg.cuts, r), round: 1 }; }
+  const lo = Math.min(...pool.map(x => x.worn)), low = pool.filter(x => x.worn === lo).sort((a, b) => (a.g.key + '|' + a.name).localeCompare(b.g.key + '|' + b.name)), x = low[Math.floor(r() * low.length)];
+  return { source, game: x.g.key, character: x.name, cut: pickCut(x.cuts, x.tg.cuts, r), round: x.g.many ? 2 : 1 };
 }
 /* 번갈아(1안) — 그 카드(도시 사람)가 쓴 코스프레를 원천마다 세어 덜 쓴 쪽, 같으면 카드 열쇠 해시의 홀짝. mine — 그 카드의 쓴 코스프레 줄(source 가 없으면 game).
    계획기(main)는 기본 화풍 판(STYLE)의 줄만 준다 — 옛 판 묶음(모두 게임)까지 세면 카드마다 애니만 몇 벌 이어졌다. 「이미 쓴 캐릭터」 는 판과 상관없이 다 센다 */
@@ -1584,5 +1586,5 @@ function main(argv) {
 }
 module.exports = { WCOL_N, WDET_N, wcolOk, wdetOk, worldize, worldPattern, worldPick, reposeEvents, temperCuts, temperKey, temperExprOk, temperText, TM, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, OUTFIT_EVENT_RATE, FAM_EVENT_RATE, OUTFIT_CUT_LEAN, OF_TAGS, isItemEvent, isFamEvent, isTagEvent, tagEventsFit, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, isCloseEvent, eventCosOk, COS_EVENT_PROP_SKIP, momentSituOk, SITU_MOMENT_RATE, MOMENT_RATE, MOMENT_MAX, momentize, isReq, CASUAL_N_OLD, OLD_SIZE_STYLES, casualSize, KINDS_OLD, kindsOf, kindsLeft, isCharEvent, charEventCands, EVENT_N, EVENT_MIN, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EVENT_KINDS, EV_WEATHER_HEAVY, evRow, evFamily, eventKind, eventSubject, eventFits, eventsAt, eventize, eventAmbience, eventKinds, aspectOf, LIFE, PROPS, lifeOf, lifePlaces, lifeAmbience, placeRules, BANNED, worldOk, NOT_USES, famsAt, plainFams, placeCands, openPlaces, GEN, KINDS, kindOf, LIFE_FIRST, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, denierize, situate, makeFree, sceneText, freeText, recentScenes, SITUS, DENIERS, outfitEn, COLORS, isMultiColor, shadeize, shadeOfKey, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES,
   COSPLAY, ANIME, COS_LISTS, COS_SOURCES, COS_FAM, COS_SWIM, COS_COVERED, COS_WATER_ONLY, COS_ADULT_ITEMS, cosCutW, cosSrc, cosList, cosGame, cosChar, cosModest, cutsFor, isAdultItem, isWater, cosPlace, situKind,
-  COSPLAY_ROOTS, cosplayReposOk, isCosplay, cosItem, cutOfItem, cosCutOk, cosplayRow, cosplayUsage, cosplayTally, cosplayOpen, cosplayFull, cosplayAgain, cosplayWeight, pickCosplay, cosplaySource, planCosplay, cosplayKo, normName };
+  COSPLAY_ROOTS, cosplayReposOk, isCosplay, cosItem, cutOfItem, cosCutOk, cosplayRow, cosplayUsage, cosplayTally, cosplayOpen, cosplayFull, cosplayAgain, cosplayPool, pickCosplay, cosplaySource, planCosplay, cosplayKo, normName };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

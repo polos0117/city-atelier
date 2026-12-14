@@ -188,7 +188,8 @@ try {
   bad({ place: a.find(c => !c.sfree && !C.lifeOf(c.place)).place }, /생활 장면 필수 컷의 장소/, '생활 장면 필수 컷이 일반 장소', iL);
   bad({ lifeMust: false }, /생활 장면 필수 컷이 없다/, '생활 장면 필수 컷 없음', iL);
   bad({ ofam: 'everyday', item: '' }, /필수 노출 갈래 roleplay 컷이 없다/, '역할극 없음', iX);
-  bad({ cosplay: { ...a[iC].cosplay, cut: 'knit' } }, /재단 knit 이 옷/, '코스프레 재단 ≠ 옷', iC);
+  { const other = a[iC].cosplay.cut === 'knit' ? 'swim' : 'knit';   /* 고른 재단과 다른 것(2026-12-14 캐릭터 위주로 바꾸니 마침 knit 이 뽑혔다) */
+    bad({ cosplay: { ...a[iC].cosplay, cut: other } }, new RegExp('재단 ' + other + ' 이 옷'), '코스프레 재단 ≠ 옷', iC); }
   bad({ cosplay: { ...a[iC].cosplay, source: 'game', game: 'no_game' } }, /게임 no_game 이 목록에 없다/, '없는 게임', iC);
   bad({ situ: 'wet' }, /상황 노출은 보통 컷 · 성인 캐릭터 코스프레 컷에만/, '노출 갈래 필수 컷에 상황', iX);
   assert(!C.cosModest({ source: 'anime', game: 'evangelion', character: 'Rei Ayanami', cut: 'street' }), '레이 코스튬 제한 없음: street');
