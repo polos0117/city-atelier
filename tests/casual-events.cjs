@@ -300,7 +300,7 @@ let tmEv = 0, tmPlain = 0, tmFree = 0, tmCuts = 0;
         if (c.event) {
           assert(!/\b(hands?|arms?|fists?|fingers?)\b/.test(lines[0].split(' ' + L.guard)[0]), id + '사건 반응은 몸만 — ' + lines[0]);
           assert(p.indexOf('REACTION: ') > p.indexOf(C.CLOSE_EVENT_FRAMES.includes(c.frame) ? E.actionClose : E.action), id + '반응은 ACTION 뒤(사건 시선 자리)');
-        } else for (const sd of TM.dropSides(rx, c, false).drop) assert(!HAND[sd].test(p), id + sd + ' 손 줄은 반응이 맡는다');
+        } else for (const sd of TM.dropSides(rx, c, false, T2.v2).drop) assert(!HAND[sd].test(p), id + sd + ' 손 줄은 반응이 맡는다');
       }
       if (c.event) tmEv++; else tmPlain++;
       /* 배역이 없거나 다른 기질 — 반응을 뗀 컷과 글자 그대로(표정은 계획이 고른 그대로) */
