@@ -12,6 +12,8 @@
      세계 그림 자리는 여섯 장 몫(2026-11-29 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장」) — <세계>-prompt.txt(우리 1안, 시트 1 · 2) ·
      <세계>-prompt2.txt(우리 2안, 시트 3 · 4 — 설계표 look.alt 가 있을 때, 기록 <세계>-ui2.json) · <세계>-free.txt(GPT 설계 주문, 시트 5 · 6).
      틀린 칸(없는 열쇠 · 표에 없는 값 · 사유 없는 직접 입력 · 그 카드가 안 사는 세계 · 계획에 없는 컷)이 하나라도 있으면 아무것도 쓰지 않고 1 로 끝난다.
+   node tools/prompt-pack.cjs submit <채운 일상컷 지시문 파일> [--out <파일>]
+     자유 설계 칸(2026-12-15) — 「…」 를 채운 지시문에서 설계 주문 줄을 뺀 제출본 <파일>-submit.txt 를 쓴다. 그림은 이 글로 그리고, 기록 generation.free_prompt 에 채운 지시문 통째, submitted_prompt 에 이 글.
 
    자리 — <세계>(세계 그림 — 첨부 없이 한 장씩) · <세계>-casualN(일상컷 — 그 세계 그림 첨부). 화풍은 늘 기본(data/style.json default). 고칠 수 있는 칸:
      worlds.<세계>   notes(scene · outfit · custom — 직접 입력, why) · look(params · faceDesignOn · silhouetteOn · exposure — 표에 없는 외형은 직접 입력이라 why) ·
@@ -179,7 +181,7 @@ function build(dir) {
   fs.writeFileSync(path.join(dir, 'INDEX.md'), `# ${card.key}(${card.c.ko}) — 지시문 묶음\n\n만든 때 ${new Date().toISOString()} · 화풍 ${STYLE} · 사는 세계 ${card.worlds.join(' · ')} · 계획 ${plans.map(p => p.world).join(' · ') || '없음(일상 자리 없음)'}\n\n` +
     '**세계 그림 → 멈춤 → 일상컷**. 세계 그림은 세계마다 **여섯 장**(2026-11-29 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」 — 기준 그림 없이 한 장씩, 아래 「세계컷 여섯 장」 표): **시트 1 · 2 = 우리 1안 `<세계>-prompt.txt` 그대로 두 번 · 3 · 4 = 우리 2안 `<세계>-prompt2.txt` 그대로 두 번 · 5 = GPT 설계 1 · 6 = GPT 설계 2**(`<세계>-free.txt` 주문 하나로 두 설계 — 칸 채우기: 주문 아래 우리 1안 지시문을 통째로 주고 맡은 쪽은 표시한 칸만 채운다 — [HAIRSTYLE: …] · [HAIR COLOUR: …] · [BUILD: …] · [COSTUME SILHOUETTE: …](목록 글 그대로 — 우리 1안 · 2안 것은 목록에 없다) · Design idea, Face 줄 열한 칸([IMPRESSION] · [SKIN TONE] · [FACE SHAPE] · [CHEEKS] · [EYE SHAPE] · [EYE SPACING] · [EYE DETAIL] · [EYE COLOUR] · [BROWS] · [NOSE] · [LIPS] — 우리 두 안과 다르게 목록 글 그대로, 피부 · 눈 색만 우리 것 그대로도 된다, 우리 어느 안 · 다른 설계와 얼굴 칸 넷 이상 같으면 안 된다), 표정 줄은 고쳐도 되고 Stance and hands · Setting detail 은 채우거나 지운다. 나머지 줄은 글자 그대로. 두 장 다 첫 줄 SUMMARY: 다음에 채운 지시문 전체 — 그리기 전에 `node tools/world-fill-check.cjs <카드> <세계> <채운 글> --other <다른 장>` 이 통과해야 한다). 2안이 없는 사람(그린 사람 — 다시 그릴 때 사용자가 부탁하면 `python3 -I -X utf8 tools/city-design.py alt <카드> <세계>` 로 더한다)은 시트 3 · 4 가 빈다(번호는 그대로). 여섯 장을 번호대로 붙여 보이고 **멈추고 묻는다** — 고르기 전엔 일상컷으로 넘어가지 않고 세계 그림도 올리지 않는다. 고른 장만 올리고 기록 `generation.design` 에 `ours1`(시트 1 · 2) · `ours2`(3 · 4) · `gpt1`(5) · `gpt2`(6) 를 적는다(GPT 장이면 실제로 넘긴 지시문 `generation.free_prompt` 도). 고른 안은 그림 등록 워크플로가 기록의 `generation.design` 을 읽어 설계표 `look.pick` 에 적는다(GPT 세션은 설계표를 손대지 않는다) — **2안을 골랐으면** 올린 뒤 코드 저장소에 「고른 안」 커밋이 생기고 pull 한 다음 일상컷 계획을 짠다(계획기 · 생성기 · 도시 무대가 고른 안을 읽는다). 기록은 2안 자리의 `<세계>-ui2.json` 을 그 이름(`<세계>.<화풍>-ui.json`)으로.\n\n' +
     '## 세계컷 여섯 장\n\n| 세계 | 시트 | 설계 | 지시문 | generation.design |\n|---|---|---|---|---|\n' + sixOf(card).map(r => `| ${r.world} | ${r.sheet} | ${r.ko} | ${r.file} | ${r.design} |`).join('\n') + '\n\n' +
-    '**일상컷 자유 설계 칸 두 장**(2026-11-11 — 사용자 「장소·활동·자세·구도·의상을 자유롭게 설계해줘 … 필수갈래랑 상황노출 두개를 묶어서 이렇게 가자. 그리고 지금 맡겨놓은 일상컷 1장도 같이 이런식으로」) — 계획에 「옷 자유」 · 「갈래 자유」 로 적힌 컷은 장면 줄 대신 `FREE DESIGN:` 덩어리다. 그 사람(첨부 그림 · 지시문의 그 도시 줄)에서 출발해 장소 · 활동 · 자세 · 구도 · 의상을 지어 **덩어리의 「…」 줄(Place · Activity · Pose · Framing · Outfit)을 채운 뒤** 그린다 — 「Recent scenes to avoid」 와 비슷한 장면은 피하고, 옷은 이 묶음의 `outfit-catalog.md`(우리가 쓰는 옷 전부)에 **없는 것**. 갈래 자유 컷은 `Outfit family (required)` · `Situation (required)` 두 줄을 둘 다 지킨다. 덩어리 밖의 줄(얼굴 · 화풍 · 몸 · 첨부 그림)은 낱말 하나 고치지 않는다. 채운 글은 기록에 남긴다 — `generation.free_prompt`(실제로 넘긴 지시문 통째) · `generation.free_design`(채운 덩어리), `casual-plan.cjs --check` 가 본다.\n\n' +
+    '**일상컷 자유 설계 칸 두 장**(2026-11-11 — 사용자 「장소·활동·자세·구도·의상을 자유롭게 설계해줘 … 필수갈래랑 상황노출 두개를 묶어서 이렇게 가자. 그리고 지금 맡겨놓은 일상컷 1장도 같이 이런식으로」) — 계획에 「옷 자유」 · 「갈래 자유」 로 적힌 컷은 장면 줄 대신 `FREE DESIGN:` 덩어리다. 그 사람(첨부 그림 · 지시문의 그 도시 줄)에서 출발해 장소 · 활동 · 자세 · 구도 · 의상을 지어 **덩어리의 「…」 줄(Place · Activity · Pose · Framing · Outfit)을 채운 뒤** 그린다 — 「Recent scenes to avoid」 와 비슷한 장면은 피하고, 옷은 이 묶음의 `outfit-catalog.md`(우리가 쓰는 옷 전부)에 **없는 것**. 갈래 자유 컷은 `Outfit family (required)` · `Situation (required)` 두 줄을 둘 다 지킨다. 덩어리 밖의 줄(얼굴 · 화풍 · 몸 · 첨부 그림)은 낱말 하나 고치지 않는다. **그릴 때는 `node tools/prompt-pack.cjs submit <채운 지시문 파일>` 이 쓰는 제출본(`-submit.txt` — 설계 주문 줄을 뺀 글, 2026-12-15 지시문 검토 4묶음)을 그림 모델에 넘긴다** — Framing 이 출력과 다른 비율 · 방향을 말하면 거절하니 고쳐 다시. 채운 글은 기록에 남긴다 — `generation.free_prompt`(채운 지시문 통째) · `generation.free_design`(채운 덩어리) · `generation.submitted_prompt`(넘긴 제출본), `casual-plan.cjs --check` 가 본다.\n\n' +
     '**게임 코스프레 컷**(원소 공방 2026-11-15 에서 옮김 · 도시 2026-11-20 — 일상컷 필수 다섯 중 하나) — 계획에 「게임 코스프레」 로 적힌 컷은 의상 자체가 그 게임 캐릭터를 드러내는 코스튬 컷이다(그녀가 그 캐릭터의 코스프레를 입은 것 — 얼굴 · 머리색 · 몸은 첨부 그림 그대로). 게임 · 캐릭터 이름이 지시문에 들어가는 것은 이 갈래만의 예외(사용자 결정). 캐릭터 · 재단은 **계획기가 정했다**(Outfit 줄에 이미 있다) — 지시문 그대로 그리고 캐릭터를 바꾸지 않는다. 기록에 **`generation.cosplay = { "game": "<게임 열쇠>", "character": "<그린 캐릭터 영어 이름>", "cut": "<재단 열쇠>" }`** 를 꼭 남긴다(장면 `scene.cosplay` 의 game · character · cut 그대로) — 계획기가 이 공방 그림 저장소의 이 칸과 아직 안 그린 계획 파일의 예약을 읽어 다음에 안 쓴 캐릭터 · 재단을 고른다(`casual-plan.cjs --check` 가 본다).\n\n' +
     '차례대로 그린다. 「크기」 칸은 표준 크기다 — 같은 비율로 더 크게 온 그림(ChatGPT 화면의 1:1 1254×1254 등)은 맞는 그림이니 다시 만들지 말고, WebP 로 바꿀 때 표준 크기로 줄인다(2026-11-24). 세계 그림은 기준 그림 없이 한 장씩, 일상컷은 그 세계 그림(이 세션의 원본, 이미 등록된 것이면 그림 저장소의 webp)을 붙인다. `<자리>-prompt.txt` 를 고치지 않고 그대로 낸다(임의 설계 주문으로 제 지시문을 쓰는 것 · 자유 설계 칸의 덩어리를 채우는 것만 예외).\n\n' +
     '| 차례 | 자리 | 갈래 | 첨부 | 크기 | 올릴 파일 | 기록 자리 | 지시문 · sha256 |\n|---|---|---|---|---|---|---|---|\n' + rows.join('\n') + '\n');
@@ -187,12 +189,25 @@ function build(dir) {
   return 0;
 }
 
+/* 자유 설계 제출본(2026-12-15 지시문 검토 4묶음, 사용자 「4번 묶음 진행」) — 「…」 를 채운 일상컷 지시문 → 그림 모델에 보낼 글(설계 주문 줄 — 머리 · 피할 최근 장면 · 자주 쓴 소품 · 사건 종류 · 기질 · 옷 갈래 … — 을 뺀 것,
+   lib/casual-tree-v2.js freeSubmit). 채운 줄이 빠졌거나 Framing 이 출력과 다른 비율 · 방향을 말하면(freeCheck — 검토 I118) 쓰지 않고 1. 기록: free_prompt = 채운 지시문 통째, submitted_prompt = 이 글 */
+function submit(file, out) {
+  const text = fs.readFileSync(file, 'utf8').replace(/\s+$/, '');
+  if (!/^FREE DESIGN: /m.test(text)) { console.error('FREE DESIGN 덩어리가 없다 — 자유 설계 칸만 제출본을 만든다: ' + file); return 1; }
+  const errs = C2.freeCheck(text);
+  if (errs.length) { console.error('틀림\n  ' + errs.join('\n  ')); return 1; }
+  const sub = C2.freeSubmit(text), dst = out || file.replace(/(\.txt)?$/, '-submit.txt'), w = s => s.split(/\s+/).filter(Boolean).length;
+  fs.writeFileSync(dst, sub + '\n');
+  console.log('→ ' + dst + ' — ' + w(sub) + ' 낱말(채운 지시문 ' + w(text) + ')');
+  return 0;
+}
 function main(argv) {
   const cmd = argv[0], o = { plan: [] };
   for (let i = 1; i < argv.length; i++) {
     if (argv[i] === '--plan') o.plan.push(argv[++i]); else if (argv[i].startsWith('--')) o[argv[i].slice(2)] = argv[++i]; else o.key = argv[i];
   }
-  if (!o.dir || !['init', 'build'].includes(cmd)) { console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 18).join('\n')); return 2; }
+  if (cmd === 'submit') return submit(o.key, o.out);
+  if (!o.dir || !['init', 'build'].includes(cmd)) { console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 20).join('\n')); return 2; }
   if (cmd === 'build') return build(o.dir);
   const card = cardOf(o.key), f = path.join(o.dir, 'settings.json');
   if (fs.existsSync(f)) { console.error(f + ' 가 이미 있다 — 덮지 않는다'); return 1; }

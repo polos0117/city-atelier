@@ -33,7 +33,7 @@ GPT 설계 기록(2026-11-26 사용자 「꼴 맞추는게 나을거 같아 1-4 
 **옷 자유 칸**(`ofree` — 묶는 것 없음)과 **갈래 자유 칸**(`gfree` — 필수 노출 갈래 하나(셋 가운데 다른 세계 묶음이 덜 쓴 것, 큰 범위만 — 목록에 없는 옷 먼저 · 그 갈래 필수 컷의 옷은 아닌 것 — 장면 칸 `gnot`, 지시문 「Not the same outfit as the one already in this set」) + 열린 상황 하나(`gsitu: 'free'` — 우리 상황 표에 없는 것 먼저)를 둘 다). 지시문에 장면 줄 대신 `FREE DESIGN:` 덩어리(`T.FREE_DESIGN`)가 있다 —
 **자유 설계 덩어리를 채운다**: 그 사람(첨부 그림 · 지시문의 그 도시 줄)에서 출발해 장소 · 활동 · 자세 · 구도 · 의상을 지어 덩어리의 「…」 줄(Place · Activity · Pose · Framing · Outfit)을 채운 뒤 그린다. 「Recent scenes to avoid」 와 비슷한 장면은 피하고, 옷은 묶음의 `outfit-catalog.md`(우리가 쓰는 옷 전부)에 없는 것, 갈래 자유 칸은 `Outfit family (required)` · `Situation (required)` 두 줄을 둘 다 지킨다. `Event (required — kind: …)` 가 있으면 그 종류의 사건을 짓고, 그 아래 `Event distance` 줄대로 가까운 컷(가슴 위 · 허리 위 · 얼굴만으로 읽히면 얼굴 클로즈업 — 원인과 반응이 다 한 장에)이든 넓은 컷이든 — 묶음의 다른 사건 컷이 넓으면 가까이, 가까운 것이 이미 있으면 넓게(2026-11-30). 덩어리 밖의 줄(얼굴 · 화풍 · 몸 · 세계 줄 · 첨부 그림)은 낱말 하나 고치지 않는다.
 장소도 그 세계의 그 도시다 — 판타지 · 스팀펑크 칸에 지금 물건(스마트폰 · 플라스틱 · 전광판 …)을 들이지 않고, 세계 줄이 말하는 결로 장소를 짓는다(명소 · 하늘 풍경은 장소가 말할 때만).
-채운 글은 기록에 남긴다 — `generation.free_prompt`(실제로 넘긴 지시문 통째) · `generation.free_design`(채운 덩어리). `casual-plan.cjs --check` 가 없거나 「…」 그대로면 잡는다.
+그림 모델에는 `node tools/prompt-pack.cjs submit <채운 지시문 파일>` 의 제출본(`-submit.txt` — 설계 주문 줄을 뺀 글, 2026-12-15)을 넘긴다 — 머리 · 피할 최근 장면 · 사건 종류 · 기질 · 옷 갈래 같은 설계 주문 줄은 설계하는 쪽 몫이라 그림에 안 보낸다(지시문 검토 4묶음). 채운 글은 기록에 남긴다 — `generation.free_prompt`(채운 지시문 통째) · `generation.free_design`(채운 덩어리) · `generation.submitted_prompt`(넘긴 제출본). `casual-plan.cjs --check` 가 없거나 「…」 그대로면 잡는다.
 
 ### 선택 시트 기본 화질
 
@@ -119,7 +119,7 @@ node tools/prompt-pack.cjs build --dir $W/pack                                  
 
 ## 4. 그리기와 검수
 
-- `INDEX.md` 의 차례대로, **`claim` 의 `missing` 에 있는 자리만** 그린다. 자리 하나에 생성 호출 한 번. 자유 설계 칸(INDEX 「덩어리 채우기」)은 덩어리를 채운 지시문으로 그리고, 그 글을 기록 `generation.free_prompt` · `free_design` 에 남긴다(0-1).
+- `INDEX.md` 의 차례대로, **`claim` 의 `missing` 에 있는 자리만** 그린다. 자리 하나에 생성 호출 한 번. 자유 설계 칸(INDEX 「덩어리 채우기」)은 덩어리를 채운 뒤 `node tools/prompt-pack.cjs submit <채운 지시문 파일>` 의 제출본(`-submit.txt` — 설계 주문 줄을 뺀 글, 2026-12-15)으로 그리고, 채운 지시문을 기록 `generation.free_prompt` · `free_design`, 넘긴 글을 `submitted_prompt` 에 남긴다(0-1).
 - 세계 그림은 **기준 그림 없이** 한 장씩(세계마다 다른 사람이다), 여섯 장 뽑고 멈춘다(0-1 — 1 · 2 우리 1안, 3 · 4 우리 2안, 5 · 6 GPT 설계). 일상컷은 고른 세계 그림을 **꼭** 붙인다(이미지 편집 — 첨부 없이 뽑으면 다른 사람이 된다).
   이 세션에서 받은 원본, 이미 등록된 세계 그림이면 그림 저장소의 `img/<파일>.webp`. 세계 그림이 없는 세계는 일상컷을 그리지 않는다.
 - 이미지 도구에 크기 설정이 있으면 **그 자리의 크기**로 준다 — 세계 그림 1024×1536, 일상컷은 `INDEX.md` 「크기」 칸(= 계획 `scene.aspect` — 2:3 1024×1536 · 1:1 1024×1024 · 3:2 1536×1024, 2026-11-23). 도구가 실제로 돌려준 파일만 쓴다.
@@ -174,7 +174,7 @@ node tools/image-claim.cjs done <도시>_<세계> --execution $ATELIER_EXECUTION
                 "size": [1024, 1536], "png_sha256": "<원본>", "webp": {"quality": 90}, "note": "원본 PNG 는 올리지 않는다 — sha256 만 남긴다",
                 "design": "<세계 그림 — ours1 | ours2 | gpt1 | gpt2(시트 1 · 2 | 3 · 4 | 5 | 6 — 2026-11-29, 옛 기록 ours | gpt_free)>",
                 "retries": [{"n": 1, "exposure": "bold", "result": "<filtered | anatomy | ok>", "png_sha256": "<그 시도의 원본>"}],
-                "free_prompt": "<자유 설계 칸 · 임의 설계 장 — 실제로 넘긴 지시문 통째>", "free_design": "<자유 설계 칸만 — 채운 FREE DESIGN 덩어리>",
+                "free_prompt": "<자유 설계 칸 · 임의 설계 장 — 실제로 넘긴 지시문 통째>", "free_design": "<자유 설계 칸만 — 채운 FREE DESIGN 덩어리>", "submitted_prompt": "<자유 설계 칸만 — 그림 모델에 넘긴 제출본(prompt-pack submit)>",
                 "cosplay": {"source": "<game | anime — 계획 그대로>", "game": "<코스프레 칸만 — 게임 · 작품 열쇠>", "character": "<그린 캐릭터 영어 이름>", "cut": "<재단 열쇠>"}},
  "execution": "<실행 ID>", "imported": "<YYYY-MM-DD>",
  "qa": {"reviewer": "<세션>", "image_sha256": "<원본>", "passed": true, "anatomy": "ok", "observations": ["<본 것 하나씩>"], "cause": "<어긋났으면 부딪힌 줄>"},
