@@ -356,7 +356,7 @@
    "legs": true,
    "feet": true,
    "close": false,
-   "en": "a full-body shot, her complete head, hands and feet inside the frame with restrained margins"
+   "en": "a full-body shot, her complete head, hands and feet inside the frame with restrained margins — she stands large in the frame, filling most of its height, so her face and outfit read clearly"
   },
   "environmental": {
    "zones": [
@@ -760,10 +760,6 @@
     "none"
    ],
    "frames": [
-    "face_close",
-    "detail",
-    "chest_up",
-    "waist_up",
     "three_quarter",
     "full_body",
     "environmental"
@@ -1122,7 +1118,6 @@
     "none"
    ],
    "frames": [
-    "waist_up",
     "three_quarter",
     "full_body",
     "environmental"
@@ -30439,7 +30434,6 @@
     "past_midnight"
    ],
    "frames": [
-    "waist_up",
     "three_quarter",
     "full_body",
     "environmental"
@@ -38877,7 +38871,6 @@
     "lie"
    ],
    "frames": [
-    "waist_up",
     "three_quarter",
     "full_body",
     "environmental"
@@ -40904,8 +40897,6 @@
     "act_climb"
    ],
    "frames": [
-    "chest_up",
-    "waist_up",
     "three_quarter",
     "full_body",
     "environmental"
@@ -41169,8 +41160,6 @@
     "act_coverup"
    ],
    "frames": [
-    "chest_up",
-    "waist_up",
     "three_quarter",
     "full_body",
     "environmental"
@@ -43116,7 +43105,6 @@
     "act_tkd"
    ],
    "frames": [
-    "chest_up",
     "waist_up",
     "three_quarter",
     "full_body",
@@ -43216,7 +43204,6 @@
     "act_judo"
    ],
    "frames": [
-    "chest_up",
     "waist_up",
     "three_quarter",
     "full_body",

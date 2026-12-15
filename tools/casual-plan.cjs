@@ -540,7 +540,7 @@ function check(cuts, card, base = [], others = [], { size = CASUAL_N, noChar = f
   over('장소 묶음', c => (C2.place(T2, c.place) || {}).group, 2);
   over('의상 계열', c => c.ofam !== 'everyday' && c.ofam, 1);
   over('평상복', c => c.ofam === 'everyday' && c.ofam, 2);
-  over('프레이밍', c => c.frame, Math.max(1, Math.ceil(Math.max(SCENE_N, sAll.length) / FRAMES.length)));   /* 장면 컷 여덟 · 프레이밍 여섯 — 한 가지 두 번까지 */
+  for (const f of FRAMES) over('프레이밍', c => c.frame === f && f, C2.frameCap ? C2.frameCap(T2, Math.max(SCENE_N, sAll.length), f) : Math.max(1, Math.ceil(Math.max(SCENE_N, sAll.length) / FRAMES.length)));   /* 구도 몫 한도(2026-12-15) — 몫보다 하나 더까지, 가까운 둘은 몫 무리 수까지 */   /* 장면 컷 여덟 · 프레이밍 여섯 — 한 가지 두 번까지 */
   over('자세 추천', c => c.preset, 1);
   for (const gk of Object.keys(ONCE)) over('한 장까지(' + (ONCE[gk].ko || gk) + ')', c => onceOf(c).includes(gk) && gk, 1);   /* 표 once_groups(2026-11-25) */
   for (const c of cuts) {
@@ -1242,7 +1242,7 @@ function capFits(old, cuts) {
   const actOf = c => (by(tree2.presets, c.preset) || {}).act, lookBack = c => !!(by(tree2.head, c.head) || {}).look_back;
   return (p, kind) => {
     if ((EXPOSE_TYPES.includes(kind) || kind === 'cosplay') && (EXPOSE_NO_FRAME.includes(p.frame) || (kind === 'cosplay' && COS_NO_FRAME.includes(p.frame)))) return false;
-    return roomFor(c => c.frame, p.frame, Math.max(1, Math.ceil(n / FRAMES.length))) && roomFor(c => c.body, p.body, Math.max(2, Math.ceil(n / 3)))
+    return roomFor(c => c.frame, p.frame, C2.frameCap ? C2.frameCap(T2, n, p.frame) : Math.max(1, Math.ceil(n / FRAMES.length))) && roomFor(c => c.body, p.body, Math.max(2, Math.ceil(n / 3)))
       && roomFor(actOf, p.act, ACT_MOST) && (!(by(tree2.head, p.head) || {}).look_back || roomFor(lookBack, true, 1));
   };
 }
@@ -1301,9 +1301,12 @@ function plan(card, slots, old, { seed = Date.now(), usage = {}, others = [], re
   const framePool = prune ? FRAMES.filter(f => (tree2.presets || []).some(p => p.frame === f && !usedPresets.has(p.key))) : FRAMES;
   if (!framePool.length) continue;
   for (let attempt = 1; attempt <= 400; attempt++) {
-    let frames = framePool.filter(f => !oldFrames.has(f)).sort(() => r() - 0.5);
-    while (frames.length < slots.length) frames = frames.concat(framePool.slice().sort(() => r() - 0.5));
-    frames = frames.slice(0, slots.length);
+    /* 구도 몫(2026-12-15 사용자 구도 제안 — 하반신이 보이는 구도 75%): 공용 frameQuota 가 묶음 크기에 맞춰 나눈다(여덟 장 가까이 1 · 허리 1 · 무릎 2 · 전신 3 · 배경 1, 열한 장 1 · 1 · 3 · 4 · 2). 옛 꼴(프레이밍 여섯을 고루)은 모듈이 없을 때만 */
+    let frames = C2.frameQuota ? C2.frameQuota(T2, slots.length, oldScene, framePool, r) : framePool.filter(f => !oldFrames.has(f)).sort(() => r() - 0.5);
+    if (!C2.frameQuota) {
+      while (frames.length < slots.length) frames = frames.concat(framePool.slice().sort(() => r() - 0.5));
+      frames = frames.slice(0, slots.length);
+    }
     /* 노출 갈래 · 코스프레 칸엔 얼굴 클로즈업을 두지 않는다 — 걸리면 생활 장면 · 보통 칸과 바꾼다 */
     let stuck = false;
     kinds.forEach((k, i) => {

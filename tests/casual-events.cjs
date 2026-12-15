@@ -42,7 +42,7 @@ const RX = (card, w, c) => TM.forScene(c, card.key + '_' + w);
     for (const x of r.weather || []) assert(weathers.includes(x), w + ' 날씨 ' + x);
     for (const x of r.times || []) assert(times.includes(x), w + ' 시간대(생활 장면표) ' + x);
     for (const x of r.frames || []) assert(frames.includes(x) && x !== 'detail', w + ' 프레이밍 ' + x);
-    if (r.frames) assert(C.EVENT_FRAMES.every(f => r.frames.includes(f)) && r.frames.some(f => C.CLOSE_EVENT_FRAMES.includes(f)) && (!r.frames.includes('face_close') || r.frames.includes('chest_up')), w + ' frames 는 넓은 컷 셋 + 가까운 컷(얼굴 클로즈업은 가슴 위와 같이) — ' + r.frames);
+    if (r.frames) assert(C.EVENT_FRAMES.every(f => r.frames.includes(f)) && (!r.frames.includes('face_close') || r.frames.includes('chest_up')), w + ' frames 는 넓은 컷 셋 + 가까운 컷(얼굴 클로즈업은 가슴 위와 같이) — ' + r.frames);
     for (const x of r.eras || []) assert(eras.includes(x), w + ' 시대 ' + x);
     for (const x of r.worlds || []) assert(WORLDS.includes(x), w + ' 세계 ' + x);
     for (const x of r.ofams || []) assert(tree.required.outfits.includes(x), w + ' ofams ' + x);
@@ -166,7 +166,7 @@ for (const [key, seeds] of RUNS) for (const seed of seeds) {
 }
 assert(planned.reduce((a, b) => a + b, 0) / planned.length >= 2.5, '공통 사건 장면 컷이 묶음마다 평균 2.5장 이상(전과 같다) — ' + planned);
 assert(totals.every(n => n >= 4 && n <= 6) && totals.filter(n => n >= 5).length >= totals.length / 2, '사건 컷(인물 사건 · 자유 설계 종류 한 칸 포함)은 열한 장 중 4 ~ 6장(2026-12-03 — 자유 설계 칸 사건이 한 칸이 되어 전 5 ~ 7 에서 하나 줄었다) — ' + totals);
-assert(typeN === totals.length && tplN >= 1 && ofN >= 3 && reqN >= planned.length / 2, '도시 사건 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 사건 ' + ofN + ' · 필수 갈래 컷 사건 ' + reqN);
+assert(typeN === totals.length && tplN >= 1 && ofN >= 2 && reqN >= planned.length / 2,   /* 갈래 사건 3 → 2(2026-12-15 — 허리 매듭 · 벨트 같은 갈래 사건이 넓은 컷에서만 되고 구도 몫이 바뀌어 표본에서 드물어졌다) */ '도시 사건 ' + typeN + ' · 틀 ' + tplN + ' · 갈래 사건 ' + ofN + ' · 필수 갈래 컷 사건 ' + reqN);
 /* 옷마다 사건 먼저(2026-12-01 — 전엔 사건 컷 145장 중 1장): 활동 특징 옷을 입은 공통 사건 컷의 셋에 하나 이상이 그 옷 사건 */
 assert(tagCutN >= 8 && tagEvN / tagCutN >= 1 / 3, '옷 활동 특징 사건 ' + tagEvN + ' / ' + tagCutN);
 assert(mixN >= multiN * 0.8, '사건 둘 이상인 묶음 대부분이 가까운 · 넓은 컷 섞임 — ' + mixN + ' / ' + multiN);
@@ -358,6 +358,7 @@ const cityStart = t => t.split('Start from her city — its food, festivals, tra
   const col1214 = t => t.replace(/ — in [^;\n]*; the outfit colour reads/g, ' — in <colour>; the outfit colour reads');   /* 옷 색 묶음 글 · 구체 색(2026-12-14 1b)은 옛 조립기와 다르다 — 색 구절만 빼고 견준다 */
   if (!old) console.log('  (건너뜀) 저장소 내력에 a21ec4d 가 없어 옛 조립기와 견주지 못했다');
   else for (const { card, w, res } of samples) for (const c0 of res.cuts) {
+    if (!['full_body', 'environmental'].includes(c0.frame)) continue;   /* 발이 안 보이는 컷은 2026-12-15 글이 바뀌었다(짧은 꼴 CROP 줄 · 신발 조각 · 팔꿈치) */
     if (C.isCosplay(c0)) continue;   /* 코스프레 컷은 2026-12-01 글이 바뀌었다(애니 · 만화 · 상징 소품 줄 · 수위 낮춤 — tests/casual-cosplay.cjs 가 본다) */
     const c = { ...c0 }; delete c.event; delete c.evkind; delete c.temper; delete c.reaction; delete c.wcol; delete c.wdet;   /* 기질(2026-12-03)도 옛 조립기에 없다 — 기질 없는 컷은 글자 그대로(3d) · 세계컷 색 · 디테일(2026-12-11)도 — 깃발 없는 글은 tests/casual-plan.cjs 가 본다 */
     delete c.shade;   /* 구체 색(2026-12-14 1b — shade 70)도 옛 조립기에 없다 */
