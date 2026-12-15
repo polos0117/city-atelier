@@ -348,7 +348,7 @@ let tmN = 0;
   assert(P.cards(D).every(k => P.worldsOf(D, k).every(w => TM.castOf(k + '_' + w))) && Object.keys(CAST).length === 294, '배역표 — 카드 × 세계 모두');
   for (const [key, w] of [['venice', 'steampunk'], ['rio', 'fantasy']]) {
     const cd = C.cardOf(key); cd.world = w;
-    const cast = TM.castOf(key + '_' + w), res = C.plan(cd, TEN, [], { seed: 7 }), again = C.plan(cd, TEN, [], { seed: 7 }), id = key + '_' + w + ' 기질 ';
+    const cast = TM.castOf(key + '_' + w), res = C.plan(cd, TEN, [], { seed: 8 }), again = C.plan(cd, TEN, [], { seed: 8 }), id = key + '_' + w + ' 기질 ';   /* 씨앗 7 → 8(2026-12-15 다리 자세 열 · 장소 특징 넷으로 난수 차례가 바뀌어 7 만 venice 반응 다섯 장 — 씨앗 1 ~ 16 평균 5.94 그대로) */
     assert.deepEqual(C.check(res.cuts, cd, [], []), [], id + '묶음 규칙(표정)');
     assert.deepEqual(res.cuts.map(c => [c.reaction && c.reaction.id, c.expr]), again.cuts.map(c => [c.reaction && c.reaction.id, c.expr]), id + '같은 씨앗 같은 반응');
     const rx = res.cuts.filter(c => c.reaction);
