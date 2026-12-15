@@ -10333,6 +10333,9 @@
                   },
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body hourglass→top_heavy_slim, hair tilted_bun→high_ponytail, hair_color ink_green→rain_blue, bangs straight→none, face_shape long→heart, eyes doe→round_large, brows thick_arched→straight_thick, nose small_button→straight_narrow, lips full_wide→downturned, eye_color steel_blue→sodium_yellow, impression haughty→wistful, skin_tone olive→fair, eye_size large→medium, eye_tilt level→up, mark sun_kissed→smoky, cheeks high→-, eye_detail long_lashes→aegyo_sal, sil naval_officer→rail_conductor, parting none, hair_length waist, 의상 디테일 fringe_epaulettes · canister_pack · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color sodium_yellow(나트륨 노랑)→soft_brown(부드러운 갈색) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression wistful→melancholic, lips downturned→thin_long, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color rain_blue(파랑)→butter_yellow(노랑)",
                   "made": "2026-11-29"
+                },
+                "pick": {
+                  "steampunk": 2
                 }
               },
               "hold": {
