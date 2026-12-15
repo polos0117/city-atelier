@@ -9840,6 +9840,9 @@
                   },
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→broad_strong, hair long_curly→voluminous, hair_color golden_blonde→ombre_violet, bangs curtain→choppy, face_shape heart→square_soft, eyes round_large→fox, brows soft_round→thick_arched, nose small_button→broad_soft, lips full_wide→small_bow, eye_color leaf_green→ion_blue, impression shy→cheerful, skin_tone fair→warm_beige, eye_size large→small, eye_tilt down→level, mark sun_kissed→mole_eye, cheeks high→-, eye_spacing wide→-, sil crown_regalia→monk_fighter, hair_length waist, 의상 디테일 bare_midriff · back_veil · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes fox→double_lid, eye_size medium, brows thick_arched→arched_thin, cheeks None→full",
                   "made": "2026-11-29"
+                },
+                "pick": {
+                  "fantasy": 2
                 }
               },
               "hold": {
