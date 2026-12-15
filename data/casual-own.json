@@ -36,7 +36,7 @@
      "place": "the telegraph office of her steam city — a long oak counter of brass telegraph keys and sounders, coiled wire, paper tape spooling from a register, gaslight and a wall of pigeonholes stuffed with message slips",
      "activity": "she is a telegraph operator tapping out an urgent message on the brass key",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a brass telegraph key on a small oak base",
      "outfit": {
       "bold": "a telegraph-clerk look fitted to her body — a striped shirt with rolled sleeves unbuttoned low over a lace-edged camisole, a short pleated skirt, sleeve garters, a green eyeshade and laced boots",
@@ -175,7 +175,7 @@
      "place": "the open belfry high in the great clock tower of her world's Gothic river capital at dusk — a huge bronze bell hanging in a frame of carved oak, smaller bells around it, the glowing back of a pearl-white clock dial behind, and through the stone arches the honey-gold palace and the shining river far below",
      "activity": "she is the keeper of the great bell, standing beside it with a long gilded bell hammer gripped in both hands, about to strike the hour",
      "preset": "stand_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a long bell hammer with a gilded head and a carved oak handle",
      "outfit": {
       "bold": "a bell-keeper look fitted to her body — a sleeveless Prussian-blue brocade bodice laced with gold cord and cut low at the neck, a short layered skirt of ivory silk embroidered with Gothic tracery, gold bracers and laced knee boots",
@@ -444,7 +444,7 @@
      "place": "her lantern workshop at the open front of a covered bazaar lane in the old city of her steam city at dusk — a worn workbench of polished wood scattered with brass sheets, little punches and pieces of coloured glass, hundreds of finished star-pierced brass lanterns glowing overhead in ruby, emerald and amber, a carved wooden lattice balcony leaning over the lane and gas lamps coming on",
      "activity": "she is the lane's lantern-maker, leaning over her workbench and fitting a last pane of ruby glass into a star-pierced brass lantern with both hands, its little flame just lit inside",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small brass lantern with a pointed domed cap, its sides pierced with stars and set with ruby, emerald and amber glass",
      "outfit": {
       "bold": "a lantern-maker look fitted to her body — a cropped Nile-blue waistcoat with polished brass buttons and a short shoulder cape of openwork brass lattice, a fitted brass-buckled waist band, a short skirt, fingerless leather gloves, brass goggles pushed up in her hair and laced ankle boots",
@@ -597,7 +597,7 @@
      "place": "a lane-side steam-cab workshop of her steam city on a warm evening — a gleaming brass three-wheeled steam-cab with a striped canopy parked half inside with its boiler panel open, polished tools hung in rows above the workbench, gas lamps coming on along the lane and soft white steam curling",
      "activity": "she is the lane's steam-cab mechanic, bent over the workbench fitting a polished brass valve into a little steam engine with both hands, a finished cab waiting outside for its evening run",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a polished brass wrench with a little pressure gauge set into its handle",
      "outfit": {
       "bold": "a steam-cab mechanic look fitted to her body — a cropped waistcoat-jacket of striped orange, green and gold canopy cloth with polished brass buttons over a fitted bandeau top, a slim tool belt, high-waisted shorts, fingerless leather gloves, three brass spire hairpins and laced ankle boots",
@@ -662,7 +662,7 @@
      "place": "a floating plaza between the white garden towers of her far-future city at night — a human tower of people in red shirts, white trousers and black sashes rising tier upon tier behind her on a broad base of hundreds of arms, a hushed crowd ringed around it and quiet flying vehicles holding still in their lanes above",
      "activity": "she is the gralla piper of the tower team, standing at the foot of the human tower and playing the old tower tune on her glass shawm with both hands so the climbers inside, who cannot see, know how high the tower has risen",
      "preset": "stand_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a gralla, a slender Catalan folk shawm of clear glass with a flared bell ringed in light",
      "outfit": {
       "bold": "a tower-piper look fitted to her body — a cropped fitted red top, a wide black sash wound many times around her bare waist with edges traced in thin red light, white high-waisted shorts, a long white smart-fabric coat slung off one shoulder, a red bandana with white spots tied on her upper arm and sleek white boots",
@@ -838,7 +838,7 @@
      "place": "a maskmakers' workshop on a little canal of her world's floating capital at candlelit night — walls hung with gilded and painted carnival masks, plumes and silk ribbons, pots of gold leaf and white gesso on the workbench, and a window open onto lantern-lit water and gliding black boats",
      "activity": "she is the mask-enchantress of the carnival, cradling a white half-mask in both hands at her bench and pressing gold leaf onto its brow, each touch waking a faint golden light in it so that whoever wears it will have a new face for the night",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a white carnival half-mask half-covered in gold leaf, a curl of gold leaf lifting from its brow",
      "outfit": {
       "bold": "a mask-enchantress look fitted to her body — a sleeveless bodice of midnight velvet traced with gold leaf, a short skirt of layered Venetian-red silk edged in raised needle lace, long veil sashes drifting from her hips, a headdress of gilded lace and curling plumes and laced velvet heels",
@@ -866,7 +866,7 @@
      "place": "the great canal of her far-future floating city at dawn — the old lace-arched palaces kept as heritage on both banks, soft route lines of light glowing under the jade water, silent glowing water-taxis passing and slender white glass towers far off at the lagoon's edge",
      "activity": "she is a gondolier of the lagoon, standing at the stern of her black gondola and rowing with one long oar set in its carved oarlock, steering the boat round the bend of the canal",
      "preset": "stand_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a long slim black gondola oar ringed with soft light near its blade",
      "outfit": {
       "bold": "a gondolier look fitted to her body — a cropped fitted top of blue-and-white gondolier stripes in smart fabric, a short translucent vinyl cape, a red neckerchief knotted at her throat, black high-waisted shorts with a mesh overlay, a chrome prow-shaped hair ornament and sleek platform boots",
@@ -903,7 +903,7 @@
      "place": "the clock chamber high inside the Gothic town-hall tower of her steam city in the morning — great polished brass gear wheels turning slowly around her, a toothed ring of hundreds of teeth, long pendulum rods, warm gaslight and a small window showing the back of the great blue-and-gold astronomical dial and the pastel square below",
      "activity": "she is the keeper of the astronomical clock, sitting sideways on a polished oak beam and adjusting the little silver-and-black moon sphere with both hands, a brass oil can and tiny tools beside her",
      "preset": "bench_fix",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a little moon sphere of the astronomical clock, half silver and half black, on its brass spindle",
      "outfit": {
       "bold": "a clock-keeper look fitted to her body — a fitted corset bodice with visible brass boning whose front panel is a little enamelled astronomical dial in sky blue, red, black and gold, a short ruffled skirt hemmed with tiny brass gears, striped stockings, fingerless leather gloves and laced ankle boots",
@@ -917,7 +917,7 @@
      "place": "a floating black-velvet stage over the river of her far-future city at night — total darkness around her lit only by ultraviolet light, giant marionettes of light dancing on glowing threads above the stage, an audience hushed on tiered floating seats and the old stone bridge and the castle on the ridge glimmering behind",
      "activity": "she is the black-light puppeteer, standing at the front of the dark stage and working the carved control bar with both hands so the giant marionette of light above her dances, her black suit melting into the darkness",
      "preset": "stand_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a carved wooden marionette control bar strung with glowing ultraviolet threads rising to a giant marionette of light",
      "outfit": {
       "bold": "a black-light puppeteer look fitted to her body — a sleek matte black bodysuit with a plunging back and light-bending panels, hood pushed back, thin rings on every fingertip trailing threads of ultraviolet light, a choker of tiny fluorescent marionette joints and sleek black heeled boots",
@@ -1056,7 +1056,7 @@
      "place": "the open front of a little wooden cable car climbing an impossibly steep street of her steam city on a bright morning — polished brass poles and the long grip lever before her, riders on the running boards, bright-painted wooden houses on both sides and the misty bay with white sails far below",
      "activity": "she is the gripwoman of the cable car, standing at the grip with both hands on its polished brass lever to take hold of the humming cable beneath the street, ringing the bell as the car starts up the hill",
      "preset": "stand_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a long polished brass grip lever with a worn wooden handle",
      "outfit": {
       "bold": "a gripwoman look fitted to her body — a sleeveless waistcoat-corset panelled in honey-varnished wood with brass rail trim, high-waisted work shorts, one large brass gauntlet shaped like a grip lever, a small brass bell at her throat, a coil of braided steel cable at her hip and laced boots",
@@ -1121,7 +1121,7 @@
      "place": "a grand old coffee house of her far-future city kept exactly as it stands two centuries on, in the late afternoon — marble-topped tables, bentwood chairs and tall mirrored walls, glowing news-sheets on wooden holders and flying vehicles drifting past the tall windows",
      "activity": "she is the coffee-house waiter, leaning at the polished marble counter and setting a milky coffee and a fresh glass of cold water onto a little silver tray with both hands for a guest who has lingered for hours",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a little round silver tray with a cup of milky coffee under a cap of foam and a glass of cold water",
      "outfit": {
       "bold": "a coffee-house waiter look fitted to her body — a sleek black cropped waistcoat with a deep neckline, a short black skirt under a long white apron tied at the waist, marble-veined high collar and cuffs, a slim bow tie of glowing amber light and sleek black heels",
@@ -1158,7 +1158,7 @@
      "place": "the darkened top chamber of the camera obscura tower near the castle gate in her steam city at midday — a brass periscope mirror turning in the domed roof above, a live picture of the misty city, the castle and the rooftops glowing on a great round white table, brass levers and lens rings along the walls",
      "activity": "she is the lens-keeper of the camera obscura, leaning over the round white table with both hands to fit a freshly polished great brass lens back into its ring, the moving picture of the city sliding across the table around her",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a great polished brass lens in an engraved ring, as wide as a dinner plate",
      "outfit": {
       "bold": "a lens-keeper look fitted to her body — a short fitted jacket with a layered shoulder cape in soft grey and heather-purple tartan, a lace-trimmed corset bodice, a short bustled skirt, a tartan cap at an angle, a brass monocle-lens brooch engraved with a thistle and laced ankle boots",
@@ -1209,7 +1209,7 @@
      "place": "the top of the canal incline of her steam city on a bright spring afternoon — two long rails running down the slope between avenues of cherry trees in full bloom, a canal boat riding up on a brass-wheeled cradle, the winding house with its great brass cable drum beside her and the red-brick power house humming at the foot of the hill",
      "activity": "she is the keeper of the canal incline, standing at the brass winding gear and turning the great crank with both hands to haul a canal boat up the rails",
      "preset": "stand_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a heavy brass winding crank with a polished oak grip, a few cherry petals caught in its gear teeth",
      "outfit": {
       "bold": "a canal-incline engineer look fitted to her body — a cropped canal-blue work jacket with brass buttons shaped like little cupped water-turbine wheels, open over a fitted bandeau top, a short leather work apron over high-waisted shorts, a tool harness, one brass gauntlet whose knuckles carry tiny flanged rail wheels, enamel cherry blossoms pinned along her collar and in her twin buns, and laced ankle boots",
@@ -1223,7 +1223,7 @@
      "place": "a weaving loft above a lattice-fronted wooden townhouse of her far-future city at night — a great loom of light with threads of glowing gold running through its warp, rows of punched-light pattern cards scrolling overhead, bolts of brocade slowly shifting their patterns on the shelves and the glowing grid of the old capital beyond the lattice window",
      "activity": "she is a light-weaver of the old weaving quarter, leaning over the loom and passing her glowing shuttle through the warp with both hands as a gold-thread pattern blooms across the cloth",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a slender weaving shuttle of white ceramic and gold, trailing a glowing thread of light",
      "outfit": {
       "bold": "a light-weaver look fitted to her body — a short wrap dress of smart silk brocade with a deep neckline and a high slit, gold-thread flowers and drifting clouds slowly weaving and re-weaving across it, a long translucent sash of glowing punched-hole patterns over one shoulder, fine gold filaments threaded through her enormous braid and sleek heeled sandals",
@@ -1260,7 +1260,7 @@
      "place": "the windy flat top of the signal hill above her steam city's harbour on a bright morning — the tall mast of the great polished brass time ball beside her, strings of bright signal flags snapping in the south-east wind, the bay crowded with paddle steamers and tall ships below and the flat-topped mountain behind",
      "activity": "she is the keeper of the time ball, both hands on the polished brass winding crank as she hauls the great ball to the top of its mast, ready to let it fall at the stroke of one so every ship in the harbour can set its chronometer",
      "preset": "stand_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a polished brass winding crank with a turned wooden handle",
      "outfit": {
       "bold": "a time-ball keeper look fitted to her body — a sleeveless corset bodice of navy wool with brass buttons, high-waisted shorts, a short shoulder cape pieced from bright red, yellow, blue and white signal-flag panels, a brass time-ball pendant at her throat and laced ankle boots",
@@ -1297,7 +1297,7 @@
      "place": "a winter fair on the vast snowy cobbled square of her world's red-brick capital at dusk — wooden stalls hung with golden lanterns, shelves of painted nesting dolls in scarlet, gold and cobalt, the long red-brick wall with its swallowtail battlements and a tall tent-roofed tower banded in green and white tiles behind, snow drifting down",
      "activity": "she is the nesting-doll painter of the winter fair, leaning over her stall counter and painting a last red rose onto the smallest doll with a fine brush, a row of finished dolls glowing faintly behind her",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "the smallest doll of a painted wooden nesting set in scarlet and gold, with a fine paintbrush",
      "outfit": {
       "bold": "a fairy-tale doll-painter look fitted to her body — a sleeveless scarlet brocade sarafan bodice laced at the front over a short full skirt embroidered in gold flowers and berries, a black wool shawl printed with big crimson roses knotted low on her hips, a small scarlet kokoshnik of pearls and gold thread with long ribbons, and red leather heeled boots",
@@ -1362,7 +1362,7 @@
      "place": "the short crooked lane of brightly painted little houses at the river mouth of her steam city on a bright afternoon — a tall wooden produce cart drawn up beside her with its side panel half-painted, shutters wound with swirling scrollwork, paddle steamers beyond and the iron transporter bridge striding over the river",
      "activity": "she is the filete painter of the painted lane, kneeling beside the tall wooden produce cart with a long fine brush in one hand and a paint tin in the other, laying a swirl of climbing flowers, leaves and ribbons along its side panel in vivid enamel colours",
      "preset": "kneel_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a long, fine-tipped lettering brush wet with scarlet enamel and a little tin of glossy paint",
      "outfit": {
       "bold": "a filete-painter look fitted to her body — a sleeveless laced leather corset bodice, high-waisted shorts, a bandolier of glass vials of scarlet, cobalt, yellow and green paint, swirling hand-painted flower scrollwork on her bodice edges and laced ankle boots",
@@ -1399,7 +1399,7 @@
      "place": "the top of the long white seawall of her world's harbour capital at sunset — the turquoise sea breaking against the stones below in plumes of golden spray, the colonnaded palaces painted coral, lemon and sky blue glowing tangerine along the shore, tall royal palms swaying and the old fortress lighthouse across the harbour mouth",
      "activity": "she is the son musician of the seawall, standing on its edge and playing her little cedar guitar with both hands as she sings to the evening waves, and where her song reaches the sea the spray turns gold and the waves fall gentle",
      "preset": "stand_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small guitar of carved pale cedar with three pairs of gleaming golden strings, its sound hole ringed with carved butterfly-shaped flowers",
      "outfit": {
       "bold": "a sunset musician look fitted to her body — a strapless laced bodice and a high-slit skirt that melts from tangerine to rose, its hem breaking into white foam lace, a short sheer sunset cape, an instrument strap across her shoulder and a wreath of white butterfly-shaped flowers in her hair",
@@ -1413,7 +1413,7 @@
      "place": "the long gaslit rolling room of a grand cigar factory of pale stone in her steam city — rows of rollers at wooden benches heaped with silky tobacco leaves, brass gaslamps and tall arched windows, a reader reading aloud from a raised brass-railed platform and Spanish-cedar boxes stacked along the walls",
      "activity": "she is a master cigar roller, leaning over her wooden bench and rolling a broad silky wrapper leaf tight around the bunch with both hands, her crescent knife of polished steel set down beside the cedar boxes, as she listens to the reader's voice",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a half-rolled cigar wrapped in a broad, silky tobacco wrapper leaf",
      "outfit": {
       "bold": "a cigar-roller look fitted to her body — a sleeveless corset bodice of tobacco-brown silk veined like a wrapper leaf, high-waisted shorts, a wide red sash embossed with plain gold scrollwork wound like a cigar band, a short cedar-brown leather work apron with a pocket of crescent knives and laced ankle boots",
@@ -1464,7 +1464,7 @@
      "place": "the great square of her steam-age red city at bright midday — striped orange-juice carts and a crowd in the sun, a polished brass standpipe fed by the underground channels from the snowy mountains beside her and the red-ochre walls behind",
      "activity": "she is the water seller of the square, tipping the long curved brass spout of the flask at her hip to pour a cool, glittering stream into a polished brass cup held out in her other hand",
      "preset": "stand_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a brass-bound leather water flask with a long curved brass spout and a polished engraved brass cup",
      "outfit": {
       "bold": "a water seller look fitted to her body — a sleeveless many-pocketed expedition bodice of red twill with brass buttons, high-waisted shorts, a wide-brimmed hat hung with red and saffron tassels, a brass-bound leather water flask slung across her body and laced ankle boots",
@@ -1603,7 +1603,7 @@
      "place": "a lamplit viewpoint terrace high above the old quarter of her world's river-mouth capital at dusk — walls of blue-and-white painted tiles, a tiled stone bench along the balustrade, terracotta rooftops tumbling down to the shining estuary and tall ships with white sails gliding home",
      "activity": "she is the fado sorceress who sings the ships home, sitting sideways on the tiled bench to tune her twelve-string guitar with a little watch-key before the song, strands of pearls swaying over her wave-layered black silk",
      "preset": "bench_fix",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small round-bodied twelve-string guitar of pale wood with a scrolled head and a little brass watch-key at its tuners",
      "outfit": {
       "bold": "a fado-sorceress look fitted to her body — a strapless black silk bodice dress whose short skirt falls in layered panels like dark waves, each edge embroidered in gold with twisted ropes, shells and strings of pearls, strands of pearls looped at the hips, a gilded scallop-shell hair ornament, a seed-pearl choker with a tiny gold sailing ship and black heeled sandals",
@@ -1682,7 +1682,7 @@
      "place": "the DJ booth on a high iron gallery inside a vast old brick power station turned club in her far-future city just before dawn — towering bare concrete and iron, slow beams of white light cutting through the haze and a crowd dancing far below",
      "activity": "she is the techno DJ of the old power station, leaning over the deck with both hands to cue the next disc of light, utterly unbothered after a whole night of playing",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a translucent record disc of light whose spiralling grooves pulse with the beat",
      "outfit": {
       "bold": "a club look fitted to her body — layered pieces of black chrome vinyl hand-painted with bold, wordless mural colours over a strappy black mesh bralette, a tiny layered vinyl-and-mesh skirt, silver buckles, chains and rings, a mirrored-sphere pendant on a needle-like chain and tall platform boots",
@@ -1770,7 +1770,7 @@
      "place": "a terrace above the great lake of her gaslamp desert city at dusk — the brass console of a towering valve organ, its keys and stops linked by gleaming pipes to the fountains below, jets of water leaping in time over the lake, clean white steam curling from the valves and the bulb-lit marquees of the boulevard glowing on the far shore",
      "activity": "she is the fountain organist, leaning over the brass console and pressing the stops with both gloved hands as the jets on the lake leap to her music, a loop of punched paper music unrolling across the keys",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a long brass-capped roll of punched paper music unrolling across the organ keys",
      "outfit": {
       "bold": "a fountain-diva look fitted to her body — an off-shoulder silver-blue silk gown with a low neckline and brass boning rising like organ pipes, its long skirt slit high to the thigh and tiered at the hem like leaping fountain jets beaded with crystal droplets, lavender lace opera gloves above the elbow, a tall feathered headdress on a brass fountain crest and brass-buckled heels",
@@ -1821,7 +1821,7 @@
      "place": "a stall of polished wood and brass on a long daily street market of her steam city's old quarter — a brass waffle iron hissing clean white steam, a copper pot of warm caramel syrup, stacks of golden waffles and striped gaslit awnings over the busy street",
      "activity": "she is the stroopwafel baker of the market, pressing a thin waffle in the brass iron and spreading warm caramel syrup between the split halves with both hands, her folded windmill-sail wings at her back",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a polished brass waffle iron and a thin golden waffle glistening with warm caramel syrup",
      "outfit": {
       "bold": "a stroopwafel-baker look fitted to her body — a fitted tulip-red brocade corset vest with brass buttons, high-cut cream linen shorts with a short apron tied at the hip, a harness of four small folded brass lattice wings stretched with white canvas at her back, a tiny brass bicycle-bell brooch and laced boots",
@@ -1909,7 +1909,7 @@
      "place": "a moonlit palace courtyard of her world's river capital at night — horseshoe arches and lace-carved plaster all around, a long reflecting pool trembling with the moon, orange trees in white blossom and a fountain murmuring at the far end",
      "activity": "she is the shadow dancer of the palace gardens, turning mid-dance beside the reflecting pool with both arms raised high above her head, clicking her castanets as the fringed sashes of her shawl fly out around her",
      "preset": "stand_raise_3q",
-     "use": "sig_raise",
+     "use": "sig_hold",
      "prop": "a pair of dark polished chestnut castanets carved with orange blossoms, their cords looped over her thumbs",
      "outfit": {
       "bold": "a shadow-dancer look fitted to her body — a strapless black silk bodice dress, short in front and flaring at the hips into a dark ruffled hem, sashes of a long-fringed black silk shawl embroidered in gold with orange blossoms and interlaced tile stars fluttering from the hips, a black lace hood thrown back, a gold orange-blossom hair comb and black heeled dance shoes",
@@ -1974,7 +1974,7 @@
      "place": "the puppet workshop behind a water-puppet theatre in her steam city on a golden afternoon — a long workbench of brass tools, spools of fine cord and pots of vermilion and gold lacquer, freshly painted wooden puppets of farmers and fishermen hanging from bamboo rods along the wall, and the shimmering puppet pool glimpsed through a split-bamboo screen in warm gaslight",
      "activity": "she is the water-puppet machinist, perched sideways on the edge of the workbench and fitting tiny brass gears into the jointed arm of a lacquered puppet with both hands",
      "preset": "bench_fix",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small vermilion-and-gold lacquered wooden water puppet of a rice farmer on a long bamboo rod, tiny brass gears glinting in its jointed arms",
      "outfit": {
       "bold": "a puppet-machinist look fitted to her body — a cropped sleeveless waistcoat of vermilion-and-gold lacquered panels with a low neckline and rows of rivet-like brass buttons, short fitted shorts, fine leather gloves stitched with a silver lattice, a slim tool belt of bamboo rods, brass pulleys and spools of cord, and tall laced boots",
@@ -2090,7 +2090,7 @@
      "place": "a vast light-filled block-printing hall in her far-future city two centuries on — long tables of white cloth stamped row after row with small glowing floral motifs, racks of carved wooden blocks and the rose-pink old city glowing through tall windows",
      "activity": "she is a block-print designer, pressing her carved wooden block down onto a length of white cloth with both hands to stamp one more small floral motif that blooms with rose-pink light",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a hand-carved wooden printing block cut with a fine floral butta and inked with glowing rose-pink dye",
      "outfit": {
       "bold": "a designer look fitted to her body — a sculptural cropped jacket with raised geometric shoulders faceted like cut emeralds in translucent green, a fitted white mini skirt printed with tiny glowing rose-pink floral motifs and sleek ankle boots",
@@ -2113,7 +2113,7 @@
      "place": "a smithy opening onto a hidden courtyard in the old quarter of her river capital at night — a glowing forge and an anvil beneath high galleries of black iron lace, finished lace panels of fleur-de-lis and curling vines leaning against the pastel walls and ferns hanging from the railings above",
      "activity": "she is the knight-smith who forges the quarter's iron lace, kneeling at the anvil in her dark spiked armour and shaping a glowing curl of iron with hammer and tongs as sparks drift up toward the galleries",
      "preset": "kneel_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a smith's hammer and tongs holding a glowing curl of iron lace shaped like a fleur-de-lis",
      "outfit": {
       "bold": "a knight-smith look fitted to her body — a short sleeveless breastplate of black iron lace with spiked fleur-de-lis edges over a fitted dark leather bodice, high-cut armoured skirt plates over bare thighs, spiked iron greaves and a short torn cape of grey-green velvet hanging like moss",
@@ -2178,7 +2178,7 @@
      "place": "the top of the tall glass-cased steam clock on a corner of the cobbled old quarter of her gaslamp harbour city at dusk — little brass whistle pipes in a row on its crown, the gears turning behind the glass beneath her, white steam blooming into the cool air and the gaslit lane and harbour masts below",
      "activity": "she is the whistle tuner of the old steam clock, down on one knee on its crown with both hands on her tuning key, easing a brass whistle pipe into pitch as the quarter-hour chime sings out in a burst of white steam",
      "preset": "half_kneel_both",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a long slender brass tuning key with a tiny steam-whistle pipe at its tip",
      "outfit": {
       "bold": "a whistle-tuner aeronaut look fitted to her body — a cropped brass-buttoned flight jacket over a fitted corset top, high-waisted shorts, crossing harness straps with a little glass-cased brass steam clock where they meet, goggles pushed up on her head, a long white scarf streaming like a sail and laced boots",
@@ -2280,7 +2280,7 @@
      "place": "the painted wooden shave-ice stand beside the gleaming steam ice-works on the harbour of her gaslamp island city at midday — a big brass hand-cranked ice shaver on the counter, rows of brass-capped glass bottles of rainbow syrup, clear blocks of ice fresh from the works and white steamships at the piers beyond",
      "activity": "she is the shave-ice maker, leaning over the counter and pouring a stripe of rainbow syrup from a brass-capped bottle over a paper cone heaped with snowy shave ice, the big brass hand-cranked ice shaver beside her on the counter",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a paper cone heaped with snowy shave ice and a little brass-capped bottle of rainbow syrup tilted over it",
      "outfit": {
       "bold": "an ice-works look fitted to her body — a cropped silk blouse printed with bold hibiscus and palm leaves in aloha style, knotted under the bust with sleeves rolled up, a heavy leather work apron over high-cut fitted shorts, a tool harness hung with little bottles of rainbow syrup and one big frosted brass gauntlet glove",
