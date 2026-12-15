@@ -9,17 +9,29 @@
   { "key": "night_out", "ko": "저녁 밤", "en": "evening turning to night — the scene lit by its own lamps and windows under a dark sky" },
   { "key": "past_midnight", "ko": "한밤", "en": "past midnight — the last lamps still burning and the streets nearly empty" }
  ],
+ "place_times": {
+  "note": "장소 글에 시간이 박힌 곳(daylight · sunny · morning · dusk · late at night …) — 생활 장면에 times 가 없거나 일반 장소면 계획기가 이 표로 그 장소가 받는 시간대를 좁힌다(맞는 줄이 여럿이면 겹치는 것만, 겹치는 게 없으면 앞 것). 글은 장소 en 과 세계별 en 모두. 신수 공방 data/bestiary-casual.json place_times 를 2026-12-15 옮겼다(지시문 검토 5묶음 — C154 「daylight on the glass」 창가 자리에 자정이 붙던 것)",
+  "rows": [
+   {"re": "\\bmidday\\b|\\bnoon\\b", "times": ["midday"]},
+   {"re": "\\bsunrise\\b", "times": ["dawn", "commute_am"]},
+   {"re": "\\bmorning\\b", "times": ["dawn", "commute_am"]},
+   {"re": "\\bafternoon\\b", "times": ["midday", "commute_pm"]},
+   {"re": "\\bsunset\\b|\\bdusk\\b", "times": ["commute_pm"]},
+   {"re": "\\bsunny\\b|\\bsunlit\\b|\\bsunlight\\b|\\bsunshine\\b|\\bsun-warmed\\b|\\bin the sun\\b|\\bdaylight\\b|\\bblue sky\\b", "times": ["commute_am", "midday", "commute_pm"]},
+   {"re": "(?<!(?:single|one|whole|all) )\\bnight\\b(?! (?:robe|gown|shirt|cream|light))|\\bmidnight\\b|\\bstarry\\b|\\bstarlit\\b|\\bmoonlit\\b|\\bmoonlight\\b|under the stars|after dark", "times": ["night_out", "past_midnight"]}
+  ]
+ },
  "seasons": {
   "seoul": [
    { "key": "spring", "ko": "봄 벚꽃", "en": "spring — cherry blossoms in bloom and petals drifting on the air", "src": "https://en.wikipedia.org/wiki/Yeouido" },
-   { "key": "monsoon", "ko": "장마", "en": "the jangma rainy season of early summer — heavy, humid air under low grey skies", "src": "https://en.wikipedia.org/wiki/Climate_of_Seoul" },
+   { "key": "monsoon", "ko": "장마", "en": "the jangma rainy season of early summer — heavy, humid air", "src": "https://en.wikipedia.org/wiki/Climate_of_Seoul" },
    { "key": "summer", "ko": "한여름", "en": "high summer — hot, humid air and strong sunlight", "src": "https://en.wikipedia.org/wiki/Seoul" },
    { "key": "autumn", "ko": "가을", "en": "autumn — cool, clear, dry air and turning leaves", "src": "https://en.wikipedia.org/wiki/Climate_of_Seoul" },
    { "key": "winter", "ko": "겨울", "en": "winter — cold, dry, frosty air, breath showing in the cold", "src": "https://en.wikipedia.org/wiki/Climate_of_Seoul" }
   ],
   "tokyo": [
    { "key": "spring", "ko": "봄 벚꽃", "en": "spring — cherry blossoms in full bloom and petals drifting on the air", "src": "https://en.wikipedia.org/wiki/Sumida_Park" },
-   { "key": "tsuyu", "ko": "쓰유(장마)", "en": "the tsuyu rainy season of early summer — humid air and soft, steady rain under low grey skies", "src": "https://en.wikipedia.org/wiki/East_Asian_rainy_season" },
+   { "key": "tsuyu", "ko": "쓰유(장마)", "en": "the tsuyu rainy season of early summer — humid air and soft, steady rain", "src": "https://en.wikipedia.org/wiki/East_Asian_rainy_season" },
    { "key": "summer", "ko": "한여름", "en": "high summer — hot, humid air and strong sunlight", "src": "https://en.wikipedia.org/wiki/Tokyo" },
    { "key": "autumn", "ko": "가을 은행잎", "en": "autumn — clear, mild air and ginkgo trees turning bright golden yellow", "src": "https://en.wikipedia.org/wiki/Ginkgo_biloba" },
    { "key": "winter", "ko": "겨울", "en": "winter — cool, dry, clear air under bright pale skies", "src": "https://en.wikipedia.org/wiki/Tokyo" }
@@ -157,7 +169,7 @@
   ],
   "kyoto": [
    { "key": "spring", "ko": "봄 벚꽃", "en": "spring — cherry trees in full bloom along the canals and on the hills, petals drifting onto the water", "src": "https://en.wikipedia.org/wiki/Arashiyama" },
-   { "key": "tsuyu", "ko": "쓰유(장마)", "en": "the rainy season — from mid-June to the end of July, soft steady rain under low grey skies over the basin", "src": "https://en.wikipedia.org/wiki/Kyoto" },
+   { "key": "tsuyu", "ko": "쓰유(장마)", "en": "the rainy season — from mid-June to the end of July, soft steady rain over the basin", "src": "https://en.wikipedia.org/wiki/Kyoto" },
    { "key": "summer", "ko": "분지의 한여름", "en": "high summer in the basin — hot and humid, the latter half of the season hot and sunny after the rains", "src": "https://en.wikipedia.org/wiki/Kyoto" },
    { "key": "autumn", "ko": "가을 단풍", "en": "autumn — the maple-covered slopes of the river gorges turning red and gold", "src": "https://en.wikipedia.org/wiki/Hozu_River" },
    { "key": "winter", "ko": "분지의 겨울", "en": "winter — relatively cold for the region, trapped in the mountain-ringed basin, with occasional snowfall", "src": "https://en.wikipedia.org/wiki/Kyoto" }
@@ -199,7 +211,7 @@
   ],
   "taipei": [
    { "key": "spring", "ko": "봄 벚꽃", "en": "spring — cherry blossoms on the volcanic hills north of the city and mild, hazy days in the basin", "src": "https://en.wikipedia.org/wiki/Yangmingshan_National_Park" },
-   { "key": "plum_rain", "ko": "매실 장마", "en": "the plum-rain season — from May into June, long spells of soft, warm rain under low grey skies", "src": "https://en.wikipedia.org/wiki/Plum_rain" },
+   { "key": "plum_rain", "ko": "매실 장마", "en": "the plum-rain season — from May into June, long spells of soft, warm rain", "src": "https://en.wikipedia.org/wiki/Plum_rain" },
    { "key": "summer", "ko": "길고 무더운 여름", "en": "the long summer — very hot and humid, with sudden heavy rainstorms and typhoons", "src": "https://en.wikipedia.org/wiki/Taipei" },
    { "key": "winter", "ko": "짧은 안개 겨울", "en": "the short winter — generally mild but often foggy, with the occasional cold front and never any snow", "src": "https://en.wikipedia.org/wiki/Taipei" },
    { "key": "new_year", "ko": "설 · 원소절", "en": "Lunar New Year into the Lantern Festival on the fifteenth day — the old street's new-year market and paper sky lanterns rising into the night", "src": "https://en.wikipedia.org/wiki/Dihua_Street" }
@@ -218,7 +230,7 @@
   ],
   "gyeongju": [
    { "key": "spring", "ko": "봄 벚꽃", "en": "spring — cherry trees in full bloom around the wide lake and along the old roads, petals drifting over the grass mounds in April", "src": "https://en.wikipedia.org/wiki/Gyeongju" },
-   { "key": "jangma", "ko": "장마", "en": "the monsoon season — from late June to early August, long warm rains under low grey skies over the basin", "src": "https://en.wikipedia.org/wiki/Gyeongju" },
+   { "key": "jangma", "ko": "장마", "en": "the monsoon season — from late June to early August, long warm rains over the basin", "src": "https://en.wikipedia.org/wiki/Gyeongju" },
    { "key": "summer", "ko": "분지의 한여름", "en": "high summer — hot and humid, the grass mounds deep green and the palace pond still under a hazy white sky", "src": "https://en.wikipedia.org/wiki/Gyeongju" },
    { "key": "autumn", "ko": "가을 신라문화제", "en": "autumn — clear, mild days, the low hills turning red and gold, and the October festival of the ancient capital with folk games, music and dance", "src": "https://en.wikipedia.org/wiki/Gyeongju" },
    { "key": "winter", "ko": "온화한 겨울", "en": "winter — cool rather than bitter, milder than the inland thanks to the nearby coast, bare trees over the brown winter mounds", "src": "https://en.wikipedia.org/wiki/Gyeongju" }
@@ -256,7 +268,7 @@
   ],
   "osaka": [
    { "key": "spring", "ko": "봄 벚꽃 · 매화", "en": "spring — plum and then cherry blossom across the castle park, its grounds crowded with picnics and food stalls", "src": "https://en.wikipedia.org/wiki/Osaka_Castle_Park" },
-   { "key": "tsuyu", "ko": "쓰유(장마)", "en": "the rainy season — from early June to late July, warm, steady rain under low grey skies over the canals", "src": "https://en.wikipedia.org/wiki/Osaka" },
+   { "key": "tsuyu", "ko": "쓰유(장마)", "en": "the rainy season — from early June to late July, warm, steady rain over the canals", "src": "https://en.wikipedia.org/wiki/Osaka" },
    { "key": "summer", "ko": "무더운 한여름", "en": "high summer — very hot and humid, hazy sunshine glaring off the canals and the bay", "src": "https://en.wikipedia.org/wiki/Osaka" },
    { "key": "autumn", "ko": "가을 단풍", "en": "autumn — the maples of the forested hills north of the city turning red and gold around the waterfall", "src": "https://en.wikipedia.org/wiki/Min%C5%8D,_Osaka" },
    { "key": "winter", "ko": "온화한 겨울", "en": "winter — generally mild, with crisp clear days and only rare snow", "src": "https://en.wikipedia.org/wiki/Osaka" }

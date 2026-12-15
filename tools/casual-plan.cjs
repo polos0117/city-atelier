@@ -797,10 +797,23 @@ const situAtPlace = (k, c) => C2.situOk(T2, c, by(T.CASUAL.situations, k));   /*
 const AMBIENT = ['time', 'weather', 'hair', 'light', 'spot', 'depth', 'view'];
 const NIGHT_TIMES = ['night_out', 'past_midnight'];
 /* 장소가 받는 시간대 · 계절 · 실내 — 생활 장면은 장면표 times · seasons · indoor, 일반 장소는 장소 특징(timed 면 시간대 없음 · night 면 밤 시간대 · indoor/timed 면 날씨 없음). null 은 다 받는다 */
+/* 장소 글에 박힌 시간(표 city-life.json place_times — daylight · sunny · morning · dusk · late at night …, 2026-12-15 신수 공방에서 옮김 — 검토 C154 「daylight on the glass」 에 자정) —
+   생활 장면 en, 일반 장소는 en 과 세계별 en 을 다 본다. 맞는 줄이 없으면 null, 줄끼리 겹치는 시간대가 없으면 앞 것 */
+const PLACE_TIMES = ((LIFE.place_times || {}).rows || []).map(r => ({ re: new RegExp(r.re, 'i'), times: r.times }));
+const TEXT_TIMES = new Map();
+function textTimes(place) {
+  if (TEXT_TIMES.has(place)) return TEXT_TIMES.get(place);
+  const ls = lifeOf(place), g = [...(tree.places || []), ...(tree2.extra_places || [])].find(x => x.key === place);
+  const texts = ls ? [ls.en] : g ? [g.en, ...Object.values(g.worlds || {}).map(w => w && w.en)] : [];
+  let out = null;
+  PLACE_TIMES.forEach(r => { if (texts.some(t => t && r.re.test(t))) { const x = out ? out.filter(k => r.times.includes(k)) : r.times.slice(); out = x.length ? x : out; } });
+  TEXT_TIMES.set(place, out); return out;
+}
+const andTimes = (a, b) => { if (!a) return b; if (!b) return a; const x = a.filter(k => b.includes(k)); return x.length ? x : a; };
 function placeRules(place) {
-  const ls = lifeOf(place); if (ls) return { times: ls.times || null, seasons: ls.seasons || null, indoor: !!ls.indoor };
+  const ls = lifeOf(place); if (ls) return { times: ls.times || textTimes(place), seasons: ls.seasons || null, indoor: !!ls.indoor };
   const hs = ((T2.v2.places || {})[place]) || [];
-  return { times: hs.includes('timed') ? [] : hs.includes('night') ? NIGHT_TIMES : null, seasons: null, indoor: hs.includes('indoor') || hs.includes('timed') };
+  return { times: hs.includes('timed') ? [] : andTimes(hs.includes('night') ? NIGHT_TIMES : null, textTimes(place)), seasons: null, indoor: hs.includes('indoor') || hs.includes('timed') };
 }
 /* 생활 장면표의 시간대 · 계절 · 날씨 — 장소가 받는 것(placeRules), 묶음 안에서 덜 쓴 것부터. 날씨는 실외 · 열에 넷, 그 계절 · 시간대에 되는 것만.
    덜 쓴 값은 묶음 횟수(used) + 전체 기록 비율(global — 0 ~ 1, 가장 많이 쓴 값이 1). 묶음 횟수가 먼저, 같으면 전체에서 덜 쓴 쪽(원소 2026-11-18 A, 도시 2026-11-21) */

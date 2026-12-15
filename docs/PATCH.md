@@ -7,6 +7,14 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-15 · claude · 지시문 검토 5묶음 — 시간 · 날씨 · 재질 · 소품 글 순서(사용자 「응 진행해줘」)
+- lib/casual-tree-v2.js — 공용 원본 동기화: propAction(소품 동작 글의 {prop} 자리가 문장 가운데면 소품 글 첫 마디만 넣고 쉼표 · 「 — 」 뒤 꾸밈은 문장 끝에 — 검토 C433), 사건 틀 {her_gift} · {her} 는 소품 글 첫 쉼표 앞까지
+- data/city-life.json — place_times 표(신수 공방에서 옮김 — daylight · sunny · morning · dusk · late at night … 와 밤 줄), 장마 · 쓰유 · 매실 장마 글 여섯에서 「under low grey skies」 뺌(아침 햇살 · 맑은 날씨와 부딪혔다 — 검토 I432 꼴)
+- tools/casual-plan.cjs — textTimes · andTimes: 장소 글에 박힌 시간과 맞는 시간대만(일반 장소 · 시간대 없는 생활 장면 — 검토 C154 「daylight on the glass」 에 자정). 시험 8도시 648컷: 낮 장소 + 밤 시간 6 → 0
+- data/city-design.json — 판타지 · 스팀펑크 casual_banned_en 에 vinyl · latex · PVC(plastic 금지 세계에 비닐 치마 — 검토 C001, 설계표엔 사이버펑크에만 있어 다른 칸은 그대로). 시험: 비닐 옷 4 → 0
+- lib/prompt-city.js — 사건 틀 소품 글은 첫 쉼표 앞까지, PROP 줄을 propAction 으로(꾸밈은 문장 끝 — 「…, its brim edge glowing faintly at chest height」 같은 것)
+- prompt.html — ?v=audit5
+
 ## 2026-12-15 · claude · 지시문 검토 4묶음 — 자유 설계 제출본 분리 · 비율 · 구도 규칙(사용자 「4번 묶음 진행」)
 - lib/casual-tree-v2.js — 공용 원본 동기화: freeSubmit(채운 자유 설계 지시문에서 설계 주문 줄 — 머리 · 피할 최근 장면 · 자주 쓴 소품 · 사건 종류 · 사건 거리 · 기질 · 옷 갈래 · 같은 묶음 옷 말고 · 열린 상황 목록 — 을 뺀 제출본), freeCheck(안 채운 줄, Framing 이 Output · FRAME 줄과 다른 비율 · 방향 — 검토 I118)
 - lib/prompt-spec.js — FREE_DESIGN.head 자유 설계 머리말 끝에 네 문장 — 한 순간만(검토 C059), 출력 비율로 Framing(I118), 활동 물건이 다 보이는 구도(S216), 그림 모델엔 채운 줄만 간다
