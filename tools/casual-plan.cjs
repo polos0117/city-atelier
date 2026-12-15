@@ -1225,7 +1225,7 @@ function ownCut(card, world, level = OWN_LEVELS[0], rr = Math.random, wpick = ''
   const body = by(tree2.body, sc.body), head = by(tree2.head, sc.head), outfit = row.outfit[level] || row.outfit[OWN_LEVELS[0]];
   /* 세계컷 색(2026-12-11) — 캐릭터만의 컷은 늘 wcol, 직업 옷 글에 색이 박혔으면(colorFixed) 그대로 */
   return { ...sc, n: OWN_N, own: world, ...(row.prop ? { prop: '0', ownProp: row.prop } : {}), placeText: row.place, scene: row.activity, outfit, ...(P.colorFixed(outfit) ? {} : { wcol: wpick === 'gpt' ? 'gpt' : true }), preset: row.preset,
-    expr: body && body.face_hidden && !(head && head.look_back) ? '' : (l => l[Math.floor(rr() * l.length)])(EXPRS.filter(e => !EXPR_ALLURE.includes(e))), axes: { ...FIXED_AXES, skin_exposure: level }, aspect: aspectOf(sc), unlocked: [] };
+    expr: body && body.face_hidden && !(head && head.look_back) ? '' : (l => l[Math.floor(rr() * l.length)])(EXPRS.filter(e => !EXPR_ALLURE.includes(e) && !EXPR_PRESET_ONLY.includes(e))), axes: { ...FIXED_AXES, skin_exposure: level }, aspect: aspectOf(sc), unlocked: [] };   /* 입술 내밀기 표정(EXPR_PRESET_ONLY)은 자세 추천 몫 — 직업컷 자세의 시선 줄과 「눈 감고 입술」 이 부딪혔다(2026-12-15 지시문 검토 S202 · E024) */
 }
 const MUST = /^(필수 노출 갈래|먼 컷|가까운 컷|그 도시의 물건을 든 컷이 없다|생활 장면 필수 컷이 없다|게임 코스프레 컷이 없다|상황 노출 컷이 없다|옷 자유 컷이 없다|갈래 자유 컷이 없다|인물 사건 컷이 없다)/;
 /* 아직 짤 칸 갈래 — KINDS(옛 열 장 묶음은 KINDS_OLD)에서 이미 있는 컷(old)의 갈래를 하나씩 뺀 것(차례 그대로 — 생활 장면 컷이 맨 앞, 자유 설계 둘이 맨 뒤) */

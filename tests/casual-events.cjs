@@ -355,14 +355,16 @@ const cityStart = t => t.split('Start from her city — its food, festivals, tra
 {
   let old = null;
   try { old = load(LIBS.map(f => [f, cp.execFileSync('git', ['show', 'a21ec4d:' + f], { cwd: R, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })])).AtelierPrompt; } catch (e) { old = null; }
+  const col1214 = t => t.replace(/ — in [^;\n]*; the outfit colour reads/g, ' — in <colour>; the outfit colour reads');   /* 옷 색 묶음 글 · 구체 색(2026-12-14 1b)은 옛 조립기와 다르다 — 색 구절만 빼고 견준다 */
   if (!old) console.log('  (건너뜀) 저장소 내력에 a21ec4d 가 없어 옛 조립기와 견주지 못했다');
   else for (const { card, w, res } of samples) for (const c0 of res.cuts) {
     if (C.isCosplay(c0)) continue;   /* 코스프레 컷은 2026-12-01 글이 바뀌었다(애니 · 만화 · 상징 소품 줄 · 수위 낮춤 — tests/casual-cosplay.cjs 가 본다) */
     const c = { ...c0 }; delete c.event; delete c.evkind; delete c.temper; delete c.reaction; delete c.wcol; delete c.wdet;   /* 기질(2026-12-03)도 옛 조립기에 없다 — 기질 없는 컷은 글자 그대로(3d) · 세계컷 색 · 디테일(2026-12-11)도 — 깃발 없는 글은 tests/casual-plan.cjs 가 본다 */
-    if (c.ostyle) { c.ostyle = { ...c.ostyle }; delete c.ostyle.pattern; } if (['metallic', 'neon', 'dusty', 'deep', 'twotone', 'tonal', 'pop', 'block'].includes(c.color)) { delete c.color; delete c.shade; }   /* 무늬 · 새 색 묶음(2026-11-29 · 여러 색 2026-12-07)은 옛 조립기에 없다 — 빼고 견준다 */
+    delete c.shade;   /* 구체 색(2026-12-14 1b — shade 70)도 옛 조립기에 없다 */
+    if (c.ostyle) { c.ostyle = { ...c.ostyle }; delete c.ostyle.pattern; delete c.ostyle.placement; if (/^w_/.test(c.ostyle.material || '')) delete c.ostyle.material; }   /* + 배색 위치 · 세계 원단(2026-12-14) */ if (['metallic', 'neon', 'dusty', 'deep', 'twotone', 'tonal', 'pop', 'block'].includes(c.color)) { delete c.color; delete c.shade; }   /* 무늬 · 새 색 묶음(2026-11-29 · 여러 색 2026-12-07)은 옛 조립기에 없다 — 빼고 견준다 */
     if (/^Coverage: /m.test(P.buildCasual(D, S, card.key, c, opts(w, S)))) continue;
-    for (const st of [S, longS]) { assert.equal(since1203(cityStart(P.buildCasual(D, st, card.key, c, opts(w, st)))), since1203(old.buildCasual(D, st, card.key, c, opts(w, st))), `${card.key} ${w} ${c.n}번 사건 없는 글이 옛 조립기와 다르다`); same++; }
-    if (!c0.event && !c0.evkind) { const r1 = P.casualRecord(D, S, card.key, c, opts(w), c.n), r0 = old.casualRecord(D, S, card.key, c, opts(w), c.n); delete r1.date; delete r0.date; r1.prompt = since1203(r1.prompt); r0.prompt = since1203(r0.prompt); assert.equal(cityStart(JSON.stringify(r1)), JSON.stringify(r0), '기록도 같다'); }
+    for (const st of [S, longS]) { assert.equal(col1214(since1203(cityStart(P.buildCasual(D, st, card.key, c, opts(w, st))))), col1214(since1203(old.buildCasual(D, st, card.key, c, opts(w, st)))), `${card.key} ${w} ${c.n}번 사건 없는 글이 옛 조립기와 다르다`); same++; }
+    if (!c0.event && !c0.evkind) { const r1 = P.casualRecord(D, S, card.key, c, opts(w), c.n), r0 = old.casualRecord(D, S, card.key, c, opts(w), c.n); delete r1.date; delete r0.date; r1.prompt = col1214(since1203(r1.prompt)); r0.prompt = col1214(since1203(r0.prompt)); assert.equal(cityStart(JSON.stringify(r1)), JSON.stringify(r0), '기록도 같다'); }
   }
 }
 assert(FREE_EV.ofree && FREE_EV.gfree && FREE_EV.checked, '사건 종류 칸은 옷 자유 · 갈래 자유 둘 다 — ' + JSON.stringify(FREE_EV));

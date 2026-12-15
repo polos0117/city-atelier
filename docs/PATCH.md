@@ -7,6 +7,13 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-15 · claude · 지시문 검토 1묶음 — 작은 확실한 수정(사용자 「1번부터 시작」)
+- tools/casual-plan.cjs — 직업컷(ownCut) 표정에서 입술 내밀기(EXPR_PRESET_ONLY)를 뺀다 — 자세의 시선 줄과 「눈 감고 입술」 이 부딪혔다(검토 S202 · E024)
+- data/casual-tree-v2.json — 손 hip 글 「rests on her hip」 → 「rests at her waist, elbow out」(허리 위 컷의 「골반은 화면 밖」 과 부딪혔다)
+- lib/prompt-spec.js — 상황 knot · waist_tied 는 허리 위 이상 구도만(frames), waist_tied 의 옷 조건에서 coat · parka · trench 빼기(검토 S008 — 코트 입은 채 허리에도 묶음)
+- tests/casual-events.cjs — 옛 조립기 대조에서 구체 색 · 배색 위치 · 세계 원단(12-14)을 빼고 옷 색 구절만 덮어 견준다(12-14 1b 뒤로 HEAD 에서도 실패하던 것)
+- prompt.html — prompt-spec.js ?v=audit1
+
 ## 2026-12-15 · gpt · 버킹엄 궁전 사이버펑크 이미지 작업
 - docs/runs/2026-12-15-buckingham-cyberpunk.md — 세계컷 5번 선택과 일상 11장 생성·검수·main 반영 기록.
 
