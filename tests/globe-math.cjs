@@ -23,12 +23,19 @@ assert(Math.abs(G.lonDelta(170, -170) - 20) < 1e-9, '짧은 쪽 — 동으로 20
 assert.equal(G.nearestCity(D.cities, { lat: 30, lon: 179.99 }), G.nearestCity(D.cities, { lat: 30, lon: -179.99 }));
 // 조명 안의 도시 — 도시 위에 서면 그 도시
 for (const c of D.cities) assert.equal(G.nearestCity(D.cities, c), c.key, c.key + ' 위에서 그 도시');
-assert.equal(G.nearestCity(D.cities, { lat: 36, lon: 131 }), 'seoul');
+/* 도시 사이의 점 — 가까운 쪽. 도시 표에 기대지 않는 두 점으로(2026-12-15 — 「동해 위 = 서울」 로 박아 뒀더니 경주 · 부산이 들어오며 깨졌다) */
+assert.equal(G.nearestCity([{ key: 'west', lat: 36, lon: 120 }, { key: 'east', lat: 36, lon: 140 }], { lat: 36, lon: 128 }), 'west');
+assert.equal(G.nearestCity([{ key: 'west', lat: 36, lon: 120 }, { key: 'east', lat: 36, lon: 140 }], { lat: 36, lon: 133 }), 'east');
 assert.equal(G.nearestCity([], { lat: 0, lon: 0 }), null);
 // 앞 · 뒤 — 서에서 동으로, 끝에서 처음으로
-assert.equal(G.step(D.cities, 'seoul', 1), 'tokyo'); assert.equal(G.step(D.cities, 'seoul', -1), 'beijing');
-assert.equal(G.step(D.cities, 'tokyo', 1), 'newyork', '동쪽 끝 다음은 서쪽 끝'); assert.equal(G.step(D.cities, 'newyork', -1), 'tokyo');
-assert.equal(G.order(D.cities).length, 10);
+/* 도시 표에 기대지 않는 세 점으로(2026-12-15 — 도시 열 곳일 때의 이웃 · 수를 박아 둬서 도시를 더할 때마다 깨졌다). 표로는 차례가 경도 순이고 한 바퀴 돌아 제자리인지만 */
+const TRIO = [{ key: 'mid', lat: 10, lon: 0 }, { key: 'east', lat: 10, lon: 100 }, { key: 'west', lat: 10, lon: -100 }];
+assert.deepEqual(G.order(TRIO), ['west', 'mid', 'east']);
+assert.equal(G.step(TRIO, 'mid', 1), 'east'); assert.equal(G.step(TRIO, 'mid', -1), 'west');
+assert.equal(G.step(TRIO, 'east', 1), 'west', '동쪽 끝 다음은 서쪽 끝'); assert.equal(G.step(TRIO, 'west', -1), 'east');
+{ const o = G.order(D.cities), lon = k => D.cities.find(c => c.key === k).lon;
+  assert.equal(o.length, D.cities.length); for (let i = 1; i < o.length; i++) assert(lon(o[i - 1]) <= lon(o[i]), '경도 차례 ' + o[i - 1] + ' → ' + o[i]);
+  let k = o[0]; for (let i = 0; i < o.length; i++) k = G.step(D.cities, k, 1); assert.equal(k, o[0], '한 바퀴 돌면 제자리'); }
 // 앞면 판정 = 각거리 < 90°(d3 clipAngle 90 의 규칙) — 무작위 점
 let n = 0;
 for (let i = 0; i < 2000; i++) {

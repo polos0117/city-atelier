@@ -124,12 +124,12 @@ assert 'repair_kiosk' in T.prop_places(doc, v1, row(doc, 'props', 'hand_tool')) 
 assert T.prop_places(doc, v1, row(doc, 'props', 'wash_sponge')) == {'car_wash', 'car_wash_home'}
 assert 'drying_terrace' in T.prop_places(doc, v1, row(doc, 'props', 'laundry_sheet')) and 'street_noodle_stall' in T.prop_places(doc, v1, row(doc, 'props', 'meal_bowl'))
 assert {'repair_kiosk', 'maintenance_shed', 'drying_terrace', 'stair_landing', 'street_noodle_stall', 'subway_car'} <= {p['key'] for p in doc['extra_places']} <= set(doc['places'])
-assert {p['key'] for p in doc['props']} >= {'hand_tool', 'cloth', 'hand_brush', 'laundry_sheet', 'storage_box', 'meal_bowl', 'wash_sponge'} and not {'gamepad', 'coin', 'handheld', 'arcade_panel'} & {p['key'] for p in doc['props']}
+assert {p['key'] for p in doc['props']} >= {'hand_tool', 'cloth', 'hand_brush', 'laundry_sheet', 'storage_box', 'meal_bowl', 'wash_sponge'} and not {'coin', 'arcade_panel'} & {p['key'] for p in doc['props']}   # 게임 패드 · 휴대용 게임기는 뺐다(2026-12-15) — 2026-11-25 사용자 「게임기나 pc로 게임하는 장면도」 로 넣은 소품인데 「없어야 한다」 에 남아 있었다
 assert not any('since' in p for p in doc['props'])
 # 그 원소의 물건(2026-10-30 되살림 — 설계표 hold.en · 주민 object.en) — 알아볼 거리 소품은 signature 하나, 모든 장소, 동작 셋(들기 · 얼굴 옆 · 두 손)
 sig = [p for p in doc['props'] if p.get('signature')]
 assert [p['key'] for p in sig] == ['signature'] and sig[0]['places'] == ['*'], sig
-assert len([u for u in doc['prop_uses'] if u['prop'] == 'signature']) == 4   # 옆에 내려 드는 동작(sig_low) 하나 더 — 뒤쪽 몸 방향용(2026-11-13)
+assert {'sig_hold', 'sig_raise', 'sig_both', 'sig_low'} <= {u['key'] for u in doc['prop_uses'] if u['prop'] == 'signature'}   # 넷이 다 있나만(2026-12-15 — 수 4 로 박아 뒀더니 두 손으로 일하는 sig_work 가 들어오며 깨졌다) · sig_low 는 뒤쪽 몸 방향용(2026-11-13)
 with multiprocessing.get_context('fork').Pool() as pool:
     bad = [x for x in pool.map(run_case, range(len(CASES))) if x]
 assert not bad, bad

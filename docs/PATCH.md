@@ -7,6 +7,13 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-15 · claude · 검사 손질 — 느린 곳 둘 · 낡은 단언(사용자 「검사 수정 실제로 진행해줘」)
+- lib/casual-tree-v2.js — 공용 원본(화풍공방 shared/) 맞춤: `by()` 가 표 배열을 처음 볼 때 열쇠 색인을 지어 둔다(줄 하나 찾을 때마다 배열을 훑던 것 — 계획 · 지시문은 고치기 전과 글자 그대로, 계획 시간은 절반쯤). `freeCheck` 의 틀린 것 글은 영어로 — 화면이 싣는 모듈에 한글 문장이 들어가 tests/words.cjs 가 깨져 있었다
+- tools/casual-tree-v2.py — `preset_places` 가 소품 · 동작의 장소 목록을 추천마다 한 번만 편다(장소마다 다시 펴고 있었다). `places-all` 출력은 그대로, tests/casual-tree-v2.py 7초 → 4초 · `check` 2초 → 0.3초
+- tests/casual-expand.cjs — 새 갈래 옷 수의 위쪽 한도(20벌)를 뺐다. 옷을 더 넣으며(스트리트 21 · 클럽 22) 깨져 있었다 — 모자라지 않은지만 본다
+- tests/casual-tree-v2.py — 게임 패드 · 휴대용 게임기 「없어야 한다」 뺌(2026-11-25 사용자 말로 넣은 소품) · 「그 물건」 동작 수 4 → 넷이 다 있나(sig_work)
+- tests/globe-math.cjs — 「동해 위 = 서울」 · 「서울 다음 = 도쿄」 · 「도시 열 곳」 을 표에 안 기대는 점 셋으로(도시가 45 곳이 되며 깨져 있었다). 표로는 경도 차례와 한 바퀴 돌아 제자리인지만 본다
+
 ## 2026-12-15 · claude · 자세 모순 고치기 5 — 남은 직업컷 줄 · 시선(C-7)(사용자 「남은것 작업해줘」)
 - tests/own-check.cjs — 공용 원본(화풍공방 shared/tests) 맞춤: C-7 시선 규칙을 더했다. 자세 추천 시선이 카메라인데 글이 「watching · surveying · looking over …」, 든 것인데 「watching the …」, 위인데 「looking down」 이면 틀림(하이픈 낱말 「bird-watching」 은 뺀다)
 - data/casual-own.json — 5절 남은 줄: 라스베이거스 스팀펑크 소품(파이프오르간 놋쇠 스톱), 뉴올리언스 스팀펑크 손(한 손 허리), 부다페스트 스팀펑크 시선(스패너를 본다)
