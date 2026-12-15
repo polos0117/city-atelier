@@ -7,6 +7,15 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-15 · claude · 자세 모순 고치기 4 — 쥐는 법(G) · 뒷모습 코스프레 상징 줄 · jog_env 이름(사용자 「추천대로 진행」)
+- data/temper.json · lib/temper.js — 공용 원본 동기화: (G) held.placed 에 「over the shoulder · held tightly · clutched tight/close · held close」 — 든 것 글이 손 자리를 정하면 세계컷 기질 쥐는 법을 안 붙인다(삼국 주창 「a heavy guandao carried over the shoulder」 · 원술 「the imperial jade seal held tightly」 — 다른 공방 설계표엔 해당 없음). 원술은 지금 화풍 1안을 그렸고 1안 지시문의 쥐는 법 말이 빠진다 — 사용자 결정, 새로 그릴 때만
+- lib/casual-tree-v2.js — 공용 원본 동기화: farSignTail — 뒤쪽 몸(뒤 3/4 · 등) 코스프레 컷의 상징 줄 끝에 「뒤에서 보이는 것으로만(머리 장식 · 등 문장 · 망토 · 메거나 든 것), 앞을 렌즈로 비틀지 않는다」
+- lib/prompt-city.js — 코스프레 상징 줄에 farSignTail
+- data/casual-tree-v2.json — jog_env 한글 이름 「조깅 — 풍경 속 옆모습」 → 「조깅 — 풍경 속 뒷모습, 어깨 너머 돌아보기」(값이 뒤 3/4 + 어깨 너머)
+- tests/own-check.cjs — 공용 원본 동기화: jog_env 를 빼던 줄을 없앰
+- data/casual-own.json — seville/fantasy 「both arms raised」 → 「one arm raised」(앞 묶음에서 동작이 한 손 sig_hold 로 바뀌었다)
+- prompt.html — ?v=pose4
+
 ## 2026-12-15 · claude · 자세 모순 고치기 3 — 직업컷 글 · 소품 동작(C-3 · C-4 · C-5) · 재발 방지 검사와 일하는 법(H-1 · H-3 · H-4)(사용자 작업 지시문 「자세-모순-고치기」)
 - lib/casual-tree-v2.js · data/casual-tree-v2.json — 공용 원본 동기화: 소품 동작 sig_work(「works with {prop}」 · 손 자리는 직업컷 장면 메모가 정한다, own_only — 직업컷만), useFits 가 own_only 동작은 ownProp 있는 컷만
 - data/casual-own.json — (C-4) sig_both → sig_work 29줄, seville/fantasy 캐스터네츠(두 팔 들고) — 그 추천에 되는 동작 sig_hold 로(sig_both 는 추천이 안 받는다)
