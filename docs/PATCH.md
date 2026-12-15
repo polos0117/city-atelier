@@ -7,6 +7,12 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-15 · claude · 검사 고르개 — 바꾼 파일에 걸린 검사만(사용자 「검사 비율 줄여줘」)
+- tools/check.cjs — 새 도구(화풍공방 `shared/tools/` 사본). `node tools/check.cjs` 한 줄이 바꾼 파일(origin/main 과 견줘 커밋한 것 + 아직 안 한 것)에 걸린 검사만 골라 돌린다. 걸린 파일은 검사 글에 적힌 파일 이름을 따라가 찾고(실제로 읽는 파일과 견줘 놓친 것 없음), 같은 입력으로 이미 통과한 검사는 건너뛰고(`.git/atelier-check.json` — 커밋 안 됨), 무거운 검사는 바뀐 파일의 짝일 때만 돌고 나머지는 「미룸」 으로 이름만 알린다(`--heavy` · `--all` · `--list` · `--why`). 전체 38개 357초 — 트리 표 하나를 바꾸면 28개 348초 → 18개 64초, 직업컷 표 17개 221초 → 10개 42초
+- tests/check.json — 이 공방 설정: 무거운 검사(10초 넘는 것) 11개와 잰 시간 · 짝(pair) — lib/prompt-*.js → prompt-* · *.html → screen.cjs · lib/*.css → screen.cjs · lib/dex* → dex-screen.cjs · 폴더를 통째로 읽는 검사 — words.cjs(*.html lib/*.js)
+- AGENTS.md — 「검사」 절 머리에 규칙: 검사는 이 한 줄로 일 한 묶음 끝에 한 번, 고치는 중간마다 돌리지 않고 아래 목록을 줄줄이 돌리지 않는다(「바꾼 만큼만」 이 CLAUDE.md 에만 있어 GPT 세션이 읽는 이 문서에는 검사 목록만 있었다)
+- CLAUDE.md — 같은 규칙 한 줄
+
 ## 2026-12-15 · gpt · 콜로세움 판타지 3번 선택과 일상컷 완료
 - docs/runs/2026-12-15-colosseum-fantasy.md — 세계컷 3번과 일상컷 11장의 커밋·검수·자동 등록 기록.
 
