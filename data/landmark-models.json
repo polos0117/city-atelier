@@ -43,6 +43,16 @@
   "seoul-bukchon": {"fact": "경복궁과 창덕궁 사이 한옥 동네", "src": "https://ko.wikipedia.org/wiki/북촌_한옥마을", "yaw": -0.3, "pitch": 0.38, "wide": true},
   "istanbul-grandbazaar": {"fact": "덮인 거리 61개 · 가게 4,000곳 넘음", "src": "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul", "yaw": -0.25, "pitch": 0.32, "wide": true},
   "barcelona-boqueria": {"fact": "1217년 첫 기록 · 1914년 쇠 지붕", "src": "https://en.wikipedia.org/wiki/La_Boqueria", "yaw": -0.22, "pitch": 0.26, "wide": true},
-  "busan-taejongdae": {"fact": "해안 절벽 위 등대 · 신선바위", "src": "https://ko.wikipedia.org/wiki/태종대", "yaw": -0.2, "pitch": 0.22, "wide": true}
+  "busan-taejongdae": {"fact": "해안 절벽 위 등대 · 신선바위", "src": "https://ko.wikipedia.org/wiki/태종대", "yaw": -0.2, "pitch": 0.22, "wide": true},
+  "seoul-cheonggyecheon": {"fact": "2005년 5.84 km 를 다시 연 물길", "src": "https://ko.wikipedia.org/wiki/청계천", "yaw": -0.2, "pitch": 0.45, "wide": true},
+  "tokyo-uenopark": {"fact": "1873년 개원 · 벚나무 약 800그루", "src": "https://en.wikipedia.org/wiki/Ueno_Park", "yaw": -0.2, "pitch": 0.38, "wide": true},
+  "newyork-centralpark": {"fact": "1858년 첫 개장 · 넓이 3.41 km²", "src": "https://en.wikipedia.org/wiki/Central_Park", "yaw": -0.2, "pitch": 0.36, "wide": true},
+  "rio-copacabana": {"fact": "4 km 물결무늬 산책로", "src": "https://en.wikipedia.org/wiki/Copacabana,_Rio_de_Janeiro", "yaw": -0.15, "pitch": 0.36, "wide": true},
+  "bangkok-lumphini": {"fact": "1925년 왕이 내놓은 57 ha 공원", "src": "https://en.wikipedia.org/wiki/Lumphini_Park", "yaw": -0.2, "pitch": 0.36, "wide": true},
+  "bangkok-chatuchak": {"fact": "27구역 · 가게 1만 5천여 곳", "src": "https://en.wikipedia.org/wiki/Chatuchak_Weekend_Market", "yaw": -0.2, "pitch": 0.42, "wide": true},
+  "sydney-therocks": {"fact": "1788년 첫 정착지 곁 사암 동네", "src": "https://en.wikipedia.org/wiki/The_Rocks,_New_South_Wales", "yaw": -0.2, "pitch": 0.36, "wide": true},
+  "sydney-botanicgarden": {"fact": "1816년 개원 · 넓이 30 ha", "src": "https://en.wikipedia.org/wiki/Royal_Botanic_Garden,_Sydney", "yaw": -0.2, "pitch": 0.38, "wide": true},
+  "daejeon-yuseongspa": {"fact": "2007년 문을 연 야외 족욕장", "src": "https://en.wikipedia.org/wiki/Yuseong_Hot_Spring", "yaw": -0.2, "pitch": 0.38, "wide": true},
+  "daejeon-daecheonglake": {"fact": "댐 높이 72 m · 길이 495 m", "src": "https://en.wikipedia.org/wiki/Daecheong_Dam", "yaw": -0.2, "pitch": 0.42, "wide": true}
  }
 }
