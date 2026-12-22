@@ -7,6 +7,13 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-22 · claude · 랜드마크 모형 둘째 묶음 — 자유의 여신상 · 경복궁 근정전 · 한빛탑 · 만리장성 바다링 · 바르셀로나 개선문 · 빵 산
+- 사용자 「다음 묶음 만들기」. 큰 치수는 위키백과, 한빛탑 층 비례는 위키백과 사진에서 쟀다. 나머지는 어림. 빵 산은 케이블카 사이 거리를 절반쯤 줄였고, 만리장성 능선은 한 도막을 지어낸 모양이다. 그림 API 는 안 쓴다.
+- tools/landmark_shapes.py — 짓는 함수 여섯 · tools/landmark_mesh.py — 자유로운 꼴(고리 잇기 · 휜 통 · 둥근 덩이) · tools/landmark-model.py — 재질 약속 적기
+- lib/landmark-model.js — 새 재질(푸른 구리 · 붉은 칠 · 은빛 쇠 · 바위), 크게 볼 때 짚은 곳을 6배까지(전에는 늘 한가운데 3.5배)
+- lib/room.css — 모형 이름이 길 때 낱말 가운데서 안 끊기게
+- data/landmark-models.json — 여섯 줄 · lib/city-view.js · lib/dex-view.js · lib/model-view.js · index.html(링크 ?v=) · tests/landmark-model.cjs · AGENTS.md · DESIGN.md
+
 ## 2026-12-22 · claude · 랜드마크 모형 여섯 곳 더 — 남산 송신탑 · 빅벤 · 타워 브리지 · 콜로세움 · 기자 피라미드 · 카이로 타워
 - 사용자 「다른 랜드마크도 만들기」. 큰 치수는 위키백과, 나머지 비례는 어림. 피라미드는 서로의 거리만 0.65 배로 줄였다. 그림 API 는 안 쓴다.
 - tools/landmark_shapes.py · tools/landmark_mesh.py(새) — 짓는 함수와 그물(벽 아치 · 창 · 회전 무대)을 나눔 · tools/landmark-model.py 는 부르는 손만(열쇠 여럿 · all). 에펠탑 glb 는 한 글자도 안 바뀐다

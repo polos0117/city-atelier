@@ -105,7 +105,7 @@ const S = '.th-model-slot', live = p => p.waitForSelector(S + '[data-model="live
         await p.locator('.th-model-btn').evaluate(x => x.click()); await p.locator('.lm-view [data-model-key="london-towerbridge"]').click();
         await p.waitForSelector('.lm-view .th-model-slot[data-model="live"]', { timeout: 15000 }); await p.waitForTimeout(200); await H.shot(p, 'london-view');
         assert(await p.locator('.lm-view button').evaluateAll(b => b.every(x => { const r = x.getBoundingClientRect(); return r.width >= 44 && r.height >= 44 && r.right <= innerWidth; })), '단추 44px');
-        const box = await p.locator('.lm-view .th-model-slot').boundingBox(); await p.mouse.move(box.x + 100, box.y + 200); await p.mouse.wheel(0, -600); await p.waitForTimeout(200); await H.shot(p, 'london-zoom'); assert.equal(await p.locator('.lm-view .lm-canvas').count(), 1);
+        const box = await p.locator('.lm-view .th-model-slot').boundingBox(); await p.mouse.move(box.x + 100, box.y + 200); await p.mouse.wheel(0, -600); await p.waitForTimeout(200); await H.shot(p, 'london-zoom'); assert(await H.noOverflow(p), '크게 넘침'); assert.equal(await p.locator('.lm-view .lm-canvas').count(), 1);
         errs.push(...o.errors); await o.ctx.close();
       },
       async () => { const o = await open('/index.html?city=rome&w=steampunk'), p = o.page; await p.locator('.th-model-btn').evaluate(x => x.click()); await p.waitForSelector('.lm-view .lm-canvas', { timeout: 15000 }); assert.equal(await p.locator('.lm-view .lm-pick').count(), 0, '하나면 고르는 단추 없음'); await p.waitForTimeout(200); await H.shot(p, 'rome-view'); errs.push(...o.errors); await o.ctx.close(); }

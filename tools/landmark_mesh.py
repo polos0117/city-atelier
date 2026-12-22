@@ -70,6 +70,45 @@ class Mesh:
                 else:
                     self.quad(mat, p(r0, a, z0), p(r0, b, z0), p(r1, b, z1), p(r1, a, z1))
 
+    # ── 자유로운 꼴 — 산 · 조각상 · 휜 지붕 ──
+    def loft(self, mat, rings, close=(False, False)):
+        """점 고리를 차례로 잇는다 — 고리는 나아가는 쪽에서 볼 때 반시계. close = 처음 · 끝을 막는다. mat 은 함수(네 점 → 재질)여도 된다"""
+        rings = [np.asarray(r, float) for r in rings]
+        n = len(rings[0])
+        pick = mat if callable(mat) else (lambda *q: mat)
+        for a, b in zip(rings, rings[1:]):
+            for i in range(n):
+                q = (a[i], a[(i + 1) % n], b[(i + 1) % n], b[i])
+                self.quad(pick(*q), *q)
+        for ring, on, flip in ((rings[0], close[0], True), (rings[-1], close[1], False)):
+            if on:
+                mid = ring.mean(axis=0)
+                for i in range(n):
+                    p, q = ring[i], ring[(i + 1) % n]
+                    if flip:
+                        p, q = q, p
+                    c = (mid, p, q, (q + mid) / 2)
+                    self.quad(pick(*c), *c)
+
+    def tube(self, mat, pts, radii, n=10, caps=True):
+        """점을 따라 굵기가 바뀌는 통 — 팔 · 줄기"""
+        pts, rings, ref = [np.asarray(p, float) for p in pts], [], None
+        for i, p in enumerate(pts):
+            d = pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]
+            d /= np.linalg.norm(d)
+            u = ref if ref is not None else (np.array([1.0, 0, 0]) if abs(d[0]) < .9 else np.array([0, 1.0, 0]))
+            u = u - np.dot(u, d) * d
+            u /= np.linalg.norm(u)
+            v, ref = np.cross(d, u), u
+            rings.append([p + radii[i] * (u * math.cos(2 * math.pi * k / n) + v * math.sin(2 * math.pi * k / n)) for k in range(n)])
+        self.loft(mat, rings, (caps, caps))
+
+    def blob(self, mat, c, r, n=14, k=8):
+        """둥근 덩이 — 가운데 c, 반지름 (x, y, z)"""
+        rings = [[(c[0] + r[0] * math.cos(t) * math.cos(2 * math.pi * i / n), c[1] + r[1] * math.cos(t) * math.sin(2 * math.pi * i / n), c[2] + r[2] * math.sin(t)) for i in range(n)]
+                 for t in np.linspace(-math.pi / 2 + .12, math.pi / 2 - .12, k)]
+        self.loft(mat, rings, (True, True))
+
     # ── 벽면 위의 것 — F(u, v, d): 밖에서 볼 때 오른쪽 u · 위 v · 바깥 d 를 자리로 바꾼다 ──
     def plate(self, mat, F, u0, u1, v0, v1, d0, d1):
         """벽에 붙은 네모 판(앞과 네 옆)"""
