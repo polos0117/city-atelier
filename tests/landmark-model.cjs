@@ -1,6 +1,6 @@
 /* 랜드마크 모형(2026-12-22, lib/landmark-model.js · data/landmark-models.json) — 브라우저 검사.
    (a) 목록의 열쇠는 설계표에 있는 랜드마크, 근거 주소가 있다
-   (b) 파리 무대에 모형 자리 하나, 모형 없는 도시(도쿄)엔 없다. 정지 그림이 먼저, glb 가 오면 캔버스
+   (b) 파리 무대에 모형 자리 하나, 모형 없는 도시(베네치아)엔 없다. 정지 그림이 먼저, glb 가 오면 캔버스
    (c) 끌면 돌아간다 · 화살표로도 · 움직임 끔이면 가만히 있다가 끌 때만
    (d) 세계를 바꾸면 캔버스는 그대로(다시 안 받는다), 색만 바뀐다
    (e) WebGL 없음 · glb 404 → 정지 그림 그대로, 정지 그림까지 없으면 자리째 숨는다
@@ -65,7 +65,7 @@ const S = '.th-model-slot', live = p => p.waitForSelector(S + '[data-model="live
         errs.push(...o.errors); await o.ctx.close();
       },
       async () => {   /* (b) 없는 도시 */
-        const o = await open('/index.html?city=tokyo&w=fantasy'); assert.equal(await o.page.locator('.th-model').count(), 0); errs.push(...o.errors); await o.ctx.close();
+        const o = await open('/index.html?city=venice&w=fantasy'); assert.equal(await o.page.locator('.th-model').count(), 0); errs.push(...o.errors); await o.ctx.close();
       },
       ...[{ noWebGL: true }, { fulfill: [{ url: GLB.url, status: 404 }, ...STILLS] }].map(opt => async () => {   /* (e) */
         const o = await open('/index.html?city=paris&w=steampunk', opt), p = o.page;
@@ -105,7 +105,7 @@ const S = '.th-model-slot', live = p => p.waitForSelector(S + '[data-model="live
         await p.locator('.th-model-btn').evaluate(x => x.click()); await p.locator('.lm-view [data-model-key="london-towerbridge"]').click();
         await p.waitForSelector('.lm-view .th-model-slot[data-model="live"]', { timeout: 15000 }); await p.waitForTimeout(200); await H.shot(p, 'london-view');
         assert(await p.locator('.lm-view button').evaluateAll(b => b.every(x => { const r = x.getBoundingClientRect(); return r.width >= 44 && r.height >= 44 && r.right <= innerWidth; })), '단추 44px');
-        const box = await p.locator('.lm-view .th-model-slot').boundingBox(); await p.mouse.move(box.x + 100, box.y + 200); await p.mouse.wheel(0, -600); await p.waitForTimeout(200); await H.shot(p, 'london-zoom'); assert.equal(await p.locator('.lm-view .lm-canvas').count(), 1);
+        const box = await p.locator('.lm-view .th-model-slot').boundingBox(); await p.mouse.move(box.x + 100, box.y + 200); await p.mouse.wheel(0, -600); await p.waitForTimeout(200); await H.shot(p, 'london-zoom'); assert(await H.noOverflow(p), '크게 넘침'); assert.equal(await p.locator('.lm-view .lm-canvas').count(), 1);
         errs.push(...o.errors); await o.ctx.close();
       },
       async () => { const o = await open('/index.html?city=rome&w=steampunk'), p = o.page; await p.locator('.th-model-btn').evaluate(x => x.click()); await p.waitForSelector('.lm-view .lm-canvas', { timeout: 15000 }); assert.equal(await p.locator('.lm-view .lm-pick').count(), 0, '하나면 고르는 단추 없음'); await p.waitForTimeout(200); await H.shot(p, 'rome-view'); errs.push(...o.errors); await o.ctx.close(); }

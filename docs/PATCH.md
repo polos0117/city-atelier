@@ -12,6 +12,19 @@
 - data/casual-variety.json — 비슷한 장소에 케이블카 · 푸니쿨라
 - lib/prompt-spec.js — 자유 칸의 「자주 쓴 것 피하기」 에 넷 더(붙잡기 · 옷자락 걸림 · 페리 · 아침 식탁 — 12월 장면의 22 · 11 · 9 · 8%). 이 공방 최근 자유 컷에서 세 번 넘게 나올 때만 실린다
 
+## 2026-12-22 · claude · 랜드마크 모형 셋째 묶음 — 도쿄역 · 바실리카 저수조 · 감천문화마을 · 민주기념탑 · 포트 데니슨 · 차풀테펙 성
+- 사용자 「셋째 묶음 만들기」. 랜드마크 카드가 있는 도시 16곳에 모형이 하나씩은 있게 골랐다. 치수가 있는 것은 위키백과, 나머지는 어림. 도쿄역 날개는 절반 남짓으로 줄였고, 저수조는 기둥 336개 가운데 한 모퉁이만, 감천마을은 지어낸 비탈이다. 민주기념탑 · 포트 데니슨의 대포와 칼 장식은 넣지 않았다. 그림 API 는 안 쓴다.
+- tools/landmark_shapes.py — 짓는 함수 여섯 · tools/landmark-model.py — 재질 약속 적기
+- lib/landmark-model.js — 새 재질(칠한 집벽 넷 — 하늘 · 장미 · 박하 · 크림)
+- data/landmark-models.json — 여섯 줄 · lib/city-view.js · lib/dex-view.js · lib/model-view.js · index.html(링크 ?v=) · tests/landmark-model.cjs(모형 없는 도시 예를 베네치아로) · AGENTS.md
+
+## 2026-12-22 · claude · 랜드마크 모형 둘째 묶음 — 자유의 여신상 · 경복궁 근정전 · 한빛탑 · 만리장성 바다링 · 바르셀로나 개선문 · 빵 산
+- 사용자 「다음 묶음 만들기」. 큰 치수는 위키백과, 한빛탑 층 비례는 위키백과 사진에서 쟀다. 나머지는 어림. 빵 산은 케이블카 사이 거리를 절반쯤 줄였고, 만리장성 능선은 한 도막을 지어낸 모양이다. 그림 API 는 안 쓴다.
+- tools/landmark_shapes.py — 짓는 함수 여섯 · tools/landmark_mesh.py — 자유로운 꼴(고리 잇기 · 휜 통 · 둥근 덩이) · tools/landmark-model.py — 재질 약속 적기
+- lib/landmark-model.js — 새 재질(푸른 구리 · 붉은 칠 · 은빛 쇠 · 바위), 크게 볼 때 짚은 곳을 6배까지(전에는 늘 한가운데 3.5배)
+- lib/room.css — 모형 이름이 길 때 낱말 가운데서 안 끊기게
+- data/landmark-models.json — 여섯 줄 · lib/city-view.js · lib/dex-view.js · lib/model-view.js · index.html(링크 ?v=) · tests/landmark-model.cjs · AGENTS.md · DESIGN.md
+
 ## 2026-12-22 · claude · 랜드마크 모형 여섯 곳 더 — 남산 송신탑 · 빅벤 · 타워 브리지 · 콜로세움 · 기자 피라미드 · 카이로 타워
 - 사용자 「다른 랜드마크도 만들기」. 큰 치수는 위키백과, 나머지 비례는 어림. 피라미드는 서로의 거리만 0.65 배로 줄였다. 그림 API 는 안 쓴다.
 - tools/landmark_shapes.py · tools/landmark_mesh.py(새) — 짓는 함수와 그물(벽 아치 · 창 · 회전 무대)을 나눔 · tools/landmark-model.py 는 부르는 손만(열쇠 여럿 · all). 에펠탑 glb 는 한 글자도 안 바뀐다
