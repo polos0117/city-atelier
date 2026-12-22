@@ -4,6 +4,7 @@
    (c) 끌면 돌아간다 · 화살표로도 · 움직임 끔이면 가만히 있다가 끌 때만
    (d) 세계를 바꾸면 캔버스는 그대로(다시 안 받는다), 색만 바뀐다
    (e) WebGL 없음 · glb 404 → 정지 그림 그대로, 정지 그림까지 없으면 자리째 숨는다
+   (g) 도감 랜드마크 줄 · (h) 랜드마크 한 장 · (i) 도시 전경의 「모형」 단추 → 화면 가득 보기(lib/model-view.js)
    (f) 344×882 넘침 없음 · 무대를 떠나면 캔버스가 지워진다 · 콘솔 오류 0
    진짜 glb 가 옆 그림 저장소(../city-atelier-img)에 있으면 그것으로, 없으면 아주 작은 상자로 본다. */
 const assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
@@ -70,6 +71,27 @@ const S = '.th-model-slot', live = p => p.waitForSelector(S + '[data-model="live
       (async () => {
         const o = await open('/index.html?city=paris&w=fantasy', { failURL: /\/models\/landmark\// }), p = o.page;
         await p.locator('.th-marks').scrollIntoViewIfNeeded(); await p.waitForTimeout(1200); assert.equal(await p.locator('.th-model').isVisible(), false, '둘 다 없으면 숨는다'); await o.ctx.close();
+      })(),
+      (async () => {   /* (g) 도감 랜드마크 줄 → 화면 가득 → 세계 바꾸기 → Esc · (h) 랜드마크 한 장 */
+        const o = await H.open(b, s.base, '/index.html?tab=dex&w=fantasy&lm=only', { touch: true, fulfill: [GLB, ...STILLS] }), p = o.page;
+        await p.waitForSelector('.th-lm'); assert.equal(await p.locator('.th-lm .lm-open').count(), Object.keys(list).length, '모형 있는 랜드마크에만 단추');
+        const btn = p.locator('.th-lm[data-card="paris-eiffeltower"] .lm-open'); await btn.scrollIntoViewIfNeeded(); await H.shot(p, 'dex-row');
+        const r = await btn.boundingBox(); assert(r.width >= 44 && r.height >= 44, '44px'); assert(await H.noOverflow(p), '도감 넘침');
+        await btn.tap(); await p.waitForSelector('.lm-view'); await live(p); await p.waitForTimeout(200); await H.shot(p, 'view-fantasy');
+        assert(await p.evaluate(() => { const c = document.querySelector('.lm-close').getBoundingClientRect(), t = document.querySelector('.lm-view .th-card-worlds button').getBoundingClientRect(), top = r => document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('.lm-view'); return !!top(c) && !!top(t) && t.bottom <= innerHeight; }), '맨 위에서 눌린다');
+        await p.tap('.lm-view [data-world="cyberpunk"]'); await p.waitForTimeout(300); await H.shot(p, 'view-cyberpunk');
+        assert.equal(await p.evaluate(() => document.documentElement.dataset.world), 'fantasy', '화면의 세계는 그대로');
+        await p.keyboard.press('Escape'); await p.waitForSelector('.lm-view', { state: 'detached' });
+        assert.equal(await p.evaluate(() => document.activeElement.classList.contains('lm-open')), true, '닫으면 단추로 돌아온다');
+        await p.locator('.th-lm[data-card="paris-eiffeltower"] .th-seat.has-pic').first().tap(); await p.waitForSelector('.th-card .lm-open'); await H.shot(p, 'card'); const at = p.url();
+        await p.tap('.th-card .lm-open'); await live(p); await p.keyboard.press('ArrowRight'); assert.equal(p.url(), at, '모형을 돌릴 때 장이 안 넘어간다');
+        await p.tap('.lm-close'); await p.waitForSelector('.lm-view', { state: 'detached' }); errs.push(...o.errors); await o.ctx.close();
+      })(),
+      (async () => {   /* (i) 전경이 있는 도시 무대 — 첫 화면에 단추 */
+        const o = await open('/index.html?city=paris&w=steampunk', { touch: true }), p = o.page; assert.equal(await p.locator('.th-vista').count(), 1, '파리 전경');
+        const r = await p.locator('.th-model-btn').boundingBox(); assert(r.y + r.height < 882 && r.height >= 44, '첫 화면에'); await H.shot(p, 'vista');
+        await p.tap('.th-model-btn'); await p.waitForSelector('.lm-view .lm-canvas', { timeout: 15000 }); assert(await H.noOverflow(p)); await p.waitForTimeout(200); await H.shot(p, 'view-steampunk');
+        await p.tap('.lm-close'); assert.equal(await p.locator('.lm-view').count(), 0); errs.push(...o.errors); await o.ctx.close();
       })()
     ]);
     assert.deepEqual(errs, [], '콘솔 오류');

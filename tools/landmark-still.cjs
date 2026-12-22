@@ -18,7 +18,7 @@ const H = require('../tests/lib/harness.cjs');
     });
     for (const w of ['fantasy', 'steampunk', 'cyberpunk']) {
       const url = await page.evaluate(async ([k, world]) => {
-        const { mountLandmark } = await import('/lib/landmark-model.js?v=1'), slot = document.getElementById('s'), m = mountLandmark(slot, { key: k, world });
+        const { mountLandmark } = await import('/lib/landmark-model.js'), slot = document.getElementById('s'), m = mountLandmark(slot, { key: k, world });
         for (let i = 0; i < 300 && slot.dataset.model !== 'live'; i++) await new Promise(r => setTimeout(r, 50));
         const c = slot.querySelector('canvas'); if (!c) throw new Error('모형이 뜨지 않았다'); c.style.cssText = 'width:100%;height:100%';
         await new Promise(r => setTimeout(r, 100));
