@@ -7,6 +7,14 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-22 · claude · 랜드마크 모형 여섯 곳 더 — 남산 송신탑 · 빅벤 · 타워 브리지 · 콜로세움 · 기자 피라미드 · 카이로 타워
+- 사용자 「다른 랜드마크도 만들기」. 큰 치수는 위키백과, 나머지 비례는 어림. 피라미드는 서로의 거리만 0.65 배로 줄였다. 그림 API 는 안 쓴다.
+- tools/landmark_shapes.py · tools/landmark_mesh.py(새) — 짓는 함수와 그물(벽 아치 · 창 · 회전 무대)을 나눔 · tools/landmark-model.py 는 부르는 손만(열쇠 여럿 · all). 에펠탑 glb 는 한 글자도 안 바뀐다
+- data/landmark-models.json — 여섯 줄 더함, 처음 보는 각도(yaw · pitch) · 옆으로 넓은 모형(wide)
+- lib/landmark-model.js — 새 재질(벽 · 지붕 · 물 · 숲 · 풀밭), 그림자, 납작한 모형도 꼭 차는 거리, 두 손가락 · 휠로 크게
+- lib/model-view.js · lib/city-view.js · lib/dex-view.js — 한 도시에 모형이 둘이면 고르는 단추 · lib/words.js · lib/room.css · index.html(링크 ?v=)
+- tools/landmark-still.cjs — all, 모형이 꼭 차는 비율로 찍기 · tests/landmark-model.cjs — 두 모형 도시 · 크게 · 셋씩 나란히 · AGENTS.md · DESIGN.md
+
 ## 2026-12-22 · claude · 랜드마크 모형을 단추로 열기(도감 · 한 장 · 전경)
 - 사용자 「전경 그림이 있으면 안보이는거 같은데. 도감에서 에펠탑 랜드마크 볼 때, 따로 버튼 만들어서 볼 수 있게 하는게 어때?」. 전경이 첫 화면을 다 써서 모형 자리가 한 화면 넘게 아래(882px 화면에서 1186px)로 밀려 있었다.
 - lib/model-view.js(새) — 화면 가득 모형 보기(돌리기 · 보는 높이 · 세계 단추 · 닫기 · Esc)와 여는 단추

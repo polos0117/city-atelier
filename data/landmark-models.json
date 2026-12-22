@@ -1,6 +1,12 @@
 {
- "note": "도시 무대에서 돌려 보는 랜드마크 모형(2026-12-22). 열쇠는 랜드마크 카드 열쇠(<도시>-<랜드마크>), 이름은 설계표(data/city-design.json)에서 읽는다. 모형 · 정지 그림은 그림 저장소 models/landmark/. fact 는 근거(src)가 있는 것만",
+ "note": "도시 무대 · 도감에서 돌려 보는 랜드마크 모형(2026-12-22). 열쇠는 랜드마크 카드 열쇠(<도시>-<랜드마크>), 이름은 설계표(data/city-design.json)에서 읽는다. 모형 · 정지 그림은 그림 저장소 models/landmark/. fact 는 근거(src)가 있는 것만. yaw · pitch = 처음 보는 방향 · 높이(라디안, 없으면 -.62 · .13), wide = 옆으로 넓은 모형(도시 무대 자리를 낮게)",
  "models": {
-  "paris-eiffeltower": {"fact": "높이 330 m · 1889년 완공", "src": "https://en.wikipedia.org/wiki/Eiffel_Tower"}
+  "paris-eiffeltower": {"fact": "높이 330 m · 1889년 완공", "src": "https://en.wikipedia.org/wiki/Eiffel_Tower"},
+  "seoul-namsantower": {"fact": "높이 236 m · 1975년 완공", "src": "https://en.wikipedia.org/wiki/Namsan_Seoul_Tower", "pitch": 0.2},
+  "london-bigben": {"fact": "높이 96 m · 1859년 완공", "src": "https://en.wikipedia.org/wiki/Big_Ben"},
+  "london-towerbridge": {"fact": "1894년 개통 · 가운데 61 m가 열린다", "src": "https://en.wikipedia.org/wiki/Tower_Bridge", "pitch": 0.24, "wide": true},
+  "rome-colosseum": {"fact": "긴 지름 189 m · 서기 80년 완공", "src": "https://en.wikipedia.org/wiki/Colosseum", "yaw": 1.95, "pitch": 0.42, "wide": true},
+  "cairo-pyramids": {"fact": "쿠푸 138.5 m · 카프레 136.4 m · 멘카우레 61 m", "src": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza", "yaw": 0.95, "pitch": 0.32, "wide": true},
+  "cairo-cairotower": {"fact": "높이 187 m · 1961년 완공", "src": "https://en.wikipedia.org/wiki/Cairo_Tower", "pitch": 0.16}
  }
 }

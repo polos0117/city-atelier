@@ -242,12 +242,16 @@ button.th-mark-fig {cursor:pointer}
 /* 랜드마크 모형(2026-12-22, lib/landmark-model.js) — 조명 하나 아래 돌려 보는 모형. 정지 그림(.lm-still)과 캔버스(.lm-canvas)는 같은 자리 · 같은 크기(세로에 맞춤) */
 .th-model {position:relative;margin-top:20px;text-align:center}
 .th-model.is-gone:not(:has(.lm-canvas)) {display:none}
-.th-model-slot {position:relative;height:clamp(400px,58vh,520px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:14px;overflow-x:clip}
+.th-model-slot {position:relative;height:clamp(400px,58vh,520px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:14px}
+.th-model.is-wide .th-model-slot {height:clamp(240px,34vh,320px)}
+.lm-pick {position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}
+.lm-pick button {min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:transparent;color:var(--text);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.lm-pick button[aria-pressed="true"] {border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
 .th-model-slot:active {cursor:grabbing}
 .th-model-slot:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
 .th-model-slot::before {content:'';position:absolute;inset:-10px 0 0;background:radial-gradient(58% 74% at 50% 100%,color-mix(in srgb,var(--spot,var(--accent)) 34%,transparent),transparent 76%),linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 9%,transparent));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none}
 .lm-still,.lm-canvas {position:absolute;inset:0;width:100%;height:100%}
-.lm-still {left:-12.5%;width:125%;object-fit:contain;pointer-events:none}   /* 좁고 긴 자리에서도 모형과 같은 크기(모형은 둘레에 맞춰 물러선다) */
+.lm-still {object-fit:contain;pointer-events:none}   /* 그림 비율 = 모형이 꼭 차는 비율이라 어느 자리에서도 모형과 같은 크기 */
 .lm-still[hidden] {display:none}
 .th-model-slot[data-model="live"] .lm-still {visibility:hidden}
 .th-model-cap {position:relative;display:flex;flex-direction:column;gap:2px;margin-top:4px;font-size:12.5px;color:var(--text)}
