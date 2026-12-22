@@ -10,7 +10,8 @@
    진짜 glb 가 옆 그림 저장소(../city-atelier-img)에 있으면 그것으로, 없으면 아주 작은 상자로 본다. */
 const assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const H = require('./lib/harness.cjs');
-const list = JSON.parse(fs.readFileSync(path.join(H.ROOT, 'data/landmark-models.json'), 'utf8')).models;
+const file = JSON.parse(fs.readFileSync(path.join(H.ROOT, 'data/landmark-models.json'), 'utf8')), list = file.models;
+assert.deepEqual(Object.keys(file), ['note', 'models'], '모형 줄은 models 안에만');
 const design = JSON.parse(fs.readFileSync(path.join(H.ROOT, 'data/city-design.json'), 'utf8'));
 const keys = design.cities.flatMap(c => (c.landmarks || []).map(l => c.key + '-' + l.key));
 for (const k in list) { assert(keys.includes(k), '설계표에 없는 랜드마크 ' + k); if (list[k].fact) assert(/^https:\/\//.test(list[k].src || ''), k + ' 근거 주소'); }
@@ -108,7 +109,8 @@ const S = '.th-model-slot', live = p => p.waitForSelector(S + '[data-model="live
         const box = await p.locator('.lm-view .th-model-slot').boundingBox(); await p.mouse.move(box.x + 100, box.y + 200); await p.mouse.wheel(0, -600); await p.waitForTimeout(200); await H.shot(p, 'london-zoom'); assert(await H.noOverflow(p), '크게 넘침'); assert.equal(await p.locator('.lm-view .lm-canvas').count(), 1);
         errs.push(...o.errors); await o.ctx.close();
       },
-      async () => { const o = await open('/index.html?city=rome&w=steampunk'), p = o.page; await p.locator('.th-model-btn').evaluate(x => x.click()); await p.waitForSelector('.lm-view .lm-canvas', { timeout: 15000 }); assert.equal(await p.locator('.lm-view .lm-pick').count(), 0, '하나면 고르는 단추 없음'); await p.waitForTimeout(200); await H.shot(p, 'rome-view'); errs.push(...o.errors); await o.ctx.close(); }
+      async () => { const own = k => Object.keys(list).filter(x => x.split('-')[0] === k.split('-')[0]).length, only = Object.keys(list).find(k => own(k) === 1); if (!only) return;   // 모형이 하나뿐인 도시(없으면 볼 것 없음)
+        const o = await open('/index.html?city=' + only.split('-')[0] + '&w=steampunk'), p = o.page; await p.locator('.th-model-btn').evaluate(x => x.click()); await p.waitForSelector('.lm-view .lm-canvas', { timeout: 15000 }); assert.equal(await p.locator('.lm-view .lm-pick').count(), 0, '하나면 고르는 단추 없음'); await p.waitForTimeout(200); await H.shot(p, 'single-view'); errs.push(...o.errors); await o.ctx.close(); }
     ];
     await Promise.all([0, 1, 2].map(async () => { while (jobs.length) await jobs.shift()(); }));
     assert.deepEqual(errs, [], '콘솔 오류');
