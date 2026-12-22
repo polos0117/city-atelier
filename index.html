@@ -24,7 +24,7 @@
 <script src="lib/walk-core.js?v=10"></script>
 <script src="lib/img.js?v=14"></script>
 <script src="lib/globe-math.js?v=1"></script>
-<link rel="stylesheet" href="lib/room.css?v=model1">
+<link rel="stylesheet" href="lib/room.css?v=model2">
 <link rel="stylesheet" href="lib/toolbox.css?v=4">
 <link rel="stylesheet" href="lib/splash.css?v=1">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
@@ -35,8 +35,8 @@
 import {h,render} from 'https://esm.sh/preact@10.24.3';
 import {useState,useEffect,useLayoutEffect,useRef,useMemo} from 'https://esm.sh/preact@10.24.3/hooks';
 import {Toolbox} from './lib/toolbox.js?v=7';
-import {mountGlobe} from './lib/globe.js?v=1';
-import {CityStage,CardView,ready,latlon,known,landmarksOf,vistaOf} from './lib/city-view.js?v=model1';
+import {mountGlobe} from './lib/globe.js?v=2';
+import {CityStage,CardView,ready,latlon,known,landmarksOf,vistaOf} from './lib/city-view.js?v=model2';
 import {enterWithSplash,clause} from './lib/splash.js?v=1';
 import {loadPixi} from './lib/pixi.js?v=1';
 import {DexView,worldFiles,freshFiles} from './lib/dex-view.js?v=lm1';
@@ -160,7 +160,7 @@ function Theater() {
         h('p', { class: 'th-hint', 'aria-hidden': 'true' }, W('globe.hint'))),
       h('section', { class: 'th-marquee', 'aria-live': 'polite', 'data-city': c.key, key: 'm' },
         h('div', { class: 'th-mq-row' }, nav('th-mq-prev', prev, '◀'),
-          h('div', { class: 'th-mq-mid' }, h('h2', { class: 'th-marquee-name th-disp' + (moved.current ? ' is-flick' : ''), key: c.key, style: 'font-size:' + Math.min(44, Math.floor(168 / c.ko.length)) + 'px' }, c.ko),
+          h('div', { class: 'th-mq-mid' }, h('h2', { class: 'th-marquee-name th-disp' + (moved.current ? ' is-flick' : ''), key: c.key, style: 'font-size:' + Math.min(44, Math.floor(140 / c.ko.length)) + 'px' }, c.ko),
             h('div', { class: 'th-mq-sub' }, h('span', null, c.country), h('span', null, latlon(c)))),
           nav('th-mq-next', next, '▶')),
         h('div', { class: 'th-bulbs', 'aria-hidden': 'true' }, c.palette.hex.map(x => h('i', { key: x, style: 'background:' + x + ';color:' + x }))),

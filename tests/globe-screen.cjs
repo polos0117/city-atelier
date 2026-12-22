@@ -151,7 +151,8 @@ const settle = p => p.waitForFunction(() => { const k = document.querySelector('
       assert.match(await p.textContent('.th-city-sym'), new RegExp(s.card_ko.symbols));
       for (const w of WORLDS) {
         const r = p.locator('.th-role[data-world="' + w + '"]'), txt = await r.textContent();
-        for (const want of [s.worlds[w].card_ko.look, s.worlds[w].card_ko.motif, OWN.cards.seoul.worlds[w].job_ko]) assert(txt.includes(want), w + ' 칸에 ' + want);
+        const v = s.worlds[w], ck = v.card_ko, pk = (v.look || {}).pick, look = v.look && v.look.alt && pk && pk[w] === 2 && ck.look_alt ? ck.look_alt : ck.look;   /* 2안을 고른 세계는 2안 글(lib/city-view.js pickedAlt) */
+        for (const want of [look, s.worlds[w].card_ko.motif, OWN.cards.seoul.worlds[w].job_ko]) assert(txt.includes(want), w + ' 칸에 ' + want);
         assert.equal(await r.locator('.th-fig.is-empty').count(), 1, w + ' 그림 없음 자리');
         assert.equal(await r.locator('.th-draw').getAttribute('href'), 'prompt.html?card=seoul&o=world&world=' + w, w + ' 생성기 길');
       }
@@ -204,6 +205,17 @@ const settle = p => p.waitForFunction(() => { const k = document.querySelector('
         assert.equal(await p.locator('.gl-ball').evaluate(e => getComputedStyle(e).display), 'none', '모형이면 SVG 공은 숨김');
         assert.equal((await pins(p)).seoul.on, true, '모형 위에도 도시 점');
         await p.tap('.th-mq-next'); assert.equal((await marquee(p)).city, 'daejeon', '서울 다음 → 대전(2026-11-23 — 서울 동쪽, 그 뒤 부산 · 도쿄)');
+        // 자리 크기가 바뀌어 다시 지어도 점 · 이름표는 캔버스 위(2026-12-22 — 모형 뒤로 깔려 안 보였다)
+        const h0 = await p.locator('.gl-svg').getAttribute('height');
+        await p.setViewportSize({ width: 344, height: 800 }); await p.waitForFunction(h => document.querySelector('.gl-svg').getAttribute('height') !== h, h0, { timeout: 3000 });
+        assert.deepEqual(await p.$$eval('.th-slot > *', e => e.map(x => x.getAttribute('class'))), ['gl-canvas', 'gl-svg'], '점 · 이름표가 모형 위');
+        await p.setViewportSize({ width: 344, height: 882 });
+        const tags = await p.$$eval('.gl-tag', e => e.map(x => x.getBoundingClientRect()).filter(r => r.width).map(r => [r.left, r.right, r.top + 3, r.bottom - 3]));
+        assert(tags.length > 2 && !tags.some((a, i) => tags.some((b, j) => j > i && a[0] < b[1] - 2 && b[0] < a[1] - 2 && a[2] < b[3] && b[2] < a[3])), '이름표가 겹친다');
+        // 도시를 다 돌아도 지구본 자리 높이 · 이름 줄이 그대로
+        await p.waitForTimeout(100); const tall = new Set();
+        for (let i = 0; i < D.cities.length; i++) { await p.tap('.th-mq-next'); const [sh, over] = await p.evaluate(() => { const n = document.querySelector('.th-marquee-name'), r = document.createRange(); r.selectNodeContents(n); return [document.querySelector('.th-slot').clientHeight, r.getBoundingClientRect().width > n.clientWidth + 1]; }); tall.add(sh); assert(!over, (await marquee(p)).name + ' 이름이 칸을 넘친다'); }
+        assert.equal(tall.size, 1, '도시마다 지구본 자리 높이가 바뀐다 ' + [...tall]); checks += 3;
         await p.tap('.th-worlds [data-world="fantasy"]'); await globeIs(p, 'svg'); await globeIs(p, 'model', 30000);   // 세계 바꿈 — 새 모형
         assert.equal(await p.locator('.gl-canvas').count(), 1, '캔버스는 하나'); checks += 5;
       } else console.log('  (알림) 이 브라우저는 WebGL 이 없어 모형 길은 (d) 로만 본다');
@@ -347,7 +359,7 @@ const settle = p => p.waitForFunction(() => { const k = document.querySelector('
       assert.deepEqual(o.errors, []); checks += 2; await o.ctx.close(); }
 
     /* 우리 2안(2026-11-29) — 설계표가 그 세계에서 2안을 골랐으면(look.pick) 도시 무대 짧은 말도 2안 것(card_ko.look_alt), 안 고른 세계는 그대로. 실제 파일은 안 고치고 가로챈 사본으로 */
-    { const DP = JSON.parse(JSON.stringify(D)), hw = DP.cities.find(c => c.key === 'honolulu').worlds; hw.fantasy.look.pick = { fantasy: 2 };
+    { const DP = JSON.parse(JSON.stringify(D)), hw = DP.cities.find(c => c.key === 'honolulu').worlds; hw.fantasy.look.pick = { fantasy: 2 }; delete hw.steampunk.look.pick;   /* 실제 설계표가 뒤에 스팀펑크 2안을 골라서(2026-12-22) 사본에서 뺀다 */
       const o = await open('/index.html?city=honolulu&w=fantasy', { fulfill: [{ url: /\/data\/city-design\.json/, body: JSON.stringify(DP), contentType: 'application/json' }] }), p = o.page;
       await p.waitForSelector('.th-cast');
       const tf = await p.locator('.th-role[data-world="fantasy"]').textContent(), ts = await p.locator('.th-role[data-world="steampunk"]').textContent();
