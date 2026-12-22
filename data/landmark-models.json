@@ -1,0 +1,6 @@
+{
+ "note": "도시 무대에서 돌려 보는 랜드마크 모형(2026-12-22). 열쇠는 랜드마크 카드 열쇠(<도시>-<랜드마크>), 이름은 설계표(data/city-design.json)에서 읽는다. 모형 · 정지 그림은 그림 저장소 models/landmark/. fact 는 근거(src)가 있는 것만",
+ "models": {
+  "paris-eiffeltower": {"fact": "높이 330 m · 1889년 완공", "src": "https://en.wikipedia.org/wiki/Eiffel_Tower"}
+ }
+}

@@ -73,7 +73,7 @@
 
 | 저장소 | 번호 | 받는 것 |
 |---|---|---|
-| `city-atelier-img` | 0(닫힘) | 옛 그림의 교체 · 기록(`records/`) · 잠금(`records/automation/claims/`) · 배경(`backgrounds/`) · 화풍 비교(`style-test/compare/`) · 지구본 모형(`models/globe/`) |
+| `city-atelier-img` | 0(닫힘) | 옛 그림의 교체 · 기록(`records/`) · 잠금(`records/automation/claims/`) · 배경(`backgrounds/`) · 화풍 비교(`style-test/compare/`) · 지구본 모형(`models/globe/`) · 랜드마크 모형과 정지 그림(`models/landmark/`, 2026-12-22 — 코드로 지은 것, 등록부에 안 적는다) |
 | `city-atelier-img-2` | 1(닫힘) | 2026-11-28 ~ 12-07 그림의 교체 |
 | `city-atelier-img-3` | 2(열림) | 새 그림 `img/` 전부(2026-12-08 — 사용자 「img-2 구조 똑같이 세워서 저장소 연결 변경해줘」) |
 

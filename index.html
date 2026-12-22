@@ -18,13 +18,13 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap"></noscript>
 <link rel="stylesheet" href="lib/workspace.css?v=5">
 <script src="lib/workspace-theme.js?v=4"></script>
-<script src="lib/words.js?v=wcut1"></script>
+<script src="lib/words.js?v=model1"></script>
 <script src="lib/favorites.js?v=3"></script>
 <script src="lib/patch.js?v=1"></script>
 <script src="lib/walk-core.js?v=10"></script>
 <script src="lib/img.js?v=14"></script>
 <script src="lib/globe-math.js?v=1"></script>
-<link rel="stylesheet" href="lib/room.css?v=lm1">
+<link rel="stylesheet" href="lib/room.css?v=model1">
 <link rel="stylesheet" href="lib/toolbox.css?v=4">
 <link rel="stylesheet" href="lib/splash.css?v=1">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
@@ -36,7 +36,7 @@ import {h,render} from 'https://esm.sh/preact@10.24.3';
 import {useState,useEffect,useLayoutEffect,useRef,useMemo} from 'https://esm.sh/preact@10.24.3/hooks';
 import {Toolbox} from './lib/toolbox.js?v=7';
 import {mountGlobe} from './lib/globe.js?v=1';
-import {CityStage,CardView,ready,latlon,known,landmarksOf,vistaOf} from './lib/city-view.js?v=redraw';
+import {CityStage,CardView,ready,latlon,known,landmarksOf,vistaOf} from './lib/city-view.js?v=model1';
 import {enterWithSplash,clause} from './lib/splash.js?v=1';
 import {loadPixi} from './lib/pixi.js?v=1';
 import {DexView,worldFiles,freshFiles} from './lib/dex-view.js?v=lm1';
@@ -44,9 +44,9 @@ const W = window.W, A = window.AtelierAppearance, R = window.AtelierWalk, GM = w
 const here = () => R.readRoute(location.search);
 const remember = () => { try { sessionStorage.setItem('city_walk_last', location.search); } catch (e) {} };
 const json = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
-/* 자료 — 설계표 · 화풍 판(주소 검증) · 직업표 · 생활 장면표는 꼭, 그림 등록부는 없어도 돈다 */
-const DATA = Promise.all([json('data/city-design.json'), json('data/style.json'), json('data/casual-own.json'), json('data/city-life.json'), IMG.load().catch(() => ({}))])
-  .then(([d, s, own, life, img]) => ({ d, s, own, life, img }));
+/* 자료 — 설계표 · 화풍 판(주소 검증) · 직업표 · 생활 장면표는 꼭, 그림 등록부 · 랜드마크 모형 목록은 없어도 돈다 */
+const DATA = Promise.all([json('data/city-design.json'), json('data/style.json'), json('data/casual-own.json'), json('data/city-life.json'), IMG.load().catch(() => ({})), json('data/landmark-models.json').catch(() => ({}))])
+  .then(([d, s, own, life, img, models]) => ({ d, s, own, life, img, models }));
 /* 새 그림의 「오늘」 — 이 기기의 날짜. 검사는 주소 ?today=YYYY-MM-DD 로 정하고(주소 검증이 지우므로 이 탭의 sessionStorage 에 남긴다) */
 const TODAY = (() => { const q = new URLSearchParams(location.search).get('today');
   try { if (/^\d{4}-\d{2}-\d{2}$/.test(q || '')) sessionStorage.setItem('city_today', q); return sessionStorage.getItem('city_today') || IMG.today(); } catch (e) { return IMG.today(); } })();

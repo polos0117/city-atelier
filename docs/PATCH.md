@@ -7,6 +7,16 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-22 · claude · 파리 무대에 돌려 보는 에펠탑 모형
+- 사용자 「도시 랜드마크 미니어처를 만들어줘. … 에펠탑을 재현해주면 보고 판단할게」 → 「파리 화면에 넣기」. 코드로 짓는 모형이라 그림 API 는 안 쓴다.
+- tools/landmark-model.py(새) — 에펠탑을 코드로 짓는다(높이 330 m, 전망대 57 · 116 · 276 m, 네 다리 격자 · 아치 · 1층 이름 칸 한 면 18 · 난간 · 돔 · 안테나). 결과 1.3MB 는 그림 저장소 models/landmark/paris-eiffeltower.glb
+- tools/landmark-still.cjs(새) — 같은 화면을 세계마다 투명 webp 로 찍는다(모형이 뜨기 전 · WebGL 이 없을 때)
+- lib/landmark-model.js(새) — 정지 그림 → 가까이 오면 three.js 모형. 끌기 · 화살표로 돌리고 움직임 켬이면 천천히 돈다(보일 때만), 세계를 바꾸면 재질만 갈아입는다(금 · 구리 · 네온)
+- data/landmark-models.json(새) — 모형이 있는 랜드마크 목록. 다음 랜드마크는 짓는 함수 하나 + 여기 한 줄
+- lib/city-view.js · index.html · lib/room.css · lib/words.js — 도시 무대의 세 사람 아래 모형 자리(목록에 있는 도시만), 링크 ?v= 올림
+- tests/landmark-model.cjs(새) — 자리 · 끌기 · 세계 갈아입기 · WebGL 없음 · 404 · 떠나면 지움
+- AGENTS.md · DESIGN.md · IMAGE_RULES.md — 모형 자리 · 짓는 법
+
 ## 2026-12-19 · claude · 방향형 컷 — 뒤쪽 몸 방향은 고정형으로
 사용자 「뒤 3/4 방향은 고정형으로 돌리게 고쳐줘」 — 삼국 관우 방향형 다섯 장을 그려 보니 뒤 3/4 을 준 두 장이 모두 앞을 보고 그려졌다(손 · 다리 · 받침을 맡기면 모델이 몸까지 앞으로 돌린다).
 - `data/casual-variety.json` — 방향형 설정에 `fixed_rear`: 뒤쪽 몸(뒤 3/4 · 뒷모습)은 고정형.
