@@ -31,6 +31,12 @@
   "london-buckingham": {"fact": "방 775개 · 앞면 너비 108 m", "src": "https://en.wikipedia.org/wiki/Buckingham_Palace", "yaw": -0.35, "pitch": 0.3, "wide": true},
   "istanbul-dolmabahce": {"fact": "방 285개 · 홀 돔 높이 36 m", "src": "https://en.wikipedia.org/wiki/Dolmabah%C3%A7e_Palace", "yaw": -0.35, "pitch": 0.28, "wide": true},
   "newyork-grandcentral": {"fact": "1913년 개통 · 시계 지름 4 m", "src": "https://en.wikipedia.org/wiki/Grand_Central_Terminal", "yaw": -0.45, "pitch": 0.3, "wide": true},
-  "mexicocity-postalpalace": {"fact": "1907년부터 이어 온 우체국", "src": "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_M%C3%A9xico", "yaw": -0.2, "pitch": 0.28, "wide": true}
+  "mexicocity-postalpalace": {"fact": "1907년부터 이어 온 우체국", "src": "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_M%C3%A9xico", "yaw": -0.2, "pitch": 0.28, "wide": true},
+  "barcelona-palaumusica": {"fact": "1908년 개관 · 색유리 천장", "src": "https://en.wikipedia.org/wiki/Palau_de_la_M%C3%BAsica_Catalana", "yaw": -0.15, "pitch": 0.28, "wide": true},
+  "beijing-summerpalace": {"fact": "만수산 높이 60 m · 물이 4분의 3", "src": "https://en.wikipedia.org/wiki/Summer_Palace", "yaw": -0.2, "pitch": 0.3, "wide": true},
+  "rome-navona": {"fact": "옛 경기장 자리 · 1651년 네 강의 분수", "src": "https://en.wikipedia.org/wiki/Piazza_Navona", "yaw": -0.3, "pitch": 0.34, "wide": true},
+  "mexicocity-zocalo": {"fact": "한 변 240 m · 성당 높이 67 m", "src": "https://en.wikipedia.org/wiki/Z%C3%B3calo", "yaw": -0.12, "pitch": 0.32, "wide": true},
+  "seoul-hangangbridge": {"fact": "길이 1,113 m · 1900년 첫 개통", "src": "https://ko.wikipedia.org/wiki/한강철교", "yaw": -0.85, "pitch": 0.32, "wide": true},
+  "seoul-haechi": {"fact": "목에 방울 · 온몸에 비늘", "src": "https://ko.wikipedia.org/wiki/해태", "yaw": -0.45, "pitch": 0.16, "wide": true}
  }
 }
