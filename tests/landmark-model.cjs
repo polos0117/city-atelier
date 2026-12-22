@@ -1,6 +1,6 @@
 /* 랜드마크 모형(2026-12-22, lib/landmark-model.js · data/landmark-models.json) — 브라우저 검사.
    (a) 목록의 열쇠는 설계표에 있는 랜드마크, 근거 주소가 있다
-   (b) 파리 무대에 모형 자리 하나, 모형 없는 도시(도쿄)엔 없다. 정지 그림이 먼저, glb 가 오면 캔버스
+   (b) 파리 무대에 모형 자리 하나, 모형 없는 도시(베네치아)엔 없다. 정지 그림이 먼저, glb 가 오면 캔버스
    (c) 끌면 돌아간다 · 화살표로도 · 움직임 끔이면 가만히 있다가 끌 때만
    (d) 세계를 바꾸면 캔버스는 그대로(다시 안 받는다), 색만 바뀐다
    (e) WebGL 없음 · glb 404 → 정지 그림 그대로, 정지 그림까지 없으면 자리째 숨는다
@@ -65,7 +65,7 @@ const S = '.th-model-slot', live = p => p.waitForSelector(S + '[data-model="live
         errs.push(...o.errors); await o.ctx.close();
       },
       async () => {   /* (b) 없는 도시 */
-        const o = await open('/index.html?city=tokyo&w=fantasy'); assert.equal(await o.page.locator('.th-model').count(), 0); errs.push(...o.errors); await o.ctx.close();
+        const o = await open('/index.html?city=venice&w=fantasy'); assert.equal(await o.page.locator('.th-model').count(), 0); errs.push(...o.errors); await o.ctx.close();
       },
       ...[{ noWebGL: true }, { fulfill: [{ url: GLB.url, status: 404 }, ...STILLS] }].map(opt => async () => {   /* (e) */
         const o = await open('/index.html?city=paris&w=steampunk', opt), p = o.page;

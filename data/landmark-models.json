@@ -13,6 +13,12 @@
   "daejeon-hanbittower": {"fact": "높이 93 m · 1993년 완공", "src": "https://ko.wikipedia.org/wiki/한빛탑", "yaw": -0.5, "pitch": 0.15},
   "beijing-greatwall": {"fact": "1957년 처음 일반에 연 구간", "src": "https://en.wikipedia.org/wiki/Badaling", "yaw": -0.4, "pitch": 0.42, "wide": true},
   "barcelona-arctriomf": {"fact": "높이 29.8 m · 1888년 만국박람회 정문", "src": "https://en.wikipedia.org/wiki/Arc_de_Triomf", "yaw": -0.5, "pitch": 0.2},
-  "rio-sugarloaf": {"fact": "높이 396 m · 1912년 케이블카 개통", "src": "https://en.wikipedia.org/wiki/Sugarloaf_Mountain", "yaw": -0.2, "pitch": 0.24, "wide": true}
+  "rio-sugarloaf": {"fact": "높이 396 m · 1912년 케이블카 개통", "src": "https://en.wikipedia.org/wiki/Sugarloaf_Mountain", "yaw": -0.2, "pitch": 0.24, "wide": true},
+  "tokyo-tokyostation": {"fact": "1914년 개통 · 2012년 두 돔 복원", "src": "https://en.wikipedia.org/wiki/Tokyo_Station", "yaw": -0.4, "pitch": 0.3, "wide": true},
+  "istanbul-cistern": {"fact": "기둥 336개 · 6세기에 지음", "src": "https://en.wikipedia.org/wiki/Basilica_Cistern", "yaw": -0.7, "pitch": 0.25, "wide": true},
+  "busan-gamcheon": {"fact": "1920~30년대에 생겨 2009년 새로 단장", "src": "https://en.wikipedia.org/wiki/Gamcheon_Culture_Village", "yaw": -0.3, "pitch": 0.4, "wide": true},
+  "bangkok-democracymonument": {"fact": "날개 높이 24 m · 1940년 제막", "src": "https://en.wikipedia.org/wiki/Democracy_Monument", "yaw": -0.35, "pitch": 0.22, "wide": true},
+  "sydney-fortdenison": {"fact": "1857년 완공 · 호주에 하나뿐인 마텔로 탑", "src": "https://en.wikipedia.org/wiki/Fort_Denison", "yaw": -0.5, "pitch": 0.25, "wide": true},
+  "mexicocity-chapultepec": {"fact": "해발 2,325 m · 1864년부터 황제의 거처", "src": "https://en.wikipedia.org/wiki/Chapultepec_Castle", "yaw": -0.45, "pitch": 0.22, "wide": true}
  }
 }
