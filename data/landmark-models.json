@@ -25,6 +25,12 @@
   "rio-lapaarches": {"fact": "길이 270 m · 아치 42개 · 1750년 개통", "src": "https://en.wikipedia.org/wiki/Carioca_Aqueduct", "yaw": -0.4, "pitch": 0.25, "wide": true},
   "beijing-forbiddencity": {"fact": "태화전 · 너비 65 m · 마당에서 30 m", "src": "https://en.wikipedia.org/wiki/Hall_of_Supreme_Harmony", "yaw": -0.45, "pitch": 0.28, "wide": true},
   "rome-spanishsteps": {"fact": "계단 135단 · 1725년 개통", "src": "https://en.wikipedia.org/wiki/Spanish_Steps", "yaw": -0.35, "pitch": 0.3, "wide": true},
-  "tokyo-rainbowbridge": {"fact": "길이 798 m · 탑 높이 126 m · 1993년 개통", "src": "https://en.wikipedia.org/wiki/Rainbow_Bridge_(Tokyo)", "yaw": -0.45, "pitch": 0.2, "wide": true}
+  "tokyo-rainbowbridge": {"fact": "길이 798 m · 탑 높이 126 m · 1993년 개통", "src": "https://en.wikipedia.org/wiki/Rainbow_Bridge_(Tokyo)", "yaw": -0.45, "pitch": 0.2, "wide": true},
+  "busan-gwanganbridge": {"fact": "길이 7.42 km · 탑 116 m · 2003년 개통", "src": "https://en.wikipedia.org/wiki/Gwangan_Bridge", "yaw": -0.35, "pitch": 0.24, "wide": true},
+  "paris-opera": {"fact": "1875년 개관 · 높이 56 m", "src": "https://en.wikipedia.org/wiki/Palais_Garnier", "yaw": -0.45, "pitch": 0.32, "wide": true},
+  "london-buckingham": {"fact": "방 775개 · 앞면 너비 108 m", "src": "https://en.wikipedia.org/wiki/Buckingham_Palace", "yaw": -0.35, "pitch": 0.3, "wide": true},
+  "istanbul-dolmabahce": {"fact": "방 285개 · 홀 돔 높이 36 m", "src": "https://en.wikipedia.org/wiki/Dolmabah%C3%A7e_Palace", "yaw": -0.35, "pitch": 0.28, "wide": true},
+  "newyork-grandcentral": {"fact": "1913년 개통 · 시계 지름 4 m", "src": "https://en.wikipedia.org/wiki/Grand_Central_Terminal", "yaw": -0.45, "pitch": 0.3, "wide": true},
+  "mexicocity-postalpalace": {"fact": "1907년부터 이어 온 우체국", "src": "https://en.wikipedia.org/wiki/Palacio_de_Correos_de_M%C3%A9xico", "yaw": -0.2, "pitch": 0.28, "wide": true}
  }
 }
