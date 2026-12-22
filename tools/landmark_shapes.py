@@ -798,6 +798,62 @@ def liberty():
     return m
 
 
+def tiled_roof(m, side, ox, oy, ix, iy, ze, zt, lift, soffit, sg=1.0, step=.84, tile='roof', ridge='wall', under='patina', rafter=.95):
+    """휜 기와지붕 — (ox, oy) 처마, (ix, iy) 위 끝. sg < 1 이면 거기서 합각이 서는 팔작"""
+    bx, by = lambda s: ox + (ix - ox) * min(1, s / sg), lambda s: oy + (iy - oy) * s
+    def S(k, u, s, dz=0.0):   # u = 그 높이 폭에 대한 비율
+        c = abs(u) ** 3 * max(0, 1 - s / sg)
+        half, d = (bx(s), by(s)) if k % 2 == 0 else (by(s), bx(s))
+        z = ze + (zt - ze) * (.5 * s + .5 * s * s) + lift * c * max(0, 1 - s / sg) + dz
+        return side(k, u * half * (1 + .03 * c), d * (1 + .03 * c), z)
+    for k in range(4):
+        end = 1.0 if k % 2 == 0 else sg
+        ss, us = np.linspace(0, end, 8 if end > .9 else 5), np.linspace(-1, 1, 21)
+        if k % 2 == 0 and sg < 1:
+            ss = np.unique(np.concatenate([np.linspace(0, sg, 5), np.linspace(sg, 1, 5)]))
+        for s0, s1 in zip(ss, ss[1:]):
+            for u0, u1 in zip(us, us[1:]):
+                m.quad(tile, S(k, u0, s0), S(k, u1, s0), S(k, u1, s1), S(k, u0, s1))
+        half = (lambda s: bx(s)) if k % 2 == 0 else by
+        wide = half(0)
+        for x in np.arange(-math.floor(wide / step) * step, wide, step):   # 기왓골
+            pts = [S(k, x / half(s), s, .1) for s in ss if abs(x) <= half(s) + 1e-6]
+            for p, q in zip(pts, pts[1:]):
+                m.beam(tile, p, q, .4 * step if step != .84 else .34, .22, side=side(k, 1, 0, 0))
+        for u0, u1 in zip(us, us[1:]):   # 처마 끝 · 서까래 밑
+            m.quad('trim', S(k, u0, 0, -.34), S(k, u1, 0, -.34), S(k, u1, 0), S(k, u0, 0))
+            wx_, wy_ = soffit
+            In = lambda u: side(k, u * (wx_ if k % 2 == 0 else wy_), wy_ if k % 2 == 0 else wx_, ze + .55)
+            m.quad(under, In(u0), In(u1), S(k, u1, 0, -.34), S(k, u0, 0, -.34))
+        for u in np.linspace(-.985, .985, int(wide * 2 / rafter)):
+            m.beam('red', side(k, u * (soffit[0] if k % 2 == 0 else soffit[1]), soffit[1] if k % 2 == 0 else soffit[0], ze + .5), S(k, u, 0, -.42), .2, .2, caps=True)
+    for k in (0, 2):   # 추녀마루 · 잡상
+        for u in (-1, 1):
+            hs = np.linspace(.02, sg, 8)
+            pts = [np.array(S(k, u, s, .3)) for s in hs]
+            for p, q in zip(pts, pts[1:]):
+                m.beam(ridge, p, q, .5, .75, caps=True)
+            for j in range(7):
+                p = np.array(S(k, u, .05 + sg * .055 * j, .88))
+                m.blob('deck', p, (.17, .17, .3), 6, 4)
+            p = np.array(S(k, u, .05 + sg * .055 * 8, 1.0))
+            m.blob('deck', p, (.3, .3, .5), 7, 5)
+    if sg < 1:   # 합각 · 용마루 · 취두
+        for s in (-1, 1):
+            k = 1 if s > 0 else 3
+            zb = S(0, 0, sg)[2]
+            w = by(sg)
+            prof = [(by(q), S(0, 0, q)[2]) for q in np.linspace(sg, 1, 6)]
+            for (w0, z0), (w1, z1) in zip(prof, prof[1:]):
+                m.quad('red', side(k, -w0, ix - .7, z0), side(k, w0, ix - .7, z0), side(k, w1, ix - .7, z1), side(k, -w1, ix - .7, z1))
+                for e in (-1, 1):
+                    m.beam('wall', side(k, e * w0, ix - .1, z0 + .3), side(k, e * w1, ix - .1, z1 + .3), .5, .7, caps=True)
+            m.beam('patina', side(k, -w * .72, ix - .62, zb + .5), side(k, w * .72, ix - .62, zb + .5), .2, .5)
+            m.blob('trim', side(k, 0, ix - .62, zb + 1.7), (.5, .5, .5), 10, 6)
+            m.tube('deck', [(s * (ix - .5), 0, zt + .5), (s * (ix - .1), 0, zt + 1.5), (s * (ix - .7), 0, zt + 2.2)], [.55, .5, .2], 8)
+        m.box('wall', -ix, ix, -.34, .34, zt - .2, zt + 1.0)
+
+
 def gyeongbokgung():
     """경복궁 근정전 — 앞 · 옆 다섯 칸씩, 도리칸 22 · 21 · 17척 · 보칸 11 · 17척 · 기둥 16척, 두 층 월대 위 이층 팔작지붕, 추녀마루마다 잡상 일곱
     (https://ko.wikipedia.org/wiki/근정전). 1척 = 0.3075 m 로 셈했고 지붕 높이 · 월대 크기는 어림. 난간 동물상은 작은 덩이로만."""
@@ -875,66 +931,12 @@ def gyeongbokgung():
                     w = .34 + .22 * j
                     m.beam('patina' if j % 2 == 0 else 'red', side(k, u, d - .3, z1 + .22 + .42 * j), side(k, u, d + .35 + .42 * j, z1 + .22 + .42 * j), w, .3, caps=True)
             m.beam('trim', side(k, us[0] - .4, d + .1, z1 + 1.5), side(k, us[-1] + .4, d + .1, z1 + 1.5), .4, .24)
-    def roof(ox, oy, ix, iy, ze, zt, lift, soffit, sg=1.0):
-        """휜 기와지붕 — (ox, oy) 처마, (ix, iy) 위 끝. sg < 1 이면 거기서 합각이 서는 팔작"""
-        bx, by = lambda s: ox + (ix - ox) * min(1, s / sg), lambda s: oy + (iy - oy) * s
-        def S(k, u, s, dz=0.0):   # u = 그 높이 폭에 대한 비율
-            c = abs(u) ** 3 * max(0, 1 - s / sg)
-            half, d = (bx(s), by(s)) if k % 2 == 0 else (by(s), bx(s))
-            z = ze + (zt - ze) * (.5 * s + .5 * s * s) + lift * c * max(0, 1 - s / sg) + dz
-            return side(k, u * half * (1 + .03 * c), d * (1 + .03 * c), z)
-        for k in range(4):
-            end = 1.0 if k % 2 == 0 else sg
-            ss, us = np.linspace(0, end, 8 if end > .9 else 5), np.linspace(-1, 1, 21)
-            if k % 2 == 0 and sg < 1:
-                ss = np.unique(np.concatenate([np.linspace(0, sg, 5), np.linspace(sg, 1, 5)]))
-            for s0, s1 in zip(ss, ss[1:]):
-                for u0, u1 in zip(us, us[1:]):
-                    m.quad('roof', S(k, u0, s0), S(k, u1, s0), S(k, u1, s1), S(k, u0, s1))
-            half = (lambda s: bx(s)) if k % 2 == 0 else by
-            wide = half(0)
-            for x in np.arange(-math.floor(wide / .84) * .84, wide, .84):   # 기왓골
-                pts = [S(k, x / half(s), s, .1) for s in ss if abs(x) <= half(s) + 1e-6]
-                for p, q in zip(pts, pts[1:]):
-                    m.beam('roof', p, q, .34, .22, side=side(k, 1, 0, 0))
-            for u0, u1 in zip(us, us[1:]):   # 처마 끝 · 서까래 밑
-                m.quad('trim', S(k, u0, 0, -.34), S(k, u1, 0, -.34), S(k, u1, 0), S(k, u0, 0))
-                wx_, wy_ = soffit
-                In = lambda u: side(k, u * (wx_ if k % 2 == 0 else wy_), wy_ if k % 2 == 0 else wx_, ze + .55)
-                m.quad('patina', In(u0), In(u1), S(k, u1, 0, -.34), S(k, u0, 0, -.34))
-            for u in np.linspace(-.985, .985, int(wide * 2 / .95)):
-                m.beam('red', side(k, u * (soffit[0] if k % 2 == 0 else soffit[1]), soffit[1] if k % 2 == 0 else soffit[0], ze + .5), S(k, u, 0, -.42), .2, .2, caps=True)
-        for k in (0, 2):   # 추녀마루 · 잡상
-            for u in (-1, 1):
-                hs = np.linspace(.02, sg, 8)
-                pts = [np.array(S(k, u, s, .3)) for s in hs]
-                for p, q in zip(pts, pts[1:]):
-                    m.beam('wall', p, q, .5, .75, caps=True)
-                for j in range(7):
-                    p = np.array(S(k, u, .05 + sg * .055 * j, .88))
-                    m.blob('deck', p, (.17, .17, .3), 6, 4)
-                p = np.array(S(k, u, .05 + sg * .055 * 8, 1.0))
-                m.blob('deck', p, (.3, .3, .5), 7, 5)
-        if sg < 1:   # 합각 · 용마루 · 취두
-            for s in (-1, 1):
-                k = 1 if s > 0 else 3
-                zb = S(0, 0, sg)[2]
-                w = by(sg)
-                prof = [(by(q), S(0, 0, q)[2]) for q in np.linspace(sg, 1, 6)]
-                for (w0, z0), (w1, z1) in zip(prof, prof[1:]):
-                    m.quad('red', side(k, -w0, ix - .7, z0), side(k, w0, ix - .7, z0), side(k, w1, ix - .7, z1), side(k, -w1, ix - .7, z1))
-                    for e in (-1, 1):
-                        m.beam('wall', side(k, e * w0, ix - .1, z0 + .3), side(k, e * w1, ix - .1, z1 + .3), .5, .7, caps=True)
-                m.beam('patina', side(k, -w * .72, ix - .62, zb + .5), side(k, w * .72, ix - .62, zb + .5), .2, .5)
-                m.blob('trim', side(k, 0, ix - .62, zb + 1.7), (.5, .5, .5), 10, 6)
-                m.tube('deck', [(s * (ix - .5), 0, zt + .5), (s * (ix - .1), 0, zt + 1.5), (s * (ix - .7), 0, zt + 2.2)], [.55, .5, .2], 8)
-            m.box('wall', -ix, ix, -.34, .34, zt - .2, zt + 1.0)
     storey(HX, HY, xs, ys, F0, top, True)
     ux, uy = HX - 2.7, HY - 2.7
-    roof(HX + 3.5, HY + 3.5, ux + .1, uy + .1, top + 1.25, top + 4.5, 1.5, (HX + .9, HY + .9))
+    tiled_roof(m, side, HX + 3.5, HY + 3.5, ux + .1, uy + .1, top + 1.25, top + 4.5, 1.5, (HX + .9, HY + .9))
     up = top + 4.2
     storey(ux, uy, np.linspace(-ux, ux, 6), np.linspace(-uy, uy, 4), up, up + 2.5, False)
-    roof(ux + 3.7, uy + 3.7, ux - 1.0, 0, up + 3.75, up + 10.4, 1.7, (ux + .9, uy + .9), .46)
+    tiled_roof(m, side, ux + 3.7, uy + 3.7, ux - 1.0, 0, up + 3.75, up + 10.4, 1.7, (ux + .9, uy + .9), .46)
     return m
 
 
@@ -1999,9 +2001,836 @@ def chapultepec():
     return m
 
 
+def louvre():
+    """루브르 궁전 — 나폴레옹 안뜰, 가운데 시계 채(파비용 드 로를로주)와 양 날개, 유리 피라미드(https://en.wikipedia.org/wiki/Louvre_Palace).
+    안뜰을 줄여 ㄷ자 한 도막만 세웠다. 피라미드(밑변 35 m · 높이 21.6 m)와 층 높이는 어림."""
+    m = Mesh()
+    ground(m, 92, -9, 0, 'stone', rim=.95)
+    def ring(x0, x1, y0, y1, g, z):
+        return [(x0 - g, y0 - g, z), (x1 + g, y0 - g, z), (x1 + g, y1 + g, z), (x0 - g, y1 + g, z)]
+    def block(x0, x1, y0, y1, floors, mans, bay=4.6, dormer=True, sides=(0, 1, 2, 3), curve=False):
+        cx, cy, hx, hy = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+        top = sum(floors)
+        m.box('cream', x0, x1, y0, y1, 0, top)
+        for k in sides:
+            F, w = face(k, hx, hy, cx, cy), hy if k % 2 == 0 else hx
+            n = max(1, int(round(2 * w / bay)))
+            b, z = 2 * w / n, 0
+            for f, h in enumerate(floors):
+                m.plate('white', F, -w, w, z + h - .55, z + h, 0, .55)
+                for i in range(n):
+                    u = -w + b * (i + .5)
+                    if f == 0:   # 아치 회랑
+                        m.pane('white', F, u, 0, b * .72, h - 1.1, .1, .5)
+                        m.pane('deck', F, u, 0, b * .54, h - 1.7, .16, .5)
+                        m.pane('glass', F, u, .9, b * .4, h - 3.1, .22, .5)
+                    else:
+                        m.plate('white', F, u - 1.15, u + 1.15, z + .7, z + h - 1.3, 0, .16)
+                        m.pane('glass', F, u, z + 1.0, 1.55, h - 2.7, .24, 0)
+                        if f == 1:   # 창 위 박공
+                            m.quad('white', F(u - 1.4, z + h - 1.35, .4), F(u + 1.4, z + h - 1.35, .4), F(u, z + h - .62, .4), F(u - .7, z + h - .98, .4))
+                z += h
+            z = 0
+            for f, h in enumerate(floors):   # 벽기둥
+                for i in range(n + 1):
+                    u = -w + b * i
+                    m.plate('white', F, u - .3, u + .3, z, z + h - .5, 0, .34)
+                z += h
+        z = top
+        m.loft('white', [ring(x0, x1, y0, y1, .5, z), ring(x0, x1, y0, y1, .5, z + .9), ring(x0, x1, y0, y1, 0, z + .9)])
+        if curve:   # 배부른 네모 돔
+            prof = [(0, 0), (-.5, .22), (-1.3, .45), (-2.7, .68), (-4.6, .86), (-6.6, 1)]
+        else:
+            prof = [(-.2, 0), (-2.2, .8), (-3.6, 1)]
+        m.loft('roof', [ring(x0, x1, y0, y1, max(g, -min(hx, hy) + .3), z + .8 + mans * t) for g, t in prof], (False, True))
+        g = max(prof[-1][0], -min(hx, hy) + .3)
+        m.loft('trim', [ring(x0, x1, y0, y1, g + .25, z + .7 + mans), ring(x0, x1, y0, y1, g + .25, z + 1.3 + mans), ring(x0, x1, y0, y1, g, z + 1.3 + mans)], (False, True))
+        if dormer:
+            for k in sides:
+                F, w = face(k, hx, hy, cx, cy), hy if k % 2 == 0 else hx
+                n = max(1, int(round(2 * w / (bay * 2))))
+                for i in range(n):
+                    u = -w + 2 * w * (i + .5) / n
+                    m.plate('white', F, u - 1.2, u + 1.2, z + .9, z + 3.6, -3.4, -.3)
+                    m.pane('glass', F, u, z + 1.2, 1.4, 2.2, -.2, .5)
+                    m.quad('white', F(u - 1.5, z + 3.6, -.2), F(u + 1.5, z + 3.6, -.2), F(u, z + 4.7, -.2), F(u - .75, z + 4.15, -.2))
+                    m.quad('roof', F(u - 1.5, z + 3.6, -.2), F(u, z + 4.7, -.2), F(u, z + 4.7, -4), F(u - 1.5, z + 3.6, -4))
+                    m.quad('roof', F(u, z + 4.7, -.2), F(u + 1.5, z + 3.6, -.2), F(u + 1.5, z + 3.6, -4), F(u, z + 4.7, -4))
+                    if i:
+                        v = -w + 2 * w * i / n
+                        q = F(v, z + 1.0, .1)
+                        m.lathe('white', [(.42, z + .9), (.36, z + 2.6), (.16, z + 2.9)], 7, at=q[:2])   # 난간 위 석상
+                        m.blob('white', (q[0], q[1], z + 3.1), (.26, .26, .32), 7, 5)
+        return z + 1.3 + mans
+    W3 = (6.6, 6.2, 5.0)
+    for s in (-1, 1):
+        block(*sorted((s * 11, s * 50)), 46, 57, W3, 6.4, sides=(1, 3))
+        block(*sorted((s * 50, s * 61.5)), 4, 57, W3, 6.4)
+        t = block(*sorted((s * 48.6, s * 63)), -12, 5, (6.8, 6.4, 5.4, 3.6), 10, 4.7, True, curve=True)
+        for x in (s * 52, s * 59.6):
+            m.box('cream', x - .9, x + .9, 20, 22.4, 20, 27.5)
+            m.box('cream', x - .9, x + .9, 38, 40.4, 20, 27.5)
+    # 시계 채
+    t = block(-11, 11, 43, 60, (6.8, 6.6, 5.6, 5.4), 13, 5.4, False, curve=True)
+    F = face(3, 11, 8.5, 0, 51.5)
+    for s in (-1, 1):
+        for u in (4.2, 9.4):   # 짝 기둥
+            for z0, z1 in ((0, 6.2), (6.9, 12.9)):
+                m.lathe('white', [(.62, z0), (.62, z0 + .4), (.46, z0 + .6), (.42, z1 - .6), (.62, z1)], 10, at=(s * u, 42.4))
+    z = 24.4
+    m.plate('white', F, -6.2, 6.2, z, z + 1.0, -3, 1.0)
+    m.quad('white', F(-6.4, z + 1, .9), F(6.4, z + 1, .9), F(0, z + 4.4, .9), F(-3.2, z + 2.7, .9))
+    m.plate('white', F, -2.6, 2.6, z + 1, z + 6.6, -4, .2)
+    c = F(0, z + 5.0, .3)
+    face_ = lambda r, d: [F(r * math.cos(a), z + 4.6 + r * math.sin(a), d) for a in (2 * math.pi * i / 24 for i in range(24))]
+    m.loft('trim', [face_(1.9, .1), face_(1.9, .5), face_(1.5, .55)], (False, False))
+    m.loft('glass', [face_(1.5, .45), face_(1.45, .5)], (False, True))
+    m.beam('frame', F(0, z + 4.6, .62), F(0, z + 5.8, .62), .16, .1)
+    m.beam('frame', F(0, z + 4.6, .62), F(.8, z + 4.3, .62), .16, .1)
+    m.lathe('white', [(2.3, t - .2), (2.3, t + 2.6), (2.7, t + 2.8), (2.7, t + 3.2)], 8, at=(0, 51.5), phase=math.pi / 8)
+    m.lathe('roof', [(2.6, t + 3.1), (2.0, t + 4.4), (.6, t + 5.4), (0, t + 7.4)], 8, at=(0, 51.5), phase=math.pi / 8)
+    # 유리 피라미드
+    def pyramid(cx, cy, half, h, n, w):
+        apex = np.array([cx, cy, h])
+        m.box('stone', cx - half - .5, cx + half + .5, cy - half - .5, cy + half + .5, 0, .35)
+        for k in range(4):
+            F = face(k, half, half, cx, cy)
+            a, b = np.array(F(-half, .35, 0)), np.array(F(half, .35, 0))
+            m.quad('water', a, b, apex, (a + apex) / 2)
+            out = np.cross(b - a, apex - a)
+            out = out / np.linalg.norm(out)
+            for i in range(n):   # 마름모 살
+                p, l, r = a + (b - a) * i / n, apex + (b - apex) * i / n, a + (apex - a) * i / n
+                m.beam('white', p + out * .05, l + out * .05, w * (2 if i == 0 else 1), w, side=out)
+                if i:
+                    m.beam('white', p + out * .05, r + out * .05, w, w, side=out)
+    pyramid(0, 2, 17.5, 21.6, 18, .16)
+    F = face(3, 17.5, 17.5, 0, 2)   # 드나드는 문
+    m.plate('white', F, -2.2, 2.2, .35, 4.2, -3.2, .3)
+    m.pane('glass', F, 0, .35, 3.4, 3.4, .38, 0)
+    for x, y in ((-33, 2), (33, 2), (0, 33)):
+        pyramid(x, y, 3.6, 4.6, 6, .12)
+    def pool(pts):   # 세모 연못
+        c = np.mean(np.array(pts), axis=0)
+        for r, z0, z1, mat in ((1.0, 0, .55, 'stone'), (.88, .5, .6, 'water')):
+            q = [tuple(c + (np.array(p) - c) * r) for p in pts]
+            m.frustum(mat, q, q, z0, z1)
+    for s in (-1, 1):
+        for tri in ([(20, -18), (34, -4), (20, -4)], [(20, 8), (34, 8), (20, 22)], [(4, -18.5), (18, -18.5), (18, -32)]):
+            pool([(s * x, y) for x, y in tri][::s])
+        for x, y in ((41, -30), (30, -44), (41, 34)):
+            m.lathe('frame', [(.7, 0), (.4, .8), (.22, 1.2), (.18, 5.6)], 8, at=(s * x, y))
+            m.blob('glass', (s * x, y, 6.2), (.6, .6, .75), 8, 5)
+    for x in np.arange(-40, 41, 8):   # 바닥 돌 줄
+        m.box('wall', x - .15, x + .15, -62, -34, 0, .06)
+    for y in (-60, -50, -40):
+        m.box('wall', -44, 44, y - .15, y + .15, 0, .06)
+    return m
+
+
+def sphinx():
+    """기자의 대스핑크스 — 길이 73 m · 높이 20 m · 엉덩이 너비 19 m(https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza).
+    바위를 깎아 낸 구덩이 안에 앉아 있고, 앞발 사이에 「꿈의 비석」. 코는 없는 지금 모습. 얼굴 · 켜는 어림."""
+    m = Mesh()
+    R = 46.5
+    ground(m, 50, -7, 0, 'cream', rim=R / 50)
+    layer = lambda *q: 'wall' if max(p[2] for p in q) - min(p[2] for p in q) > 1.7 else ('stone', 'wall', 'wall', 'cream', 'wall')[int(np.mean([p[2] for p in q]) / .95) % 5]
+    # 구덩이 — 뒤와 옆이 깎인 바위 턱
+    ts = np.linspace(-.42, math.pi + .42, 90)
+    def lip(t):
+        c, s = math.cos(t), math.sin(t)
+        x, y = 15.5 * np.sign(c) * abs(c) ** .45, -4 + 43.5 * np.sign(s) * abs(s) ** .55
+        h = 6.6 * min(1, max(0, (math.sin(t) + .4) / .7)) + .35 * math.sin(9 * t)
+        return np.array([x + .5 * math.sin(13 * t), y, 0]), max(.05, h), np.array([R * c, R * s, 0]) * .985
+    for t0, t1 in zip(ts, ts[1:]):
+        (a, ha, oa), (b, hb, ob) = lip(t0), lip(t1)
+        up = lambda p, h: (p[0], p[1], h)
+        for f0, f1, g in ((0, .34, 0), (.34, .68, .5), (.68, 1, .9)):   # 켜 셋
+            aa, bb = a * (1 + g * .02), b * (1 + g * .02)
+            m.quad(('stone', 'wall', 'cream')[int(f0 * 3.1)], up(bb, hb * f0), up(aa, ha * f0), up(aa, ha * f1), up(bb, hb * f1))
+        m.quad('stone', up(a, ha), up(oa, ha * .8), up(ob, hb * .8), up(b, hb))
+        m.quad('wall', up(oa, 0), up(ob, 0), up(ob, hb * .8), up(oa, ha * .8))
+    # 몸 — 가로 켜가 닳은 바위
+    def body(y, w, h, base=0.0, x=0.0, sq=.72, wear=1.0, n=40):
+        out = []
+        for i in range(n):
+            t = 2 * math.pi * i / n
+            c, s = math.cos(t), math.sin(t)
+            z = base + h * (.5 + .5 * np.sign(c) * abs(c) ** sq)
+            k = 1 + wear * (.035 * math.sin(z * 3.3) + .022 * math.sin(z * 5.9 + y * .13)) + wear * .02 * math.sin(y * .55 + z)
+            out.append((x + w * np.sign(s) * abs(s) ** sq * k, y, z))
+        return out
+    prof = [(-13.5, 3.8, 9.8), (-12.6, 5.2, 11.4), (-10, 6.2, 12.2), (-5, 6.6, 12.0), (1, 6.4, 11.3), (8, 6.3, 10.9), (15, 6.7, 11.2), (21, 7.4, 11.8), (27, 7.7, 11.7), (31.5, 7.1, 10.2), (34.4, 5.4, 7.4), (35.8, 3.2, 4.4)]
+    ys = np.linspace(-13.5, 35.8, 50)
+    P = np.array(prof)
+    m.loft(layer, [body(y, np.interp(y, P[:, 0], P[:, 1]), np.interp(y, P[:, 0], P[:, 2])) for y in ys], (True, True))
+    for s in (-1, 1):
+        # 앞발 — 다시 쌓은 돌
+        legs = [(-36.4, 1.7, 2.2), (-35.8, 2.3, 3.0), (-33, 2.5, 3.5), (-29, 2.2, 3.5), (-22, 2.2, 3.9), (-15, 2.5, 5.0), (-9, 2.9, 6.6), (-3, 2.6, 5.2)]
+        m.loft('cream', [body(y, w, h, 0, s * 5.7, .5, .25, 24) for y, w, h in legs], (True, True))
+        for y0 in np.arange(-32, -14, 2.4):   # 돌 이음
+            w, h = np.interp(y0, [q[0] for q in legs], [q[1] for q in legs]), np.interp(y0, [q[0] for q in legs], [q[2] for q in legs])
+            m.loft('stone', [body(y0, w + .05, h + .05, 0, s * 5.7, .5, .25, 24), body(y0 + .16, w + .05, h + .05, 0, s * 5.7, .5, .25, 24)])
+        for z in (1.1, 2.2):
+            for e in (-1, 1):
+                m.beam('stone', (s * 5.7 + e * 2.26, -31, z), (s * 5.7 + e * 2.28, -16, z), .1, .14)
+        for i in range(4):   # 발가락
+            m.blob('cream', (s * 5.7 - 1.65 + 1.1 * i, -36.1, 1.25), (.56, 1.1, 1.3), 10, 6)
+        # 뒷다리
+        m.blob(layer, (s * 7.0, 25.5, 4.6), (3.2, 7.4, 5.4), 22, 12)
+        m.loft('cream', [body(y, w, h, 0, s * x, .5, .25, 20) for y, w, h, x in ((7.0, 1.2, 1.6, 8.7), (7.8, 1.7, 2.4, 8.7), (12, 1.6, 2.6, 8.6), (18, 1.7, 3.0, 8.4), (25, 1.9, 3.4, 8.0))], (True, True))
+        for i in range(4):
+            m.blob('cream', (s * 8.7 - 1.2 + .8 * i, 7.3, .8), (.42, .8, .85), 8, 5)
+        # 옆구리 밑단을 두른 돌
+        for i in range(6):
+            m.box('cream', *sorted((s * 5.4, s * (7.6 - .22 * i))), 2 + .4 * i, 18, .55 * i, .55 * (i + 1))
+    m.tube('wall', [(3, 35.6, 1.0), (8.6, 34, 1.1), (11.0, 28.5, 1.6), (10.4, 24, 3.4), (9.6, 21, 4.6)], [.8, .8, .7, .6, .5], 9)   # 꼬리
+    # 가슴 · 목
+    m.loft(layer, [[(w * math.cos(t), -9.6 + d * math.sin(t), z) for t in (2 * math.pi * i / 28 for i in range(28))] for z, w, d in ((7, 5.2, 4.6), (9.5, 4.5, 3.9), (11, 3.6, 3.2), (12.4, 2.9, 2.8), (13.6, 2.8, 2.8))])
+    # 네메스 두건 — 아래로 벌어지고 주름진 천
+    hood = [(11.2, 5.0, 2.2, -7.7), (12.4, 5.3, 2.7, -8.0), (14.0, 5.05, 3.1, -8.3), (15.8, 4.5, 3.4, -8.6), (17.4, 3.95, 3.5, -8.8), (18.6, 3.5, 3.3, -8.9), (19.5, 2.7, 2.6, -8.8), (19.95, 1.4, 1.4, -8.7)]
+    H = np.array(hood)
+    zs = np.linspace(11.2, 19.95, 30)
+    def cloth(i, z):
+        w, d, y = (np.interp(z, H[:, 0], H[:, j]) for j in (1, 2, 3))
+        k = 1 + (.022 if i % 2 else -.012)
+        out = []
+        for j in range(36):
+            t = 2 * math.pi * j / 36
+            c, s = math.cos(t), math.sin(t)
+            out.append((w * k * np.sign(c) * abs(c) ** .8, y + d * k * np.sign(s) * abs(s) ** .8, z))
+        return out
+    m.loft(lambda *q: 'wall' if int(np.mean([p[2] for p in q]) / .6) % 2 else 'stone', [cloth(i, z) for i, z in enumerate(zs)], (True, True))
+    # 얼굴 — 코가 떨어져 나간 자리
+    fy = -11.5
+    def visage(f, g=0.0):
+        """얼굴 껍데기 — f 는 앞으로 나온 정도(0 → 1)"""
+        out, a = [], math.sqrt(max(0, 1 - f * f))
+        for j in range(28):
+            t = 2 * math.pi * j / 28
+            c, s = math.cos(t), math.sin(t)
+            wide = 2.55 if s > 0 else 2.55 - .75 * s * s
+            out.append((wide * a * np.sign(c) * abs(c) ** .85, fy - 2.0 * f + .35, 15.3 + (2.9 if s > 0 else 2.95) * a * np.sign(s) * abs(s) ** .85))
+        return out
+    m.loft('cream', [[(x, fy + 1.6, z) for x, _, z in visage(0)]] + [visage(f) for f in (0, .3, .55, .75, .88, .96)], (False, True))
+    Y = lambda x, z: fy + .35 - 2.0 * math.sqrt(max(0, 1 - (x / 2.55) ** 2 - ((z - 15.3) / 2.95) ** 2))
+    for s in (-1, 1):
+        x = s * 1.05
+        m.blob('wall', (x, Y(x, 15.9) + .05, 15.9), (.62, .16, .3), 12, 6)   # 눈
+        m.blob('stone', (x, Y(x, 15.9) - .06, 15.88), (.24, .1, .2), 8, 5)
+        for a, b in (((s * .4, 16.35), (s * 1.1, 16.6)), ((s * 1.1, 16.6), (s * 1.85, 16.3))):   # 눈썹
+            m.beam('wall', (a[0], Y(*a) - .02, a[1]), (b[0], Y(*b) - .02, b[1]), .2, .2, caps=True)
+        m.loft('cream', [[(s * (2.6 + .35 * f) + (0 if f else -.1 * s), -10.9 + .75 * math.cos(t) * (1 - .3 * f), 15.6 + 1.05 * math.sin(t) * (1 - .3 * f)) for t in (s * 2 * math.pi * i / 14 for i in range(14))] for f in (0, 1, 1.6)], (False, True))   # 귀
+        m.beam('wall', (s * .0, Y(0, 13.95) - .03, 13.95), (s * 1.0, Y(1.0, 14.05) + .0, 14.05), .2, .22, caps=True)   # 입
+        m.beam('stone', (s * .28, Y(.28, 15.6) + .02, 15.65), (s * .5, Y(.5, 14.75) + .02, 14.75), .14, .12, caps=True)   # 떨어진 코 자국
+    m.beam('stone', (-.5, Y(.5, 14.72) + .02, 14.72), (.5, Y(.5, 14.72) + .02, 14.72), .16, .14, caps=True)
+    m.beam('cream', (-.75, Y(.7, 13.7), 13.7), (.75, Y(.7, 13.7), 13.7), .3, .24, caps=True)
+    band = [(x, -12.35 + .32 * (abs(x) / 3.2) ** 2 * 6, 17.75) for x in np.linspace(-3.4, 3.4, 11)]
+    for a, b in zip(band, band[1:]):   # 이마 띠
+        m.beam('cream', a, b, .5, .5, caps=True)
+    m.blob('stone', (0, -12.6, 18.2), (.34, .3, .6), 8, 6)
+    # 꿈의 비석 · 작은 제단
+    m.box('stone', -1.6, 1.6, -15.6, -14.6, 0, .5)
+    G = face(3, 1.1, .4, 0, -15.1)
+    m.box('rose', -1.1, 1.1, -15.5, -14.7, .5, 3.2)
+    m.pane('rose', G, 0, .5, 2.2, 3.7, .02, .45)
+    for i in range(8):
+        m.plate('stone', G, -.85, .85, .9 + .28 * i, .98 + .28 * i, 0, .06)
+    m.box('stone', -1.0, 1.0, -20.6, -19.4, 0, .9)
+    for i in range(8):   # 앞발 사이 바닥
+        m.box('stone', -3.1, 3.1, -34 + 2.3 * i, -32 + 2.3 * i, 0, .12)
+    # 앞쪽 신전 터 — 낮은 돌 토막
+    rng = np.random.default_rng(5)
+    for x in (-26, -21, -16, 16, 21, 26):
+        for y in (-33, -28):
+            if math.hypot(x, y) < R - 4:
+                h = 1.4 + 2.4 * rng.random()
+                m.box('wall', x - 1.7, x + 1.7, y - 1.5, y + 1.5, 0, h)
+                m.box('stone', x - 1.72, x + 1.72, y - 1.52, y + 1.52, h * .5, h * .5 + .12)
+    return m
+
+
+def lapaarches():
+    """라파 아치(카리오카 수도교) — 두 층 흰 아치, 전체 270 m 에 아치 42개 · 높이 17.6 m(https://en.wikipedia.org/wiki/Carioca_Aqueduct).
+    그 가운데 열 칸만 떼어 세웠다. 위로는 산타 테레사 전차. 칸 너비 · 벽 두께와 언덕 집은 어림."""
+    m = Mesh()
+    ground(m, 60, -6, 0, 'stone', rim=.94)
+    B, n, L = 8.8, 10, 44.0
+    # 물결 무늬 바닥
+    for r in range(5):
+        for i in range(48):
+            x0, x1 = -36 + 1.5 * i, -36 + 1.5 * (i + 1)
+            y = lambda x, r=r: -15 - 5.2 * r + 1.3 * math.sin(x * .42)
+            if math.hypot(max(abs(x0), abs(x1)), abs(y(x0)) + 2.6) < 54:
+                m.quad('white', (x0, y(x0), .06), (x1, y(x1), .06), (x1, y(x1) + 1.5, .06), (x0, y(x0) + 1.5, .06))
+    lower, upper, T0, T1 = 9.3, 7.0, 2.1, 1.65
+    for s in (-1, 1):   # 앞 · 뒤 벽
+        for i in range(n):
+            u0 = -L + B * (i + .5)
+            for z, h, T, ow, oh in ((0, lower, T0, 6.3, 8.4), (lower, upper, T1, 5.7, 6.0)):
+                F = (lambda u, v, d, u0=u0, T=T: (u0 + u, -T - d, v)) if s < 0 else (lambda u, v, d, u0=u0, T=T: (u0 - u, T + d, v))
+                m.arched('white', F, B + .002, h, ow, oh, T, 14, base=z)
+                for j in range(14):   # 아치 테
+                    q = lambda a, r, d: F(-r * math.cos(math.pi * a / 14), z + oh - ow / 2 + r * math.sin(math.pi * a / 14), d)
+                    m.quad('cream', q(j, ow / 2, .1), q(j + 1, ow / 2, .1), q(j + 1, ow / 2 + .42, .1), q(j, ow / 2 + .42, .1))
+        for z, T, g in ((lower - .3, T0, .35), (lower + upper - .4, T1, .4)):   # 돌림띠
+            m.box('cream', -L - .3, L + .3, *sorted((s * (T - .5), s * (T + g))), z, z + .6)
+        m.box('white', -L, L, *sorted((s * (T1 - .35), s * (T1 + .05))), lower + upper + .2, 17.6)
+        m.box('cream', -L - .1, L + .1, *sorted((s * (T1 - .45), s * (T1 + .15))), 17.5, 17.75)
+        for i in range(n + 1):   # 기둥 밑동 · 붙임기둥
+            x = -L + B * i
+            m.box('white', x - 1.55, x + 1.55, *sorted((s * T0, s * (T0 + .7))), 0, 1.5)
+            m.box('white', x - .7, x + .7, *sorted((s * T0, s * (T0 + .32))), 1.5, lower - .3)
+            m.box('white', x - .75, x + .75, *sorted((s * T1, s * (T1 + .28))), lower + .3, lower + upper - .4)
+    m.box('white', -L, L, -T0, T0, lower - .02, lower + .02)
+    m.box('stone', -L, L, -T1, T1, lower + upper - .02, lower + upper + .35)
+    for x in (-L, L):   # 끝을 막는 벽
+        m.box('white', x - .5, x + .5, -T0, T0, 0, lower)
+        m.box('white', x - .5, x + .5, -T1, T1, lower, 17.6)
+    Z = lower + upper + .35
+    for y in (-.55, .55):
+        m.beam('steel', (-L - 5, y, Z + .08), (L + 5, y, Z + .08), .12, .16)
+    for i in range(6):   # 전깃줄 기둥
+        x = -L + 4 + 16 * i
+        m.beam('frame', (x, 1.35, Z), (x, 1.35, Z + 5), .16)
+        m.beam('frame', (x, 1.35, Z + 4.8), (x, -.1, Z + 4.8), .12)
+    m.beam('frame', (-L, 0, Z + 4.75), (L, 0, Z + 4.75), .06)
+    # 노란 전차
+    x0, x1 = 2, 11
+    m.box('frame', x0 + .6, x1 - .6, -.8, .8, Z + .25, Z + .7)
+    m.box('trim', x0, x1, -1.15, 1.15, Z + .7, Z + 1.7)
+    m.box('sky', x0 - .02, x1 + .02, -1.18, 1.18, Z + .95, Z + 1.15)
+    m.box('cream', x0 - .4, x1 + .4, -1.3, 1.3, Z + 3.1, Z + 3.4)
+    for x in np.linspace(x0 + .15, x1 - .15, 8):
+        for y in (-1.05, 1.05):
+            m.beam('deck', (x, y, Z + 1.7), (x, y, Z + 3.1), .14)
+        m.box('deck', x - .1, x + .1, -1, 1, Z + 1.7, Z + 2.2)
+    m.beam('frame', (6.5, 0, Z + 3.4), (7.4, 0, Z + 4.75), .1)
+    # 오른쪽 언덕과 집들
+    ringx = lambda f: [(47 + (15 - 9 * f) * math.cos(t) * (.9 if math.cos(t) > 0 else 1), 6 + (26 - 13 * f) * math.sin(t), Z * f - .2) for t in (2 * math.pi * i / 40 for i in range(40))]
+    clip = lambda ring: [(x, y, z) if math.hypot(x, y) < 55.6 else (x * 55.6 / math.hypot(x, y), y * 55.6 / math.hypot(x, y), z) for x, y, z in ring]
+    m.loft(lambda *q: 'grass' if np.mean([p[1] for p in q]) > -6 else 'leaf', [clip(ringx(f)) for f in (0, .3, .6, .85, 1)], (False, True))
+    def house(x, y, w, d, h, z, mat, roof='red'):
+        m.box(mat, x - w / 2, x + w / 2, y - d / 2, y + d / 2, z - 2, z + h)
+        m.box('white', x - w / 2 - .15, x + w / 2 + .15, y - d / 2 - .15, y + d / 2 + .15, z + h - .3, z + h + .1)
+        hipped(m, roof, x - w / 2, x + w / 2, y - d / 2, y + d / 2, z + h + .4, 1.7, .4, 0, 'white')
+        for k in range(4):
+            F, half = face(k, w / 2, d / 2, x, y), d / 2 if k % 2 == 0 else w / 2
+            c = max(1, int(half * 2 / 2.1))
+            for i in range(c):
+                u = -half + 2 * half * (i + .5) / c
+                for f in range(int(h // 3)):
+                    door = f == 0 and i == c // 2
+                    m.pane('white', F, u, z + 3 * f + (0 if door else .75), 1.3, 2.4 if door else 1.75, .06, .3)
+                    m.pane('deck' if door else 'glass', F, u, z + 3 * f + (0 if door else .9), .95, 2.15 if door else 1.4, .12, .3)
+    for x, y, w, d, h, z, mat in ((44, -11, 6, 5, 6.2, 4.5, 'rose'), (50, 13, 5.5, 5, 6.2, 11, 'sky'), (45, 20, 6, 5, 6.2, 7, 'cream'), (39, 25, 6, 5, 6.2, 2.5, 'mint')):
+        house(x, y, w, d, h, z, mat)
+    for i, (x, mat) in enumerate(((-31, 'sky'), (-23.5, 'cream'), (-16, 'rose'), (-8.5, 'mint'), (-1, 'cream'), (6.5, 'sky'), (14, 'rose'), (21.5, 'mint'))):   # 뒤 거리의 두 · 세 층 집
+        house(x, 25, 7.0, 8, 6.2 + 3 * (i % 3 == 1), 0, mat)
+    def palm(x, y, h):
+        m.tube('deck', [(x, y, 0), (x + .3, y, h * .5), (x, y, h)], [.36, .26, .2], 7)
+        for i in range(10):
+            t = 2 * math.pi * i / 10
+            q = lambda r, z: (x + r * math.cos(t), y + r * math.sin(t), z)
+            for (r0, z0, w), (r1, z1) in zip(((.1, h, .5), (1.3, h + .8, .75), (2.5, h + .3, .45)), ((1.3, h + .8), (2.5, h + .3), (3.1, h - .9))):
+                m.beam('leaf', q(r0, z0), q(r1, z1), w, .1, side=(-math.sin(t), math.cos(t), 0))
+    for x, y, h in ((-40, -12, 11), (-30, -36, 12), (30, -34, 12), (-38, 12, 11), (26, -13, 10)):
+        palm(x, y, h)
+    for x in (-24, -8, 8, 20):
+        m.lathe('frame', [(.3, 0), (.12, .6), (.09, 4.6)], 7, at=(x, -10.5))
+        m.blob('glass', (x, -10.5, 5.0), (.38, .38, .46), 8, 5)
+    return m
+
+
+def forbiddencity():
+    """자금성 태화전 — 65 × 37 m, 앞 열한 칸 · 옆 다섯 칸, 세 층 흰 돌 월대 위에 마당에서 30 m(https://en.wikipedia.org/wiki/Hall_of_Supreme_Harmony).
+    겹처마 우진각 금빛 지붕. 월대 크기 · 층 높이는 어림."""
+    m = Mesh()
+    ground(m, 68, -7, 0, 'stone', rim=.95)
+    side = lambda k, u, d, z: [(u, -d, z), (d, u, z), (-u, d, z), (-d, -u, z)][k]
+    tiers = ((45, 36, 25), (41.5, 32, 22.8), (38, 28, 20.6))
+    ST = 2.6
+    for i, (w, front, back) in enumerate(tiers):
+        z0, z1 = ST * i, ST * (i + 1)
+        m.box('white', -w, w, -front, back, z0, z1 - .4)
+        m.box('cream', -w - .25, w + .25, -front - .25, back + .25, z0 + .5, z0 + .9)
+        m.box('white', -w - .4, w + .4, -front - .4, back + .4, z1 - .4, z1)
+        gaps = [(-9.6, -6.2), (-3.4, 3.4), (6.2, 9.6)]
+        for k in range(4):
+            lo, hi, d = ((-w, w, front) if k == 0 else (-front, back, w) if k == 1 else (-w, w, back) if k == 2 else (-back, front, w))
+            Q = lambda u, v, e, k=k, d=d: side(k, u, d + e, v)
+            cuts = gaps if k == 0 else [(-3.4, 3.4)] if k == 2 else []
+            edges = [lo] + [q for g in cuts for q in g] + [hi]
+            for a, b in zip(edges[::2], edges[1::2]):
+                us = np.linspace(a, b, max(2, int(round((b - a) / 2.5))) + 1)
+                for u in us:   # 난간 기둥
+                    m.beam('white', Q(u, z1, -.1), Q(u, z1 + 1.25, -.1), .32, .32)
+                    m.lathe('white', [(.2, z1 + 1.2), (.24, z1 + 1.5), (0, z1 + 1.85)], 4, at=Q(u, 0, -.1)[:2])
+                m.beam('white', Q(a, z1 + .85, -.1), Q(b, z1 + .85, -.1), .2, .24)
+                m.beam('white', Q(a, z1 + .3, -.1), Q(b, z1 + .3, -.1), .14, .6)
+            for a, b in cuts:   # 계단
+                for j in range(8):
+                    d0, zt = .4 * (8 - j), z0 + ST * (j + 1) / 9
+                    parts = ((a, -1.5), (1.5, b)) if a == -3.4 and k == 0 else ((a, b),)
+                    for p, q in parts:
+                        c = [Q(p, 0, 0), Q(q, 0, d0)]
+                        X, Y = sorted((c[0][0], c[1][0])), sorted((c[0][1], c[1][1]))
+                        m.box('white', *X, *Y, z0, zt)
+                if a == -3.4 and k == 0:   # 용 새긴 답도
+                    m.quad('cream', Q(-1.5, z0 + .1, 3.3), Q(1.5, z0 + .1, 3.3), Q(1.5, z1 + .02, .1), Q(-1.5, z1 + .02, .1))
+                    for j in range(6):
+                        t = (j + .5) / 6
+                        m.beam('trim', Q(-.9 + .5 * (j % 2), z0 + .15 + ST * t * .95, 3.2 - 3.0 * t), Q(.4 + .5 * (j % 2), z0 + .2 + ST * t * .95, 3.2 - 3.0 * t), .22, .1)
+                for u in (a, b):
+                    m.beam('white', Q(u, z0 + .8, 3.4), Q(u, z1 + .8, .1), .24, .8)
+    # 몸채 — 열한 칸 × 다섯 칸
+    xs, ys = np.cumsum([0, 3.6] + [5.56] * 4 + [8.44] + [5.56] * 4 + [3.6]), np.cumsum([0, 3.6, 8.5, 8.8, 8.5, 3.6])
+    xs, ys = xs - xs[-1] / 2, ys - ys[-1] / 2
+    cy = 0.0
+    HX, HY, F0 = xs[-1], ys[-1], 3 * ST + .5
+    m.box('white', -HX - 1.6, HX + 1.6, -HY - 1.6, HY + 1.6, 3 * ST, F0)
+    def storey(px, py, z0, z1, doors):
+        hx, hy = px[-1], py[-1]
+        m.box('red', -hx + .5, hx - .5, -hy + .5, hy - .5, z0, z1 + 1.3)
+        for k in range(4):
+            us, d = (px, hy) if k % 2 == 0 else (py, hx)
+            for u in us:
+                m.tube('red', [side(k, u, d, z0), side(k, u, d, z1)], [.44, .42], 10, False)
+            m.beam('sky', side(k, us[0], d, z1 - .35), side(k, us[-1], d, z1 - .35), .5, .8)
+            m.beam('trim', side(k, us[0], d + .1, z1 - .85), side(k, us[-1], d + .1, z1 - .85), .5, .16)
+            G = lambda u, v, e: side(k, u, d - .3 + e, v)
+            for a, b in zip(us, us[1:]):
+                a, b = a + .42, b - .42
+                if doors and k % 2:
+                    m.plate('red', G, a, b, z0, z1 - .9, -.2, .1)
+                    continue
+                sill = z0 + (1.5 if doors else .2)
+                m.plate('red', G, a, b, z0, sill, -.2, .08)
+                m.quad('glass', G(a, sill, 0), G(b, sill, 0), G(b, z1 - .95, 0), G(a, z1 - .95, 0))
+                c = 4 if b - a > 3 else 2
+                for u in np.linspace(a, b, c + 1):
+                    m.beam('red', G(u, z0, .05), G(u, z1 - .95, .05), .26)
+                for u in np.linspace(a, b, c * 3 + 1):
+                    m.beam('trim', G(u, sill, .03), G(u, z1 - .95, .03), .07)
+                for v in np.linspace(sill + .4, z1 - 1.3, 5 if doors else 2):
+                    m.beam('trim', G(a, v, .03), G(b, v, .03), .08)
+                if doors:
+                    for i in range(c):
+                        u = a + (b - a) * (i + .5) / c
+                        m.plate('trim', G, u - .36, u + .36, z0 + .4, z0 + 1.1, 0, .14)
+            cnt = int(round((us[-1] - us[0]) / 1.85))   # 공포
+            for u in np.linspace(us[0], us[-1], cnt + 1):
+                for j in range(2):
+                    m.beam(('sky', 'mint')[j], side(k, u, d - .3, z1 + .35 + .55 * j), side(k, u, d + .5 + .6 * j, z1 + .35 + .55 * j), .55 + .35 * j, .42, caps=True)
+            m.beam('trim', side(k, us[0] - .4, d + .1, z1 + 1.4), side(k, us[-1] + .4, d + .1, z1 + 1.4), .4, .26)
+    top = F0 + 5.9
+    storey(xs, ys, F0, top, True)
+    ux, uy = HX - 3.6, HY - 3.6
+    look = dict(step=2.0, tile='trim', ridge='cream', under='mint', rafter=3.0)
+    tiled_roof(m, side, HX + 3.3, HY + 3.3, ux + .1, uy + .1, top + 1.2, top + 4.0, 1.3, (HX + .9, HY + .9), **look)
+    up = top + 3.7
+    storey(xs[1:-1], ys[1:-1], up, up + 2.4, False)
+    ze, zt = up + 3.6, 30.2
+    tiled_roof(m, side, ux + 3.5, uy + 3.5, ux - 9.5, .02, ze, zt, 1.6, (ux + .9, uy + .9), **look)
+    rx = ux - 9.5
+    m.box('cream', -rx - .3, rx + .3, -.45, .45, zt - .3, zt + 1.1)   # 용마루 · 취두
+    m.box('trim', -rx - .3, rx + .3, -.6, .6, zt + 1.0, zt + 1.3)
+    for s in (-1, 1):
+        m.tube('trim', [(s * (rx + .2), 0, zt - .2), (s * (rx + .7), 0, zt + 1.6), (s * (rx + .1), 0, zt + 3.0), (s * (rx - .9), 0, zt + 3.0)], [.85, .8, .6, .25], 9)
+    Fh = lambda u, v, e: (u, -uy - 2.2 - e, v)   # 현판
+    m.plate('trim', Fh, -1.5, 1.5, up + 1.2, up + 3.4, -.3, .1)
+    m.plate('sky', Fh, -1.15, 1.15, up + 1.45, up + 3.15, 0, .2)
+    # 세발 향로 · 학과 거북 자리
+    for s in (-1, 1):
+        for x, y, z in ((13, -30, 2 * ST), (22, -30, 2 * ST), (13, -34, ST), (24, -34, ST), (30, -25, 3 * ST), (17, -24.5, 3 * ST)):
+            at = (s * x, y)
+            m.lathe('white', [(.8, z), (.8, z + .5), (.6, z + .6)], 8, at=at)
+            for i in range(3):
+                t = 2 * math.pi * i / 3
+                m.beam('patina', (at[0] + .5 * math.cos(t), y + .5 * math.sin(t), z + .5), (at[0] + .4 * math.cos(t), y + .4 * math.sin(t), z + 1.2), .16)
+            m.lathe('patina', [(.3, z + 1.05), (.62, z + 1.3), (.66, z + 1.8), (.5, z + 1.95), (.55, z + 2.1), (.3, z + 2.5), (.12, z + 2.7), (0, z + 2.95)], 10, at=at)
+    m.box('white', -3, 3, -62, -40, 0, .14)   # 어도
+    for s in (-1, 1):
+        m.box('cream', *sorted((s * 3, s * 5.5)), -61, -40, 0, .08)
+        for i in range(7):
+            m.box('white', s * 9 - .25, s * 9 + .25, -58 + 2.6 * i, -57.5 + 2.6 * i, 0, .7)
+        m.box('red', *sorted((s * 48, s * 58)), 4, 5.4, 0, 6)   # 옆으로 뻗은 붉은 담
+        m.box('trim', *sorted((s * 47.8, s * 58.2)), 3.4, 6.0, 6, 6.5)
+        m.frustum('trim', [(min(s * 47.8, s * 58.2), 3.4), (max(s * 47.8, s * 58.2), 3.4), (max(s * 47.8, s * 58.2), 6.0), (min(s * 47.8, s * 58.2), 6.0)], [(min(s * 47.8, s * 58.2), 4.5), (max(s * 47.8, s * 58.2), 4.5), (max(s * 47.8, s * 58.2), 4.9), (min(s * 47.8, s * 58.2), 4.9)], 6.5, 7.6)
+    return m
+
+
+def spanishsteps():
+    """스페인 계단 — 계단 135단(1725년), 아래는 바르카차 분수 · 위는 오벨리스크와 트리니타 데이 몬티 성당(https://en.wikipedia.org/wiki/Spanish_Steps).
+    단수는 그대로, 한 단 0.17 m · 층계참 자리 · 양옆 집은 어림."""
+    m = Mesh()
+    R = 66.0
+    ground(m, 70, -8, 0, 'stone', rim=R / 70)
+    RISE, RUN = .17, .32
+    rows, y = [], -41.0   # (가운데 y, 휜 정도, 안쪽, 바깥쪽)
+    for k in range(136):
+        if k < 36:
+            f = k / 35
+            rows.append((y, 2.6, 0, 18.5 - 3.5 * f))
+        elif k < 68:
+            f = (k - 36) / 31
+            rows.append((y, .9, 0, 14.0 - .8 * math.sin(math.pi * f)))
+        elif k < 102:
+            f = (k - 68) / 33
+            rows.append((y, 0, 4.6 + 2.6 * math.sin(math.pi * f / 2), 13.2 + 1.8 * math.sin(math.pi * f / 2)))
+        else:
+            f = min(1, (k - 102) / 32)
+            rows.append((y, 0, 7.4 - 2.4 * f, 15.0 - 1.6 * f))
+        y += RUN + {35: 3.2, 67: 6.4, 101: 3.4}.get(k, 0)
+    TOP, YT = 135 * RISE, rows[135][0]
+    front = lambda q, x: q[0] + q[1] * (x / q[3]) ** 2
+    G = 14
+    for k in range(135):
+        a, b, z0, z1 = rows[k], rows[k + 1], RISE * k, RISE * (k + 1)
+        one = a[2] == 0
+        for s in ((1,) if one else (-1, 1)):
+            us = np.linspace(-1, 1, G + 1) if one else np.linspace(0, 1, 5)
+            X = (lambda q, u: q[3] * u) if one else (lambda q, u, s=s: s * (q[2] + (q[3] - q[2]) * u))
+            split = one and b[2] > 0
+            for u0, u1 in zip(us, us[1:]):
+                if s < 0:
+                    u0, u1 = u1, u0
+                p, q = X(a, u0), X(a, u1)
+                m.quad('cream', (p, front(a, p), z0), (q, front(a, q), z0), (q, front(a, q), z1), (p, front(a, p), z1))
+                P, Q = (b[3] * u0, b[3] * u1) if split else (X(b, u0), X(b, u1))
+                m.quad('white', (p, front(a, p), z1), (q, front(a, q), z1), (Q, front(b, Q), z1), (P, front(b, P), z1))
+        for s in (-1, 1):   # 바깥 난간벽
+            x0, x1 = s * a[3], s * b[3]
+            y0, y1 = a[0] + a[1], b[0] + b[1]
+            h, w = z1 + 1.0, s * .8
+            o = [(x0 + w, y0), (x1 + w, y1)]
+            i = [(x0, y0), (x1, y1)]
+            if s < 0:
+                o, i = o[::-1], i[::-1]
+            m.quad('cream', (*o[0], 0), (*o[1], 0), (*o[1], h), (*o[0], h))
+            m.quad('cream', (*i[1], z0), (*i[0], z0), (*i[0], h), (*i[1], h))
+            m.quad('white', (*i[0], h), (*o[0], h), (*o[1], h), (*i[1], h))
+            A = [(min(x0, x0 + w), y0), (max(x0, x0 + w), y0)]
+            m.quad('cream', (*A[0], 0), (*A[1], 0), (*A[1], h), (*A[0], h))
+            if a[2]:   # 갈라진 층계의 안쪽 — 가운데 축대
+                zt = RISE * 102 if k < 102 else TOP
+                p, q = (s * a[2], a[0]), (s * b[2], b[0])
+                if k == 67 or (k == 101):
+                    q = (s * a[2], b[0])
+                if s > 0:
+                    m.quad('cream', (*p, z0), (*q, z0), (*q, zt + .9), (*p, zt + .9))
+                else:
+                    m.quad('cream', (*q, z0), (*p, z0), (*p, zt + .9), (*q, zt + .9))
+        if a[2]:
+            zt = RISE * 102 if k < 102 else TOP
+            m.quad('white', (-a[2], a[0], zt), (a[2], a[0], zt), (b[2] if k != 101 else a[2], b[0], zt), (-(b[2] if k != 101 else a[2]), b[0], zt))
+            if k in (68, 102):   # 축대 앞벽 — 난간 · 벽감
+                w, yy, zb = a[2], a[0], RISE * k
+                F = lambda u, v, d, yy=yy: (u, yy - d, v)
+                m.quad('cream', F(-w, zb, 0), F(w, zb, 0), F(w, zt + .3, 0), F(-w, zt + .3, 0))
+                m.plate('white', F, -w, w, zt - .1, zt + .3, -.6, .3)
+                m.plate('white', F, -w, w, zt + 1.0, zt + 1.25, -.4, .2)
+                for u in np.arange(-w + .3, w, .62):
+                    m.beam('white', F(u, zt + .3, -.1), F(u, zt + 1.0, -.1), .24)
+                for u in (-w * .6, 0, w * .6):
+                    m.pane('white', F, u, zb + .8, 2.0, zt - zb - 1.4, .08, .5)
+                    m.pane('wall', F, u, zb + 1.0, 1.5, zt - zb - 1.9, .14, .5)
+    for s in (-1, 1):   # 아래 층계를 셋으로 나누는 낮은 벽
+        for k in range(0, 35):
+            a, b = rows[k], rows[k + 1]
+            xa, xb = s * a[3] * .4, s * b[3] * .4
+            m.beam('white', (xa, front(a, xa), RISE * k + .55), (xb, front(b, xb), RISE * k + .72), .7, 1.0, caps=k in (0, 34), side=(1, 0, 0))
+        for k in (0, 34):
+            x = s * rows[k][3] * .4
+            m.box('white', x - .55, x + .55, front(rows[k], x) - .5, front(rows[k], x) + .6, RISE * k, RISE * k + 1.9)
+            m.blob('white', (x, front(rows[k], x), RISE * k + 2.3), (.45, .45, .45), 9, 6)
+        # 옆 뜰 — 계단 따라 오르는 단
+        for k in range(0, 135, 15):
+            x = max(q[3] for q in rows[k:]) + .7
+            m.box('grass', *sorted((s * x, s * 21.5)), rows[k][0] + 3, YT, 0, RISE * k + .4)
+            m.box('wall', *sorted((s * x, s * 21.5)), rows[k][0] + 2.7, rows[k][0] + 3.1, 0, RISE * k + .7)
+            for i in range(3):
+                h = 1.0 + .3 * i
+                m.blob(('rose', 'leaf', 'rose')[i], (s * (x + 1 + 1.5 * i), rows[k][0] + 4.4 + .5 * i, RISE * k + 1.0), (1.0, 1.0, h), 8, 5)
+    for k in (36, 68, 102):   # 층계참의 아잘레아 화분
+        a = rows[k]
+        for s in (-1, 1):
+            for i in range(5):
+                x = s * (a[3] - .9)
+                m.lathe('red', [(.42, RISE * k), (.55, RISE * k + .6), (0, RISE * k + .6)], 8, at=(x, a[0] + a[1] - .5 - .0 * i - (.95 * i if k == 68 else .5 * i)))
+                m.blob('rose', (x, a[0] + a[1] - .5 - (.95 * i if k == 68 else .5 * i), RISE * k + 1.0), (.62, .62, .55), 8, 5)
+    # 언덕 위 땅
+    a0 = math.asin(YT / R)
+    arc = [(R * math.cos(t), R * math.sin(t)) for t in np.linspace(a0, math.pi - a0, 49)]
+    for p, q in zip(arc, arc[1:]):
+        m.quad('wall', (*p, 0), (*q, 0), (*q, TOP), (*p, TOP))
+        m.quad('stone', (0, YT, TOP), (*p, TOP), (*q, TOP), ((q[0]) / 2, (q[1] + YT) / 2, TOP))
+    for s in (-1, 1):
+        x0, x1 = 13.4, arc[0][0]
+        F = lambda u, v, d: (u, YT - d, v)
+        a, b = sorted((s * x0, s * x1))
+        m.quad('wall', F(a, 0, 0), F(b, 0, 0), F(b, TOP, 0), F(a, TOP, 0))
+        m.plate('white', F, a, b, TOP - .4, TOP + .9, -.7, .2)
+        for u in np.arange(a + 3, b - 2, 5.2):
+            m.pane('stone', F, u, 2, 3.0, 17, .12, .5)
+    m.plate('white', lambda u, v, d: (u, YT - d, v), -5, 5, TOP - .2, TOP + .9, -.6, .1)
+    # 양옆 집
+    def house(x0, x1, y0, y1, h, mat, z=0.0):
+        cx, cy, hx, hy = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+        m.box(mat, x0, x1, y0, y1, z, z + h)
+        m.box('white', x0 - .5, x1 + .5, y0 - .5, y1 + .5, z + h - .7, z + h)
+        hipped(m, 'red', x0, x1, y0, y1, z + h + .3, 2.4, .8, 3, 'white')
+        fl = int(h // 4)
+        for k in range(4):
+            F, w = face(k, hx, hy, cx, cy), hy if k % 2 == 0 else hx
+            n = max(1, int(2 * w / 3.4))
+            m.plate('white', F, -w, w, z + 4.0, z + 4.35, 0, .2)
+            for f in range(fl):
+                for i in range(n):
+                    u = -w + 2 * w * (i + .5) / n
+                    if f == 0:
+                        m.pane('white', F, u, z, 2.2, 3.5, .06, .5)
+                        m.pane('deck', F, u, z, 1.7, 3.1, .12, .5)
+                    else:
+                        m.plate('white', F, u - .85, u + .85, z + 4 * f + .9, z + 4 * f + 3.3, 0, .1)
+                        m.pane('glass', F, u, z + 4 * f + 1.1, 1.15, 1.9, .16, 0)
+                        for e in (-1, 1):
+                            m.plate('patina', F, u + e * 1.0 - .22, u + e * 1.0 + .22, z + 4 * f + 1.0, z + 4 * f + 3.1, 0, .14)
+    for s in (-1, 1):
+        house(*sorted((s * 22, s * 36)), -38, -18, 20.6, ('rose', 'cream')[s > 0])
+        house(*sorted((s * 22, s * 40)), -17, 6, 24.6, ('cream', 'rose')[s > 0])
+        house(*sorted((s * 41, s * 53)), -20, 2, 16.6, ('trim', 'wall')[s > 0])
+    # 오벨리스크
+    oy = YT + 7.5
+    m.box('white', -2.6, 2.6, oy - 2.6, oy + 2.6, TOP, TOP + .7)
+    m.box('white', -1.7, 1.7, oy - 1.7, oy + 1.7, TOP + .7, TOP + 4.2)
+    m.box('cream', -2.0, 2.0, oy - 2.0, oy + 2.0, TOP + 4.2, TOP + 4.8)
+    sq = lambda r: [(-r, oy - r), (r, oy - r), (r, oy + r), (-r, oy + r)]
+    m.frustum('rose', sq(.98), sq(.66), TOP + 4.8, TOP + 17.6)
+    m.frustum('rose', sq(.66), sq(.02), TOP + 17.6, TOP + 18.8)
+    for i in range(9):   # 새김
+        z = TOP + 5.8 + 1.25 * i
+        for k in range(4):
+            F = face(k, 1, 1, 0, oy)
+            d = np.interp(z, [TOP + 4.8, TOP + 17.6], [-.02, -.34])
+            m.plate('stone', F, -.3, .3 - .2 * (i % 2), z, z + .5, d - .1, d + .05)
+    m.beam('trim', (0, oy, TOP + 18.6), (0, oy, TOP + 20.6), .16)
+    m.beam('trim', (-.55, oy, TOP + 19.9), (.55, oy, TOP + 19.9), .16, caps=True)
+    # 성당
+    y0, y1, w, Z = YT + 19, min(YT + 40, 57), 10.5, TOP + 3.0
+    F = lambda u, v, d: (u, y0 - d, v)
+    m.box('cream', -w, w, y0, y1, TOP, Z + 16)
+    m.box('stone', -w - 1, w + 1, y0 - 4, y0, TOP, Z)
+    for s in (-1, 1):   # 문 앞 두 갈래 계단
+        for i in range(10):
+            m.box('white', *sorted((s * (4.4 + .55 * i), s * 10.4)), y0 - 6.4, y0 - 4, TOP + .3 * (9 - i), TOP + .3 * (10 - i)) if i < 10 else None
+        m.beam('white', (s * 4.4, y0 - 6.5, Z + .8), (s * 10.4, y0 - 6.5, TOP + .9), .3, .8)
+    m.box('stone', -4.4, 4.4, y0 - 6.4, y0 - 4, TOP, Z)
+    m.plate('white', lambda u, v, d: (u, y0 - 6.4 - d, v), -4.4, 4.4, Z, Z + .9, -.3, .1)
+    for z, g in ((Z + 9.6, .5), (Z + 15.2, .8)):
+        m.plate('white', F, -w - .2, w + .2, z, z + .8, -.4, g)
+    for u in (-9.6, -5.4, -2.8, 2.8, 5.4, 9.6):
+        for a, b in ((Z, Z + 9.6), (Z + 10.4, Z + 15.2)):
+            m.plate('white', F, u - .45, u + .45, a, b, 0, .4)
+    m.pane('white', F, 0, Z, 4.0, 7.2, .2, .4)
+    m.pane('deck', F, 0, Z, 2.7, 5.6, .3, .4)
+    m.pane('white', F, 0, Z + 10.6, 4.0, 4.4, .12, .5)
+    m.pane('glass', F, 0, Z + 10.9, 3.1, 3.7, .2, .5)
+    for s in (-1, 1):
+        m.pane('glass', F, s * 7.5, Z + 2.2, 1.6, 4.4, .14, .5)
+        m.pane('glass', F, s * 7.5, Z + 11.2, 1.6, 2.8, .14, 0)
+        c = (s * 7.4, y0 + 3.1)   # 쌍둥이 종탑
+        z = Z + 16
+        for k in range(4):
+            G_ = face(k, 2.9, 2.9, *c)
+            m.arched('cream', G_, 5.8, 6.6, 2.4, 5.2, 1.2, 10, 'deck', z)
+            for u in (-2.4, 2.4):
+                m.plate('white', G_, u - .4, u + .4, z, z + 6.6, 0, .3)
+            m.plate('white', G_, -2.9, 2.9, z + 6.4, z + 7.2, -.5, .55)
+        disc = lambda r, d: [F(s * 7.4 + r * math.cos(t), Z + 15.0 + 2.2 + r * math.sin(t), d) for t in (2 * math.pi * i / 16 for i in range(16))]
+        m.box('cream', c[0] - 2.7, c[0] + 2.7, c[1] - 2.7, c[1] + 2.7, z + 6.6, z + 7.3)
+        m.lathe('cream', [(2.5, z + 7.2), (2.5, z + 9.4)], 8, at=c, phase=math.pi / 8)
+        m.lathe('white', [(2.5, z + 9.2), (2.9, z + 9.4), (2.9, z + 9.8), (2.5, z + 9.9)], 8, at=c, phase=math.pi / 8)
+        m.lathe('roof', [(2.6, z + 9.8), (2.4, z + 11.2), (1.7, z + 12.5), (.6, z + 13.2)], 16, at=c)
+        m.lathe('white', [(.6, z + 13.0), (.6, z + 14.2), (.8, z + 14.3), (0, z + 15.4)], 8, at=c)
+        m.beam('trim', (*c, z + 15.2), (*c, z + 17.2), .14)
+        m.beam('trim', (c[0] - .5, c[1], z + 16.5), (c[0] + .5, c[1], z + 16.5), .14)
+        house(*sorted((s * 14, s * 28)), YT + 21, YT + 34, 12.6, ('wall', 'cream')[s > 0], TOP)
+        for x, yy in ((19, YT + 12), (27, YT + 14), (36, YT + 12), (36, YT + 22)):
+            m.lathe('deck', [(.4, TOP), (.28, TOP + 3.2)], 6, at=(s * x, yy))
+            m.lathe('leaf', [(1.2, TOP + 2.6), (2.8, TOP + 4.6), (2.4, TOP + 7.2), (0, TOP + 9.2)], 8, at=(s * x, yy))
+    m.frustum('red', [(-w - .4, y0 + 6), (w + .4, y0 + 6), (w + .4, y1), (-w - .4, y1)], [(-.2, y0 + 6), (.2, y0 + 6), (.2, y1), (-.2, y1)], Z + 16, Z + 20)
+    # 바르카차 — 반쯤 잠긴 배 모양 분수
+    by = -53.5
+    hull = lambda g, z, e=1.0: [((6.2 + g) * math.cos(t), by + (3.0 + g) * e * math.sin(t) * (1 - .25 * math.cos(t) ** 4), z + 1.1 * abs(math.cos(t)) ** 3 * (z > .5)) for t in (2 * math.pi * i / 36 for i in range(36))]
+    m.lathe('stone', [(9, 0), (9, .3), (8.4, .3), (8.4, .12)], 40, at=(0, by))
+    m.lathe('water', [(8.4, .15), (0, .15)], 40, at=(0, by))
+    m.loft('white', [hull(-1.2, .1), hull(0, 1.3), hull(-.5, 1.32), hull(-.7, .8)])
+    m.loft('water', [hull(-.7, .4), hull(-.8, .42)], (False, True))
+    m.lathe('white', [(.7, .3), (.45, 1.2), (.4, 2.0), (1.1, 2.4), (1.1, 2.6), (0, 2.5)], 14, at=(0, by))
+    m.lathe('glass', [(.16, 2.5), (.1, 3.6), (0, 3.9)], 7, at=(0, by))
+    for s in (-1, 1):
+        for x, yy in ((16, -53), (30, -47)):
+            m.lathe('frame', [(.4, 0), (.16, .8), (.12, 4.8)], 8, at=(s * x, yy))
+            m.blob('glass', (s * x, yy, 5.3), (.45, .45, .55), 8, 5)
+    return m
+
+
+def rainbowbridge():
+    """레인보우 브리지 — 탑 126 m · 찻길 52 m · 두 층 다리(https://en.wikipedia.org/wiki/Rainbow_Bridge_(Tokyo)).
+    전체 798 m · 가운데 570 m 는 실처럼 가늘어 보여 가운데를 340 m 로 줄였다. 앵커 · 탑의 굽은 살은 어림."""
+    m = Mesh()
+    ground(m, 300, -26, 0, 'water', rim=.96)
+    R, TX, AX, W, D0, D1 = 287.0, 170.0, 262.0, 13.0, 52.0, 60.0
+    # 두 물가
+    for s in (-1, 1):
+        a = math.acos(226 / R)
+        arc = [(s * R * math.cos(t), s * R * math.sin(t)) for t in np.linspace(-a, a, 21)]
+        mat = 'stone' if s < 0 else 'grass'
+        for p, q in zip(arc, arc[1:]):
+            m.quad(mat, (s * 226, 0, 5), (*p, 5), (*q, 5), ((s * 226 + q[0]) / 2, q[1] / 2, 5))
+            m.quad('stone', (*p, 0), (*q, 0), (*q, 5), (*p, 5))
+        p, q = arc[-1], arc[0]
+        m.quad('stone', (*p, 0), (*q, 0), (*q, 5), (*p, 5))
+    # 주탑 — 살짝 모이는 두 기둥, 굽은 가로보
+    LEG = lambda z: np.interp(z, [8, 52, 126], [22.5, 19.5, 15.6])
+    def leg(cx, s):
+        def ring(z):
+            c, a, b = s * LEG(z), np.interp(z, [8, 60, 126], [5.6, 4.6, 3.7]), np.interp(z, [8, 60, 126], [4.4, 3.4, 2.7])
+            t = .9
+            return [(cx + x, c + y, z) for x, y in ((-a + t, -b), (a - t, -b), (a, -b + t), (a, b - t), (a - t, b), (-a + t, b), (-a, b - t), (-a, -b + t))]
+        m.loft('white', [ring(z) for z in np.linspace(8, 124, 14)], (False, True))
+        c = s * LEG(125)
+        m.loft('white', [[(cx + x * f, c + y * f, z) for x, y in ((-4.4, -3.3), (4.4, -3.3), (4.4, 3.3), (-4.4, 3.3))] for f, z in ((.8, 122.6), (1, 123.6), (1, 125), (.55, 126))], (False, True))
+        for z in np.arange(16, 120, 12):   # 이음 줄
+            r = [np.array(p) for p in ring(z)]
+            mid = np.mean(r, axis=0)
+            g = [tuple(mid + (p - mid) * 1.012) for p in r]
+            m.loft('steel', [g, [(x, y, zz + .5) for x, y, zz in g]])
+        m.blob('red', (cx, c, 127), (.9, .9, 1.1), 8, 5)
+    def cross(cx, z, h, sag, d):
+        """기둥 사이 가로보 — 아랫면이 아치로 굽는다"""
+        ys = np.linspace(-1, 1, 15)
+        y = lambda u, zz: u * (LEG(zz) - 1.5)
+        lo = lambda u: z - h / 2 - sag * abs(u) ** 2.6
+        hi = lambda u: z + h / 2 + sag * .35 * abs(u) ** 2.6
+        sec = lambda u: [(cx + d, y(u, z), lo(u)), (cx + d, y(u, z), hi(u)), (cx - d, y(u, z), hi(u)), (cx - d, y(u, z), lo(u))]
+        m.loft('white', [sec(u)[::-1] for u in ys])
+    for s in (-1, 1):
+        cx = s * TX
+        hexa = lambda g: [(cx - 13 - g, -34 - g), (cx + 13 + g, -34 - g), (cx + 17 + g, -26), (cx + 17 + g, 26), (cx + 13 + g, 34 + g), (cx - 13 - g, 34 + g), (cx - 17 - g, 26), (cx - 17 - g, -26)]
+        m.frustum('stone', hexa(3), hexa(0), -1, 6)
+        m.frustum('cream', hexa(-3), hexa(-4), 6, 9)
+        for e in (-1, 1):
+            leg(cx, e)
+        cross(cx, 46, 6, 6, 3.6)
+        cross(cx, 96, 5, 7, 3.0)
+        cross(cx, 119, 4.4, 5, 2.8)
+        # 앵커 — 계단 진 큰 돌덩이
+        ax = s * AX
+        lo, hi = sorted((ax - s * 26, ax + s * 13))
+        cut = lambda x0, x1, z0, z1, y: m.box('cream', *sorted((ax + s * x0, ax + s * x1)), -y, y, z0, z1)
+        cut(-24, 12, 0, 22, 24)
+        cut(-18, 12, 22, 40, 22)
+        cut(-10, 12, 40, 50, 19)
+        for z, x0, y in ((21, -24.6, 24.6), (39, -18.6, 22.6), (49, -10.6, 19.6)):
+            m.box('white', *sorted((ax + s * x0, ax + s * 12.6)), -y, y, z, z + 1.6)
+        for e in (-1, 1):
+            for x in (-16, -8, 0, 8):
+                m.box('stone', *sorted((ax + s * x, ax + s * (x + 2.4))), *sorted((e * 23.5, e * 24.6)), 2, 20)
+    # 두 층 다리 — 사이는 트러스
+    E = 284
+    span = lambda y: math.sqrt(R * R - y * y) - 1
+    for z, w, h in ((D0, W, 1.4), (D1, W + 1.2, 1.6)):
+        x = min(E, span(w))
+        m.box('white', -x, x, -w, w, z - h, z)
+        m.box('frame', -x, x, -w + 1.0, w - 1.0, z, z + .25)
+    n = 72
+    xs = np.linspace(-280, 280, n + 1)
+    for e in (-1, 1):
+        y = e * (W - .4)
+        m.beam('white', (-280, y, D0 + .3), (280, y, D0 + .3), 1.0, 1.2)
+        for i in range(n):
+            a, b = (D0, D1 - 1.4) if i % 2 else (D1 - 1.4, D0)
+            m.beam('white', (xs[i], y, a), (xs[i + 1], y, b), .7, .8)
+            if i % 2 == 0:
+                m.beam('white', (xs[i], y, D0), (xs[i], y, D1 - 1.4), .5)
+        m.box('white', -280, 280, *sorted((e * (W + .9), e * (W + 1.2))), D1, D1 + 1.6)
+        for i in range(29):   # 가로등
+            x = -270 + 540 * i / 28
+            m.beam('steel', (x, e * (W + .4), D1), (x, e * (W + .4), D1 + 6.5), .3)
+            m.beam('glass', (x, e * (W + .4), D1 + 6.4), (x, e * (W - 2.2), D1 + 6.6), .5, .4, caps=True)
+        for i in range(8):   # 찻길 줄
+            m.box('cream', -278 + 70 * i, -240 + 70 * i, e * 6 - .15, e * 6 + .15, D1 + .24, D1 + .3)
+    m.box('white', -280, 280, -.4, .4, D1, D1 + 1.0)
+    # 케이블 · 매단 줄 · 색등
+    mid = lambda x: D1 + 5 + (123.4 - D1 - 5) * (x / TX) ** 2
+    for e in (-1, 1):
+        yy = lambda z: e * np.interp(z, [D1, 123.4], [W + 1.6, LEG(123)])
+        P = [(x, yy(mid(x)), mid(x)) for x in np.linspace(-TX, TX, 41)]
+        for a, b in zip(P, P[1:]):
+            m.beam('white', a, b, 1.5)
+        for i, p in enumerate(P):
+            if 0 < i < 40:
+                m.beam('steel', (p[0], e * (W + .6), D1), p, .34)
+                m.blob(('red', 'glass', 'mint')[i % 3], (p[0], p[1], p[2] + 1.3), (1.15, 1.15, 1.15), 7, 5)
+        for s in (-1, 1):
+            f = lambda t: (s * (TX + (AX - 6 - TX) * t), e * (LEG(123) + (W + 1.6 - LEG(123)) * t), 123.4 + (50 - 123.4) * t - 9 * t * (1 - t) * 4 * .5)
+            Q = [f(t) for t in np.linspace(0, 1, 13)]
+            for a, b in zip(Q, Q[1:]):
+                m.beam('white', a, b, 1.5)
+            for i, q in enumerate(Q[1:-1]):
+                if q[2] > D1 + 3:
+                    m.beam('steel', (q[0], e * (W + .6), D1), q, .34)
+                    m.blob(('red', 'glass', 'mint')[i % 3], (q[0], q[1], q[2] + 1.3), (1.15, 1.15, 1.15), 7, 5)
+    # 아래층 무인 전철 · 위층 차
+    for i in range(5):
+        x = -60 + 17 * i
+        m.box('steel', x, x + 16, -3, 3, D0 + .5, D0 + 4.6)
+        m.box('sky', x + .2, x + 15.8, -3.1, 3.1, D0 + 2.2, D0 + 3.6)
+    rng = np.random.default_rng(9)
+    for i in range(22):
+        x, y = -260 + 24 * i + 8 * rng.random(), (-9, -4, 4, 9)[int(rng.integers(0, 4))]
+        c = ('red', 'sky', 'cream', 'steel')[int(rng.integers(0, 4))]
+        m.box(c, x, x + 5, y - 1.1, y + 1.1, D1 + .4, D1 + 1.6)
+        m.box('glass', x + 1, x + 3.8, y - .95, y + .95, D1 + 1.6, D1 + 2.5)
+    # 물가의 도시 · 나무
+    for i in range(26):
+        s = -1 if i < 18 else 1
+        x, y = s * (232 + 38 * rng.random()), (30 + 130 * rng.random()) * (1 if rng.random() < .5 else -1)
+        w, d, h = 7 + 5 * rng.random(), 7 + 6 * rng.random(), (24 + 46 * rng.random()) if s < 0 else 12 + 16 * rng.random()
+        if math.hypot(abs(x) + w, abs(y) + d) > R - 3:
+            continue
+        mat = ('wall', 'sky', 'white', 'stone')[i % 4]
+        m.box(mat, x - w, x + w, y - d, y + d, 5, 5 + h)
+        m.box('steel', x - w * .5, x + w * .5, y - d * .5, y + d * .5, 5 + h, 8 + h)
+        for k in range(4):
+            F, half = face(k, w, d, x, y), d if k % 2 == 0 else w
+            for v in np.arange(9, 3 + h, 5.5):
+                m.plate('glass', F, -half * .8, half * .8, v, v + 2.2, 0, .2)
+    for i in range(60):
+        y = -165 + 330 * rng.random()
+        x = 230 + 34 * rng.random()
+        if math.hypot(x, y) > R - 6 or abs(y) < 28:
+            continue
+        m.lathe('leaf', [(1.6, 5), (4, 8), (3, 13), (0, 16)], 7, at=(x, y))
+    # 지붕 배 둘
+    for x, y, k in ((-40, -110, 1), (70, -70, 1), (10, 120, 1)):
+        hull = lambda g, z: [(x + px * (1 + g), y + py * (1 + g), z) for px, py in ((-20, -5), (12, -5), (22, 0), (12, 5), (-20, 5))]
+        m.loft('deck', [hull(-.12, -.2), hull(0, 4)], (False, True))
+        m.box('cream', x - 16, x + 9, y - 3.8, y + 3.8, 4, 8)
+        m.box('glass', x - 15.8, x + 8.8, y - 3.95, y + 3.95, 5.2, 7.0)
+        m.box('red', x - 17.5, x + 10.5, y - 4.8, y + 4.8, 8, 9)
+        for i in range(6):
+            m.blob('glass', (x - 15 + 4.6 * i, y - 4.9, 7.4), (.7, .7, .8), 7, 5)
+    return m
+
+
 MODELS = {'paris-eiffeltower': eiffeltower, 'seoul-namsantower': namsantower, 'london-bigben': bigben, 'london-towerbridge': towerbridge,
           'rome-colosseum': colosseum, 'cairo-pyramids': pyramids, 'cairo-cairotower': cairotower,
           'newyork-liberty': liberty, 'seoul-gyeongbokgung': gyeongbokgung, 'daejeon-hanbittower': hanbittower, 'beijing-greatwall': greatwall,
           'barcelona-arctriomf': arctriomf, 'rio-sugarloaf': sugarloaf,
           'tokyo-tokyostation': tokyostation, 'istanbul-cistern': cistern, 'busan-gamcheon': gamcheon, 'bangkok-democracymonument': democracymonument,
-          'sydney-fortdenison': fortdenison, 'mexicocity-chapultepec': chapultepec}
+          'sydney-fortdenison': fortdenison, 'mexicocity-chapultepec': chapultepec,
+          'paris-louvre': louvre, 'cairo-sphinx': sphinx, 'rio-lapaarches': lapaarches, 'beijing-forbiddencity': forbiddencity,
+          'rome-spanishsteps': spanishsteps, 'tokyo-rainbowbridge': rainbowbridge}

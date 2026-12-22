@@ -19,6 +19,12 @@
   "busan-gamcheon": {"fact": "1920~30년대에 생겨 2009년 새로 단장", "src": "https://en.wikipedia.org/wiki/Gamcheon_Culture_Village", "yaw": -0.3, "pitch": 0.4, "wide": true},
   "bangkok-democracymonument": {"fact": "날개 높이 24 m · 1940년 제막", "src": "https://en.wikipedia.org/wiki/Democracy_Monument", "yaw": -0.35, "pitch": 0.22, "wide": true},
   "sydney-fortdenison": {"fact": "1857년 완공 · 호주에 하나뿐인 마텔로 탑", "src": "https://en.wikipedia.org/wiki/Fort_Denison", "yaw": -0.5, "pitch": 0.25, "wide": true},
-  "mexicocity-chapultepec": {"fact": "해발 2,325 m · 1864년부터 황제의 거처", "src": "https://en.wikipedia.org/wiki/Chapultepec_Castle", "yaw": -0.45, "pitch": 0.22, "wide": true}
+  "mexicocity-chapultepec": {"fact": "해발 2,325 m · 1864년부터 황제의 거처", "src": "https://en.wikipedia.org/wiki/Chapultepec_Castle", "yaw": -0.45, "pitch": 0.22, "wide": true},
+  "paris-louvre": {"fact": "1793년 미술관 · 1989년 피라미드", "src": "https://en.wikipedia.org/wiki/Louvre_Palace", "yaw": -0.35, "pitch": 0.35, "wide": true},
+  "cairo-sphinx": {"fact": "길이 73 m · 높이 20 m", "src": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza", "yaw": -0.55, "pitch": 0.25, "wide": true},
+  "rio-lapaarches": {"fact": "길이 270 m · 아치 42개 · 1750년 개통", "src": "https://en.wikipedia.org/wiki/Carioca_Aqueduct", "yaw": -0.4, "pitch": 0.25, "wide": true},
+  "beijing-forbiddencity": {"fact": "태화전 · 너비 65 m · 마당에서 30 m", "src": "https://en.wikipedia.org/wiki/Hall_of_Supreme_Harmony", "yaw": -0.45, "pitch": 0.28, "wide": true},
+  "rome-spanishsteps": {"fact": "계단 135단 · 1725년 개통", "src": "https://en.wikipedia.org/wiki/Spanish_Steps", "yaw": -0.35, "pitch": 0.3, "wide": true},
+  "tokyo-rainbowbridge": {"fact": "길이 798 m · 탑 높이 126 m · 1993년 개통", "src": "https://en.wikipedia.org/wiki/Rainbow_Bridge_(Tokyo)", "yaw": -0.45, "pitch": 0.2, "wide": true}
  }
 }
