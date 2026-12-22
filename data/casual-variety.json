@@ -266,6 +266,13 @@
      "night_jazz"
     ],
     "why": "어둑한 바 카운터 — 네온 바 · 재즈 바(높은 의자 · 뒤에 불 밝힌 병)"
+   },
+   "hill_car": {
+    "places": [
+     "travel_cablecar",
+     "funicular_car"
+    ],
+    "why": "산비탈을 오르며 창밖을 내려다보는 객차 — 케이블카 · 푸니쿨라"
    }
   }
  },

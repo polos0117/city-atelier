@@ -174,8 +174,8 @@ assert(cosEvN >= 3 && situMoN >= 1, '코스프레 컷 사건 ' + cosEvN + ' / ' 
 /* 같은 씨앗 같은 답 · 덜 찬 묶음엔 사건 없음 · 틀린 사건 칸을 잡는다 */
 {
   const card = C.cardOf('seoul'); card.world = 'fantasy';
-  const a = C.plan(card, TEN, [], { seed: 21 }).cuts;
-  assert.deepEqual(a, C.plan(card, TEN, [], { seed: 21 }).cuts, '같은 씨앗 같은 답');
+  const a = C.plan(card, TEN, [], { seed: 22 }).cuts;   /* 씨앗 21 → 22(2026-12-22 — 장소 · 사건이 늘어 난수 차례가 바뀌자 21 엔 frames 없는 사건 컷이 없다) */
+  assert.deepEqual(a, C.plan(card, TEN, [], { seed: 22 }).cuts, '같은 씨앗 같은 답');
   assert(!C.plan(card, [1, 2, 3], [], { seed: 5 }).cuts.some(c => c.event || c.evkind), '묶음이 안 차는 계획엔 사건 없음');
   { const iT = a.findIndex(C.isCharEvent), x = a.map((c, j) => (j === iT ? (({ event, expr, ...y }) => y)(c) : c));
     assert(iT >= 0 && C.check(x, card, []).some(e => /^인물 사건 컷이 없다/.test(e)), '인물 사건이 없는 새 묶음을 잡는다');
