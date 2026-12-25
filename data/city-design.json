@@ -15460,6 +15460,9 @@
                   },
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→top_heavy_slim, hair ponytail→voluminous, hair_color copper→emerald_green, bangs curtain→none, face_shape round→baby_face, eyes round_large→fox, brows soft_round→arched_thin, nose small_button→straight_narrow, lips full_wide→wide_smile, eye_color emerald→mint, impression cool→stoic, skin_tone olive→golden_tan, eye_size large→small, eye_tilt level→up, mark mole_eye→freckles, eye_detail -→long_lashes, sil explorer→painter_smock, parting center, hair_length shoulder, 의상 디테일 buckled_sleeves · lace_jabot · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→oval · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): orrery_cape → painter_smock · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes fox→doe, eye_size medium, cheeks None→full · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color mint(초록)→turquoise(청록)",
                   "made": "2026-11-29"
+                },
+                "pick": {
+                  "steampunk": 2
                 }
               },
               "hold": {
