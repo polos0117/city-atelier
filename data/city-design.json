@@ -18795,6 +18795,9 @@
                   },
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→long_legged_curvy, hair chignon→bubble_ponytail, hair_color potash_lilac→titanium_tint, bangs choppy→straight, face_shape heart→baby_face, eyes narrow_upturned→droopy_soft, brows faint→low_heavy, nose snub→broad_soft, lips small_bow→thin_long, eye_color dichroic→graphite_grey, impression provocative→mature, skin_tone olive→fair, eye_size medium→large, eye_tilt up→down, mark dark_lip→smoky, eye_spacing close→-, eye_detail heavy_lids→long_lashes, sil layered_street→chrome_tail, 의상 디테일 pleated_panel · glossy_turtleneck · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→round · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): shield_arm → chrome_tail · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression mature→femme_fatale · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color titanium_tint(회색)→rust_orange(주황)",
                   "made": "2026-11-29"
+                },
+                "pick": {
+                  "cyberpunk": 2
                 }
               },
               "hold": {
