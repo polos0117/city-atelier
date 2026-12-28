@@ -7,6 +7,15 @@
 날짜는 `2026-11-19` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 이 안내글은 첫 `##` 앞이라 읽히지 않는다. `node tests/patch.cjs` 가 모양을 본다.
 
+## 2026-12-28 · claude · 날카로운 눈매 없애기 · GPT 설계에 안마다 다른 몫
+- data/city-design.json — 사용자 「도시공방에 눈매가 날카롭거나, 째진 인상이 많은데, 이렇게 나온 얼굴들은 다 이상해. 최근 작업한 민주기념탑 판타지 1,2안이 다 그랬어」: r2 그림이 없는 36명(72안)의 날카로운 눈 · 눈썹 · 눈꼬리 · 작은 눈 · 아이라인 값을 부드러운 값으로, `look.eyes_open` 을 켰다. 멕시코시티 차풀테펙 스팀펑크 2안 디자인 아이디어는 낱말 상한 때문에 짧게. 그린 사람 지시문은 그대로.
+- tools/city-design.py — `EYE_SHARP`(check 오류 · `soften` 이 고침 · `alt` 가 안 고름), 인상 provocative · languid 도 `IMP_BAN`. `soften` 이 다른 도시 사람과 얼굴 다섯 칸이 똑같아지는 값은 안 고른다.
+- lib/prompt-spec.js · lib/prompt-city.js — `EYES_OPEN` 한 줄(눈에 힘을 뺀다 — `look.eyes_open` 인 사람만). 눈 간격 · 눈매 디테일 · 볼의 「보통」 글은 우리 안이 비어 있어도 고를 수 있다(원소와 같게).
+- tools/gpt-deal.cjs · data/gpt-deal.json · tests/gpt-deal.cjs — 새로(신수 공방에서 옮김, 도시 · 원소 같은 사본). 사용자 「원소,도시공방에도 gpt 설계 관련 수정해줘」: 고른 74장이 하트 · 달걀형 58%, 사이버펑크 18장 중 13장이 홀로그램 드레스였다. 카드 차례 × 세계 × 안으로 얼굴 · 머리 · 체형 · 실루엣 · 디테일 · 아이디어 방향을 나눈다. 우리 두 안 · 다른 세계 · 다른 설계와 안 겹치고, 덜 뽑힌 값은 안 준다.
+- lib/prompt-city.js — `worldFillLists`(몫이 읽는 목록) · `buildWorldFree` 의 `dealt`(긴 목록 대신 몫의 글). `dealt` 없이 부르면 그대로.
+- tools/prompt-pack.cjs · tools/world-fill-check.cjs — 주문서에 「Shares」, 검사가 몫도 본다.
+- AGENTS.md · IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md · .claude/skills/design-expand/SKILL.md — 두 규칙. prompt.html — `?v=eyes1`.
+
 ## 2026-12-27 · gpt · 태종대 사이버펑크 4번·일상컷 11장 완료
 - 선택한 세계컷 4번(우리 2안)을 기준으로 일상컷 11장 제작, 참고 원본 해시·QA·자유 설계·코스프레 기록 등록.
 - data/img.json — 공식 등록기로 일상컷 11장 추가. data/casual-index.json — 공식 색인 함수로 해당 11장 설명 추가, 기존 설명 보존.

@@ -1268,7 +1268,7 @@ def _alt_one(doc, V, key, w, body, ppl, salt):
     soft = lambda a: lambda k: k not in STRONG.get(a, ())
     face["face_shape"] = choose("shape", [k for k in en["face_shape"] if k not in NO_FACE and k != f1.get("face_shape") and k not in taken("face", "face_shape")], prefer=soft("face_shape"))
     for axis in ("eyes", "brows", "nose", "lips"):
-        face[axis] = choose(axis, [k for k in en[axis] if k != f1.get(axis) and ok_text(axis, k)], prefer=lambda k, a=axis: k not in taken("face", a) and soft(a)(k))
+        face[axis] = choose(axis, [k for k in en[axis] if k != f1.get(axis) and ok_text(axis, k) and k not in EYE_SHARP.get(axis, ())], prefer=lambda k, a=axis: k not in taken("face", a) and soft(a)(k))
     face["impression"] = choose("imp", [k for k in fd["impression"] if k != f1.get("impression") and k not in IMP_BAN])
     used = sorted({b["look"]["face"].get("skin_tone") for _, _, b, p in people_of(doc) if p == ppl} - {f1.get("skin_tone"), None})
     if not used:
@@ -1278,9 +1278,9 @@ def _alt_one(doc, V, key, w, body, ppl, salt):
     # 눈 색(2026-12-02) — 노란 계열 없이, 갈색 몫 YELLOW_BROWN_PCT(그 나라 사람 · 2안 피부에 맞는 갈색) · 나머지는 다른 색, 그 카드 다른 세계가 안 쓴 · 적게 쓰인 것 먼저
     face["eye_color"] = (eye_order(en, ppl, {f1.get("eye_color")}, taken("face", "eye_color"), "%s|%s|alt%d" % (key, w, salt), ban, w, face["skin_tone"]) or [None])[0]
     ey = face["eyes"]
-    face["eye_size"] = choose("size", [k for k in fd["eye_size"] if k != f1.get("eye_size") and not any(a == "eye_size" and v == k and ey in sh for a, v, sh in CLASH)])
-    face["eye_tilt"] = choose("tilt", [k for k in fd["eye_tilt"] if k != f1.get("eye_tilt") and not any(a == "eye_tilt" and v == k and ey in sh for a, v, sh in CLASH)])
-    face["mark"] = choose("mark", [k for k in fd["mark"] if k != f1.get("mark") and not (ppl in NO_FRECKLES and k in ("freckles", "sun_kissed"))
+    face["eye_size"] = choose("size", [k for k in fd["eye_size"] if k != f1.get("eye_size") and k not in EYE_SHARP["eye_size"] and not any(a == "eye_size" and v == k and ey in sh for a, v, sh in CLASH)])
+    face["eye_tilt"] = choose("tilt", [k for k in fd["eye_tilt"] if k != f1.get("eye_tilt") and k not in EYE_SHARP["eye_tilt"] and not any(a == "eye_tilt" and v == k and ey in sh for a, v, sh in CLASH)])
+    face["mark"] = choose("mark", [k for k in fd["mark"] if k != f1.get("mark") and k not in EYE_SHARP["mark"] and not (ppl in NO_FRECKLES and k in ("freckles", "sun_kissed"))
                                    and not (face["skin_tone"] in DARK_SKIN and k in DARK_NO_MARK)])
     if face["skin_tone"] in DARK_SKIN and face.get("lips") in DARK_NO_LIPS:   # 피부가 정해진 뒤 — 어두운 피부엔 도톰한 입술 없이
         face["lips"] = choose("lips", [k for k in en["lips"] if k != f1.get("lips") and ok_text("lips", k) and k not in DARK_NO_LIPS and k != "wide_smile"],
@@ -1300,8 +1300,8 @@ def _alt_one(doc, V, key, w, body, ppl, salt):
     face["cheeks"] = ck[0] if ck else ""   # 볼은 얼굴형이 받으면 늘 — 통통한 볼 먼저(2026-12-10)
     sp = "wide" if imp in SOFT_IMP else "close" if imp in SHARP_IMP else ["close", "wide"][H("sp2") % 2]
     face["eye_spacing"] = sp if sp != f1.get("eye_spacing") and (f1.get("eye_spacing") or H("sp") % 100 < 40) else ""
-    det = "aegyo_sal" if imp in SOFT_IMP else "heavy_lids" if imp in LIDS_IMP else "long_lashes"
-    no_lids = ey in ("doe", "round_large", "sleepy") or lids_stack(face) > LIDS_MAX   # 큰 눈 · 반쯤 감긴 눈 · 눈 작게 하는 값 여럿(2026-12-01)
+    det = "aegyo_sal" if imp in SOFT_IMP else "long_lashes"   # 무거운 눈꺼풀은 안 고른다(2026-12-28 EYE_SHARP)
+    no_lids = True or ey in ("doe", "round_large", "sleepy") or lids_stack(face) > LIDS_MAX   # 큰 눈 · 반쯤 감긴 눈 · 눈 작게 하는 값 여럿(2026-12-01)
     if det == "heavy_lids" and no_lids:
         det = "long_lashes"
     if det == f1.get("eye_detail"):
@@ -2574,17 +2574,26 @@ STRONG = {"face_shape": ("square_soft", "long", "angular"),
 STRONG_RANK = ("cat_mouth", "sleepy", "square_soft", "fox", "aquiline", "thick_arched", "long", "monolid_long", "straight_short", "downturned",
                "wide_smile", "low_heavy", "narrow_upturned", "phoenix", "cat", "hooded", "angular")
 STRONG_MAX = 1
-IMP_BAN = ("androgynous", "sassy", "mature", "fierce", "mischievous", "coquettish", "rugged", "wistful", "icy", "glamorous", "sharp")
+IMP_BAN = ("androgynous", "sassy", "mature", "fierce", "mischievous", "coquettish", "rugged", "wistful", "icy", "glamorous", "sharp",
+           "provocative", "languid")   # 뒤 둘은 2026-12-28 눈매(EYE_SHARP) — 글에 반쯤 감긴 · 졸린 눈이 들어 있다
 IMP_TO = {"fierce": ("regal", "cool", "stoic"), "sharp": ("cool", "regal", "elegant"), "icy": ("cool", "elegant", "mysterious"), "rugged": ("stoic", "confident"),
           "androgynous": ("cool", "stoic"), "mature": ("elegant", "femme_fatale"), "sassy": ("confident", "femme_fatale"), "mischievous": ("cheerful", "elegant"),
-          "coquettish": ("seductive", "femme_fatale"), "wistful": ("dreamy", "soft", "melancholic"), "glamorous": ("elegant", "femme_fatale", "seductive")}
-IMP_GOOD = ("elegant", "dreamy", "soft", "femme_fatale", "regal", "languid", "seductive", "mysterious", "cool", "innocent", "cute", "stoic", "cheerful", "confident")
+          "coquettish": ("seductive", "femme_fatale"), "wistful": ("dreamy", "soft", "melancholic"), "glamorous": ("elegant", "femme_fatale", "seductive"),
+          "provocative": ("confident", "cheerful"), "languid": ("dreamy", "soft")}
+IMP_GOOD = ("elegant", "dreamy", "soft", "femme_fatale", "regal", "seductive", "mysterious", "cool", "innocent", "cute", "stoic", "cheerful", "confident")
 SOFT_TO = {"face_shape": {"square_soft": ("oval", "heart", "diamond", "round"), "long": ("oval", "heart", "diamond", "round"), "angular": ("diamond", "oval", "heart")},
            "eyes": {"sleepy": ("droopy_soft", "almond_wide"), "fox": ("almond_wide", "double_lid"), "monolid_long": ("almond_wide", "deep_set"),
                     "narrow_upturned": ("almond_wide", "double_lid"), "phoenix": ("almond_wide",), "cat": ("almond_wide",), "hooded": ("deep_set", "droopy_soft")},
            "brows": {"thick_arched": ("arched_thin", "soft_round"), "straight_short": ("straight_thick", "soft_round"), "low_heavy": ("straight_thick", "soft_round")},
            "nose": {"aquiline": ("straight_narrow", "pointed_tip")},
            "lips": {"cat_mouth": ("small_bow", "heart_full"), "downturned": ("thin_long", "small_bow"), "wide_smile": ("small_bow", "full_wide")}}
+# 5 날카로운 · 째진 눈매 없이(2026-12-28 사용자 「도시공방에 눈매가 날카롭거나, 째진 인상이 많은데, 이렇게 나온 얼굴들은 다 이상해. … 민주기념탑 판타지 1,2안이 다 그랬어」) —
+# 도시 r2 우리 안 뽑힌 비율: 각진 눈썹 20% · 처진 무거운 눈썹 25% · 치켜 짙은 눈썹 29% · 올라간 눈꼬리 29%(수평 · 처짐 37%) · 작은 눈 27%(큰 눈 40%) · 졸린 눈 20% ·
+# 쌍꺼풀 없는 긴 눈 21% · 날개 아이라인 24% — 날카로운 값이 겹칠수록 덜 뽑혔다(0개 41% · 3개 25% · 5개 0%). 그림 없는 사람 · 앞으로 더할 도시에만(soften_errors · soften · alt).
+# look.eyes_open: true 면 지시문 얼굴 줄 뒤에 「눈은 힘을 빼고 자연스럽게 뜬다」 한 줄(lib/prompt-spec.js EYES_OPEN) — 그린 사람은 칸이 없어 지시문이 그대로다
+EYE_SHARP = {"eyes": ("narrow_upturned", "fox", "monolid_long", "sleepy", "phoenix", "cat", "hooded"), "brows": ("angled_sharp", "low_heavy", "thick_arched"),
+             "eye_tilt": ("up",), "eye_size": ("small",), "eye_detail": ("heavy_lids",), "mark": ("winged_liner", "smoky", "scar")}
+EYE_QUOTE = "2026-12-28 사용자 「눈매가 날카롭거나, 째진 인상 … 다 이상해」"
 CHEEK_PREF = ("full", "lean", "high")   # 통통한 볼이 먼저(GPT 가 이긴 그림 20장)
 IDEA_MIN, IDEA_MAX = 40, 240   # idea.en 글자 수
 IDEA_NO = re.compile(r"\b(?:text|letters?|lettering|inscriptions?|words?|logos?|signs? reading|written)\b", re.I)   # 글자를 그리게 하지 않는다
@@ -2634,9 +2643,14 @@ def soften_errors(doc):
                 errs.append("%s 센 얼굴 낱말 %d개(%s) — %d개까지(%s) · python -I -X utf8 tools/city-design.py soften" % (wh, len(s), " · ".join(x for _, x in s), STRONG_MAX, SOFTEN_DATE))
             if f.get("impression") in IMP_BAN:
                 errs.append("%s 인상 %s 는 덜 뽑힌 인상(IMP_BAN — %s)" % (wh, f["impression"], SOFTEN_DATE))
+            for a, no in EYE_SHARP.items():
+                if f.get(a) in no:
+                    errs.append("%s 날카로운 눈매 %s %s(EYE_SHARP — %s) · python -I -X utf8 tools/city-design.py soften" % (wh, a, f[a], EYE_QUOTE))
             al = CHEEK_OF.get(f.get("face_shape"))
             if al and f.get("cheeks") not in al:
                 errs.append("%s 볼이 비었거나 얼굴형 %s 에 안 맞는다(%s — CHEEK_OF, %s)" % (wh, f.get("face_shape"), f.get("cheeks") or "없음", SOFTEN_DATE))
+        if (body.get("look") or {}).get("eyes_open") is not True:
+            errs.append("%s %s look.eyes_open: true 가 없다 — 눈에 힘을 뺀다는 줄(%s) · python -I -X utf8 tools/city-design.py soften" % (key, w, EYE_QUOTE))
         if len(ns) == 2 and min(ns) > 0:
             errs.append("%s %s 두 안 모두 센 얼굴 낱말이 있다(%d · %d) — 한 안은 0개(%s)" % (key, w, ns[0], ns[1], SOFTEN_DATE))
         ban = (mk.get(w) or {}).get("banned_en") or []
@@ -2675,9 +2689,9 @@ def soften():
     targets = [(k, w, b) for k, w, b, _ in people_of(doc) if (k, w) not in drawn]
     for _, _, b in targets:
         for v in variants(b):
-            for a in FACE_KEYS + ("impression", "cheeks"):
+            for a in FACE_KEYS + ("impression", "cheeks", "mark", "eye_detail"):
                 use[(a, v["face"].get(a))] = use.get((a, v["face"].get(a)), 0) + 1
-    done = {"imp": 0, "strong": 0, "cheeks": 0}
+    done = {"imp": 0, "strong": 0, "cheeks": 0, "eyes": 0}
     left = []
     for key, w, body in targets:
         ci = ci_of[key.split("-")[0]]
@@ -2687,12 +2701,17 @@ def soften():
         nv = len(variants(body))
         get = lambda n, a: merged(body, n)["face"].get(a)
 
+        def twin(b0, n0):
+            """얼굴 다섯 칸이 다른 도시 사람과 똑같은가(그 도시 검사로는 안 보인다, 2026-12-28)"""
+            me = tuple(merged(b0, n0)["face"].get(a) for a in FACE_KEYS)
+            return any(tuple(v["face"].get(a) for a in FACE_KEYS) == me for _, _, b, _ in people_of(doc) for m, v in enumerate(variants(b), 1) if not (b is b0 and m == n0))
+
         def attempt(n, sets):
             """sets [(칸, 값)] 를 두고 그 도시 검사 — 새 오류가 있으면 되돌린다"""
             snap = copy.deepcopy(body["look"])
             for a, val in sets:
                 face_put(body, n, a, val)
-            if errs_for(ci) <= base[ci]:
+            if errs_for(ci) <= base[ci] and not (any(a in FACE_KEYS for a, _ in sets) and twin(body, n)):
                 return True
             body["look"] = snap
             return False
@@ -2766,6 +2785,23 @@ def soften():
                     done["cheeks"] += 1
                 else:
                     left.append("%s %s %d안 볼" % (key, w, n))
+        # 5 눈매(EYE_SHARP) — 센 낱말이 다시 늘지 않는 값으로, 적게 쓴 것 먼저
+        body["look"]["eyes_open"] = True
+        for n in range(1, nv + 1):
+            other = lambda a: get(3 - n, a) if nv == 2 else None
+            for a, no in EYE_SHARP.items():
+                cur = get(n, a)
+                if cur not in no:
+                    continue
+                tab = fd[a] if a in fd else vocab()["en"][a]
+                c = [k for k in tab if isinstance(tab[k], str) and k not in no and k not in STRONG.get(a, ()) and k != other(a) and k not in DARK_NO_MARK]   # 진한 입술로는 안 바꾼다
+                c += [k for k in tab if k == other(a) and k not in no]
+                # 처진 눈꼬리는 처진 눈에만 어울려 뒤로(수평이 먼저), 눈 크기는 보통 먼저
+                rank = lambda k: (k == other(a), (a, k) in (("eye_tilt", "down"),), use.get((a, k), 0) if a not in ("eye_size",) else k != "medium", hkey(key + w + a + k))
+                if change(n, a, sorted(c, key=rank) + ([None] if a in ("eye_detail", "mark") else []), " 눈매"):
+                    done["eyes"] += 1
+                else:
+                    left.append("%s %s %d안 눈매 %s %s" % (key, w, n, a, cur))
         note = " · %s 다듬음(도시 r2 고른 결과 — %s): " % (SOFTEN_DATE, SOFTEN_QUOTE)
         if log[1]:
             body["look"]["why"] = (body["look"].get("why") or "") + note + ", ".join(log[1])
@@ -2836,7 +2872,7 @@ def soften():
         fo.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
     left = [e for e in soften_errors(doc) if "디자인 아이디어" not in e and "idea" not in e]
     print("얼굴형 맞바꿈 %d" % swapped)
-    print("다듬음 — 사람 %d · 인상 %d · 센 낱말 %d · 볼 %d" % (len(targets), done["imp"], done["strong"], done["cheeks"]))
+    print("다듬음 — 사람 %d · 인상 %d · 센 낱말 %d · 볼 %d · 눈매 %d" % (len(targets), done["imp"], done["strong"], done["cheeks"], done["eyes"]))
     for x in left:
         print("남은 것:", x)
 
