@@ -20589,7 +20589,10 @@
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→willowy_curvy, hair undercut_sweep→long_wavy, hair_color white_gold→pole_tipped, bangs side_swept→parted, face_shape square_soft→baby_face, eyes double_lid→monolid_long, brows faint→straight_short, nose aquiline→small_button, lips heart_full→wide_smile, eye_color mint→leaf_green, impression cool→elegant, skin_tone golden_tan→warm_beige, eye_size medium→small, eye_tilt level→down, mark sun_kissed→mole_eye, eye_detail long_lashes→heavy_lids, sil orbital_pilot→puffer_cocoon, parting 지움, 의상 디테일 angular_plate · clip_belt · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→heart · 2026-12-01 무거운 눈꺼풀 지움 — 눈 작게 하는 값 2개와 겹침 · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): glass_shell → puffer_cocoon · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes monolid_long→deep_set, brows straight_short→soft_round, lips wide_smile→thin_bow, cheeks None→high · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color leaf_green(초록)→apricot(주황) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eye_size small→large 눈매",
                   "made": "2026-11-29"
                 },
-                "eyes_open": true
+                "eyes_open": true,
+                "pick": {
+                  "cyberpunk": 2
+                }
               },
               "hold": {
                 "en": "a glowing ring of light shaped like a laurel wreath, offered to an arriving guest"
