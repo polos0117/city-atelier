@@ -933,7 +933,8 @@ const timesAt = place => { const pr = placeRules(place); return TIMES.map(x => x
 function lifeAmbience(c, city, ra, used, global = {}) {
   const pr = placeRules(c.place), least = leastOf(used, global, ra);
   const time = least('time', timesAt(c.place));
-  const season = least('season', SEASONS(city).map(x => x.key).filter(k => !pr.seasons || pr.seasons.includes(k)));
+  const all = SEASONS(city).map(x => x.key).filter(k => !pr.seasons || pr.seasons.includes(k));
+  const season = least('season', C2.winterItem(T2, c.ofam, c.item) ? C2.winterSeasons(T2, all) : all);   /* 겨울 옷 컷은 추운 철을 먼저, 더운 철은 피한다(2026-12-28 표 winter_wear) */
   const ws = pr.indoor ? [] : WEATHERS(city).filter(x => (!x.seasons || x.seasons.includes(season)) && (!x.times || x.times.includes(time))).map(x => x.key);
   const cityWeather = ws.length && ra() < 0.4 ? least('cityWeather', ws) : '';
   return { time, season, cityWeather };

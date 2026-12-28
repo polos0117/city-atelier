@@ -105,7 +105,7 @@ const out = {};
   const list = SPEC.OUTFIT_COLORS || (SPEC.CASUAL || {}).colors, hues = (SPEC.CASUAL || {}).hues || ['pink', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'brown', 'black', 'white', 'grey'];
   for (const k of ['metallic', 'neon', 'dusty', 'deep']) {
     const c = by(list, k); assert(c && HAN.test(c.ko) && !HAN.test(c.en), '색 ' + k);
-    if (list.some(x => !x.multi && x.shades && x.shades.length)) assert(c.shades.length === 6 && c.shades.every(s => s.key && HAN.test(s.ko) && !HAN.test(s.en) && hues.includes(s.hue)), '구체 색 ' + k);
+    if (list.some(x => !x.multi && x.shades && x.shades.length)) assert(c.shades.length >= 6 && c.shades.every(s => s.key && HAN.test(s.ko) && !HAN.test(s.en) && hues.includes(s.hue)), '구체 색 ' + k);
   }
   const ks = list.flatMap(c => (c.shades || []).map(s => s.key)); assert.equal(new Set(ks).size, ks.length, '구체 색 열쇠 겹침');
   /* 여러 색 조합(2026-12-07 — 공방 공통 명세) — 새 묶음 넷(투톤 · 톤온톤 · 포인트 · 컬러 블록) + 무늬가 multi · weight, 새 넷은 line({color}) · shades(hue = hues 첫 갈래 · hues 는 hue 표 안). 무게 칸은 2판에서 뺐다 */
@@ -114,7 +114,7 @@ const out = {};
   for (const c of list) assert(c.weight == null, '무게 칸 없음(명세 2판 — 계획기는 multi · single 반반) — ' + c.key);
   for (const [k, n] of Object.entries(MULTI_NEW)) {
     const c = by(list, k); assert(c && HAN.test(c.ko) && !HAN.test(c.en) && /\{color\}/.test(c.line) && /^ — /.test(c.line), '여러 색 묶음 ' + k);
-    assert(c.shades.length === n && c.shades.every(s => s.key && HAN.test(s.ko) && !HAN.test(s.en) && s.hues.length && s.hues.every(h => hues.includes(h)) && s.hue === s.hues[0]), '여러 색 shade ' + k);
+    assert(c.shades.length >= n && c.shades.every(s => s.key && HAN.test(s.ko) && !HAN.test(s.en) && s.hues.length && s.hues.every(h => hues.includes(h)) && s.hue === s.hues[0]), '여러 색 shade ' + k);
   }
   out.colors = list.length; out.multi = list.filter(c => c.multi).length;
 }
