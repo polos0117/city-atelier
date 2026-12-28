@@ -20345,7 +20345,10 @@
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy_athletic→petite_voluptuous, hair messy_bun→drill_curls, hair_color chestnut→violet_white, bangs side_swept→one_eye, face_shape diamond→oval, eyes deep_set→droopy_soft, brows thick_arched→arched_thin, nose pointed_tip→straight_narrow, lips downturned→cat_mouth, eye_color steel_blue→pale_citrine, impression confident→fierce, skin_tone olive→porcelain, eye_size medium→small, eye_tilt level→down, mark bare→sun_kissed, cheeks -→high, sil noble_coat→mail_hauberk, parting deep_side, hair_length waist, 의상 디테일 fur_collar · armored_greaves · 2026-12-02 눈 색 노란 계열 줄이기 — eye_color pale_citrine(옅은 시트린)→navy(navy) · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): harlequin → mail_hauberk · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression fierce→cool, lips cat_mouth→heart_full · 2026-12-10 brows arched_thin→angled_sharp(남과 겹침 · 센 얼굴 낱말 풀기) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color navy(파랑)→aqua(청록) · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color violet_white(흰·은)→ginger(주황) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eye_size small→large 눈매 · 2026-12-28 눈매 손으로(EYE_SHARP): brows angled_sharp→arched_thin, nose straight_narrow→broad_soft",
                   "made": "2026-11-29"
                 },
-                "eyes_open": true
+                "eyes_open": true,
+                "pick": {
+                  "fantasy": 2
+                }
               },
               "hold": {
                 "en": "a laurel wreath of gold leaves, ready to crown an arriving guest"
