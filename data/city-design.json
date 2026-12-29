@@ -23398,7 +23398,10 @@
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body curvy→petite_voluptuous, hair chignon→high_ponytail, hair_color plum_black→anodized_silver, bangs parted→choppy, face_shape square_soft→round, eyes droopy_soft→deep_set, brows low_heavy→soft_round, nose upturned→small_button, lips full_wide→wide_smile, eye_color hazel→anodized_violet, impression confident→femme_fatale, skin_tone olive→warm_beige, eye_size medium→large, eye_tilt down→up, mark smoky→red_lip, cheeks high→-, eye_spacing -→close, eye_detail long_lashes→heavy_lids, sil mech_gauntlet→boiler_pack, hair_length mid_back, 의상 디테일 crossed_belts · striped_stockings · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips wide_smile→small_bow · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eye_tilt up→level 눈매, eye_detail heavy_lids→None 눈매",
                   "made": "2026-11-29"
                 },
-                "eyes_open": true
+                "eyes_open": true,
+                "pick": {
+                  "steampunk": 2
+                }
               },
               "hold": {
                 "en": "a polished brass letter capsule with a small round glass window"
@@ -24000,7 +24003,10 @@
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body tall_curvy→pear_curvy, hair mermaid_waves→topknot_tails, hair_color violet_white→violet, bangs parted→choppy, face_shape oval→square_soft, eyes almond_wide→fox, brows soft_round→straight_thick, nose broad_soft→pointed_tip, lips thin_long→small_bow, eye_color navy→sky_blue, impression dreamy→mischievous, skin_tone porcelain→olive, eye_size medium→small, eye_tilt level→up, mark gloss→winged_liner, cheeks -→high, eye_detail -→long_lashes, sil mage_robe→fan_cape, 의상 디테일 thigh_slit · gauze_oversleeves · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): wild_warrior → fan_cape · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression mischievous→cheerful, eyes fox→double_lid, eye_size large · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — eye_color sky_blue(파랑)→peach(분홍) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eye_tilt up→down 눈매, mark winged_liner→bare 눈매",
                   "made": "2026-11-29"
                 },
-                "eyes_open": true
+                "eyes_open": true,
+                "pick": {
+                  "fantasy": 2
+                }
               },
               "hold": {
                 "en": "a small celestial globe of clear crystal set in silver rings, tiny stars drifting inside it"
