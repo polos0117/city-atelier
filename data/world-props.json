@@ -2593,6 +2593,50 @@
   "honolulu_poke": { "ko": "포케", "worlds": {
    "fantasy": { "en": "a carved wooden bowl of diced ruby-red raw fish tossed with seaweed and roasted nuts" },
    "steampunk": { "en": "a little enamel bowl of diced raw tuna glistening with soy and sesame" },
-   "cyberpunk": { "en": "a clear bowl of diced raw tuna over rice, glistening with soy and sesame" } } }
+   "cyberpunk": { "en": "a clear bowl of diced raw tuna over rice, glistening with soy and sesame" } } },
+  "bubble_wand": { "ko": "비눗방울 막대", "worlds": {
+   "fantasy": { "en": "a carved wooden bubble wand" },
+   "steampunk": { "en": "a polished brass bubble wand" },
+   "cyberpunk": { "en": "a slim bubble wand with a tiny light in its handle" } } },
+  "instant_photo": { "ko": "즉석 사진", "worlds": {
+   "fantasy": { "en": "a small enchanted picture card whose image is still slowly appearing" },
+   "steampunk": { "en": "a freshly developed sepia picture card" },
+   "cyberpunk": { "en": "a freshly printed instant photo with a faint holographic edge" } } },
+  "ice_pop": { "ko": "아이스바", "worlds": {
+   "fantasy": { "en": "a frost-kissed frozen fruit ice on a wooden stick" },
+   "steampunk": { "en": "a frozen fruit ice on a wooden stick" },
+   "cyberpunk": { "en": "a bright two-colour ice pop on a stick" } } },
+  "watermelon": { "ko": "수박 한 조각", "worlds": {
+   "fantasy": { "en": "a wedge of watermelon" },
+   "steampunk": { "en": "a wedge of watermelon" },
+   "cyberpunk": { "en": "a wedge of watermelon" } } },
+  "yarn_ball": { "ko": "털실 뭉치", "worlds": {
+   "fantasy": { "en": "a ball of soft faintly shimmering yarn" },
+   "steampunk": { "en": "a ball of soft yarn" },
+   "cyberpunk": { "en": "a ball of soft yarn threaded with fine light-fibre" } } },
+  "kite": { "ko": "연", "worlds": {
+   "fantasy": { "en": "a painted silk dragon kite on a string" },
+   "steampunk": { "en": "a paper kite with thin brass ribs on a string" },
+   "cyberpunk": { "en": "a paper kite with a glowing tail on a string" } } },
+  "map": { "ko": "종이 지도", "worlds": {
+   "fantasy": { "en": "a folded parchment map" },
+   "steampunk": { "en": "a folded linen-backed map" },
+   "cyberpunk": { "en": "a folded paper map with softly glowing lines" } } },
+  "letter": { "ko": "편지", "worlds": {
+   "fantasy": { "en": "a handwritten parchment letter" },
+   "steampunk": { "en": "a handwritten letter" },
+   "cyberpunk": { "en": "a rare handwritten paper letter" } } },
+  "vinyl": { "ko": "레코드판", "worlds": {
+   "fantasy": { "en": "a round engraved song disc" },
+   "steampunk": { "en": "a polished shellac gramophone record" },
+   "cyberpunk": { "en": "a vinyl record" } } },
+  "lunchbox": { "ko": "2단 도시락", "worlds": {
+   "fantasy": { "en": "a two-tier carved wooden lunchbox" },
+   "steampunk": { "en": "a two-tier enamel lunch tin" },
+   "cyberpunk": { "en": "a two-tier lunchbox" } } },
+  "picnic_basket": { "ko": "소풍 바구니", "worlds": {
+   "fantasy": { "en": "a woven willow picnic basket" },
+   "steampunk": { "en": "a wicker picnic basket with polished brass clasps" },
+   "cyberpunk": { "en": "a picnic basket" } } }
  }
 }
