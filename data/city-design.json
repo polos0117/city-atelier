@@ -24227,7 +24227,10 @@
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body petite_curvy→petite_voluptuous, hair hime_cut→drill_curls, hair_color wafer_iridescent→mint, bangs straight→parted, face_shape round→diamond, eyes monolid_long→narrow_upturned, brows soft_round→low_heavy, nose small_button→snub, lips heart_full→cat_mouth, eye_color dichroic→blue_flame, impression cheerful→elegant, skin_tone fair→porcelain, eye_size medium→small, eye_tilt level→up, mark blush→bare, eye_spacing -→close, eye_detail -→long_lashes, sil holo_gown→hover_skater, hair_length shoulder, 의상 디테일 light_belt · light_choker · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): rescue_suit → hover_skater · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips cat_mouth→small_bow, brows low_heavy→straight_thick, cheeks None→full · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eyes narrow_upturned→droopy_soft, eye_tilt down 눈매 · 2026-12-28 눈매 손으로(EYE_SHARP): eye_size small→large, nose snub→broad_soft",
                   "made": "2026-11-29"
                 },
-                "eyes_open": true
+                "eyes_open": true,
+                "pick": {
+                  "cyberpunk": 2
+                }
               },
               "hold": {
                 "en": "a slim glass conductor's baton that leaves trails of coloured light in the air"
