@@ -21803,7 +21803,10 @@
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body busty_slender→tall_statuesque, hair topknot_tails→lion_mane, hair_color salt_white→ombre_azure, bangs parted→side_swept, face_shape long→heart, eyes narrow_upturned→almond_wide, brows thick_arched→angled_sharp, nose aquiline→straight_narrow, lips thin_long→downturned, eye_color ice_blue→peach, impression icy→languid, skin_tone warm_beige→porcelain, eye_size medium→large, eye_tilt up→level, mark winged_liner→smoky, cheeks -→high, eye_spacing close→-, sil gown_armor→witch_hat, parting off_center, hair_length shoulder, 의상 디테일 high_low_hem · streamer_ribbons · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips downturned→small_bow · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color ombre_azure(흰·은)→apricot(주황) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression languid→soft, brows angled_sharp→faint 눈매, mark smoky→sun_kissed 눈매",
                   "made": "2026-11-29"
                 },
-                "eyes_open": true
+                "eyes_open": true,
+                "pick": {
+                  "fantasy": 2
+                }
               },
               "hold": {
                 "en": "a tall spear whose head holds a small burning lantern-flame"
