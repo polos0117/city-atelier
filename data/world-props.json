@@ -2637,6 +2637,22 @@
   "picnic_basket": { "ko": "소풍 바구니", "worlds": {
    "fantasy": { "en": "a woven willow picnic basket" },
    "steampunk": { "en": "a wicker picnic basket with polished brass clasps" },
-   "cyberpunk": { "en": "a picnic basket" } } }
+   "cyberpunk": { "en": "a picnic basket" } } },
+  "ink_rake": { "ko": "마블링 빗", "worlds": {
+   "fantasy": { "en": "a carved horn marbling comb" },
+   "steampunk": { "en": "a brass marbling comb" },
+   "cyberpunk": { "en": "a glass marbling comb with glowing teeth" } } },
+  "inlay_rosette": { "ko": "꽃무늬 상감판", "worlds": {
+   "fantasy": { "en": "a starstone mosaic rosette" },
+   "steampunk": { "en": "a brass-rimmed mosaic rosette" },
+   "cyberpunk": { "en": "a luminous mosaic rosette" } } },
+  "bell_strand": { "ko": "방울 장식 줄", "worlds": {
+   "fantasy": { "en": "a strand of silver fairy bells" },
+   "steampunk": { "en": "a chain of brass sleigh bells" },
+   "cyberpunk": { "en": "a strand of light-trimmed bells" } } },
+  "winter_globe": { "ko": "겨울 눈구슬", "worlds": {
+   "fantasy": { "en": "an enchanted snow globe with a little tower" },
+   "steampunk": { "en": "a brass-based snow globe with a cottage" },
+   "cyberpunk": { "en": "a luminous snow globe with a tiny skyscraper" } } }
  }
 }
