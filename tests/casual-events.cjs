@@ -346,7 +346,7 @@ let tmEv = 0, tmPlain = 0, tmFree = 0, tmCuts = 0;
     assert(bare.length >= 2 && bare.every(x => x.expr === '' || ev3.find(r => r.key === x.event).exprs.includes(x.expr)), '반응 없는 사건 컷 표정은 사건 줄 exprs 안 — ' + JSON.stringify(bare.map(x => [x.event, x.expr])));
   }
 }
-/* 덮는 옷(표 winter_wear.covered, 2026-12-29) — 산타 롬퍼 · 북극곰 점프수트 · 긴소매 수영복에 「가장 드러난 판」 글 · 상황 노출이 안 붙고, 다른 옷은 그대로 */
+/* winter_wear.covered에 등록된 옷도 일반 옷과 같은 노출 문구를 유지한다. */
 const covered = (tree2.winter_wear || {}).covered || {};
 {
   assert(Object.keys(covered).length >= 16 && Object.values(covered).every(v => ['low', 'moderate'].includes(v)), '덮는 옷 표');
@@ -356,7 +356,7 @@ const covered = (tree2.winter_wear || {}).covered || {};
     const it = tree.outfits.flatMap(f => f.items.map(i => [f.key, i])).find(x => x[1].key === k); assert(it, '덮는 옷이 옷 표에 없다 ' + k);
     const c = { ...base, ofam: it[0], item: k, place: it[0] === 'swimwear' ? 'water_infinity' : 'home_living' }; for (const x of ['event', 'evkind', 'temper', 'reaction', 'placeParts', 'vary', 'staging', 'ostyle', 'moment']) delete c[x];
     const t = P.buildCasual(D, S, card.key, c, opts(w)); if (!t.includes(it[1].en.split(',')[0])) continue;   /* 그 자리에 안 맞아 빠진 옷 */
-    assert.equal(/most revealing version/.test(t), !covered[k], k + (covered[k] ? ' — 덮는 옷에 드러난 판 글' : ' — 보통 옷의 노출 글은 그대로')); seen++;
+    assert.match(t, /most revealing version/, k + ' — 노출 문구 유지'); seen++;
   }
   assert(seen >= 10, '덮는 옷을 글로 본 수 ' + seen);
 }
@@ -378,7 +378,6 @@ const cityStart = t => t.split('Start from her city — its food, festivals, tra
     delete c.shade;   /* 구체 색(2026-12-14 1b — shade 70)도 옛 조립기에 없다 */
     delete c.staging; delete c.placeParts; delete c.vary; delete c.varyLoose;   /* 방향형 컷 · 장소 조각(2026-12-19 일상컷 반복 줄이기)도 옛 조립기에 없다 — 칸 없는 글은 tests/casual-plan.cjs 가 본다 */
     if (c.ostyle) { c.ostyle = { ...c.ostyle }; delete c.ostyle.pattern; delete c.ostyle.placement; if (/^w_/.test(c.ostyle.material || '')) delete c.ostyle.material; }   /* + 배색 위치 · 세계 원단(2026-12-14) */ if (['metallic', 'neon', 'dusty', 'deep', 'twotone', 'tonal', 'pop', 'block'].includes(c.color)) { delete c.color; delete c.shade; }   /* 무늬 · 새 색 묶음(2026-11-29 · 여러 색 2026-12-07)은 옛 조립기에 없다 — 빼고 견준다 */
-    if (covered[c.item]) continue;   /* 덮는 옷(2026-12-29)은 노출 문구를 일부러 낮췄다 — 아래에서 따로 본다 */
     if (/^Coverage: /m.test(P.buildCasual(D, S, card.key, c, opts(w, S)))) continue;
     for (const st of [S, longS]) { assert.equal(col1214(since1203(cityStart(P.buildCasual(D, st, card.key, c, opts(w, st))))), col1214(since1203(old.buildCasual(D, st, card.key, c, opts(w, st)))), `${card.key} ${w} ${c.n}번 사건 없는 글이 옛 조립기와 다르다`); same++; }
     if (!c0.event && !c0.evkind) { const r1 = P.casualRecord(D, S, card.key, c, opts(w), c.n), r0 = old.casualRecord(D, S, card.key, c, opts(w), c.n); delete r1.date; delete r0.date; r1.prompt = col1214(since1203(r1.prompt)); r0.prompt = col1214(since1203(r0.prompt)); assert.equal(cityStart(JSON.stringify(r1)), JSON.stringify(r0), '기록도 같다'); }
