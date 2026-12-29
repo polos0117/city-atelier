@@ -22056,7 +22056,10 @@
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body lean_toned→hourglass, hair undercut_sweep→hime_cut, hair_color beryl_aqua→dark_auburn, bangs none→side_swept, face_shape oval→baby_face, eyes double_lid→fox, brows straight_short→straight_thick, nose broad_soft→small_button, lips m_lip→cat_mouth, eye_color teal→anodized_violet, impression mysterious→decadent, skin_tone olive→fair, eye_size large→small, eye_tilt down→level, mark mole_cheek→mole_lip, cheeks full→-, eye_detail heavy_lids→long_lashes, sil exo_frame→jelly_veil, parting deep_side, 의상 디테일 visor_collar · cinch_straps · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→square_soft · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): orbital_pilot → jelly_veil · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): lips cat_mouth→heart_full, eyes fox→almond_wide, eye_size medium, cheeks None→lean",
                   "made": "2026-11-29"
                 },
-                "eyes_open": true
+                "eyes_open": true,
+                "pick": {
+                  "cyberpunk": 2
+                }
               },
               "hold": {
                 "en": "a slim baton of light projecting a small glowing ring of the tide above her palm"
