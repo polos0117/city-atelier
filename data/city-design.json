@@ -24355,7 +24355,10 @@
                   "why": "우리 2안(2026-11-29, tools/city-design.py alt — 카드 · 세계 열쇠 해시로 정함, 씨앗 0): 같은 인물의 다른 설계 — 1안과 얼굴 · 헤어스타일 · 앞머리 · 머리색 · 체형 · 의상 꼴이 다 다르고 나이 · 표정 · 세계 · 소품 · 색은 그대로. body voluptuous→petite_curvy, hair long_curly→shag_layers, hair_color chlorine_green→cobalt, bangs none→side_swept, face_shape heart→baby_face, eyes droopy_soft→doe, brows straight_thick→arched_thin, nose aquiline→snub, lips wide_smile→small_bow, eye_color mint→tyrian_purple, impression innocent→glamorous, skin_tone warm_beige→fair, eye_size medium→large, eye_tilt down→up, mark blush→scar, eye_spacing -→close, sil elven_leaf→stag_crown, parting deep_side, hair_length chin, 의상 디테일 layered_capelet · fan_collar · 2026-12-01 아기 얼굴형 빼기 — face_shape baby_face→diamond · 2026-12-02 각진 얼굴 + 아이 같은 값 겹침 고치기(사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) — 얼굴형 diamond 에 eyes · nose · petite → nose snub→straight_narrow · 실루엣 새 표로 옮김(2026-12-07 — 사용자 「실루엣을 많이 늘려줘」): dragon_scale → stag_crown · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): impression glamorous→seductive, cheeks None→lean · 2026-12-12 색 갈래 고루(「도시공방도 색 비율 검토해줘」 → 「응 셋 다 해줘」) — hair_color cobalt(파랑)→ginger(주황) · 2026-12-10 다듬음(도시 r2 고른 결과 — 사용자 「1,2,3,4 만 해줘. 그리고 도시 추가할 때도 같은 룰 적용해주고」): eye_tilt up→level 눈매, mark scar→mole_lip 눈매",
                   "made": "2026-11-29"
                 },
-                "eyes_open": true
+                "eyes_open": true,
+                "pick": {
+                  "fantasy": 2
+                }
               },
               "hold": {
                 "en": "a small celadon bowl brimming with warm spring water, a thread of white steam rising from it"
